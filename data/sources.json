@@ -3709,7 +3709,7 @@
   "source_type": "第三者",
   "publisher": "POIGAMEQUEST（ポイゲームクエスト）（当サイト）",
   "title": "S07ゲーム別掲示板・画像/情報提供フォームの運用記録",
-  "url": "https://mea-poikatsu.github.io/mea-game-poikatsu/",
+  "url": "https://mea-poikatsu.github.io/poigamequest/",
   "checked_at": "2026-11-25",
   "conditions": "掲示板・提供フォームはSupabase（プロジェクト uqqehsrqjeioeawcrorz）で運用し、投稿は運営が確認する",
   "limitations": "来訪者投稿は未検証情報として扱い、確認できたものだけをサイトへ反映する"
