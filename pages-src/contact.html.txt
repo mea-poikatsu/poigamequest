@@ -112,7 +112,7 @@ html[data-theme="dark"] .fee-note{color:#93A9C2}
 <a class="hact" href="__BP__/contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg><span>お問い合わせ</span></a>
 </div>
 </div>
-<nav><a href="https://mea-poikatsu.github.io/mea-game-poikatsu/games/">ゲーム一覧</a><a href="__BP__/#ranking">ランキング</a><a href="__BP__/#updates">新着・更新</a><a href="https://mea-poikatsu.github.io/mea-game-poikatsu/about/">サイトの案内</a></nav>
+<nav><a href="https://mea-poikatsu.github.io/poigamequest/games/">ゲーム一覧</a><a href="__BP__/#ranking">ランキング</a><a href="__BP__/#updates">新着・更新</a><a href="https://mea-poikatsu.github.io/poigamequest/about/">サイトの案内</a></nav>
 </header>
 <main>
 <p class="thanks" id="thanks">送信ありがとうございました。送っていただいた内容は、運営事務局で確認いたします。</p>
@@ -233,11 +233,11 @@ html[data-theme="dark"] .fee-note{color:#93A9C2}
 </main>
 <footer class="site">
 <div class="fnav">
-<a href="https://mea-poikatsu.github.io/mea-game-poikatsu/games/">ゲーム一覧</a>
-<a href="https://mea-poikatsu.github.io/mea-game-poikatsu/">ポイ活ゲームランキング</a>
-<a href="https://mea-poikatsu.github.io/mea-game-poikatsu/how-to-read/">案件条件の見方</a>
-<a href="https://mea-poikatsu.github.io/mea-game-poikatsu/editorial-policy/">編集方針</a>
-<a href="https://mea-poikatsu.github.io/mea-game-poikatsu/about/">このサイトについて</a>
+<a href="https://mea-poikatsu.github.io/poigamequest/games/">ゲーム一覧</a>
+<a href="https://mea-poikatsu.github.io/poigamequest/">ポイ活ゲームランキング</a>
+<a href="https://mea-poikatsu.github.io/poigamequest/how-to-read/">案件条件の見方</a>
+<a href="https://mea-poikatsu.github.io/poigamequest/editorial-policy/">編集方針</a>
+<a href="https://mea-poikatsu.github.io/poigamequest/about/">このサイトについて</a>
 <a href="__BP__/contact.html">お問い合わせ・情報提供</a>
 </div>
 <h3>運営メディア</h3>
