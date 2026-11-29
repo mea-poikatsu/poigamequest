@@ -16,7 +16,7 @@ def base_path():
     if raw:
         p=urlparse(raw).path.rstrip('/')
         if p: return p
-    return '/mea-game-poikatsu'
+    return '/poigamequest'
 BASE_PATH = base_path()
 
 def strip_base(path: str) -> str:

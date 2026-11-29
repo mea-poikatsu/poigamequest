@@ -3,8 +3,8 @@
 
 - ビルド冒頭で validate_data.py を実行し、失敗したら生成を中止する。
 - 生成判定（掲載資格＋公開状態）と index 判定（G01〜G12相当）は分離する。
-- ベースパスは S07_SITE_BASE_PATH（既定 /mea-game-poikatsu）で差し替え可能。
-  S07_SITE_BASE_URL はパス付き（https://host/mea-game-poikatsu）も許可し、
+- ベースパスは S07_SITE_BASE_PATH（既定 /poigamequest）で差し替え可能。
+  S07_SITE_BASE_URL はパス付き（https://host/poigamequest）も許可し、
   canonical・sitemap はその実ホストが確定したときだけ出力する。
 - 全ページに GA4（G-8BB8V3DRW8）と referral_click 計測（site.js）を組み込む。広告は入れない。
 - JSONデータは必ずエスケープしてから挿入し、原文HTMLは無加工で挿入しない。
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 SITE_NAME = 'ポイ活ゲーム攻略Wiki'
 GA4_ID = 'G-8BB8V3DRW8'
-DEFAULT_BASE_PATH = '/mea-game-poikatsu'
+DEFAULT_BASE_PATH = '/poigamequest'
 PLACEHOLDER_HOST = 'https://REPLACE-WITH-ACTUAL-HOST'
 ELIGIBLE = {'確認済み', 'confirmed'}
 PUBLISHED = {'公開', 'published'}
