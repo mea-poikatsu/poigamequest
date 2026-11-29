@@ -1771,12 +1771,26 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
            + favicon_links() + '\n')
  if BASE:
   inject += f'<link rel="canonical" href="{e(BASE + cpath)}">\n'
-  og_rel = 'img/keyart-main.jpg'
+  # B14: og:image は実在素材（img_dims＝static-perfect/<slug>/img の実在一覧）から
+  # 優先順に選ぶ。固定値 img/keyart-main.jpg は puzzles-and-survival のみ実在し、
+  # 他ゲームではリンク切れになるため、実在チェックなしには指定しない。
+  dims = img_dims or {}
+  og_rel = None
   cand = name[:-5] + '.webp'
-  if name != 'index.html' and img_dims and cand in img_dims:
+  if name != 'index.html' and cand in dims:
    og_rel = 'img/' + cand
-  sm = social_meta(full_title, desc, cpath, BASE + f'/games/{slug}/' + og_rel,
-                   (img_dims or {}).get(og_rel.split('/')[-1]), 'article')
+  else:
+   for fb in ('keyart.webp', 'keyart-main.jpg', 'app-icon.webp', 'app-icon.jpg'):
+    if fb in dims:
+     og_rel = 'img/' + fb
+     break
+  if og_rel:
+   sm = social_meta(full_title, desc, cpath, BASE + f'/games/{slug}/' + og_rel,
+                    dims.get(og_rel.split('/')[-1]), 'article')
+  else:
+   # ゲーム内素材が無い場合（例: bingo-blitz）は image_url=None とし、
+   # social_meta() 側の共通画像（img/og-common.webp、1200x630）に任せる。
+   sm = social_meta(full_title, desc, cpath, None, None, 'article')
   if sm:
    inject += sm + '\n'
   cm = re.search(r'<div class="crumbs">(.*?)</div>', text, re.S)
