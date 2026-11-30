@@ -1769,6 +1769,18 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
  inject = (f'<meta name="description" content="{e(desc)}">\n'
            '<meta name="robots" content="index,follow">\n'
            + favicon_links() + '\n')
+ # 2026-11-30 欠陥修正（CTOノア）：旧ヘッダー（.header）のロゴ行がスマホ幅で
+ # 横にはみ出す（390px で scrollWidth 531。ロゴ文言が nowrap で約500px幅）。
+ # 生成元（static-perfect）のインラインCSSには複数の版があるため、ビルド時の
+ # 注入で一括して直す。モバイルではロゴを折り返し可＋サブ文言を2行目にし、
+ # アイコン群を次段へ回してはみ出しを解消する（表示内容は変えない）。
+ if '<header class="header">' in text:
+  inject += ('<style>@media(max-width:767px){'
+             '.header-top{flex-wrap:wrap!important}'
+             '.header .logo{white-space:normal!important;font-size:16px!important;line-height:1.3!important;flex:1 1 auto!important;min-width:0!important}'
+             '.header .logo .lg-sub{display:block!important;margin:1px 0 0 40px!important}'
+             '.header-icons{margin-left:auto!important}'
+             '}</style>\n')
  if BASE:
   inject += f'<link rel="canonical" href="{e(BASE + cpath)}">\n'
   # B14: og:image は実在素材（img_dims＝static-perfect/<slug>/img の実在一覧）から

@@ -222,6 +222,10 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 @media(max-width:767px){
   :root{--header-h:118px}
   .head{flex-wrap:wrap}
+  /* 2026-11-30（CTOノア）：.brand 世代ヘッダーの390px横はみ出し対策。
+     ブランド文言（ロゴ画像＋POIGAMEQUEST（ポイゲームクエスト））が nowrap で
+     418px幅あり単体ではみ出していたため、モバイルでは折り返し可＋縮小する。 */
+  .brand{white-space:normal;font-size:17px;min-width:0}
   .headersearch{flex:1 1 100%;order:3}
   .gnav a{flex:none;padding:8px 10px}
   .campaign dl,.panel dl{grid-template-columns:1fr;gap:2px}
