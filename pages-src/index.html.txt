@@ -619,16 +619,16 @@ section[id]{scroll-margin-top:58px}
 
 <section class="blk">
   <h2>運営メディアの新着</h2>
-  <a class="media-card" href="https://mea-poikatsu.github.io/mea-poikatsu-magazine/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">速報：ハピタスの紹介キャンペーンは2026-11-30まで</span></a>
-  <a class="media-card" href="https://mea-poikatsu.github.io/mea-poikatsu-magazine/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">ミラポイ：招待コード入力で400円分ゲット（2026-11-25確認）</span></a>
-  <a class="media-card" href="https://mea-poikatsu.github.io/mea-poikatsu-blog/" data-cross-media="s02" data-ref-placement="main_top"><span class="mtag">POISHIRABE（ポイシラベ）</span><span class="media-title">ゲームで稼げるって本当？怪しくない？ ― 悩み別Q&Aで仕組みを解説</span></a>
-  <a class="more" href="https://mea-poikatsu.github.io/mea-poikatsu-media/">ポイ活全体の入口はこちら →</a>
+  <a class="media-card" href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">速報：ハピタスの紹介キャンペーンは2026-11-30まで</span></a>
+  <a class="media-card" href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">ミラポイ：招待コード入力で400円分ゲット（2026-11-25確認）</span></a>
+  <a class="media-card" href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="main_top"><span class="mtag">POISHIRABE（ポイシラベ）</span><span class="media-title">ゲームで稼げるって本当？怪しくない？ ― 悩み別Q&Aで仕組みを解説</span></a>
+  <a class="more" href="https://mea-poikatsu.github.io/poinavia/">ポイ活全体の入口はこちら →</a>
 </section>
 
 <section class="blk">
   <div class="nl">
     <p>新しいゲーム案件と条件変更を、週1回まとめて受け取る<br><strong>ポイクエ通信（無料ニュースレター）</strong></p>
-    <a href="https://mea-poikatsu.github.io/mea-poikatsu-media/">登録ページへ</a>
+    <a href="https://mea-poikatsu.github.io/poinavia/">登録ページへ</a>
   </div>
 </section>
 
@@ -652,14 +652,14 @@ section[id]{scroll-margin-top:58px}
   </div>
   <h3>運営メディア</h3>
   <ul>
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-media/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-ranking/" data-cross-media="s03" data-ref-placement="footer">POIKURABE（ポイクラベ）（案件をポイント順に比べる）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-code-search/" data-cross-media="s04" data-ref-placement="footer">CODEMIKKE（コードミッケ）（招待コードをサービス名で探す）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-code-matome/" data-cross-media="s08" data-ref-placement="footer">POIRECORD（ポイレコード）（コードの一覧）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-kantan-guide/" data-cross-media="s06" data-ref-placement="footer">POILEARNIA（ポイラニア）（始め方ガイド）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-blog/" data-cross-media="s02" data-ref-placement="footer">POISHIRABE（ポイシラベ）（体験レビュー）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-magazine/" data-cross-media="s05" data-ref-placement="footer">POISIGNAL（ポイシグナル）（新着・特集）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-keijiban/" data-cross-media="s09" data-ref-placement="footer">POILINKA（ポイリンカ）（掲示板）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poinavia/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poikurabe/" data-cross-media="s03" data-ref-placement="footer">POIKURABE（ポイクラベ）（案件をポイント順に比べる）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/codemikke/" data-cross-media="s04" data-ref-placement="footer">CODEMIKKE（コードミッケ）（招待コードをサービス名で探す）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poirecord/" data-cross-media="s08" data-ref-placement="footer">POIRECORD（ポイレコード）（コードの一覧）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poilearnia/" data-cross-media="s06" data-ref-placement="footer">POILEARNIA（ポイラニア）（始め方ガイド）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="footer">POISHIRABE（ポイシラベ）（体験レビュー）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="footer">POISIGNAL（ポイシグナル）（新着・特集）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poilinka/" data-cross-media="s09" data-ref-placement="footer">POILINKA（ポイリンカ）（掲示板）</a></li>
   </ul>
   <div class="sns">
     <a href="https://x.com/pppppuririn">X（@pppppuririn）</a>
