@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>メメントモリ 32-28攻略｜ポイゲークエスト｜ポイゲークエスト</title>
+<title>メメントモリ 32-28攻略｜POIGAMEQUEST（ポイゲームクエスト）</title>
 <!-- Google tag (gtag.js) -->
 <style>
 
@@ -548,7 +548,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
 <body><div class="page">
 <header class="header">
   <div class="header-top">
-    <div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>
+    <div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>
     <div class="header-icons"><div><span class="ic">🔍</span>検索</div><div><span class="ic">☰</span>メニュー</div></div>
   </div>
   <nav class="gnav"><a href="https://mea-poikatsu.github.io/poigamequest/">人気ゲーム</a><a href="https://mea-poikatsu.github.io/poigamequest/">新着・更新</a><a href="https://mea-poikatsu.github.io/poigamequest/">ランキング</a><a href="https://mea-poikatsu.github.io/poigamequest/">ゲーム一覧</a><a href="https://mea-poikatsu.github.io/poigamequest/">攻略メニュー</a></nav>
@@ -570,14 +570,14 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
   <div class="xmedia">
   <h3 class="xmedia-h">運営メディア</h3>
   <ul class="xmedia-list">
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-media/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-ranking/" data-cross-media="s03" data-ref-placement="footer">ポイランク（案件をポイント順に比べる）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-code-search/" data-cross-media="s04" data-ref-placement="footer">コードサーチ（招待コードをサービス名で探す）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-code-matome/" data-cross-media="s08" data-ref-placement="footer">招待コード図鑑（コードの一覧）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-kantan-guide/" data-cross-media="s06" data-ref-placement="footer">ポイ活のトリセツ（始め方ガイド）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-blog/" data-cross-media="s02" data-ref-placement="footer">ポイ活レビュー帖（体験レビュー）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-poikatsu-magazine/" data-cross-media="s05" data-ref-placement="footer">ポイレーダー（新着・特集）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/mea-keijiban/" data-cross-media="s09" data-ref-placement="footer">ポイ活ひろば（掲示板）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poinavia/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poikurabe/" data-cross-media="s03" data-ref-placement="footer">POIKURABE（ポイクラベ）（案件をポイント順に比べる）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/codemikke/" data-cross-media="s04" data-ref-placement="footer">CODEMIKKE（コードミッケ）（招待コードをサービス名で探す）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poirecord/" data-cross-media="s08" data-ref-placement="footer">POIRECORD（ポイレコード）（コードの一覧）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poilearnia/" data-cross-media="s06" data-ref-placement="footer">POILEARNIA（ポイラニア）（始め方ガイド）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="footer">POISHIRABE（ポイシラベ）（体験レビュー）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="footer">POISIGNAL（ポイシグナル）（新着・特集）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poilinka/" data-cross-media="s09" data-ref-placement="footer">POILINKA（ポイリンカ）（掲示板）</a></li>
   </ul>
   <div class="xmedia-sns">
     <a href="https://x.com/pppppuririn" data-cross-media="x" data-ref-placement="footer_sns">X（@pppppuririn）</a>
@@ -586,7 +586,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
   </div>
 </div>
   <p class="disc">当サイトは、ポイントサイト各社の紹介プログラムに参加しています。記事内のリンクを経由してサービスに登録・利用された場合、当サイトに紹介料が支払われることがあります。掲載しているポイント数・条件・期限は、各サービスの公式ページで確認した時点の情報です。参加前に必ず公式ページで最新の条件をご確認ください。</p>
-  <p class="copy">© ポイゲークエスト（ポイ活ゲーム攻略Wiki）</p>
+  <p class="copy">© POIGAMEQUEST（ポイゲームクエスト）（ポイ活ゲーム攻略Wiki）</p>
 </footer>
 </div>
 <div class="sticky-cta" id="stickyCta"><a class="sticky-cta-bar" id="stickyCtaBar" href="https://hapitas.jp/item/detail/itemid/99420/apn/navigation_category" target="_blank" rel="noopener"><span class="sticky-cta-bubble">＼ 今すぐ『<span class="sticky-svc">ハピタス</span>』経由で ／</span><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span><span class="sticky-cta-text"><span class="sticky-amt">合計16,662pt</span> GET</span><span class="sticky-cta-arrow">›</span></a></div>
