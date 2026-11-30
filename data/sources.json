@@ -3700,9 +3700,10 @@
   "publisher": "Pocket Gamer",
   "title": "Puzzles & Survival codes（ギフトコード一覧）",
   "url": "https://www.pocketgamer.com/puzzles-survival/codes/",
-  "checked_at": "2026-11-25",
-  "conditions": "ギフトコードの有効性はAppGamer・Tokyo Game Station・BlueStacks等ともクロスチェックし、2026-11-25時点で有効22件を確認",
-  "limitations": "コードには期限があり、出典間で有効判定が割れる場合がある。月次で再確認する"
+  "checked_at": "2026-11-26",
+  "published_at": "2026-11-22更新",
+  "conditions": "ギフトコードの有効性はAppGamer・Tokyo Game Station・BlueStacks等ともクロスチェックし、2026-11-25時点で有効22件を確認。2026-11-26に再確認し掲載19件を確認（旧s433の記録を統合）",
+  "limitations": "コードには期限があり、出典間で有効判定が割れる場合がある。月次で再確認する。判定が緩く古いコードも残すため、単独では鮮度の根拠にしない（旧s433の注意書きを統合）"
  },
  {
   "source_id": "s371",
@@ -4385,17 +4386,6 @@
   "limitations": "プレイヤー知見系（系統2・計算機）。T1改造車の食料は計算機表示7を正とし、同サイト別ページの8は誤記と判断"
  },
  {
-  "source_id": "s433",
-  "source_type": "第三者",
-  "publisher": "Pocket Gamer",
-  "title": "Puzzles & Survival codes",
-  "url": "https://www.pocketgamer.com/puzzles-survival/codes/",
-  "checked_at": "2026-11-26",
-  "published_at": "2026-11-22更新",
-  "conditions": "ギフトコード19件の有効掲載を2026-11-26に確認し、他トラッカーと突合",
-  "limitations": "プレイヤー知見系。判定が緩く古いコードも working に残すため、単独では鮮度の根拠にしない"
- },
- {
   "source_id": "s434",
   "source_type": "第三者",
   "publisher": "GenzGameCode",
@@ -5036,5 +5026,15 @@
   "checked_at": "2026-11-28",
   "conditions": "T2=政庁8／T3=16／T4=21／T5=25 の対応の確認",
   "limitations": "英語ガイド"
+ },
+ {
+  "source_id": "s493",
+  "source_type": "公式",
+  "publisher": "Freecash（公式サイト・ログイン後の案件ページ）",
+  "title": "Freecash キングショット／Bingo Blitz案件ページのログイン実読記録（2026-11-30再確認）",
+  "url": "https://freecash.com/ja/offer/kingshot-v8e9d7",
+  "checked_at": "2026-11-30",
+  "conditions": "2026-11-30にFreecashの案件ページ表示合計を再確認。金額はすべて円表示。対象はキングショットAndroid版（合計¥202,463、https://freecash.com/ja/offer/kingshot-v8e9d7、08:13確認）とiOS版（合計¥185,213、https://freecash.com/ja/offer/kingshot-template-ios-pbo2k9、08:10確認）、Bingo Blitz iOS版（合計¥331,828、https://freecash.com/ja/offer/bingo-blitz-bingo-games-ios-htfbt0、08:10確認）。画面表示の合計を正として記録",
+  "limitations": "表示合計は「予想報酬」で、進行に応じて解放される非表示タスク（鍵付きロックのボーナス枠等）を含むため、可視内訳の検算合計とは一致しないのが仕様。Bingo Blitz Android版は表示合計が短時間で大きく変動したため（確認中に324,827円→241,614円）金額を記録していない。オファー内容はアカウント・時期により変動し得る"
  }
 ]
