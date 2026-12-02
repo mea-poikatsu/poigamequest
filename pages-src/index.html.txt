@@ -617,13 +617,6 @@ section[id]{scroll-margin-top:58px}
 
 <div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/8acf2a21544e83d361a725925f6286e1"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/f995bd3106a4a6240a1f4a8621dcaa4e"></script></div></div>
 
-<section class="blk">
-  <h2>運営メディアの新着</h2>
-  <a class="media-card" href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">速報：ハピタスの紹介キャンペーンは2026-11-30まで</span></a>
-  <a class="media-card" href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="main_top"><span class="mtag">POISIGNAL（ポイシグナル）</span><span class="media-title">ミラポイ：招待コード入力で400円分ゲット（2026-11-25確認）</span></a>
-  <a class="media-card" href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="main_top"><span class="mtag">POISHIRABE（ポイシラベ）</span><span class="media-title">ゲームで稼げるって本当？怪しくない？ ― 悩み別Q&Aで仕組みを解説</span></a>
-  <a class="more" href="https://mea-poikatsu.github.io/poinavia/">ポイ活全体の入口はこちら →</a>
-</section>
 
 <section class="blk">
   <div class="nl">
@@ -650,17 +643,6 @@ section[id]{scroll-margin-top:58px}
     <a href="https://mea-poikatsu.github.io/poigamequest/editorial-policy/">編集方針</a>
     <a href="https://mea-poikatsu.github.io/poigamequest/about/">このサイトについて</a>
   </div>
-  <h3>運営メディア</h3>
-  <ul>
-    <li><a href="https://mea-poikatsu.github.io/poinavia/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poikurabe/" data-cross-media="s03" data-ref-placement="footer">POIKURABE（ポイクラベ）（案件をポイント順に比べる）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/codemikke/" data-cross-media="s04" data-ref-placement="footer">CODEMIKKE（コードミッケ）（招待コードをサービス名で探す）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poirecord/" data-cross-media="s08" data-ref-placement="footer">POIRECORD（ポイレコード）（コードの一覧）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poilearnia/" data-cross-media="s06" data-ref-placement="footer">POILEARNIA（ポイラニア）（始め方ガイド）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="footer">POISHIRABE（ポイシラベ）（体験レビュー）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="footer">POISIGNAL（ポイシグナル）（新着・特集）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poilinka/" data-cross-media="s09" data-ref-placement="footer">POILINKA（ポイリンカ）（掲示板）</a></li>
-  </ul>
   <div class="sns">
     <a href="https://x.com/pppppuririn">X（@pppppuririn）</a>
     <a href="https://www.instagram.com/mea.poikatsu/">Instagram（@mea.poikatsu）</a>
