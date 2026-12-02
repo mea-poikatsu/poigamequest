@@ -448,24 +448,6 @@ html[data-theme="dark"] .finchecks .fc-box{background:transparent;border-color:#
 
 <footer class="footer">
   <div class="flinks"><a href="https://mea-poikatsu.github.io/poigamequest/">ゲーム一覧</a><a href="https://mea-poikatsu.github.io/poigamequest/">ポイントが高い順</a><a href="https://mea-poikatsu.github.io/poigamequest/how-to-read/">案件条件の見方</a><a href="https://mea-poikatsu.github.io/poigamequest/editorial-policy/">編集方針</a><a href="https://mea-poikatsu.github.io/poigamequest/about/">このサイトについて</a></div>
-  <div class="xmedia">
-  <h3 class="xmedia-h">運営メディア</h3>
-  <ul class="xmedia-list">
-    <li><a href="https://mea-poikatsu.github.io/poinavia/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル（全体の入口）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poikurabe/" data-cross-media="s03" data-ref-placement="footer">POIKURABE（ポイクラベ）（案件をポイント順に比べる）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/codemikke/" data-cross-media="s04" data-ref-placement="footer">CODEMIKKE（コードミッケ）（招待コードをサービス名で探す）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poirecord/" data-cross-media="s08" data-ref-placement="footer">POIRECORD（ポイレコード）（コードの一覧）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poilearnia/" data-cross-media="s06" data-ref-placement="footer">POILEARNIA（ポイラニア）（始め方ガイド）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poishirabe/" data-cross-media="s02" data-ref-placement="footer">POISHIRABE（ポイシラベ）（体験レビュー）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poisignal/" data-cross-media="s05" data-ref-placement="footer">POISIGNAL（ポイシグナル）（新着・特集）</a></li>
-    <li><a href="https://mea-poikatsu.github.io/poilinka/" data-cross-media="s09" data-ref-placement="footer">POILINKA（ポイリンカ）（掲示板）</a></li>
-  </ul>
-  <div class="xmedia-sns">
-    <a href="https://x.com/pppppuririn" data-cross-media="x" data-ref-placement="footer_sns">X（@pppppuririn）</a>
-    <a href="https://www.instagram.com/mea.poikatsu/" data-cross-media="instagram" data-ref-placement="footer_sns">Instagram（@mea.poikatsu）</a>
-    <a href="https://note.com/k_n702" data-cross-media="note" data-ref-placement="footer_sns">note</a>
-  </div>
-</div>
   <p class="disc">当サイトは、ポイントサイト各社の紹介プログラムに参加しています。記事内のリンクを経由してサービスに登録・利用された場合、当サイトに紹介料が支払われることがあります。掲載しているポイント数・条件・期限は、各サービスの公式ページで確認した時点の情報です。参加前に必ず公式ページで最新の条件をご確認ください。</p>
   <p class="copy">© POIGAMEQUEST（ポイゲームクエスト）（ポイ活ゲーム攻略Wiki）</p>
 </footer>
