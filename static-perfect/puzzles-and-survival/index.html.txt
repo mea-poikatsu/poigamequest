@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>パズル＆サバイバル（パズサバ）のポイ活攻略｜ポイゲークエスト</title><style>
+<title>パズル＆サバイバル（パズサバ）のポイ活攻略｜POIGAMEQUEST（ポイゲームクエスト）</title><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:#fff;scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#333;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -385,7 +385,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 
 <header class="header">
   <div class="header-top">
-    <div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>
+    <div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>
     <div class="header-icons"><div><span class="ic">🔍</span>検索</div><div><span class="ic">☰</span>メニュー</div></div>
   </div>
   <div class="searchbar"><div class="box"><span>🔍</span><input id="q" type="search" placeholder="ゲーム名で検索"></div></div>
@@ -396,7 +396,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div class="ghead"><img class="" src="img/app-icon.jpg" alt="パズル＆サバイバル" loading="lazy"><div><h1>パズル＆サバイバル（パズサバ）<br>ポイ活攻略Wiki</h1>
 <div class="gmeta">37GAMES｜iOS/Android</div>
 <div class="gmax">ポイ活案件 最大42,530円（掲載2件）</div></div></div>
-<p class="dates"><span>公開日：<b>2026年11月25日</b></span><span>更新日：<b>2026年11月26日</b></span></p>
+<p class="dates"><span>公開日：<b>2026年11月25日</b></span><span>更新日：<b>2026年12月3日</b></span></p>
 <p class="lead">マッチ3パズルと拠点育成を組み合わせたゾンビサバイバルストラテジー。ポイ活案件の条件は、拠点の中心施設「コントロールセンター」のレベル到達が中心で、ステップアップ型の案件がモッピー（合計27,037円）とハピタス（合計42,530円）で確認されています。</p>
 <figure class="fig hero-art"><img src="img/keyart-main.jpg" alt="パズル＆サバイバルのキーアート（英雄たちとロゴの公式キービジュアル）" loading="lazy"><figcaption class="fcap">キーアート：英雄たちを描いた公式キービジュアル</figcaption></figure>
 <div class="menu-label">▼ 攻略メニュー ▼</div>
@@ -407,14 +407,14 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div style="padding:10px 12px 0"><img class="figimg" src="img/inf-campaign.png" alt="パズサバ案件の早見図解" loading="lazy"><p class="note" style="margin-top:4px">案件の早見図解です。ポイント数と条件は、この下の表が正本です。</p></div>
 <div class="blk"><div class="chips"><span class="bd bd-info">掲載2件</span><span class="bd bd-gray">サービスごとに条件・ポイントが異なる</span><span class="bd bd-warn">期限：インストール後30日以内</span></div>
 <p class="note">ステップアップ型は到達した段階分だけ受け取れるため、無理のない段階を区切りにするのが基本です。各STEPの下に、そのレベル帯の攻略（前提・効率策・つまずき）を開閉式で入れています。</p></div>
-<div class="tscroll"><table class="spec"><tr><th>最大ポイント</th><td><b>42,530円</b>（ハピタス・iOS掲載）／27,037円（モッピー・両OS同額）</td></tr><tr><th>獲得条件（最終ステップ）</th><td>コントロールセンターLv30到達＋購入系5ステップ（ハピタス／モッピーとも）</td></tr><tr><th>ステップ数</th><td>各10ステップ（ステップアップ型）</td></tr><tr><th>掲載サービス</th><td>2件（ハピタス／モッピー）</td></tr><tr><th>期限</th><td>インストール後30日以内（ハピタス／モッピーとも）</td></tr><tr><th>所要時間の目安</th><td><span class="bd bd-info">到達先：Lv22到達まで</span> 課金：<b>目安17日</b> <span class="bd bd-buy">永久建築隊列＋★3建築マスター装備を購入・約1,500円</span>／無課金：<b>目安25日</b><br><span class="bd bd-warn">Lv30は目安なし</span> 無課金では到達不可能とされ、この課金プランの範囲でも届かないため。いずれも調査・体験談等をもとにした目安です。詳しくは下の「所要時間・到達目安」へ</td></tr><tr><th>更新日</th><td>2026年11月25日</td></tr></table></div>
+<div class="tscroll"><table class="spec"><tr><th>最大ポイント</th><td><b>42,530円</b>（ハピタス・iOS掲載）／27,037円（モッピー・両OS同額）</td></tr><tr><th>獲得条件（最終ステップ）</th><td>コントロールセンターLv30到達＋購入系5ステップ（ハピタス／モッピーとも）</td></tr><tr><th>ステップ数</th><td>各10ステップ（ステップアップ型）</td></tr><tr><th>掲載サービス</th><td>2件（ハピタス／モッピー）</td></tr><tr><th>期限</th><td>インストール後30日以内（ハピタス／モッピーとも）</td></tr><tr><th>所要時間の目安</th><td><span class="bd bd-info">到達先：Lv22到達まで</span> 課金：<b>目安17日</b> <span class="bd bd-buy">永久建築隊列＋★3建築マスター装備を購入・約1,500円</span>／無課金：<b>目安25日</b><br><span class="bd bd-warn">Lv30は目安なし</span> 無課金では到達不可能とされ、この課金プランの範囲でも届かないため。いずれも調査・体験談等をもとにした目安です。詳しくは下の「所要時間・到達目安」へ</td></tr><tr><th>更新日</th><td>2026年12月3日</td></tr></table></div>
 <a class="anchor-jump" href="#svctabs">▼ 掲載サービス別の条件ステップを見る</a>
 <div class="blk"><p class="risk-note">この案件は掲載内容の確認値を更新したことがあります（2026年11月25日）。参加前に、ページ下部の<a href="#history" style="color:#a33;font-weight:700;text-decoration:underline">条件の変更履歴</a>もあわせて確認してください。</p></div>
 <div class="flow"><span class="fbox">Lv7<small>到達</small></span><span class="farr">→</span><span class="fbox">Lv12<small>到達</small></span><span class="farr">→</span><span class="fbox">Lv17<small>無課金の撤退ライン</small></span><span class="farr">→</span><span class="fbox">Lv25<small>到達</small></span><span class="farr">→</span><span class="fbox">Lv30<small>最終・到達は困難</small></span><span class="farr">＋</span><span class="fbox plus">購入系<small>5ステップ</small></span><span class="farr">＝</span><span class="fbox plus">全10<small>ステップ</small></span></div>
 <div class="tabs" id="svctabs"><button class="on" data-tab="tab0">ハピタス<span class="tt">最大42,530円</span></button><button data-tab="tab1">モッピー<span class="tt">最大27,037円</span></button></div>
 <p class="svc-diff" id="svcDiff">ハピタスの方が15,493円お得</p>
 <div class="tabpanel on" id="tab0">
-<p class="read-note">この表の読み方：2026年11月25日時点で公式ページで確認した掲載条件です。ポイントは到達した段階ごとに付与されます。条件が変更された場合は、このページ下部の変更履歴に記録します。</p>
+<p class="read-note">この表の読み方：2026年12月3日時点で公式ページで再確認した掲載条件です。ポイントは到達した段階ごとに付与されます。条件が変更された場合は、このページ下部の変更履歴に記録します。</p>
 <p class="kv"><b>対象OS</b>：iOS（itemid 98148の掲載で確認。他にも別額の掲載が複数存在する）</p>
 <p class="kv"><b>期限</b>：インストール後30日以内に各成果地点へ到達（公式詳細ページで確認）</p>
 <p class="upd-note"><b>確認値の更新（2026年11月25日）</b>：旧表記「第三者情報による最大42,530円相当」→ 公式詳細ページで確認した「合計42,530円（全10ステップ・iOS掲載）」に差し替えました。Androidの額は当該掲載では確認できず、別額の掲載が複数併存します。</p>
@@ -423,7 +423,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <p class="risk-note">注意：最終ステップのLv30到達は、無課金では到達不可能とされています。購入系ステップは実費が還元ポイントを上回る場合があるため、購入前にストア表記の実価格と見比べてください。</p>
 <div class="acc"><button type="button">計測条件・始め方の注意<span class="pm">＋</span></button><div class="acc-body">ハピタス経由でインストールすること（経由外インストールは対象外）</div></div><div class="acc"><button type="button">対象外になる条件<span class="pm">＋</span></button><div class="acc-body"><ul><li>ハピタス経由以外でインストールした場合</li><li>事前にインストール済みの場合</li><li>成果条件未達</li><li>海外IPからの利用</li><li>インストール前に他サイトで同アプリの成果地点に到達している場合</li><li>インストール後に別サイトで入れ直した場合</li><li>広告主都合の判定漏れ</li><li>課金未反映など</li></ul></div></div><div class="acc"><button type="button">ポイント付与の時期<span class="pm">＋</span></button><div class="acc-body">通帳記載1時間以内・ポイント判定1時間以内</div></div></div>
 <div class="tabpanel" id="tab1">
-<p class="read-note">この表の読み方：2026年11月25日時点で連携先の表示で確認した掲載条件です。ポイントは到達した段階ごとに付与されます。条件が変更された場合は、このページ下部の変更履歴に記録します。</p>
+<p class="read-note">この表の読み方：2026年12月3日時点で連携先の表示で再確認した掲載条件です。ポイントは到達した段階ごとに付与されます。条件が変更された場合は、このページ下部の変更履歴に記録します。</p>
 <p class="kv"><b>対象OS</b>：iOS/Android（両OS同額）</p>
 <p class="kv"><b>期限</b>：インストール後30日以内に各成果地点へ到達（連携先の表示で確認）</p>
 <p class="upd-note"><b>確認値の更新（2026年11月25日）</b>：旧表記「コントロールセンターLv17到達・2,700円（1段階）」→ 公式詳細ページで確認した「StepUp 全10ステップ合計27,037円（両OS同額）」に差し替えました。従来値は別掲載の単発条件と思われます。</p>
@@ -713,11 +713,12 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 
 <div class="sec" id="history"><div class="sec-head"><h2>条件の変更履歴・確認記録</h2></div>
 <div class="tscroll"><table class="hist"><tr><th>日付</th><th>対象</th><th>変更内容（報酬）</th></tr>
+<tr><td class="hd">2026年<br>12月3日</td><td>ハピタス／モッピー</td><td>公式詳細ページで再確認（変更なし）</td></tr>
 <tr><td class="hd">2026年<br>11月25日</td><td>ハピタス</td><td><span class="old">iOS：最大42,530円相当／Android：最大37,181円相当（第三者情報）</span><br><span class="arrw">→</span> 合計42,530円（全10ステップ・iOS掲載／公式詳細ページで確認）</td></tr>
 <tr><td class="hd">2026年<br>11月25日</td><td>モッピー</td><td><span class="old">2,700円（コントロールセンターLv17到達・1段階）</span><br><span class="arrw">→</span> 合計27,037円（StepUp・全10ステップ・両OS同額／公式詳細ページで確認）</td></tr>
 </table></div>
 <div class="blk">
-<p class="kv"><b>更新日</b>：2026年11月25日（ハピタス公式詳細ページ／モッピー公式詳細ページ・連携先表示で確認）</p>
+<p class="kv"><b>更新日</b>：2026年12月3日（ハピタス公式詳細ページ／モッピー公式詳細ページ・連携先表示で再確認）</p>
 <p class="kv">掲載条件は変更される場合があります。このページでは旧条件を消さず、変更履歴として残しています。</p>
 </div>
 <a class="more-link" href="#"><span class="tri">▶</span>情報の確認方法・到達目安の算出方法（編集方針）</a>
@@ -743,7 +744,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <footer class="footer">
   <div class="flinks"><a href="#">ゲーム一覧</a><a href="#">ポイントが高い順</a><a href="#">案件条件の見方</a><a href="#">編集方針</a><a href="#">このサイトについて</a></div>
   <p class="disc">当サイトは、ポイントサイト各社の紹介プログラムに参加しています。記事内のリンクを経由してサービスに登録・利用された場合、当サイトに紹介料が支払われることがあります。掲載しているポイント数・条件・期限は、各サービスの公式ページで確認した時点の情報です。参加前に必ず公式ページで最新の条件をご確認ください。</p>
-  <p class="copy">© ポイゲークエスト（ポイ活ゲーム攻略Wiki）</p>
+  <p class="copy">© POIGAMEQUEST（ポイゲームクエスト）（ポイ活ゲーム攻略Wiki）</p>
 </footer>
 
 </div>

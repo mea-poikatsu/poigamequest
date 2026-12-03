@@ -11,7 +11,7 @@
   "tracking_conditions": "モッピー経由で開始すること（直接インストールは対象外）。同一ブラウザで遷移すること。クリックから1時間以内に初回成果地点を完了していない場合は対象外になる場合がある（iOS版表示・連携先表示）",
   "campaign_url": "https://pc.moppy.jp/",
   "campaign_status": "掲載中",
-  "checked_at": "2026-11-25",
+  "checked_at": "2026-12-03",
   "info_rank": "A",
   "exclusion_conditions": "（iOS版ページの表示）アプリドライブ内『挑戦中』に表示されない場合／過去にダウンロードしたことがある場合／過去に成果地点へ到達している場合／成果調査依頼時にアンインストール済みの場合／同一ブラウザからの遷移でない場合／クリックから1時間以内に初回成果地点を完了していない場合／海外IPからの利用は対象外。成果調査は不可（連携先の表示で確認）。トラッキング許可が必須。Android版の否認条件はPC表示で本文が出ず未確認",
   "eligible_os": "iOS/Android（両OS同額）",
@@ -75,7 +75,7 @@
   "new_user_only": "新規インストール限定",
   "campaign_url": "https://hapitas.jp/item/detail/itemid/98148/apn/navigation_category",
   "campaign_status": "掲載中",
-  "checked_at": "2026-11-25",
+  "checked_at": "2026-12-03",
   "info_rank": "A",
   "reward_stages": [
    "コントロールセンターLv7到達＝125pt",

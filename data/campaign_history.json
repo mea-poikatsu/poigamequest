@@ -350,5 +350,27 @@
   "new_value": "終了",
   "source_id": "s078",
   "note": "ワラウ公式URL（point_id=207781・Android版）のタイトルが「掲載終了のご案内」に切り替わっていることを案件監視（campaign-signal-monitor）が2026-11-28 12:25に検知し、2026-11-29に公式URLを実読して再確認した。創設者指示（2026-11-29「案件系はすぐ対応」）により合図待ちを解除して反映。なお同URLのページ内にはiOS表記・17,430ptの残存表示があるが、タイトルは掲載終了のご案内のため終了として扱う"
+ },
+ {
+  "history_id": "h033",
+  "campaign_id": "c001",
+  "changed_at": "2026-12-03",
+  "change_type": "状態変更",
+  "field": "checked_at",
+  "old_value": "2026-11-25",
+  "new_value": "2026-12-03",
+  "source_id": "s027",
+  "note": "公式詳細ページを再確認し、合計27,037P・全10ステップ・条件に変更なし"
+ },
+ {
+  "history_id": "h034",
+  "campaign_id": "c004",
+  "changed_at": "2026-12-03",
+  "change_type": "状態変更",
+  "field": "checked_at",
+  "old_value": "2026-11-25",
+  "new_value": "2026-12-03",
+  "source_id": "s023",
+  "note": "公式詳細ページ（itemid 98148）を再確認し、合計42,530pt・全10ステップ・条件に変更なし"
  }
 ]
