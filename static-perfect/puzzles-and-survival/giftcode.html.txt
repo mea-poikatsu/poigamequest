@@ -410,7 +410,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <tr><td><b>26CHOCO</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年秋に掲載</td><td>判定割れ</td></tr>
 <tr><td><b>PNS26PLAY</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年秋に掲載</td><td>判定割れ</td></tr><tr><td><b>PNSDAD26</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年6月公開</td><td>判定割れ</td></tr><tr><td><b>PNSLOVE</b></td><td>ダイヤ300／血清100×30／10分加速×6</td><td>2026年5月公開</td><td>判定割れ</td></tr><tr><td><b>PNSEGG26</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年4月公開</td><td>判定割れ</td></tr><tr><td><b>PNS26FOOL</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年4月公開</td><td>判定割れ</td></tr><tr><td><b>VAL26PNS</b></td><td>ダイヤ300／血清1,000×3／10分加速×6</td><td>2026年2月公開</td><td>判定割れ</td></tr>
 </table></div>
-<p class="cnote">この一覧は2026年12月3日に、コード掲載サイト5件を突合して確認した結果です。有効（複数一致）は5件、判定割れ16件、失効寄り1件でした。失効日は公式発表がなく未確認です。判定割れのコードは使える場合もあるため、公開日が古いコードから先に試してください。最終確認はゲーム内での入力結果になります。</p></div>
+<p class="cnote">この一覧は2026年12月3日に、コード掲載サイト5件を突合して確認した結果です。有効（複数一致）は5件、判定割れ16件、失効寄り1件でした。公式との更新が遅れ異なる情報もございます。判定割れのコードは使える場合もあるため、公開日が古いコードから先に試してください。最終確認はゲーム内での入力結果になります。</p></div>
 <div id="b4"><div class="cards"><div class="card"><h4>過去に配布されたコード（参考）</h4>
 <p class="cnote" style="margin:0 0 6px">以下は過去に配布されたコードです。現在は期限切れの可能性が高いため、使えなくても不具合ではありません。</p>
 <div class="acc"><button type="button">過去のコード一覧を開く<span class="pm">＋</span></button><div class="acc-body"><div class="tscroll" style="padding:0"><table><tr><th style="width:30%">コード</th><th>当時の報酬</th><th style="width:27%">配布のきっかけ</th></tr>
