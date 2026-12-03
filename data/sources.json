@@ -5036,5 +5036,45 @@
   "checked_at": "2026-11-30",
   "conditions": "2026-11-30にFreecashの案件ページ表示合計を再確認。金額はすべて円表示。対象はキングショットAndroid版（合計¥202,463、https://freecash.com/ja/offer/kingshot-v8e9d7、08:13確認）とiOS版（合計¥185,213、https://freecash.com/ja/offer/kingshot-template-ios-pbo2k9、08:10確認）、Bingo Blitz iOS版（合計¥331,828、https://freecash.com/ja/offer/bingo-blitz-bingo-games-ios-htfbt0、08:10確認）。画面表示の合計を正として記録",
   "limitations": "表示合計は「予想報酬」で、進行に応じて解放される非表示タスク（鍵付きロックのボーナス枠等）を含むため、可視内訳の検算合計とは一致しないのが仕様。Bingo Blitz Android版は表示合計が短時間で大きく変動したため（確認中に324,827円→241,614円）金額を記録していない。オファー内容はアカウント・時期により変動し得る"
+ },
+ {
+  "source_id": "s494",
+  "source_type": "公式",
+  "publisher": "ワラウ",
+  "title": "グルメ・ジャーニー（StepUp）案件詳細ページ（iOS版）｜ワラウ",
+  "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=201880",
+  "checked_at": "2026-12-03",
+  "conditions": "ワラウ公式の案件詳細ページ（point_id=201880）。2026-12-03に実ページで確認（ログインなしで閲覧できた）。ページ見出しにiOS表記。最大8,800pt・全8ステップ（レベル到達5件＋一括課金3件）・インストール日から20日以内。あんしん保証（判定期間保証）の申請期限はインストール日から25日以内",
+  "limitations": "掲載期限の具体的な日付は記載なし（予告なく変更・終了する場合がある旨の注記のみ）"
+ },
+ {
+  "source_id": "s495",
+  "source_type": "公式",
+  "publisher": "ワラウ",
+  "title": "グルメ・ジャーニー（StepUp）案件詳細ページ（Android版）｜ワラウ",
+  "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=201881",
+  "checked_at": "2026-12-03",
+  "conditions": "ワラウ公式の案件詳細ページ（point_id=201881）。2026-12-03に実ページで確認（ログインなしで閲覧できた）。ページ見出しにAndroid表記。最大8,800pt・全8ステップ（レベル到達5件＋一括課金3件）・インストール日から20日以内。ステップ内訳・金額はiOS版と同一。あんしん保証（判定期間保証）の申請期限はインストール日から25日以内",
+  "limitations": "掲載期限の具体的な日付は記載なし（予告なく変更・終了する場合がある旨の注記のみ）"
+ },
+ {
+  "source_id": "s496",
+  "source_type": "公式",
+  "publisher": "ハピタス",
+  "title": "メメントモリ（ステップアップ・Android掲載）案件詳細ページ（itemid 102727）｜ハピタス",
+  "url": "https://hapitas.jp/item/detail/itemid/102727/apn/navigation_category",
+  "checked_at": "2026-12-03",
+  "conditions": "ハピタス公式の案件詳細ページ（itemid/102727）。2026-12-03に実ページで確認。合計10,114pt・全11ステップ（チュートリアル突破＋ランク30〜140到達＋課金5件）。ステップ期限はランク100／110／140が45日以内、その他は30日以内。獲得条件達成期限はインストール日から45日以内、お問い合わせ受付期限は90日以内。2026/8/25以降にインストールされた方が条件適用",
+  "limitations": "獲得ポイント数・ポイント対象条件は「ポイントを貯める」タップ後のページ表示が適用される旨の注意書きあり。掲載期限の具体的な日付は記載なし"
+ },
+ {
+  "source_id": "s497",
+  "source_type": "公式",
+  "publisher": "ワラウ",
+  "title": "ブレードウォー三国（StepUp）案件詳細ページ（iOS版）｜ワラウ",
+  "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=207966",
+  "checked_at": "2026-12-03",
+  "conditions": "ワラウ公式の案件詳細ページ（point_id=207966）。2026-12-03に実ページで確認（ログインなしで閲覧できた）。ページ見出しにiOS表記。最大8,300pt・全12ステップ（火炉レベル到達・討伐章クリア・課金）・インストール日から30日以内。あんしん保証（判定期間保証）の申請期限はインストール日から35日以内",
+  "limitations": "掲載期限の具体的な日付は記載なし（予告なく変更・終了する場合がある旨の注記のみ）"
  }
 ]

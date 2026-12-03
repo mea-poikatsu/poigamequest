@@ -372,5 +372,49 @@
   "new_value": "2026-12-03",
   "source_id": "s023",
   "note": "公式詳細ページ（itemid 98148）を再確認し、合計42,530pt・全10ステップ・条件に変更なし"
+ },
+ {
+  "history_id": "h035",
+  "campaign_id": "c094",
+  "changed_at": "2026-12-03",
+  "change_type": "掲載開始",
+  "field": "全項目",
+  "old_value": "未登録",
+  "new_value": "ワラウ グルメ・ジャーニー（StepUp・iOS版）最大8,800pt・全8ステップ（point_id=201880）",
+  "source_id": "s494",
+  "note": "SITE-S02CASE-20261203の照合で未掲載が判明。2026-12-03にワラウ公式案件ページを実読し、見出しのiOS表記で対象OSを確認して新規登録"
+ },
+ {
+  "history_id": "h036",
+  "campaign_id": "c095",
+  "changed_at": "2026-12-03",
+  "change_type": "掲載開始",
+  "field": "全項目",
+  "old_value": "未登録",
+  "new_value": "ワラウ グルメ・ジャーニー（StepUp・Android版）最大8,800pt・全8ステップ（point_id=201881）",
+  "source_id": "s495",
+  "note": "SITE-S02CASE-20261203の照合で未掲載が判明。2026-12-03にワラウ公式案件ページを実読し、見出しのAndroid表記で対象OSを確認して新規登録"
+ },
+ {
+  "history_id": "h037",
+  "campaign_id": "c096",
+  "changed_at": "2026-12-03",
+  "change_type": "掲載開始",
+  "field": "全項目",
+  "old_value": "未登録",
+  "new_value": "ハピタス メメントモリ（ステップアップ・Android掲載）合計10,114pt・全11ステップ（itemid 102727）",
+  "source_id": "s496",
+  "note": "SITE-S02CASE-20261203の照合で未掲載が判明。2026-12-03にハピタス公式案件ページを実読して新規登録。既存の両OS同額掲載（c005・itemid 99420）とは別額・別構成の別掲載"
+ },
+ {
+  "history_id": "h038",
+  "campaign_id": "c097",
+  "changed_at": "2026-12-03",
+  "change_type": "掲載開始",
+  "field": "全項目",
+  "old_value": "未登録",
+  "new_value": "ワラウ ブレードウォー三国（StepUp・iOS版）最大8,300pt・全12ステップ（point_id=207966）",
+  "source_id": "s497",
+  "note": "SITE-S02CASE-20261203の照合で未掲載が判明。2026-12-03にワラウ公式案件ページを実読し、見出しのiOS表記で対象OSを確認して新規登録"
  }
 ]

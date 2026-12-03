@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
-SITE_NAME = 'ポイ活ゲーム攻略Wiki'
+SITE_NAME = 'POIGAMEQUEST（ポイゲームクエスト）'
 GA4_ID = 'G-8BB8V3DRW8'
 DEFAULT_BASE_PATH = '/poigamequest'
 PLACEHOLDER_HOST = 'https://REPLACE-WITH-ACTUAL-HOST'
@@ -32,8 +32,8 @@ RANK_LABEL = {
  'E': 'ランクE（未確認）',
 }
 NAV = [('/', 'トップ'), ('/games/', 'ゲーム一覧'), ('/about/', 'サイトについて'), ('/editorial-policy/', '編集・検証方針')]
-FOOT_LINKS = [('/about/', 'サイトについて'), ('/editorial-policy/', '編集・検証方針'), ('/how-to-read/', '情報の見方')]
-STATIC_PAGES = [('about/index.html', '/about/'), ('editorial-policy/index.html', '/editorial-policy/'), ('how-to-read/index.html', '/how-to-read/')]
+FOOT_LINKS = [('/about/', 'サイトについて'), ('/editorial-policy/', '編集・検証方針'), ('/how-to-read/', '情報の見方'), ('/privacy/', 'プライバシーポリシー')]
+STATIC_PAGES = [('about/index.html', '/about/'), ('editorial-policy/index.html', '/editorial-policy/'), ('how-to-read/index.html', '/how-to-read/'), ('privacy/index.html', '/privacy/')]
 
 BP = DEFAULT_BASE_PATH   # ベースパス（resolve_base で確定）
 BASE = ''                # canonical用の完全な接頭辞 https://host + BP（ホスト未確定時は空）
@@ -41,6 +41,29 @@ BASE = ''                # canonical用の完全な接頭辞 https://host + BP�
 
 def e(v):
  return html.escape(str(v if v is not None else ''), quote=True)
+
+
+TITLE_SUFFIXES = {'ポイゲークエスト', 'POIGAMEQUEST（ポイゲームクエスト）'}
+
+
+def normalize_title(title):
+ # B15原因1：title末尾の接尾辞二重（同一・混在・3重以上）を1つに畳む。
+ # 末尾2セグメントが両方とも接尾辞集合の要素である間、末尾から2番目を落とす
+ # （残すのは末尾＝表示形として後勝ち。apply-plan §2-①(a) のテストケースが正）。
+ # 末尾以外（内部の｜区切り等）は一切触らない。変更が無ければ入力をそのまま返す。
+ if not title:
+  return title
+ parts = [seg.strip() for seg in title.split('｜')]
+ changed = False
+ while len(parts) >= 2 and parts[-1] in TITLE_SUFFIXES and parts[-2] in TITLE_SUFFIXES:
+  del parts[-2]
+  changed = True
+ return '｜'.join(parts) if changed else title
+
+
+def replace_title_tag(text, new_title):
+ # text内の<title>タグ自体をnew_titleで置換する（full_title変数の正規化と必ずセットで使う）
+ return re.sub(r'<title>.*?</title>', lambda m: f'<title>{new_title}</title>', text, count=1, flags=re.S)
 
 
 def resolve_base():
@@ -201,8 +224,20 @@ def social_meta(title, desc, canonical_path, image_url=None, image_size=None, og
  if image_url is None:
   image_url = BASE + OG_COMMON_IMAGE_PATH
   image_size = OG_COMMON_IMAGE_SIZE
+ elif not image_url.startswith(('http://', 'https://')):
+  # B13: og:image／twitter:image は絶対URL必須。自前アイコン（localimg 経由で
+  # BP 付きルート相対になる）等を BASE の基底で絶対URL化する。
+  # 基底は https://mea-poikatsu.github.io/poigamequest（CI の BASE）。
+  if BP and image_url.startswith(BP + '/'):
+   # BP を含むルート相対（例 /poigamequest/img/icon-*.webp）は
+   # BASE（origin+BP）にそのまま足すと BP が二重になるため origin と結合する
+   image_url = BASE[:-len(BP)] + image_url if BASE.endswith(BP) else BASE + image_url
+  elif image_url.startswith('/'):
+   image_url = BASE + image_url
+  else:
+   image_url = BASE + '/' + image_url
  parts = [f'<meta property="og:type" content="{og_type}">',
-          '<meta property="og:site_name" content="ポイゲークエスト">',
+          '<meta property="og:site_name" content="POIGAMEQUEST（ポイゲームクエスト）">',
           '<meta property="og:locale" content="ja_JP">',
           f'<meta property="og:title" content="{e(title)}">']
  if desc:
@@ -212,7 +247,7 @@ def social_meta(title, desc, canonical_path, image_url=None, image_size=None, og
  if image_size:
   parts.append(f'<meta property="og:image:width" content="{image_size[0]}">')
   parts.append(f'<meta property="og:image:height" content="{image_size[1]}">')
- parts.append('<meta property="og:image:alt" content="ポイゲークエストのキービジュアル">')
+ parts.append('<meta property="og:image:alt" content="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル">')
  parts.append('<meta name="twitter:card" content="summary_large_image">')
  parts.append(f'<meta name="twitter:title" content="{e(title)}">')
  if desc:
@@ -246,6 +281,70 @@ def add_img_dims(text, resolver):
  for i in range(0, len(chunks), 2):
   chunks[i] = re.sub(r'<img\b[^>]*>', sub, chunks[i])
  return ''.join(chunks)
+
+
+# ---------- 法務・表示 1-2：案件リンクへの rel="sponsored" 付与（後処理） ----------
+# 案件ホスト集合は台帳 campaigns.json の全 campaign_url のホスト名から
+# ビルド時に動的に作る（ドメイン決め打ちにしない。ホスト名の完全一致が前提で、
+# 台帳に無い www 有無等の表記バリアントがリンク側に現れた場合は
+# EXTRA_CAMPAIGN_HOSTS へ定数補完を追加すること）。
+CAMPAIGN_HOSTS = set()
+EXTRA_CAMPAIGN_HOSTS = set()
+
+
+def campaign_hosts_from_campaigns(campaigns):
+ hosts = set()
+ for c in campaigns or []:
+  if isinstance(c, dict):
+   host = urlparse(str(c.get('campaign_url') or '')).hostname
+   if host:
+    hosts.add(host)
+ return hosts
+
+
+def sponsoredize(text, hosts=None):
+ """案件ホストへの <a> に rel の sponsored を追加する後処理（script内は対象外・冪等）。
+
+ 既存トークンは保持し重複させない（例：noopener → sponsored noopener、
+ nofollow noopener → sponsored nofollow noopener）。rel が無い場合は
+ rel="sponsored noopener" を追加する（対象は全て外部リンクのため
+ noopener 併記が既存慣行と一致）。案件ホスト以外（自社・ゲーム公式・
+ 出典が公式/攻略情報源のもの等）は変更しない。"""
+ hosts = CAMPAIGN_HOSTS if hosts is None else hosts
+ if not hosts or not text:
+  return text
+
+ def sub(m):
+  tag = m.group(0)
+  hm = re.search(r'href\s*=\s*"([^"]+)"', tag) or re.search(r"href\s*=\s*'([^']+)'", tag)
+  if not hm:
+   return tag
+  if urlparse(hm.group(1)).hostname not in hosts:
+   return tag
+  rm = re.search(r'rel\s*=\s*"([^"]*)"', tag) or re.search(r"rel\s*=\s*'([^']*)'", tag)
+  if rm:
+   if 'sponsored' in rm.group(1).lower().split():
+    return tag
+   return tag[:rm.start(1)] + 'sponsored ' + rm.group(1) + tag[rm.end(1):]
+  return tag.replace('<a', '<a rel="sponsored noopener"', 1)
+
+ chunks = re.split(r'(<script\b[^>]*>.*?</script>)', text, flags=re.S)
+ for i in range(0, len(chunks), 2):
+  chunks[i] = re.sub(r'<a\b[^>]*>', sub, chunks[i])
+ return ''.join(chunks)
+
+
+def jpdate(d):
+ """ISO日付（YYYY-MM-DD）を和暦表示（YYYY年M月D日）にする。gen.py の jpdate と同一形式。"""
+ if not d:
+  return ''
+ parts = str(d).split('-')
+ if len(parts) != 3:
+  return str(d)
+ try:
+  return f'{parts[0]}年{int(parts[1])}月{int(parts[2])}日'
+ except ValueError:
+  return str(d)
 
 
 def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, og_image_size=None, og_type='article'):
@@ -290,7 +389,8 @@ def site_footer():
 
 
 def page_shell(title, desc, robots, canonical_path, ld, body, og_image=None, og_image_size=None, og_type='article'):
- return page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header() + '\n' + body + '\n' + site_footer() + '\n</body></html>\n'
+ # 法務・表示 1-2 適用点1：経路B（詳細／トピック／条件／一覧／静的案内／404）の合流点
+ return sponsoredize(page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header() + '\n' + body + '\n' + site_footer() + '\n</body></html>\n')
 
 
 def breadcrumb(items):
@@ -906,8 +1006,8 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 
 def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  icons = icons or {}
- title = 'ポイゲークエスト｜ポイ活ゲームの攻略・案件条件まとめ'
- desc = 'ポイ活ゲームのおすすめ案件を、条件・到達ステップ・攻略情報までゲームごとに整理した攻略Wiki「ポイゲークエスト」。ポイントが高い順のランキングと比較、ゲーム名検索から条件を確認できます。'
+ title = 'POIGAMEQUEST（ポイゲームクエスト）｜ポイ活ゲームの攻略・案件条件まとめ'
+ desc = 'ポイ活ゲームのおすすめ案件を、条件・到達ステップ・攻略情報までゲームごとに整理した攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」。ポイントが高い順のランキングと比較、ゲーム名検索から条件を確認できます。'
  robots = 'index,follow' if games else 'noindex,follow'
  head = ['<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -923,7 +1023,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  head.append(ga4_snippet())
  head.append(f'<script src="{BP}/assets/site.js" defer></script>')
  if BASE:
-  ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ポイゲークエスト', 'url': BASE + '/'}
+  ld = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'POIGAMEQUEST（ポイゲームクエスト）', 'url': BASE + '/'}
   head.append(f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>')
  head.append(f'<style>{TOP_CSS}</style>')
  head.append('</head>')
@@ -972,19 +1072,27 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
   ev_items += f'<li><a href="{BP}/games/{slugs[gid]}/">{e(titles[gid])}</a>：{label}（{e(d)}）</li>'
 
  header = ('<header class="header"><div class="hrow"><div class="logo">'
-           f'{logo_img("lg-logo")}ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div></div>'
+           f'{logo_img("lg-logo")}POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div></div>'
            '<nav class="gnav">'
            '<a href="#popular">人気ゲーム</a><a href="#updates">新着・更新</a>'
            f'<a href="#ranking">ランキング</a><a href="{BP}/games/">ゲーム一覧</a>'
            '</nav></header>')
- hero = ('<div class="hero"><h1>ポイ活ゲーム攻略Wiki「ポイゲークエスト」</h1>'
+ hero = ('<div class="hero"><h1>POIGAMEQUEST（ポイゲームクエスト）</h1>'
          '<p class="lead">ポイ活で遊べるゲームの案件条件・到達ステップ・攻略情報を、ゲームごとに整理しています。ゲームポイ活とは、ポイントサイトの案件として掲載されているゲームを遊び、達成条件を満たすとポイントが付く仕組みです。条件は公式掲載を確認した時点の情報です。</p></div>')
  search = f'<div class="search">{search_block("search-top")}</div>'
  if games:
   sections = f'<section class="sec" id="popular"><div class="sec-head"><h2>人気のポイ活ゲーム</h2><a href="{BP}/games/">ゲーム一覧 ＞</a></div><div class="pop-grid">{pop_tiles}</div></section>'
   if not rank_rows:
    rank_rows = '<li class="muted" style="padding:8px 2px">ポイント額を確認できた案件はまだありません。</li>'
-  sections += f'<section class="sec" id="ranking"><div class="sec-head"><h2>ポイ活ゲームランキング（ポイントが高い順）</h2></div><ol class="rank-list">{rank_rows}</ol></section>'
+  # 法務・表示 2-5（保険側）：#ranking 節へ根拠＋時点の注記を1行入れる。
+  # build_top 版にはタブ切替が無いため文面は gen.py 用と分け、切替への言及は入れない。
+  # 時点は gen.py の site_checked と同じ定義（掲載中 campaigns の checked_at 最大値）。
+  _active_checked = [str(c.get('checked_at')) for _cs in campaigns_by_game.values() for c in _cs
+                     if c.get('campaign_status') == '掲載中' and c.get('checked_at')]
+  _site_checked = max(_active_checked) if _active_checked else ''
+  _rank_note = (f'<p class="small muted">並びは最大ポイント（各案件の全ステップ達成時の最大額）の高い順です。'
+                f'掲載情報は{jpdate(_site_checked)}時点の確認内容です。</p>') if _site_checked else ''
+  sections += f'<section class="sec" id="ranking"><div class="sec-head"><h2>ポイ活ゲームランキング（ポイントが高い順）</h2></div>{_rank_note}<ol class="rank-list">{rank_rows}</ol></section>'
   if ev_items:
    sections += f'<section class="sec" id="updates"><div class="sec-head"><h2>新着・更新</h2></div><ul class="updates">{ev_items}</ul></section>'
   cards = ''.join(game_card(g, campaigns_by_game.get(g['game_id'], []), icons) for g in sorted(games, key=lambda x: str(x['official_title'])))
@@ -1000,9 +1108,13 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
            f'<a href="{BP}/how-to-read/">案件条件の見方</a><a href="{BP}/editorial-policy/">編集方針</a>'
            f'<a href="{BP}/about/">このサイトについて</a></nav>'
            '<p>掲載している金額・条件は、各ポイントサイトの公式掲載を確認した時点の情報です。最新の条件は各ポイントサイトでご確認ください。</p>'
-           '<p>© ポイゲークエスト</p></footer>')
+           '<p>© POIGAMEQUEST（ポイゲームクエスト）</p></footer>')
  body = f'<body><div class="page">{header}{hero}{search}<main>{sections}</main>{footer}</div></body></html>'
- return '\n'.join(head) + '\n' + body
+ # 法務・表示 1-2 適用点2：build_top の戻り値（オーバーレイが無い場合のトップ）
+ _hosts = set()
+ for _cs in campaigns_by_game.values():
+  _hosts |= campaign_hosts_from_campaigns(_cs)
+ return sponsoredize('\n'.join(head) + '\n' + body, _hosts)
 GENRE_GROUPS = [('パズルゲーム', ['puzzles-and-survival', 'puzzles-and-conquest', 'puzzles-and-chaos', 'color-link']),
                 ('放置ゲーム', ['kinoko-densetsu', 'hero-wars-alliance'])]
 
@@ -1030,7 +1142,7 @@ def build_list(visible, campaigns_by_game, any_indexable, icons=None):
          + f'<section aria-label="公開中のゲーム"><h2>掲載中のゲーム</h2>{body_cards}</section>'
          + genre_html + '</main>')
  ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'ポイ活ゲーム一覧', 'url': BASE + '/games/'} if BASE else None
- return page_shell('ポイ活ゲームの一覧・検索｜ポイ活ゲーム攻略Wiki',
+ return page_shell('ポイ活ゲームの一覧・検索｜POIGAMEQUEST（ポイゲームクエスト）',
                    'ポイ活ゲームの案件・攻略情報を一覧で検索できます。パズルゲームや放置ゲームなど、遊びたいゲームの達成条件・最大ポイントをゲームごとに確認できます。',
                    robots, '/games/', ld, body, og_type='website'), robots
 
@@ -1077,6 +1189,7 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
                + (f'（期限：{e(c["deadline"])}）' if c.get('deadline') else '')
                + f' {campaign_status_badge(c.get("campaign_status"))}</li>')
   note = ''.join(rows) if rows else '<li>現在、掲載中の案件はありません。</li>'
+  # 注意書きはメイン表示のそばに置かず、詳細側（条件詳細ページ）に置く（2026-12-03 創設者指示）
   campaign_sec = ('<section class="panel" id="campaign"><h2>ポイ活案件情報（サービス別）</h2><ul class="clean">' + note + '</ul>'
                   f'<p><a href="{BP}/games/{e(slug)}/conditions/">案件条件の詳細を確認する →</a></p></section>')
  sections = []
@@ -1295,6 +1408,11 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  return page, indexable
 
 
+# 案件表示の標準形（2026-12-03 創設者指示・全ページ統一）：数字はそのまま載せ、更新日だけを記載し、
+# 案件表示のそばに小さく注意書きを添える。未確認かどうかは内部の記録側だけに持つ
+UNVERIFIED_NOTE = '<p class="small muted">公式との更新が遅れ異なる情報もございます。</p>'
+
+
 def campaign_card(g, c, history_entries, sources_by_id):
  src = sources_by_id.get(c.get('source_id'))
  pairs = []
@@ -1348,12 +1466,12 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
  ended = [c for c in cs if c.get('campaign_status') not in ACTIVE_STATUS]
  parts = [legend]
  if active:
-  parts.append('<section><h2>掲載中の案件</h2>' + ''.join(campaign_card(g, c, history_by_campaign.get(c.get('campaign_id'), []), sources_by_id) for c in active) + '</section>')
+  parts.append('<section><h2>掲載中の案件</h2>' + ''.join(campaign_card(g, c, history_by_campaign.get(c.get('campaign_id'), []), sources_by_id) for c in active) + UNVERIFIED_NOTE + '</section>')
  else:
   parts.append('<section class="panel"><h2>掲載中の案件</h2><p class="muted">現在、掲載中の案件はありません。</p></section>')
  if ended:
   parts.append('<section><h2>終了・確認不能の案件（過去の記録）</h2><p class="small muted">終了した案件には申込導線を設置していません。条件は当時の記録です。</p>'
-               + ''.join(campaign_card(g, c, history_by_campaign.get(c.get('campaign_id'), []), sources_by_id) for c in ended) + '</section>')
+               + ''.join(campaign_card(g, c, history_by_campaign.get(c.get('campaign_id'), []), sources_by_id) for c in ended) + ('' if active else UNVERIFIED_NOTE) + '</section>')
  indexable = conditions_indexable(g, cs, sources_by_id)
  robots = 'index,follow' if indexable else 'noindex,follow'
  crumbs = [('トップ', '/'), ('ゲーム一覧', '/games/'), (title, f'/games/{slug}/'), ('達成条件・検証記録', None)]
@@ -1416,6 +1534,10 @@ def process_static(rel, canonical_path):
   tm = re.search(r'<title>(.*?)</title>', text, re.S)
   dm = re.search(r'<meta name="description" content="([^"]*)"', text)
   full_title = tm.group(1).strip() if tm else ''
+  _normalized = normalize_title(full_title)
+  if _normalized != full_title:
+   full_title = _normalized
+   text = replace_title_tag(text, full_title)
   sm = social_meta(full_title, dm.group(1) if dm else '', canonical_path, None, None, 'article')
   if sm:
    inject += sm
@@ -1667,11 +1789,15 @@ def apply_pages_overlay(index_paths):
         tm = re.search(r'<title>(.*?)</title>', text, re.S)
         dm = re.search(r'<meta name="description" content="([^"]*)"', text)
         full_title = tm.group(1).strip() if tm else ''
+        _normalized = normalize_title(full_title)
+        if _normalized != full_title:
+            full_title = _normalized
+            text = replace_title_tag(text, full_title)
         desc = dm.group(1) if dm else ''
         if name == 'index.html':
             cpath = '/'
             og_type = 'website'
-            ld_objs = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'ポイゲークエスト', 'url': BASE + '/'}] if BASE else []
+            ld_objs = [{'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'POIGAMEQUEST（ポイゲームクエスト）', 'url': BASE + '/'}] if BASE else []
         else:
             cpath = '/' + name
             og_type = 'article'
@@ -1692,9 +1818,33 @@ def apply_pages_overlay(index_paths):
         if name in TOP_THEME_PAGES:
             text = text.replace('</body>', TOP_THEME_TOGGLE + '\n</body>', 1)
         text = add_img_dims(text, overlay_resolver)
+        # 法務・表示 1-2 適用点4：apply_pages_overlay の書き出し直前（トップ／svc／contact）
+        text = sponsoredize(text)
         (ROOT / name).write_text(text, encoding='utf-8')
         if name != 'index.html':
             index_paths.append('/' + name)
+
+
+def build_404():
+ """カスタム404を ROOT/404.html として生成する（GitHub Pages はルートの 404.html を配信）。
+ canonical は付けない（page_head は canonical_path=None で canonical／OG を出さない）。
+ sitemap には入れない：index_paths へ追加しないこと（noindex ページのため監査でも禁止）。"""
+ body = ('<main class="wrap">\n'
+         '  <p style="font-size:2.4rem;font-weight:900;margin:0.4em 0 0">404</p>\n'
+         '  <h1>ページが見つかりませんでした</h1>\n'
+         '  <p>お探しのページは、URLが変更・削除されたか、入力ミスのため表示できませんでした。</p>\n'
+         '  <p>攻略や案件情報は下のページから探せます。</p>\n'
+         '  <ul>\n'
+         f'    <li><a href="{BP}/">トップページへ戻る</a></li>\n'
+         f'    <li><a href="{BP}/games/">ゲーム一覧から探す</a></li>\n'
+         f'    <li><a href="{BP}/how-to-read/">情報の見方を確認する</a></li>\n'
+         '  </ul>\n'
+         f'  <p>リンク切れにお気づきの場合は、<a href="{BP}/contact.html">お問い合わせ</a>から教えていただけると助かります。</p>\n'
+         '</main>')
+ page = page_shell('ページが見つかりません｜POIGAMEQUEST（ポイゲームクエスト）',
+                   'お探しのページは見つかりませんでした。URLが変更・削除されたか、入力ミスの可能性があります。トップページやゲーム一覧からお探しください。',
+                   'noindex, follow', None, None, body)
+ (ROOT / '404.html').write_text(page, encoding='utf-8')
 
 
 def write_discovery_files(index_paths):
@@ -1722,6 +1872,10 @@ def perfect_description(text, title):
 
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
  full_title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
+ _normalized = normalize_title(full_title)
+ if _normalized != full_title:
+  full_title = _normalized
+  text = replace_title_tag(text, full_title)
  title = full_title.split('｜')[0].strip()
  desc = perfect_description(text, title)
  cpath = f'/games/{slug}/' if name == 'index.html' else f'/games/{slug}/{name}'
@@ -1764,8 +1918,8 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
                      '<a class="sticky-cta-bar" id="stickyCtaBar" data-ref-service="ハピタス" data-ref-placement="sticky" href="https://hapitas.jp/appinvite?i=26164523"')
  text = text.replace("var d=SVC[key]; if(!d)return;",
                      "var d=SVC[key]; if(!d)return;\n  document.querySelectorAll('.cta-btn,#stickyCtaBar').forEach(function(el){el.setAttribute('data-ref-service',d.name);});")
- text = text.replace('<div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>',
-                     f'<div class="logo"><img src="{BP}/logo-symbol.png" alt="" style="width:34px;height:34px;vertical-align:-9px;margin-right:6px;border-radius:7px">ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>')
+ text = text.replace('<div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>',
+                     f'<div class="logo"><img src="{BP}/logo-symbol.png" alt="" style="width:34px;height:34px;vertical-align:-9px;margin-right:6px;border-radius:7px">POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>')
  inject = (f'<meta name="description" content="{e(desc)}">\n'
            '<meta name="robots" content="index,follow">\n'
            + favicon_links() + '\n')
@@ -1844,7 +1998,8 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
   return None
 
  text = add_img_dims(text, perfect_resolver)
- return text
+ # 法務・表示 1-2 適用点3：convert_perfect_page の戻り値（経路A＝静的完成版）
+ return sponsoredize(text)
 
 
 def apply_static_overlay(g, folder, icons=None):
@@ -1894,11 +2049,13 @@ def apply_static_overlay(g, folder, icons=None):
  return paths
 
 def main():
- global BP, BASE, ICONS
+ global BP, BASE, ICONS, CAMPAIGN_HOSTS
  BP, BASE = resolve_base()
  run_validate()
  games = load('games')
  campaigns = load('campaigns')
+ # 法務・表示 1-2：案件ホスト集合を台帳から動的に生成（sponsoredize の既定判定集合）
+ CAMPAIGN_HOSTS = campaign_hosts_from_campaigns(campaigns) | EXTRA_CAMPAIGN_HOSTS
  knowledge = load('knowledge')
  sources = load('sources')
  history = load('campaign_history')
@@ -1946,7 +2103,7 @@ def main():
    visible.append(g)
  games_dir = ROOT / 'games'
  games_dir.mkdir(exist_ok=True)
- index_paths = ['/', '/about/', '/editorial-policy/', '/how-to-read/']
+ index_paths = ['/', '/about/', '/editorial-policy/', '/how-to-read/', '/privacy/']
  detail_indexable = {}
  rail_ranked = sorted(visible, key=lambda gg: max_reward(gg['game_id'], campaigns_by_game), reverse=True)
  rail_games = [(gg, campaigns_by_game.get(gg['game_id'], [])) for gg in rail_ranked
@@ -2007,6 +2164,7 @@ def main():
  for rel, path in STATIC_PAGES:
   process_static(rel, path)
  apply_pages_overlay(index_paths)
+ build_404()
  write_discovery_files(sorted(set(index_paths), key=index_paths.index))
  print(f'PASS: トップ・一覧（{list_robots}）・ゲーム詳細{len(visible)}件・攻略{sum(len(knowledge_by_game.get(g["game_id"], [])) for g in visible)}件・条件ページ{sum(1 for g in visible if campaigns_by_game.get(g["game_id"]))}件を生成。index対象{len(set(index_paths))}URL、ベースパス={BP or "/"}、ホスト設定={"あり" if BASE else "なし"}')
  return 0
