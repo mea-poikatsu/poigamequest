@@ -58,14 +58,15 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">招待コード入力で4,000pt</div><div class="bs">登録のときにコードを入力するともらえます</div></div>
 <button type="button" class="spd-code spd-copy" data-copy="GTKZ6E"><span class="cl">招待コード</span><span class="cv">GTKZ6E</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">コードは、登録のときに入力してください</p>
-<a class="spd-cta" href="https://www.sampo.cash/ja" target="_blank" rel="noopener sponsored" data-ref-service="サンポ" data-ref-placement="svc_detail">サンポ公式サイトを開く</a>
+<a class="spd-cta" href="https://www.sampo.cash/r/GTKZ6E" target="_blank" rel="noopener sponsored" data-ref-service="サンポ" data-ref-placement="svc_detail">サンポに無料登録する</a>
 <h2>サンポの特徴</h2>
 <ul class="spd-feat"><li>歩くと宝箱がもらえる（1,000歩ごと）</li><li>交換は33,000ptから。PayPay・楽天ポイント・Amazonギフト券など</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからサンポ公式サイトを開く</li><li>アプリを入れて登録する</li><li>登録のときに、招待コードを入力する</li></ol>
-<a class="spd-cta" href="https://www.sampo.cash/ja" target="_blank" rel="noopener sponsored" data-ref-service="サンポ" data-ref-placement="svc_detail">サンポ公式サイトを開く</a>
-<ul class="spd-notes"><li>紹介URLはないため、公式サイトから登録してください。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
+<a class="spd-cta" href="https://www.sampo.cash/r/GTKZ6E" target="_blank" rel="noopener sponsored" data-ref-service="サンポ" data-ref-placement="svc_detail">サンポに無料登録する</a>
+<ul class="spd-notes"><li>招待コードは登録のときだけ入力できます（登録後は入力できません）。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
+<p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
 </main>
 <footer class="spd-foot"><a class="back" href="__BP__/">‹ POIGAMEQUEST（ポイゲームクエスト） トップへ戻る</a><br>このページには紹介リンクが含まれています。特典・条件は変更されることがあります。最新の内容は公式サイトでご確認ください。</footer>
 <script>

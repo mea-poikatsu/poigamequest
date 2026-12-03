@@ -66,6 +66,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <a class="spd-cta" href="https://coinplus.go.link/jH372" target="_blank" rel="noopener sponsored" data-ref-service="エアウォレット" data-ref-placement="svc_detail">エアウォレットを始める</a>
 <ul class="spd-notes"><li>特典は、招待コードの入力と本人確認の完了が条件です。</li><li>キャンペーンは2026年12月21日までです。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
+<p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
 </main>
 <footer class="spd-foot"><a class="back" href="__BP__/">‹ POIGAMEQUEST（ポイゲームクエスト） トップへ戻る</a><br>このページには紹介リンクが含まれています。特典・条件は変更されることがあります。最新の内容は公式サイトでご確認ください。</footer>
 <script>

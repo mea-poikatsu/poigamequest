@@ -66,6 +66,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <a class="spd-cta" href="https://muse.ai/join" target="_blank" rel="noopener sponsored" data-ref-service="Muse" data-ref-placement="svc_detail">Museに参加する</a>
 <ul class="spd-notes"><li>48時間を過ぎると、コードを入力できない場合があります。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
+<p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
 </main>
 <footer class="spd-foot"><a class="back" href="__BP__/">‹ POIGAMEQUEST（ポイゲームクエスト） トップへ戻る</a><br>このページには紹介リンクが含まれています。特典・条件は変更されることがあります。最新の内容は公式サイトでご確認ください。</footer>
 <script>

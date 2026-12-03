@@ -66,6 +66,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <a class="spd-cta" href="https://mirapoi.go.link?adj_t=2582zjy0&amp;adj_deep_link=mirapoi%3A%2F%2Fref%3Fcode%3DP3CQCWG3&amp;adj_fallback=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3&amp;adj_redirect_macos=https%3A%2F%2Fmirapoi.jp%2F%3Fref%3DP3CQCWG3" target="_blank" rel="noopener sponsored" data-ref-service="ミラポイ" data-ref-placement="svc_detail">ミラポイを始める</a>
 <ul class="spd-notes"><li>登録が終わった後は、コードを入力できません。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月25日に公式確認</p>
+<p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
 </main>
 <footer class="spd-foot"><a class="back" href="__BP__/">‹ POIGAMEQUEST（ポイゲームクエスト） トップへ戻る</a><br>このページには紹介リンクが含まれています。特典・条件は変更されることがあります。最新の内容は公式サイトでご確認ください。</footer>
 <script>
