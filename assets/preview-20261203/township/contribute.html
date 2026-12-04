@@ -309,10 +309,10 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div class="cards">
 <div class="card"><h4>こんな情報を待っています</h4>
 <ul>
-<li><b>スクリーンショット</b>：都市・ルームの画面、コレクションやパワーアップの画面、イベントの開催画面や報酬一覧など</li>
+<li><b>スクリーンショット</b>：街や施設（工場・列車など）の画面、イベントの開催画面や報酬一覧など</li>
 <li><b>攻略情報</b>：進め方のコツ、詰まりやすい場所の対処、イベントの進め方など</li>
 <li><b>数値・情報の訂正</b>：このサイトに載っている数値や説明が実際と違っていた場合の指摘</li>
-<li><b>公式の無料クレジット情報</b>：公式で配布された無料クレジットのリンクやキャンペーンを見つけた場合（いつ確認したかを添えてください）</li>
+<li><b>公式のお知らせ情報</b>：公式のお知らせやキャンペーンを見つけた場合（いつ確認したかを添えてください）</li>
 </ul>
 <p class="cnote">送っていただいた内容は運営が確認し、内容を確かめたうえでサイトへの掲載に使わせていただくことがあります。</p>
 </div>
@@ -323,12 +323,12 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div class="sec-head"><h2>募集中の素材</h2><span class="cnt">随時更新</span></div>
 <div class="blk">
 <div class="sub">いま特に探しているもの</div>
-<p style="font-size:13px">タウンシップは、都市ごとのコレクション写真やイベントの画面など、まだ集めきれていない素材があります。お持ちの画面や気づいた情報があれば送ってください。</p>
+<p style="font-size:13px">タウンシップは、施設やイベントの画面など、まだ集めきれていない素材があります。お持ちの画面や気づいた情報があれば送ってください。</p>
 <ul class="pts">
-<li><b>都市・ルームの画面</b>：各都市のルーム一覧・報酬が分かる画面</li>
-<li><b>コレクションの情報</b>：写真の入手方法や、取りにくい写真についての情報</li>
-<li><b>イベントの画面</b>：リーグ／ゴールデンカード／クルー／シーズンなどのルール画面・報酬一覧</li>
-<li><b>公式の無料クレジット情報</b>：公式で配布された無料クレジットのリンクやキャンペーンの情報</li>
+<li><b>街・施設の画面</b>：街の様子や、工場・列車などの施設が分かる画面</li>
+<li><b>施設・解放条件の情報</b>：施設の解放レベルや、進め方で詰まりやすい場所についての情報</li>
+<li><b>イベントの画面</b>：レガッタなどイベントのルール画面・報酬一覧</li>
+<li><b>公式のお知らせ情報</b>：公式のお知らせやキャンペーンの情報</li>
 <li><b>数値の訂正・新しい情報</b>：ページの内容と違う点に気づいたら教えてください</li>
 </ul>
 </div>
@@ -346,11 +346,11 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <label for="f-category">情報の種類 <span class="req">必須</span></label>
 <select id="f-category" name="category" required>
 <option value="">選んでください</option>
-<option value="hero_image">都市・ルームの画面</option>
-<option value="hero_info">コレクション・アイテム情報</option>
+<option value="hero_image">街・施設の画面</option>
+<option value="hero_info">施設・解放条件の情報</option>
 <option value="guide">攻略情報</option>
 <option value="correction">数値・情報の訂正</option>
-<option value="giftcode">公式の無料クレジット情報</option>
+<option value="giftcode">公式のお知らせ情報</option>
 <option value="event">イベント情報</option>
 <option value="screenshot">スクリーンショット（その他）</option>
 <option value="other">その他</option>
@@ -416,8 +416,8 @@ var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 var GAME = 'township';
 var BUCKET = 'contribution-images';
 var CATEGORY_LABELS = {
-hero_image: '都市・ルームの画面', hero_info: 'コレクション・アイテム情報', guide: '攻略情報',
-correction: '数値・情報の訂正', giftcode: '公式の無料クレジット情報', event: 'イベント情報',
+hero_image: '街・施設の画面', hero_info: '施設・解放条件の情報', guide: '攻略情報',
+correction: '数値・情報の訂正', giftcode: '公式のお知らせ情報', event: 'イベント情報',
 screenshot: 'スクリーンショット（その他）', other: 'その他'
 };
 var NAME_MAX = 30;
