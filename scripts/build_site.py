@@ -17,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 SITE_NAME = 'POIGAMEQUEST（ポイゲームクエスト）'
 GA4_ID = 'G-8BB8V3DRW8'
-ADMAX_SP = 'https://adm.shinobi.jp/s/2bf66d3fa0f7b313d221ccbe4ad2aaad'  # 忍者AdMax SP用（ID 1239768）
-ADMAX_PC = 'https://adm.shinobi.jp/s/36245df0112ed5538fc93ea44079ca30'  # 忍者AdMax PC用（ID 1239769）
+ADMAX_SP = 'https://adm.shinobi.jp/s/070dc2f4bed97f566d8cce4b75db6459'  # 忍者AdMax SP用（POIGAMEQUEST専用 main）
+ADMAX_PC = 'https://adm.shinobi.jp/s/255fdbd489f89efbb457ad23f64bc1b3'  # 忍者AdMax PC用（POIGAMEQUEST専用 main）
 # 広告枠の出し分けCSS（S03 POILINKA と同構造）。site.css を読まない経路（A/C）では head へ直接注入する。
 ADMAX_CSS = ('.ad-slot{margin:20px auto;text-align:center}'
              '.ad-label{font-size:11px;color:#757575;margin-bottom:2px}'
