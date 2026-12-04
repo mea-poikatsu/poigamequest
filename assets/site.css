@@ -269,3 +269,9 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 .topmenu-a .menu a{border:1px solid #d7e1ec;border-radius:6px;background:#fff;text-align:center;padding:10px 2px 8px;font-size:12px;font-weight:700;color:#172B49;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .topmenu-a .menu a .mi{display:block;font-size:19px;margin-bottom:3px}
 .topmenu-a .menu a.hot{border-color:#e08a7d;background:#fdf0ec;color:#9c2418}
+
+/* ---------- 広告（忍者AdMax・SP/PC出し分け。S03と同構造） ---------- */
+.ad-slot{margin:20px auto;text-align:center}
+.ad-label{font-size:11px;color:var(--muted);margin-bottom:2px}
+.ad-pc{display:none}
+@media(min-width:768px){.ad-sp{display:none}.ad-pc{display:block}}
