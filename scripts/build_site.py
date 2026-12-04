@@ -151,7 +151,7 @@ def favicon_links():
 
 def logo_img(cls):
  # ヘッダー用ロゴ（青いQシンボル）。実ファイルはリポジトリ直下の logo-symbol.png
- return f'<img class="{cls}" src="{BP}/logo-symbol.png" alt="" width="256" height="256">'
+ return f'<img class="{cls}" src="{BP}/logo-symbol.png" alt="POIGAMEQUEST（ポイゲームクエスト）" width="256" height="256">'
 
 
 def jsonld(obj):
@@ -166,6 +166,7 @@ OG_COMMON_IMAGE_PATH = '/img/og-common.webp'  # ブランド共通のOGP画像�
 OG_COMMON_IMAGE_SIZE = (1200, 630)
 LOGO_SYMBOL_SIZE = (256, 256)  # logo-symbol.png の実寸（logo_img の宣言と同一）
 ICONS = {}  # main() で data/icons.json を設定する
+ARTS = {}  # main() で data/localimg.json の art（キーアート）を設定する
 
 
 def image_size(data):
@@ -580,9 +581,17 @@ def game_card(g, cs, icons=None):
  icon = ''
  _iu = icon_url(icons, g['game_id'])
  if _iu:
-  icon = f'<img class="game-icon" src="{e(_iu)}" alt="" loading="lazy" width="44" height="44">'
+  icon = f'<img class="game-icon" src="{e(_iu)}" alt="{e(g["official_title"])}のアプリアイコン" loading="lazy" width="44" height="44">'
  credit = image_credit_html(g, _iu) if _iu else ''
+ art = ''
+ _au = ARTS.get(g['game_id']) if ARTS else ''
+ if _au:
+  art = f'<img class="game-art" src="{e(_au)}" alt="{e(g["official_title"])}のキーアート" loading="lazy">'
+  _ac = image_credit_html(g, _au)
+  if _ac:
+   credit += _ac
  return (f'<article class="card game-card js-filter-item" data-name="{e(g["official_title"])} {e(g["slug"])}">'
+         f'{art}'
          f'{icon}'
          f'<h3><a href="{BP}/games/{e(g["slug"])}/">{e(g["official_title"])}のポイ活攻略</a></h3>'
          f'<p>{e(g["wiki_summary"])}</p>'
@@ -1009,6 +1018,7 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 .badge{display:inline-block;font-size:10.5px;font-weight:800;border-radius:3px;padding:1px 6px}
 .badge-ok{background:#E9F5EF;color:#1d7a4c}.badge-end{background:#f0f0f0;color:#777}
 .game-icon{width:44px;height:44px;border-radius:10px;float:left;margin:2px 10px 6px 0}
+.game-art{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;margin:0 0 8px}
 .guide-links{display:grid;grid-template-columns:1fr;gap:8px;padding:0 12px}
 .guide-links a{display:block;border:1px solid #e3ddf2;background:#F0ECFA;color:#463a75;border-radius:10px;padding:11px 12px;font-weight:800;text-decoration:none}
 .guide-links a span{float:right;color:#7a68b8}
@@ -1945,7 +1955,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
  text = text.replace("var d=SVC[key]; if(!d)return;",
                      "var d=SVC[key]; if(!d)return;\n  document.querySelectorAll('.cta-btn,#stickyCtaBar').forEach(function(el){el.setAttribute('data-ref-service',d.name);});")
  text = text.replace('<div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>',
-                     f'<div class="logo"><img src="{BP}/logo-symbol.png" alt="" style="width:34px;height:34px;vertical-align:-9px;margin-right:6px;border-radius:7px">POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>')
+                     f'<div class="logo"><img src="{BP}/logo-symbol.png" alt="POIGAMEQUEST（ポイゲームクエスト）" style="width:34px;height:34px;vertical-align:-9px;margin-right:6px;border-radius:7px">POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>')
  inject = (f'<meta name="description" content="{e(desc)}">\n'
            '<meta name="robots" content="index,follow">\n'
            + favicon_links() + '\n')
@@ -2078,7 +2088,7 @@ def apply_static_overlay(g, folder, icons=None):
  return paths
 
 def main():
- global BP, BASE, ICONS, CAMPAIGN_HOSTS
+ global BP, BASE, ICONS, ARTS, CAMPAIGN_HOSTS
  BP, BASE = resolve_base()
  run_validate()
  games = load('games')
@@ -2100,6 +2110,8 @@ def main():
    for gid, ent in localimg.items():
     if isinstance(ent, dict) and ent.get('icon'):
      icons[gid] = {'icon': BP + ent['icon']}
+    if isinstance(ent, dict) and ent.get('art'):
+     ARTS[gid] = BP + ent['art']
   except Exception:
    pass
  ICONS = icons

@@ -236,6 +236,7 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 :where(p,li,td,th,a,dd,dt){overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 .game-icon{width:44px;height:44px;border-radius:10px;float:left;margin:2px 10px 6px 0}
+.game-art{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;margin:0 0 8px}
 .game-card{overflow:hidden}
 
 /* ---------- 案件終了時のお知らせ（標準部品） ---------- */
@@ -269,6 +270,11 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 .topmenu-a .menu a{border:1px solid #d7e1ec;border-radius:6px;background:#fff;text-align:center;padding:10px 2px 8px;font-size:12px;font-weight:700;color:#172B49;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .topmenu-a .menu a .mi{display:block;font-size:19px;margin-bottom:3px}
 .topmenu-a .menu a.hot{border-color:#e08a7d;background:#fdf0ec;color:#9c2418}
+
+/* ---------- 画像の権利表示（image_credit・経路Aと共通） ---------- */
+.imgcredit{font-size:10.5px;line-height:1.55;color:#667;margin:4px 0 0;text-align:left}
+.figc .imgcredit{text-align:center}
+html[data-theme="dark"] .imgcredit{color:#9a9186}
 
 /* ---------- 広告（忍者AdMax・SP/PC出し分け。S03と同構造） ---------- */
 .ad-slot{margin:20px auto;text-align:center}

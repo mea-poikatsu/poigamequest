@@ -196,5 +196,41 @@
   "art": "/img/art-the-ants.webp",
   "icon_sha": "95e9f61ac116",
   "art_sha": "d430756e6bb1"
+ },
+ "g003": {
+  "icon": "/img/icon-royal-kingdom.webp",
+  "art": "/img/art-royal-kingdom.webp",
+  "icon_sha": "de7fe722a5e0",
+  "art_sha": "b2dfc3184be2"
+ },
+ "g015": {
+  "icon": "/img/icon-sengoku-fubu.webp",
+  "art": "/img/art-sengoku-fubu.webp",
+  "icon_sha": "5b06d9fc2b03",
+  "art_sha": "5df0a83e3a5c"
+ },
+ "g022": {
+  "icon": "/img/icon-arrow-odyssey-escape-puzzle.webp",
+  "art": "/img/art-arrow-odyssey-escape-puzzle.webp",
+  "icon_sha": "daa84866fcc1",
+  "art_sha": "247795ffc632"
+ },
+ "g025": {
+  "icon": "/img/icon-fortivale-defenders.webp",
+  "art": "/img/art-fortivale-defenders.webp",
+  "icon_sha": "018c2c88ac2e",
+  "art_sha": "7f5bbc5790a0"
+ },
+ "g035": {
+  "icon": "/img/icon-tub-match-3d.webp",
+  "art": "/img/art-tub-match-3d.webp",
+  "icon_sha": "d89c1aad0642",
+  "art_sha": "0ad2dcdb984d"
+ },
+ "g039": {
+  "icon": "/img/icon-nekketsu-daisakusen.webp",
+  "art": "/img/art-nekketsu-daisakusen.webp",
+  "icon_sha": "b4d643b7dff9",
+  "art_sha": "11225d9f7576"
  }
 }
