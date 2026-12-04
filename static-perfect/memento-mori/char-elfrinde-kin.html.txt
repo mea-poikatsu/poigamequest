@@ -336,12 +336,12 @@ a.bannerlink img{width:100%;height:auto;display:block;border-radius:10px}
 .nz-camp .nz-sub{display:block;font-size:11.5px;color:#686868;margin-top:2px}
 a.row{text-decoration:none;color:inherit}
 /* 評価ブロック（PARTS_SPEC §3 verdict。DB個別ページの冒頭で評価が完結する型） */
-.verdict{display:flex;gap:12px;align-items:flex-start;background:#f6f5f1;border:1px solid #9db0c0;border-radius:12px;padding:12px;margin:8px 12px}
+.verdict{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;background:#f6f5f1;border:1px solid #9db0c0;border-radius:12px;padding:12px;margin:8px 12px}
 .vd-rank{flex:0 0 auto;text-align:center;background:#fff;border:1px solid #9db0c0;border-radius:10px;padding:8px 12px;min-width:64px}
 .vd-rank-label{display:block;font-size:10.5px;font-weight:800;color:#686868}
 .vd-rank-value{display:block;font-size:30px;font-weight:900;color:#54687f;line-height:1.15}
 .vd-score{display:block;font-size:12px;font-weight:800;color:#37485e}
-.vd-points{margin:2px 0 0 16px;padding:0;font-size:12.5px;line-height:1.65;color:#444}
+.vd-points{flex:1 1 190px;margin:2px 0 0 16px;padding:0;font-size:12.5px;line-height:1.65;color:#444}
 .vd-basis{flex-basis:100%;font-size:11px;color:#686868;margin:6px 0 0}
 /* ステップ表（PARTS_SPEC §2 step_table。条件行＋攻略アコーディオン行） */
 .steptable .st-dl{display:inline-block;font-size:11px;font-weight:800;color:#37485e;background:#e6e9e4;border-radius:3px;padding:0 5px;margin-right:4px}
