@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大溶鉱炉レベル早見表｜POIGAMEQUEST（ポイゲームクエスト）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:#fff;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#333;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
+.page{margin:0 auto;background:#fff;min-height:100vh}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.header{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid #e5e5e5}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px}
+.logo{font-size:20px;font-weight:900;color:#333;white-space:nowrap}
+.logo .lg-mark{display:inline-block;background:#1464a8;color:#fff;border-radius:5px;padding:0 6px;margin-right:5px;font-size:18px}
+.logo .lg-sub{font-size:9px;font-weight:700;color:#1464a8;vertical-align:super;margin-left:3px}
+.header-icons{display:flex;gap:13px;color:#555;font-size:10px;text-align:center}
+.header-icons .ic{font-size:18px;line-height:1.1;display:block}
+.gnav{display:flex;border-top:1px solid #f0f0f0;overflow-x:auto;white-space:nowrap}
+.gnav a{flex:1;text-align:center;font-size:12px;font-weight:700;padding:8px 6px;color:#444;border-bottom:2px solid transparent}
+.gnav a.on{color:#1464a8;border-bottom-color:#1464a8}
+.breadcrumb{font-size:11px;color:#6e6e6e;padding:8px 12px 0;line-height:1.6}
+.breadcrumb a{color:#1565a8}
+.ghead{display:flex;gap:10px;align-items:center;padding:12px 12px 4px}
+.ghead img{width:54px;height:54px;border-radius:12px}
+.ghead h1{font-size:19px;font-weight:900;line-height:1.35}
+.gmeta{font-size:11.5px;color:#6e6e6e;margin-top:2px}
+.gmax{font-size:13px;font-weight:900;color:#1464a8;margin-top:2px}
+.dates{padding:2px 12px 0;font-size:11px;color:#757575}
+.lead{padding:10px 12px 0;font-size:13px;color:#444}
+.keyart{margin:12px 12px 0}
+.keyart img{width:100%;height:auto;border-radius:10px}
+.fig{margin:10px 12px 0}
+.fig img{width:100%;height:auto;border-radius:10px}
+.figcap{font-size:11px;color:#757575;padding:4px 12px 0}
+.menu-label{font-size:12px;font-weight:900;color:#1464a8;padding:14px 12px 6px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 12px}
+.menu a{display:flex;flex-direction:column;align-items:center;gap:2px;background:#eef6fc;border:1px solid #d3e7f5;border-radius:10px;padding:9px 4px;font-size:12px;font-weight:700;color:#20506e;text-align:center}
+.menu a .mi{font-size:19px}
+.menu a.hot{background:#fff3e6;border-color:#f5c48a;color:#9a4a00}
+.menu.folded a:nth-child(n+7){display:none}
+.menu-toggle{display:block;margin:8px auto 0;background:none;border:0;color:#1464a8;font-size:12.5px;font-weight:800;padding:6px 14px;cursor:pointer}
+.tocwrap{margin:14px 12px 0;border:1px solid #d3e7f5;border-radius:10px;background:#f7fbfe}
+.tocbtn{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-size:13px;font-weight:800;color:#20506e;cursor:pointer}
+.toclist{display:flex;flex-direction:column}
+.toclist.toc-closed{display:none}
+.toclist a{padding:8px 12px;border-top:1px solid #e3eef6;font-size:13px;display:flex;justify-content:space-between;color:#333}
+.toclist .arr{color:#1464a8;font-weight:900}
+.sec{margin-top:22px;scroll-margin-top:118px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;background:#e9f4fb;border-left:5px solid #1464a8;padding:7px 10px 7px 9px;margin:0 0 10px}
+.sec-head h2{font-size:16px;font-weight:800}
+.sec-head a{font-size:12px;color:#1464a8;font-weight:700}
+.sec-head .cnt{font-size:11px;color:#757575;font-weight:700}
+.blk{padding:0 12px;font-size:13.5px;color:#333}
+.blk p{margin-bottom:9px}
+.blk ul{padding-left:18px;margin-bottom:9px}
+.blk li{margin-bottom:4px}
+.note{font-size:12px;color:#6e6e6e}
+.warn{background:#fff7e8;border:1px solid #f0d9a0;border-radius:8px;padding:9px 11px;font-size:12.5px;margin:0 12px 10px}
+.pickup{margin:10px 12px 0;border:2px solid #d63f1f;border-radius:10px;padding:10px 12px;background:#fffaf7}
+.pickup h2{font-size:13px;color:#c22c17;margin-bottom:6px}
+.pickup a{color:#1565a8;font-weight:700}
+.pickup li{margin-left:16px;font-size:13px;margin-bottom:3px}
+.tscroll{overflow-x:auto;padding:0 12px;-webkit-overflow-scrolling:touch}
+table.spec,table.data{border-collapse:collapse;width:100%;font-size:12.5px;min-width:520px}
+table.spec th,table.data th{background:#eef6fc;border:1px solid #d3e7f5;padding:6px 8px;text-align:left;white-space:nowrap;color:#20506e}
+table.spec td,table.data td{border:1px solid #dfe9f0;padding:6px 8px;vertical-align:top}
+table.spec td.n,table.data td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.data tr.hl td{background:#fff7e8;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;border:1px solid #d3e7f5;background:#eef6fc;color:#20506e}
+.chip.bd-warn{background:#fff3e6;border-color:#f5c48a;color:#9a4a00}
+.chip.bd-bad{background:#fdeeee;border-color:#f2b8b8;color:#a11}
+.chip.bd-good{background:#eaf7ec;border-color:#a9d8b2;color:#1d6b2a}
+.cta{margin:14px 12px 0;text-align:center}
+.cta-btn{display:block;background:linear-gradient(180deg,#e8590c,#d9480f);color:#fff;font-weight:900;font-size:15px;border-radius:12px;padding:13px 10px;box-shadow:0 4px 12px rgba(217,72,15,.35)}
+.cta-bonus{font-size:11px;color:#9a4a00;font-weight:800;margin-bottom:5px}
+.cta .note{margin-top:6px}
+.acc{border:1px solid #dfe9f0;border-radius:10px;margin:0 12px 8px;overflow:hidden}
+.acc-btn{width:100%;background:#f7fbfe;border:0;text-align:left;padding:10px 12px;font-size:13.5px;font-weight:800;color:#20506e;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.acc-body{display:none;padding:10px 12px;font-size:13px;border-top:1px solid #e3eef6}
+.acc.open .acc-body{display:block}
+.acc-body p{margin-bottom:8px}
+.acc-body ul{padding-left:18px}
+.rows{padding:0 12px}
+.row{display:flex;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid #eef2f5}
+.row img{width:86px;height:64px;object-fit:cover;border-radius:8px;flex:none}
+.row .rtitle{font-size:14px;font-weight:800}
+.row .rsum{font-size:12px;color:#6e6e6e}
+.row .arr{margin-left:auto;color:#1464a8;font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:0 12px}
+@media(min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{border:1px solid #dfe9f0;border-radius:10px;overflow:hidden;background:#fff}
+.card img{width:100%;height:104px;object-fit:cover}
+.card .cb{padding:8px 9px}
+.card .ct{font-size:13.5px;font-weight:800;line-height:1.4}
+.card .cm{font-size:11px;color:#6e6e6e;margin-top:2px}
+.card .chips{margin-top:6px}
+.icongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 12px}
+.icongrid a{display:flex;flex-direction:column;align-items:center;background:#eef6fc;border-radius:10px;padding:9px 2px;font-size:11px;font-weight:700;color:#20506e;text-align:center}
+.icongrid .ig-label{font-size:12px}
+.icongrid .ig-sub{font-size:10px;color:#757575;font-weight:400}
+.flow{display:flex;gap:6px;overflow-x:auto;padding:0 12px}
+.fbox{flex:1;min-width:120px;background:#eef6fc;border:1px solid #d3e7f5;border-radius:10px;padding:9px 10px}
+.fbox .fn{font-size:11px;font-weight:900;color:#1464a8}
+.fbox .ft{font-size:12.5px;font-weight:700;margin-top:2px}
+.fbox .fs{font-size:11px;color:#6e6e6e;margin-top:2px}
+.bar{height:12px;background:#e8eef3;border-radius:999px;overflow:hidden;margin:6px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#1464a8,#e8590c)}
+.stats{display:flex;gap:7px;padding:0 12px}
+.stat{flex:1;background:#eef6fc;border:1px solid #d3e7f5;border-radius:10px;padding:9px 6px;text-align:center}
+.stat .n{font-size:16px;font-weight:900;color:#1464a8}
+.stat .l{font-size:10.5px;color:#6e6e6e}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px;margin-bottom:10px}
+.tabs button{border:1px solid #d3e7f5;background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:#20506e;cursor:pointer}
+.tabs button.on{background:#1464a8;color:#fff;border-color:#1464a8}
+.tierband{display:flex;align-items:center;gap:8px;margin:16px 12px 8px}
+.tierband .tb{font-size:20px;font-weight:900;color:#fff;border-radius:8px;padding:2px 13px;background:#333}
+.tierband.tS .tb{background:linear-gradient(135deg,#d63f1f,#e8590c)}
+.tierband.tA .tb{background:#e8a100}
+.tierband.tB .tb{background:#1464a8}
+.tierband.tC .tb{background:#757575}
+.tierband .td{font-size:12px;color:#6e6e6e}
+.footer{margin-top:30px;border-top:1px solid #e5e5e5;padding:16px 12px 26px;font-size:11.5px;color:#6e6e6e}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:12px}
+.flinks a{color:#1565a8;font-weight:700}
+.xmedia-h{font-size:12px;font-weight:900;color:#333;margin-bottom:6px}
+.xmedia-list{list-style:none}
+.xmedia-list li{margin-bottom:5px}
+.xmedia-list a{color:#1565a8}
+body{padding-bottom:104px}
+.sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:0 10px calc(7px + env(safe-area-inset-bottom));pointer-events:none}
+.sticky-cta-bar{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;max-width:420px;margin:0 auto;padding:9px 14px 8px;border-radius:999px;background:linear-gradient(180deg,#d63f1f,#c22c17);color:#fff;font-weight:900;font-size:13.5px;letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.sticky-cta-bubble{position:absolute;top:-10px;left:22px;background:#fff;color:#d42a1e;font-size:10.5px;font-weight:900;padding:2px 10px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.22);z-index:3}
+.sticky-menu{max-width:420px;margin:6px auto 0;pointer-events:auto}
+.sm-bar{display:flex;gap:6px}
+.sm-btn{flex:1;background:rgba(20,40,60,.88);color:#fff;border:0;border-radius:999px;padding:7px 4px;font-size:11.5px;font-weight:800;cursor:pointer}
+.sm-panel{display:none;background:#fff;border:1px solid #dfe9f0;border-radius:12px;margin-bottom:6px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sm-panel.open{display:block}
+.sm-panel a{display:block;padding:7px 4px;font-size:13px;font-weight:700;border-bottom:1px solid #eef2f5}
+.sm-name{font-size:11px;color:#757575;margin-bottom:4px}
+.toolbox{margin:0 12px;border:1px solid #d3e7f5;border-radius:12px;padding:12px;background:#f7fbfe}
+.toolbox label{font-size:12.5px;font-weight:800;color:#20506e;display:block;margin:8px 0 4px}
+.toolbox select{width:100%;padding:9px;border:1px solid #b9d4e8;border-radius:8px;font-size:14px;background:#fff}
+.toolbox .out{margin-top:12px;background:#fff;border:1px solid #dfe9f0;border-radius:10px;padding:11px;font-size:13.5px}
+.steplist{padding:0 12px}
+.stepchk{display:flex;gap:9px;align-items:flex-start;border:1px solid #dfe9f0;border-radius:10px;padding:9px 11px;margin-bottom:7px;background:#fff;cursor:pointer}
+.stepchk input{width:19px;height:19px;margin-top:2px;flex:none}
+.stepchk .st{font-size:13.5px;font-weight:700}
+.stepchk .sp{margin-left:auto;font-weight:900;color:#1464a8;white-space:nowrap}
+.stepchk.done{background:#eef6fc}
+
+html[data-theme="dark"]{color-scheme:dark;background:#0b0f14}
+html[data-theme="dark"] body{color:#e6edf3}
+html[data-theme="dark"] .page{background:#141a21}
+html[data-theme="dark"] .header{background:#141a21;border-bottom-color:#2c3947}
+html[data-theme="dark"] .logo{color:#e6edf3}
+html[data-theme="dark"] .header-icons{color:#9fb0c0}
+html[data-theme="dark"] .gnav{border-top-color:#232f3c}
+html[data-theme="dark"] .gnav a{color:#c6d3df}
+html[data-theme="dark"] .breadcrumb{color:#8fa1b3}
+html[data-theme="dark"] .gmeta,html[data-theme="dark"] .dates,html[data-theme="dark"] .note,html[data-theme="dark"] .figcap,html[data-theme="dark"] .card .cm,html[data-theme="dark"] .row .rsum,html[data-theme="dark"] .fbox .fs,html[data-theme="dark"] .stat .l,html[data-theme="dark"] .tierband .td{color:#8fa1b3}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .blk{color:#dbe5ee}
+html[data-theme="dark"] .menu a{background:#1b2836;border-color:#2c4258;color:#cfe3f5}
+html[data-theme="dark"] .menu a.hot{background:#3a2a18;border-color:#8a6420;color:#f5c48a}
+html[data-theme="dark"] .tocwrap{background:#16202b;border-color:#2c4258}
+html[data-theme="dark"] .tocbtn{color:#cfe3f5}
+html[data-theme="dark"] .toclist a{border-top-color:#24313f;color:#e6edf3}
+html[data-theme="dark"] .sec-head{background:#1b2836}
+html[data-theme="dark"] table.spec th,html[data-theme="dark"] table.data th{background:#1b2836;border-color:#2c4258;color:#cfe3f5}
+html[data-theme="dark"] table.spec td,html[data-theme="dark"] table.data td{border-color:#2a3947}
+html[data-theme="dark"] table.data tr.hl td{background:#3a2f18}
+html[data-theme="dark"] .chip{background:#1b2836;border-color:#2c4258;color:#cfe3f5}
+html[data-theme="dark"] .pickup{background:#2a1d16}
+html[data-theme="dark"] .warn{background:#2e2716;border-color:#6b5a26}
+html[data-theme="dark"] .acc{border-color:#2a3947}
+html[data-theme="dark"] .acc-btn{background:#16202b;color:#cfe3f5}
+html[data-theme="dark"] .acc-body{border-top-color:#24313f}
+html[data-theme="dark"] .row{border-bottom-color:#24313f}
+html[data-theme="dark"] .card{background:#141a21;border-color:#2a3947}
+html[data-theme="dark"] .icongrid a{background:#1b2836;color:#cfe3f5}
+html[data-theme="dark"] .fbox{background:#1b2836;border-color:#2c4258}
+html[data-theme="dark"] .stat{background:#1b2836;border-color:#2c4258}
+html[data-theme="dark"] .bar{background:#2a3947}
+html[data-theme="dark"] .tabs button{background:#141a21;border-color:#2c4258;color:#cfe3f5}
+html[data-theme="dark"] .footer{border-top-color:#2c3947;color:#8fa1b3}
+html[data-theme="dark"] .sm-panel{background:#141a21;border-color:#2a3947}
+html[data-theme="dark"] .sm-panel a{border-bottom-color:#24313f}
+html[data-theme="dark"] .toolbox{background:#16202b;border-color:#2c4258}
+html[data-theme="dark"] .toolbox .out{background:#141a21;border-color:#2a3947}
+html[data-theme="dark"] .toolbox select{background:#141a21;color:#e6edf3;border-color:#2c4258}
+html[data-theme="dark"] .stepchk{background:#141a21;border-color:#2a3947}
+html[data-theme="dark"] .stepchk.done{background:#1b2836}
+</style>
+<script>(function(){try{var t=localStorage.getItem('poigame-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+</head><body>
+<div class="page">
+<header class="header">
+  <div class="header-top">
+    <div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>
+    <div class="header-icons"><div><span class="ic">🔍</span>検索</div><div><span class="ic">☰</span>メニュー</div></div>
+  </div>
+  <nav class="gnav"><a href="https://mea-poikatsu.github.io/poigamequest/">人気ゲーム</a><a href="https://mea-poikatsu.github.io/poigamequest/">新着・更新</a><a href="https://mea-poikatsu.github.io/poigamequest/">ランキング</a><a href="https://mea-poikatsu.github.io/poigamequest/">ゲーム一覧</a><a href="https://mea-poikatsu.github.io/poigamequest/" class="on">攻略メニュー</a></nav>
+</header>
+
+<nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ホワイトアウト・サバイバル</a> &gt; 大溶鉱炉レベル早見表</nav>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>大溶鉱炉レベル早見表</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<p class="lead">大溶鉱炉Lv1〜30の前提施設・必要資源・基礎建設時間・解放要素の一覧です。大溶鉱炉のレベルは全施設の上限になり、案件条件の中心でもあります。数値は2つの攻略データ源で照合した基準値です。</p>
+<figure class="fig"><img src="img/furnace.webp" alt="大溶鉱炉のゲーム画面"></figure>
+<p class="figcap">大溶鉱炉のゲーム画面。</p>
+<div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid4"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="whiteout-furnace-progression-guide.html"><span class="mi">🔥</span>大溶鉱炉の進め方</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="heroes.html"><span class="mi">🛡️</span>英雄一覧</a><a href="tier.html"><span class="mi">🏆</span>育成優先度</a><a href="bear-hunt.html"><span class="mi">🐻</span>熊狩り編成</a><a href="buildings.html"><span class="mi">🏠</span>施設一覧</a><a href="troops.html"><span class="mi">⚔️</span>兵種・ティア</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="gift-codes.html"><span class="mi">🎟️</span>ギフトコード</a><a href="tools.html"><span class="mi">🧰</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid4" aria-expanded="false">もっと見る ▼</button>
+<div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#table">Lv1〜30 早見表<span class="arr">›</span></a><a href="#calc">到達計算機<span class="arr">›</span></a><a href="#fc">ファイアクリスタル（Lv30以降）<span class="arr">›</span></a><a href="#point">レベル上げの要点<span class="arr">›</span></a></nav></div>
+<section class="sec" id="table"><div class="sec-head"><h2>Lv1〜30 早見表</h2></div>
+<div class="tscroll"><table class="data"><tr><th>大溶鉱炉</th><th>前提施設</th><th>肉</th><th>木材</th><th>石炭</th><th>鉄</th><th>基礎時間</th><th>主な解放</th></tr><tr><td><b>Lv1</b></td><td>—</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">-</td><td class="n">即時</td><td>調理場・住居・製材所・狩人の小屋</td></tr><tr><td><b>Lv2</b></td><td>製材所Lv1</td><td class="n">90</td><td class="n">90</td><td class="n">-</td><td class="n">-</td><td class="n">0分</td><td>—</td></tr><tr><td><b>Lv3</b></td><td>住居Lv2</td><td class="n">180</td><td class="n">180</td><td class="n">-</td><td class="n">-</td><td class="n">1分</td><td>炭鉱</td></tr><tr><td><b>Lv4</b></td><td>炭鉱Lv3</td><td class="n">650</td><td class="n">650</td><td class="n">50</td><td class="n">-</td><td class="n">3分</td><td>診療所・探検家の小屋・英雄ホール</td></tr><tr><td><b>Lv5</b></td><td>英雄ホール建設・住居Lv3</td><td class="n">1.6K</td><td class="n">1.6K</td><td class="n">160</td><td class="n">40</td><td class="n">10分</td><td>鉄鉱・成長ミッション</td></tr><tr><td><b>Lv6</b></td><td>鉄鉱Lv5</td><td class="n">3.8K</td><td class="n">3.8K</td><td class="n">490</td><td class="n">90</td><td class="n">30分</td><td>領主の家</td></tr><tr><td><b>Lv7</b></td><td>狩人の小屋Lv6</td><td class="n">7K</td><td class="n">7K</td><td class="n">1.1K</td><td class="n">200</td><td class="n">1時間</td><td>灯台・歩兵兵舎・デイリーミッション</td></tr><tr><td><b>Lv8</b></td><td>歩兵兵舎Lv7</td><td class="n">17K</td><td class="n">17K</td><td class="n">2.5K</td><td class="n">500</td><td class="n">2.5時間</td><td>大使館・競技場・射手兵舎・医務室・記念碑</td></tr><tr><td><b>Lv9</b></td><td>大使館Lv8・医務室Lv1</td><td class="n">31K</td><td class="n">31K</td><td class="n">5.2K</td><td class="n">1.1K</td><td class="n">4.5時間</td><td>倉庫・科学研究所・槍兵兵舎</td></tr><tr><td><b>Lv10</b></td><td>射手兵舎Lv9・科学研究所Lv1</td><td class="n">59K</td><td class="n">59K</td><td class="n">11K</td><td class="n">2.4K</td><td class="n">6時間</td><td>指揮センター</td></tr><tr><td><b>Lv11</b></td><td>大使館Lv10・槍兵兵舎Lv10</td><td class="n">1.3M</td><td class="n">1.3M</td><td class="n">220K</td><td class="n">45K</td><td class="n">7.5時間</td><td>徴兵所</td></tr><tr><td><b>Lv12</b></td><td>大使館Lv11・指揮センターLv1</td><td class="n">1.7M</td><td class="n">1.7M</td><td class="n">300K</td><td class="n">60K</td><td class="n">9時間</td><td>—</td></tr><tr><td><b>Lv13</b></td><td>大使館Lv12・歩兵兵舎Lv12</td><td class="n">2.3M</td><td class="n">2.3M</td><td class="n">400K</td><td class="n">80K</td><td class="n">11時間</td><td>訓練場</td></tr><tr><td><b>Lv14</b></td><td>大使館Lv13・射手兵舎Lv13</td><td class="n">3M</td><td class="n">3M</td><td class="n">560K</td><td class="n">110K</td><td class="n">14時間</td><td>—</td></tr><tr><td><b>Lv15</b></td><td>大使館Lv14・槍兵兵舎Lv14</td><td class="n">3.9M</td><td class="n">3.9M</td><td class="n">740K</td><td class="n">150K</td><td class="n">18時間</td><td>英雄装備</td></tr><tr><td><b>Lv16</b></td><td>大使館Lv15・科学研究所Lv15</td><td class="n">5M</td><td class="n">5M</td><td class="n">970K</td><td class="n">190K</td><td class="n">1.2日</td><td>—</td></tr><tr><td><b>Lv17</b></td><td>大使館Lv16・歩兵兵舎Lv16</td><td class="n">7.5M</td><td class="n">7.5M</td><td class="n">1.4M</td><td class="n">460K</td><td class="n">1.5日</td><td>—</td></tr><tr><td><b>Lv18</b></td><td>大使館Lv17・射手兵舎Lv17</td><td class="n">12M</td><td class="n">12M</td><td class="n">2.4M</td><td class="n">500K</td><td class="n">1.8日</td><td>野獣の檻</td></tr><tr><td><b>Lv19</b></td><td>大使館Lv18・槍兵兵舎Lv18</td><td class="n">19M</td><td class="n">19M</td><td class="n">3.8M</td><td class="n">790K</td><td class="n">2.7日</td><td>—</td></tr><tr><td><b>Lv20</b></td><td>大使館Lv19・科学研究所Lv19</td><td class="n">28M</td><td class="n">28M</td><td class="n">5.7M</td><td class="n">1.2M</td><td class="n">3.4日</td><td>熟練鍛造</td></tr><tr><td><b>Lv21</b></td><td>大使館Lv20・歩兵兵舎Lv20</td><td class="n">33M</td><td class="n">33M</td><td class="n">6.7M</td><td class="n">1.3M</td><td class="n">4.4日</td><td>—</td></tr><tr><td><b>Lv22</b></td><td>大使館Lv21・射手兵舎Lv21</td><td class="n">39M</td><td class="n">39M</td><td class="n">7.8M</td><td class="n">1.6M</td><td class="n">6.7日</td><td>領主装備</td></tr><tr><td><b>Lv23</b></td><td>大使館Lv22・槍兵兵舎Lv22</td><td class="n">44M</td><td class="n">44M</td><td class="n">8.9M</td><td class="n">2.2M</td><td class="n">9.3日</td><td>—</td></tr><tr><td><b>Lv24</b></td><td>大使館Lv23・科学研究所Lv23</td><td class="n">52M</td><td class="n">52M</td><td class="n">10M</td><td class="n">2.6M</td><td class="n">13.1日</td><td>—</td></tr><tr><td><b>Lv25</b></td><td>大使館Lv24・歩兵兵舎Lv24</td><td class="n">65M</td><td class="n">65M</td><td class="n">13M</td><td class="n">3.3M</td><td class="n">18.3日</td><td>領主装備チャーム</td></tr><tr><td><b>Lv26</b></td><td>大使館Lv25・射手兵舎Lv25</td><td class="n">100M</td><td class="n">100M</td><td class="n">21M</td><td class="n">5.2M</td><td class="n">21.1日</td><td>—</td></tr><tr><td><b>Lv27</b></td><td>大使館Lv26・槍兵兵舎Lv26</td><td class="n">110M</td><td class="n">110M</td><td class="n">24M</td><td class="n">5.7M</td><td class="n">25.3日</td><td>—</td></tr><tr><td><b>Lv28</b></td><td>大使館Lv27・科学研究所Lv27</td><td class="n">130M</td><td class="n">130M</td><td class="n">29M</td><td class="n">6.5M</td><td class="n">29.1日</td><td>—</td></tr><tr><td><b>Lv29</b></td><td>大使館Lv28・歩兵兵舎Lv28</td><td class="n">150M</td><td class="n">150M</td><td class="n">32M</td><td class="n">7.5M</td><td class="n">33.5日</td><td>—</td></tr><tr><td><b>Lv30</b></td><td>大使館Lv29・射手兵舎Lv29</td><td class="n">300M</td><td class="n">300M</td><td class="n">60M</td><td class="n">15M</td><td class="n">40.2日</td><td>ファイアクリスタル強化</td></tr></table></div>
+<p class="note" style="padding:6px 12px 0">資源・時間は基礎値（バフなし）です。Lv17の鉄はデータ源により460K／480K、Lv27の石炭は24M／29Mの表記差があり、ここでは大きい方の影響が小さい側ではなく照合元の代表値を採用しています。実際の必要量は研究や英雄スキルで下がります。</p></section>
+<section class="sec" id="calc"><div class="sec-head"><h2>到達計算機</h2></div>
+<div class="rows"><a class="row" href="tool-furnace-calc.html"><div><div class="rtitle">大溶鉱炉 到達計算機</div><div class="rsum">現在レベルと目標レベルを選ぶと、残りの必要資源と基礎時間の合計を表示します</div></div><span class="arr">›</span></a></div></section>
+<section class="sec" id="fc"><div class="sec-head"><h2>ファイアクリスタル（Lv30以降）</h2></div>
+<div class="blk"><p>大溶鉱炉Lv30に到達すると、施設をファイアクリスタル（FC）1〜10へ強化できるようになります。全施設分の合計は火晶11,610個・精錬火晶870個が目安です（1施設あたりの内訳）。</p></div>
+<div class="tscroll"><table class="data"><tr><th>段階</th><th>火晶</th><th>精錬火晶</th><th>基礎時間</th></tr><tr><td>FC1</td><td class="n">105</td><td class="n">0</td><td class="n">5時間</td></tr><tr><td>FC2</td><td class="n">310</td><td class="n">15</td><td class="n">9時間</td></tr><tr><td>FC3</td><td class="n">518</td><td class="n">25</td><td class="n">13時間</td></tr><tr><td>FC4</td><td class="n">777</td><td class="n">35</td><td class="n">18時間</td></tr><tr><td>FC5</td><td class="n">1,088</td><td class="n">45</td><td class="n">23時間</td></tr><tr><td>FC6</td><td class="n">1,493</td><td class="n">60</td><td class="n">1.2日</td></tr><tr><td>FC7</td><td class="n">2,021</td><td class="n">80</td><td class="n">1.5日</td></tr><tr><td>FC8</td><td class="n">2,720</td><td class="n">105</td><td class="n">1.8日</td></tr><tr><td>FC9</td><td class="n">3,570</td><td class="n">140</td><td class="n">2.2日</td></tr><tr><td>FC10</td><td class="n">4,660</td><td class="n">180</td><td class="n">2.6日</td></tr></table></div></section>
+<section class="sec" id="point"><div class="sec-head"><h2>レベル上げの要点</h2></div>
+<div class="blk"><ul>
+<li>Lv11以降は「大使館→兵舎3種・科学研究所」のローテーションで前提が回ります。前提施設を先行して上げておくと大溶鉱炉が止まりません</li>
+<li>資源は肉と木材が中心で、Lv20以降は必要量が跳ね上がります（Lv23で各44M、Lv26で各100M、Lv30で各300M）</li>
+<li>基礎時間の合計はLv30まで約215日分。加速アイテムと同盟ヘルプ、研究の短縮が前提の設計です</li>
+<li>英雄レベルの上限も大溶鉱炉に連動します（例：大溶鉱炉4〜9では上限20、Lv26で上限80まで開放）</li>
+</ul></div></section>
+
+<footer class="footer">
+  <div class="flinks"><a href="#">ゲーム一覧</a><a href="#">ポイントが高い順</a><a href="#">案件条件の見方</a><a href="#">編集方針</a><a href="#">このサイトについて</a></div>
+  <div class="xmedia">
+  <h3 class="xmedia-h">運営メディア</h3>
+  <ul class="xmedia-list">
+    <li><a href="https://mea-poikatsu.github.io/poinavia/" data-cross-media="s01" data-ref-placement="footer">ポイ活ポータル POINAVIA（全体の入口）</a></li>
+    <li><a href="https://mea-poikatsu.github.io/poilinka/" data-cross-media="s03" data-ref-placement="footer">POILINKA（ポイリンカ）（交流掲示板）</a></li>
+  </ul>
+  </div>
+  <p style="margin-top:12px">掲載情報は確認時点の内容です。案件条件・掲載状況はサービスや時期により変更される場合があります。本サイトの案件リンクには、広告（紹介プログラム）のリンクが含まれる場合があります。ゲーム画像は各権利者に帰属します。</p>
+</footer>
+<div class="sticky-cta">
+  <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ホワイトアウト・サバイバル 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="whiteout-furnace-progression-guide.html">🔥 大溶鉱炉の進め方</a><a href="conditions.html">📋 案件条件の詳細</a><a href="heroes.html">🛡️ 英雄一覧</a><a href="tier.html">🏆 育成優先度</a><a href="bear-hunt.html">🐻 熊狩り編成</a><a href="buildings.html">🏠 施設一覧</a><a href="troops.html">⚔️ 兵種・ティア</a><a href="beginner.html">🌱 初心者ガイド</a><a href="events.html">🎪 イベント一覧</a><a href="gift-codes.html">🎟️ ギフトコード</a><a href="tools.html">🧰 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
+  <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
+  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://hapitas.jp/appinvite?i=26164523"><span class="sticky-cta-bubble">＼ 今すぐ『 ハピタス 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 合計10,209pt GET</span><span class="sticky-cta-arrow">›</span></a>
+</div>
+<script>(function(){var b=document.getElementById('smBtn'),p=document.getElementById('smPanel');if(b&&p){b.addEventListener('click',function(){p.classList.toggle('open');});}})();</script>
+</div>
+<script>(function(){document.querySelectorAll('.menu-toggle').forEach(function(tg){tg.addEventListener('click',function(){var mg=document.getElementById(tg.getAttribute('data-menu'));var f=mg.classList.toggle('folded');tg.textContent=f?'もっと見る ▼':'閉じる ▲';tg.setAttribute('aria-expanded',String(!f));});});
+document.querySelectorAll('.tocbtn').forEach(function(b){b.addEventListener('click',function(){var l=b.parentElement.querySelector('.toclist');var c=l.classList.toggle('toc-closed');b.setAttribute('aria-expanded',String(!c));b.querySelector('.pm').textContent=c?'＋':'－';});});
+document.querySelectorAll('.acc-btn').forEach(function(b){b.addEventListener('click',function(){b.parentElement.classList.toggle('open');});});})();</script>
+<script>(function(){var host=document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span>テーマ';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>
+</body></html>
