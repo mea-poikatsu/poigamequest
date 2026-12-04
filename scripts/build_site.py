@@ -6,7 +6,7 @@
 - ベースパスは S07_SITE_BASE_PATH（既定 /poigamequest）で差し替え可能。
   S07_SITE_BASE_URL はパス付き（https://host/poigamequest）も許可し、
   canonical・sitemap はその実ホストが確定したときだけ出力する。
-- 全ページに GA4（G-8BB8V3DRW8）と referral_click 計測（site.js）を組み込む。広告は入れない。
+- 全ページに GA4（G-8BB8V3DRW8）と referral_click 計測（site.js）を組み込む。広告は忍者AdMax（SP/PC各1枠）を全ページに組み込む（創設者指示 2026-12-05）。
 - JSONデータは必ずエスケープしてから挿入し、原文HTMLは無加工で挿入しない。
 """
 import base64, json, html, os, re, shutil, struct, subprocess, sys
@@ -17,6 +17,22 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 SITE_NAME = 'POIGAMEQUEST（ポイゲームクエスト）'
 GA4_ID = 'G-8BB8V3DRW8'
+ADMAX_SP = 'https://adm.shinobi.jp/s/2bf66d3fa0f7b313d221ccbe4ad2aaad'  # 忍者AdMax SP用（ID 1239768）
+ADMAX_PC = 'https://adm.shinobi.jp/s/36245df0112ed5538fc93ea44079ca30'  # 忍者AdMax PC用（ID 1239769）
+# 広告枠の出し分けCSS（S03 POILINKA と同構造）。site.css を読まない経路（A/C）では head へ直接注入する。
+ADMAX_CSS = ('.ad-slot{margin:20px auto;text-align:center}'
+             '.ad-label{font-size:11px;color:#757575;margin-bottom:2px}'
+             '.ad-pc{display:none}'
+             '@media(min-width:768px){.ad-sp{display:none}.ad-pc{display:block}}')
+
+
+def admax_slot():
+ # 忍者AdMax 1枠（SP/PC出し分け）。構造は S03 POILINKA の adSlot（ad-slot／ad-label／ad-sp／ad-pc）を正とする。
+ return ('<div class="ad-slot" aria-label="広告">'
+         '<div class="ad-label">広告</div>'
+         f'<div class="ad-sp"><script src="{ADMAX_SP}"></script></div>'
+         f'<div class="ad-pc"><script src="{ADMAX_PC}"></script></div>'
+         '</div>')
 DEFAULT_BASE_PATH = '/poigamequest'
 PLACEHOLDER_HOST = 'https://REPLACE-WITH-ACTUAL-HOST'
 ELIGIBLE = {'確認済み', 'confirmed'}
@@ -390,7 +406,7 @@ def site_footer():
 
 def page_shell(title, desc, robots, canonical_path, ld, body, og_image=None, og_image_size=None, og_type='article'):
  # 法務・表示 1-2 適用点1：経路B（詳細／トピック／条件／一覧／静的案内／404）の合流点
- return sponsoredize(page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header() + '\n' + body + '\n' + site_footer() + '\n</body></html>\n')
+ return sponsoredize(page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header() + '\n' + body + '\n' + admax_slot() + '\n' + site_footer() + '\n</body></html>\n')
 
 
 def breadcrumb(items):
@@ -1525,6 +1541,7 @@ def process_static(rel, canonical_path):
  p = ROOT / rel
  text = p.read_text(encoding='utf-8')
  text = re.sub(r'<!-- build:head -->.*?<!-- /build:head -->', '', text, flags=re.S)
+ text = re.sub(r'<!-- build:admax -->.*?<!-- /build:admax -->\n?', '', text, flags=re.S)
  if BP:
   text = text.replace(f'href="{BP}/', 'href="/').replace(f'src="{BP}/', 'src="/')
   text = text.replace('href="/', f'href="{BP}/').replace('src="/', f'src="{BP}/')
@@ -1546,6 +1563,9 @@ def process_static(rel, canonical_path):
    inject += jsonld(breadcrumb_ld([('トップ', '/'), (short, None)], canonical_path))
  inject += ga4_snippet() + f'<script src="{BP}/assets/site.js" defer></script>'
  text = re.sub(r'</head>', '<!-- build:head -->' + inject + '<!-- /build:head --></head>', text, count=1, flags=re.I)
+ # 広告（忍者AdMax）：書き戻し前に </body> 直前へ1枠。マーカーで囲み、再ビルド時は冒頭で除去してから入れ直す（冪等）。
+ if '</body>' in text:
+  text = text.replace('</body>', '<!-- build:admax -->' + admax_slot() + '<!-- /build:admax -->\n</body>', 1)
  p.write_text(text, encoding='utf-8')
 
 
@@ -1813,11 +1833,17 @@ def apply_pages_overlay(index_paths):
                 inject += '\n' + s
         if name in TOP_THEME_PAGES:
             inject += '\n' + TOP_THEME_INIT + '\n' + TOP_THEME_CSS
+        if 'adm.shinobi.jp' not in text:
+            # 広告（忍者AdMax）：この経路のページは site.css を読まないため、出し分けCSSを head へ注入する
+            inject += '\n<style>' + ADMAX_CSS + '</style>'
         if inject:
             text = text.replace('</head>', inject + '\n</head>', 1)
         if name in TOP_THEME_PAGES:
             text = text.replace('</body>', TOP_THEME_TOGGLE + '\n</body>', 1)
         text = add_img_dims(text, overlay_resolver)
+        if 'adm.shinobi.jp' not in text and '</body>' in text:
+            # 広告（忍者AdMax）：</body> 直前へ1枠。既に広告タグを持つページ（トップ等）には二重に入れない
+            text = text.replace('</body>', admax_slot() + '\n</body>', 1)
         # 法務・表示 1-2 適用点4：apply_pages_overlay の書き出し直前（トップ／svc／contact）
         text = sponsoredize(text)
         (ROOT / name).write_text(text, encoding='utf-8')
@@ -1982,9 +2008,12 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
     if ld:
      inject += jsonld(ld) + '\n'
  inject += ga4_snippet() + f'\n<script src="{BP}/assets/site.js" defer></script>\n'
+ # 広告（忍者AdMax）：この経路のページは site.css を読まないため、出し分けCSSを head へ注入する
+ inject += f'<style>{ADMAX_CSS}</style>\n'
  text = text.replace('</head>', inject + '</head>', 1)
  text = text.replace('</header>', '</header>\n<main>', 1)
- text = text.replace('<footer', '</main>\n<footer', 1)
+ # 広告（忍者AdMax）：</main> 直前（<footer 直前）へ1枠
+ text = text.replace('<footer', admax_slot() + '\n</main>\n<footer', 1)
 
  def perfect_resolver(src):
   if src.startswith('img/'):
