@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ホワイトアウト・サバイバル 案件条件の詳細へ移動しました｜POIGAMEQUEST（ポイゲームクエスト）</title>
+<meta name="description" content="ホワイトアウト・サバイバルの案件条件の詳細は新しいURLへ移動しました。自動で転送されます。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://mea-poikatsu.github.io/poigamequest/games/whiteout-survival/conditions.html">
+<meta http-equiv="refresh" content="0; url=https://mea-poikatsu.github.io/poigamequest/games/whiteout-survival/conditions.html">
+<script>location.replace("https://mea-poikatsu.github.io/poigamequest/games/whiteout-survival/conditions.html");</script>
+</head><body>
+<main><h1>ページが移動しました</h1>
+<p>このページは <a href="https://mea-poikatsu.github.io/poigamequest/games/whiteout-survival/conditions.html">ホワイトアウト・サバイバル 案件条件の詳細</a> へ移動しました。</p></main>
+</body></html>
