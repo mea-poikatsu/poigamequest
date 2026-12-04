@@ -239,7 +239,8 @@
   "publication_status": "公開",
   "slug": "township",
   "wiki_summary": "街づくりと農場、マッチ3パズルを組み合わせたシミュレーション。ポイ活案件ではレベル到達と累計購入額が条件になる。ワラウではStepUp（iOS最大17,530pt／Android最大12,650pt・各13ステップ）、ハピタスではiOS専用掲載（合計27,874pt・13ステップ）、モッピーではiOS掲載（合計36,968P）が公式ページで確認されている。",
-  "info_rank": "C"
+  "info_rank": "C",
+  "page_mode": "static"
  },
  {
   "game_id": "g013",
@@ -625,7 +626,8 @@
   "publication_status": "公開",
   "slug": "tenchi-eiyuden",
   "wiki_summary": "ドット絵で描く三国志の世界を舞台にしたターン制コマンドバトルRPG（YUNBU TECHNOLOGY）。章ごとにレベル上限があり、装備・戦玉・計略で戦力を整えて進める。モッピーではSKYFLAG経由のiOS掲載（増量中380,497P・通常317,268P・全13ステップ）が確認されている。条件は各章への到達と月間パス等の購入3件で、報酬の約94%は第14章以降の到達ステップに集中する。",
-  "info_rank": "C"
+  "info_rank": "C",
+  "page_mode": "static"
  },
  {
   "game_id": "g038",
