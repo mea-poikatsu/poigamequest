@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>オリくじ</h1>
 <p class="spd-tag">0円でも楽しめるオンラインオリパ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">招待コード入力で500pt</div><div class="bs">新規登録後24時間以内にコードを入力するともらえます</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="AZ3pOY"><span class="cl">招待コード</span><span class="cv">AZ3pOY</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|orikuji|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|orikuji|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">コードの入力は、新規登録後24時間以内が条件です</p>
-<a class="spd-cta" href="https://bit.ly/4fEUA8S" target="_blank" rel="noopener sponsored" data-ref-service="オリくじ" data-ref-placement="svc_detail">オリくじを始める</a>
+<a class="spd-cta" href="@@VALUE|orikuji|url@@" target="_blank" rel="noopener sponsored" data-ref-service="オリくじ" data-ref-placement="svc_detail">オリくじを始める</a>
 <h2>オリくじの特徴</h2>
 <ul class="spd-feat"><li>トレーディングカードのオリジナルパック（オリパ）を、オンラインで引ける</li><li>0円でも楽しめるオリパがある</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからオリくじを開く</li><li>新規登録する</li><li>登録後24時間以内に、招待コードを入力する</li></ol>
-<a class="spd-cta" href="https://bit.ly/4fEUA8S" target="_blank" rel="noopener sponsored" data-ref-service="オリくじ" data-ref-placement="svc_detail">オリくじを始める</a>
+<a class="spd-cta" href="@@VALUE|orikuji|url@@" target="_blank" rel="noopener sponsored" data-ref-service="オリくじ" data-ref-placement="svc_detail">オリくじを始める</a>
 <ul class="spd-notes"><li>24時間を過ぎると、コードを入力しても特典がもらえない場合があります。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
