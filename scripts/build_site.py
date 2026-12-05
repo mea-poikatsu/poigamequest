@@ -392,7 +392,7 @@ def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, 
 
 def site_header():
  links = ''.join(f'<a href="{BP}{p}">{t}</a>' for p, t in NAV)
- return (f'<header><div class="wrap head"><a class="brand" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img class="lg-logo-full" src="{BP}/img/logo-horizontal.webp" alt="{SITE_NAME}" width="1138" height="300"></a>'
+ return (f'<header><div class="wrap head"><a class="brand" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img class="lg-logo-full" src="{BP}/img/logo-horizontal-a-20261206.webp" alt="{SITE_NAME}" width="1200" height="241"></a>'
          f'<nav aria-label="メインナビゲーション">{links}</nav></div></header>')
 
 
@@ -1102,7 +1102,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
   ev_items += f'<li><a href="{BP}/games/{slugs[gid]}/">{e(titles[gid])}</a>：{label}（{e(d)}）</li>'
 
  header = ('<header class="header"><div class="hrow">'
-           f'<a class="logo" href="{BP}/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ"><img class="logo-full" src="{BP}/img/logo-horizontal.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1138" height="300"></a></div>'
+           f'<a class="logo" href="{BP}/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ"><img class="logo-full" src="{BP}/img/logo-horizontal-a-20261206.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1200" height="241"></a></div>'
            '<nav class="gnav">'
            '<a href="#popular">人気ゲーム</a><a href="#updates">新着・更新</a>'
            f'<a href="#ranking">ランキング</a><a href="{BP}/games/">ゲーム一覧</a>'
@@ -2197,7 +2197,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  # 1枚絵をサイトトップへのリンクにする（大手攻略サイトの標準形）。
  # 旧ロゴ（ポ マーク＋HTML文字／シンボル＋HTML文字）の両版を付け替える。
  _logo_html = (f'<a class="logo" href="{BP}/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ">'
-               f'<img class="logo-full" src="{BP}/img/logo-horizontal.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1138" height="300"></a>')
+               f'<img class="logo-full" src="{BP}/img/logo-horizontal-a-20261206.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1200" height="241"></a>')
  text = text.replace('<div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>', _logo_html)
  text = text.replace(f'<div class="logo"><img src="{BP}/logo-symbol.png" alt="POIGAMEQUEST（ポイゲームクエスト）" style="width:34px;height:34px;vertical-align:-9px;margin-right:6px;border-radius:7px">POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>', _logo_html)
  text = text.replace('<div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>', _logo_html)
