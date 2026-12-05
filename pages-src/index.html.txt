@@ -499,7 +499,7 @@ section[id]{scroll-margin-top:58px}
   <div class="chips" style="justify-content:center;margin-bottom:12px"><span class="bd bd-info">サイトを選ぶと比較表の行とボタンの行き先が切り替わります</span></div>
   <div class="svctabs"><button type="button" class="on" data-svc="ハピタス">ハピタス<span class="tt">初回特典 最大2,300円</span></button><button type="button" data-svc="ワラウ">ワラウ<span class="tt">初回特典 最大2,500円</span></button><button type="button" data-svc="モッピー">モッピー<span class="tt">初回特典 最大7,000円</span></button><button type="button" data-svc="Freecash">Freecash<span class="tt">初回DLで1,430円分</span></button></div>
   <p class="cta-catch" id="bcCatch">＼ 初回特典 最大<span class="cta-bonus">2,300円</span> GET ／</p>
-  <a class="cta-btn" id="bcBtn" href="https://hapitas.jp/appinvite?i=26164523" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="top_bigcta"><span class="cta-label">登録無料！「ハピタス」招待URLはコチラ！</span><span class="arr">›</span></a>
+  <a class="cta-btn" id="bcBtn" href="@@VALUE|hapitas|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="top_bigcta"><span class="cta-label">登録無料！「ハピタス」招待URLはコチラ！</span><span class="arr">›</span></a>
   <p class="cta-sub" id="bcSub">「ハピタス」を経由後、ザ・グランドマフィアをプレイして<b class="cta-amt">96,521円</b>ゲット！</p>
 </div>
 </section>
@@ -518,32 +518,32 @@ section[id]{scroll-margin-top:58px}
       <div class="svc-namebox"><h3><span class="svc-badge sb-hapitas big">ハピタス</span></h3><p class="svc-pos">ゲーム案件の掲載数がいちばん多いサイト</p></div></div>
       <p class="svc-benefit">招待リンクからの登録で<b>最大2,300円</b>（2026年12月31日まで）</p>
       <ul class="svc-facts"><li>1ポイント＝1円、交換は300円分から</li><li>新規登録＋メール認証＋3日連続ログインで100円分</li><li>このサイトで掲載中のゲーム案件：38件</li></ul>
-      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="INXAHV"><b>INXAHV</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンクから登録すれば入力は不要です）</span></p>
-      <a class="cta cta-hapitas" href="https://hapitas.jp/appinvite?i=26164523" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="top_service">ハピタスに無料登録する</a>
+      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|hapitas|code@@"><b>@@VALUE|hapitas|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンクから登録すれば入力は不要です）</span></p>
+      <a class="cta cta-hapitas" href="@@VALUE|hapitas|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="top_service">ハピタスに無料登録する</a>
       <p class="svc-checked">特典・条件は2026年11月23日に公式確認</p>
     </article><article class="svc-card">
       <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-warau.png" alt="ワラウのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-warau big">ワラウ</span></h3><p class="svc-pos">1999年開始の老舗。ポイント保証の仕組みがある</p></div></div>
       <p class="svc-benefit">紹介経由の登録で初回ボーナスが500円分にアップ。<b>最大2,500円</b>（2027年1月31日まで）</p>
       <ul class="svc-facts"><li>1ポイント＝1円、最低交換300円分から</li><li>ポイントの有効期限は最終獲得から1年</li><li>このサイトで掲載中のゲーム案件：33件</li></ul>
-      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="bEs7"><b>bEs7</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンク先で登録すると自動で適用されます）</span></p>
-      <a class="cta cta-warau" href="https://www.warau.jp/friend/reg/bEs5" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="top_service">ワラウに無料登録する</a>
+      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|warau|code@@"><b>@@VALUE|warau|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンク先で登録すると自動で適用されます）</span></p>
+      <a class="cta cta-warau" href="@@VALUE|warau|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="top_service">ワラウに無料登録する</a>
       <p class="svc-checked">特典・条件は2026年11月25日に公式確認</p>
     </article><article class="svc-card">
       <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-moppy.png" alt="モッピーのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-moppy big">モッピー</span></h3><p class="svc-pos">高額なゲーム案件がねらえるサイト</p></div></div>
       <p class="svc-benefit">招待リンクからの入会で<b>最大7,000円</b></p>
       <ul class="svc-facts"><li>1ポイント＝1円相当</li><li>対象広告5,000円分以上の承認で紹介特典＋2,000円分（達成期限は入会月の翌々月末まで）</li><li>このサイトで掲載中のゲーム案件：13件</li></ul>
-      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="7xaGA123"><b>7xaGA123</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンクから入会すれば入力は不要です）</span></p>
-      <a class="cta cta-moppy" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="top_service">モッピーに無料登録する</a>
+      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|moppy|code@@"><b>@@VALUE|moppy|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（リンクから入会すれば入力は不要です）</span></p>
+      <a class="cta cta-moppy" href="@@VALUE|moppy|url@@" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="top_service">モッピーに無料登録する</a>
       <p class="svc-checked">特典・条件は2026年11月23日に公式確認</p>
     </article><article class="svc-card">
       <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-freecash.png" alt="Freecashのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-freecash big">Freecash</span></h3><p class="svc-pos">円建て表示で、ログインだけでも報酬がある海外発のサイト</p></div></div>
       <p class="svc-benefit">招待コード入力後の初回ダウンロードで<b>1,430円分</b></p>
       <ul class="svc-facts"><li>毎日のルーレットで無条件ボーナス</li><li>ゲームにログインするだけでもらえる報酬</li><li>高額案件が沢山</li><li>このサイトで掲載中のゲーム案件：6件</li></ul>
-      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="3BQLXB"><b>3BQLXB</b><span class="svc-copy-ui">タップでコピー</span></button><span>（登録時に入力してください）</span></p>
-      <a class="cta cta-freecash" href="https://freecash.com/r/3BQLXB" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="top_service">Freecashを始める（無料）</a>
+      <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|freecash|code@@"><b>@@VALUE|freecash|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（登録時に入力してください）</span></p>
+      <a class="cta cta-freecash" href="@@VALUE|freecash|url@@" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="top_service">Freecashを始める（無料）</a>
       <p class="svc-checked">特典・条件は2026年11月24日に公式確認</p>
     </article></div>
   <details class="qa"><summary>同じゲームでも、サイトによって金額は違いますか？</summary>
@@ -678,7 +678,7 @@ document.querySelectorAll('.tab').forEach(function(b){
 document.querySelectorAll('[data-goto-tab]').forEach(function(a){
   a.addEventListener('click', function(){ setTab(a.dataset.gotoTab); });
 });
-var SVCCTA = {"ハピタス": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">2,300円</span> GET ／", "href": "https://hapitas.jp/appinvite?i=26164523", "game": "ザ・グランドマフィア", "amt": "96,521円"}, "ワラウ": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">2,500円</span> GET ／", "href": "https://www.warau.jp/friend/reg/bEs5", "game": "Slot Mate - 3Dスロットカジノゲーム", "amt": "113,308円"}, "モッピー": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">7,000円</span> GET ／", "href": "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123", "game": "天地英雄伝", "amt": "380,497円"}, "Freecash": {"catch": "＼ 招待コード入力後の初回DLで<span class=\"cta-bonus\">1,430円分</span> GET ／", "href": "https://freecash.com/r/3BQLXB", "game": "Bingo Blitz", "amt": "331,828円"}};
+var SVCCTA = {"ハピタス": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">2,300円</span> GET ／", "href": "@@VALUE|hapitas|url@@", "game": "ザ・グランドマフィア", "amt": "96,521円"}, "ワラウ": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">2,500円</span> GET ／", "href": "@@VALUE|warau|url@@", "game": "Slot Mate - 3Dスロットカジノゲーム", "amt": "113,308円"}, "モッピー": {"catch": "＼ 初回特典 最大<span class=\"cta-bonus\">7,000円</span> GET ／", "href": "@@VALUE|moppy|url@@", "game": "天地英雄伝", "amt": "380,497円"}, "Freecash": {"catch": "＼ 招待コード入力後の初回DLで<span class=\"cta-bonus\">1,430円分</span> GET ／", "href": "@@VALUE|freecash|url@@", "game": "Bingo Blitz", "amt": "331,828円"}};
 function setSvcCta(name){
   var d = SVCCTA[name]; if(!d) return;
   document.getElementById('bcCatch').innerHTML = d.catch;
