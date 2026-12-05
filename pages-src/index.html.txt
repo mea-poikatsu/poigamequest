@@ -213,8 +213,6 @@ footer.site .sns{font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;margin-to
 .stat .l{font-size:10.5px;color:var(--mut);font-weight:700;margin-top:2px;line-height:1.4}
 .fig{margin:12px 0 4px}
 .fig img{width:100%;height:auto;display:block;border-radius:10px}
-.mascot-fig{margin:14px auto 4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 12px;max-width:300px;text-align:center}
-.mascot-fig img{width:210px;max-width:100%;height:auto;margin:0 auto;display:block}
 .flow{display:flex;align-items:stretch;gap:3px;padding:10px 0 4px}
 .fbox{flex:1;border:1.5px solid #ffb066;background:#fff8f0;border-radius:6px;padding:7px 4px;font-size:11.5px;font-weight:800;text-align:center;color:#333;display:flex;align-items:center;justify-content:center;line-height:1.45}
 .farr{flex:none;align-self:center;color:var(--accent);font-weight:900;font-size:11px}
@@ -346,12 +344,11 @@ section[id]{scroll-margin-top:58px}
 <div class="topbar" id="topBar"><span class="tb-logo">POIGAMEQUEST（ポイゲームクエスト）</span><nav class="tb-nav"><a href="#popular">人気</a><a href="#ranking">ランキング</a><a href="#updates">新着・更新</a><a href="#cmp">金額比較</a><a href="https://mea-poikatsu.github.io/poigamequest/games/">全ゲーム一覧</a></nav></div>
 <main>
 <div class="kv">
-  <a class="kv-link" href="https://mea-poikatsu.github.io/poigamequest/games/puzzles-and-survival/"><img src="__BP__/img/hero-main-a.webp" fetchpriority="high" alt="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル。浮遊島と城下町のファンタジー世界にPOIGAMEQUEST（ポイゲームクエスト）のロゴ"><span class="kv-strip"><span class="star">✦</span> 目玉タイトル「パズル＆サバイバル」の攻略・案件を見る ›</span></a>
+  <a class="kv-link" href="https://mea-poikatsu.github.io/poigamequest/games/puzzles-and-survival/"><img src="__BP__/img/hero-main-b.webp" fetchpriority="high" alt="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル。浮遊島と城下町のファンタジー世界に、Qロゴとマスコットの青いちびドラゴンゲーマー"><span class="kv-strip"><span class="star">✦</span> 目玉タイトル「パズル＆サバイバル」の攻略・案件を見る ›</span></a>
 </div>
 <section class="blk" style="margin-top:6px">
   <h1>ポイ活ゲーム攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」</h1>
   <p class="lead">ポイ活ゲームの攻略情報と案件条件を、ゲームごとにまとめたWikiです。どのポイントサイトに載っているか、最大で何ポイントもらえるか、条件の期限はいつまでか。始める前に比べられるよう、案件情報を台帳で管理して掲載しています。</p>
-  <figure class="mascot-fig"><img src="__BP__/img/mascot-dragon-b.webp" alt="POIGAMEQUEST（ポイゲームクエスト）の公式マスコット。金の四芒星を頭に付けた青いちびドラゴンゲーマー" loading="lazy"></figure>
   <div class="stats">
     <div class="stat"><div class="n">39</div><div class="l">掲載ゲーム</div></div>
     <div class="stat"><div class="n">86</div><div class="l">掲載中の案件</div></div>
