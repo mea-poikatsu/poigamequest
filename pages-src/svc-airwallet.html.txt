@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>エアウォレット</h1>
 <p class="spd-tag">手数料0円でお金の移動ができる送金アプリ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">招待でCOIN+残高300円分</div><div class="bs">キャンペーン実施中（2026年12月21日まで）</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="6nzih9k"><span class="cl">招待コード</span><span class="cv">6nzih9k</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|airwallet|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|airwallet|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">アカウント作成のときに、このコードを入力してください</p>
-<a class="spd-cta" href="https://coinplus.go.link/jH372" target="_blank" rel="noopener sponsored" data-ref-service="エアウォレット" data-ref-placement="svc_detail">エアウォレットを始める</a>
+<a class="spd-cta" href="@@VALUE|airwallet|url@@" target="_blank" rel="noopener sponsored" data-ref-service="エアウォレット" data-ref-placement="svc_detail">エアウォレットを始める</a>
 <h2>エアウォレットの特徴</h2>
 <ul class="spd-feat"><li>チャージ・支払い・送金・出金が無料でできる</li><li>COIN+は、リクルートと三菱UFJ銀行がつくった決済ブランド</li><li>本人確認までアプリで完結する</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからエアウォレットを始める</li><li>アカウントを作成し、招待コードを入力する</li><li>本人確認を完了すると、COIN+残高300円分がもらえる</li></ol>
-<a class="spd-cta" href="https://coinplus.go.link/jH372" target="_blank" rel="noopener sponsored" data-ref-service="エアウォレット" data-ref-placement="svc_detail">エアウォレットを始める</a>
+<a class="spd-cta" href="@@VALUE|airwallet|url@@" target="_blank" rel="noopener sponsored" data-ref-service="エアウォレット" data-ref-placement="svc_detail">エアウォレットを始める</a>
 <ul class="spd-notes"><li>特典は、招待コードの入力と本人確認の完了が条件です。</li><li>キャンペーンは2026年12月21日までです。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
