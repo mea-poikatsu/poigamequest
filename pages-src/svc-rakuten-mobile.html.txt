@@ -58,12 +58,12 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">紹介で最大13,000ポイント</div><div class="bs">他社から乗り換え（MNP）なら13,000ポイント、乗り換え以外なら12,000ポイント</div></div>
 <div class="spd-code"><div class="cl">紹介の形式</div><div class="cv" style="font-size:19px">リンク型の紹介（コードはありません）</div></div>
 <p class="spd-codenote">紹介コードはありません。下のボタン（紹介リンク）から申し込むと適用されます</p>
-<a class="spd-cta" href="https://r10.to/hgZk3d" target="_blank" rel="noopener sponsored" data-ref-service="楽天モバイル" data-ref-placement="svc_detail">楽天モバイルの紹介ページを開く</a>
+<a class="spd-cta" href="@@VALUE|rakuten-mobile|url@@" target="_blank" rel="noopener sponsored" data-ref-service="楽天モバイル" data-ref-placement="svc_detail">楽天モバイルの紹介ページを開く</a>
 <h2>楽天モバイルの特徴</h2>
 <ul class="spd-feat"><li>初めてお申し込みされる方限定</li><li>ポイントは期間限定ポイントで、3回に分けて付与されます（6か月有効）</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンから紹介ページを開き、楽天IDでログインする</li><li>翌々月末日までに申し込む</li><li>利用開始後に、Rakuten Linkアプリから発信通話をする</li></ol>
-<a class="spd-cta" href="https://r10.to/hgZk3d" target="_blank" rel="noopener sponsored" data-ref-service="楽天モバイル" data-ref-placement="svc_detail">楽天モバイルの紹介ページを開く</a>
+<a class="spd-cta" href="@@VALUE|rakuten-mobile|url@@" target="_blank" rel="noopener sponsored" data-ref-service="楽天モバイル" data-ref-placement="svc_detail">楽天モバイルの紹介ページを開く</a>
 <ul class="spd-notes"><li>ポイントは期間限定・分割付与です。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
