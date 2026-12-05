@@ -273,8 +273,13 @@ def social_meta(title, desc, canonical_path, image_url=None, image_size=None, og
  return '\n'.join(parts)
 
 
-def game_og_image(gid):
- """生成ゲームページ用の og:image（そのゲームのアイコン。無ければ共通画像に任せる）。"""
+def game_og_image(gid, slug=None):
+ """生成ゲームページ用の og:image。
+ ゲーム別OGPカード（同化型・1200x630）が pages-assets/og-<slug>.webp.b64 に
+ あれば最優先で使う（ci_build が dist/img/ へ復号して配信する）。
+ 無ければ従来どおりそのゲームのアイコン、無ければ共通画像に任せる。"""
+ if slug and (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').is_file():
+  return f'/img/og-{slug}.webp', (1200, 630)
  url = icon_url(ICONS, gid)
  if url:
   return url, store_image_size(url)
@@ -1282,7 +1287,7 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
   desc = f'{title_name}のポイ活攻略。{"・".join(service_names)}に案件掲載中、{amt_part}達成条件・ステップの進め方と、課金・無課金の注意点をまとめています。'
  else:
   desc = f'{title_name}のゲーム概要、ポイ活達成のポイント、関連攻略、確認済み情報をまとめます。'
- og_url, og_size = game_og_image(g['game_id'])
+ og_url, og_size = game_og_image(g['game_id'], slug)
  page = page_shell(f'{title_name}のポイ活攻略｜達成条件・進め方・注意点',
                    desc,
                    robots, f'/games/{slug}/', ld, body, og_image=og_url, og_image_size=og_size)
@@ -1427,7 +1432,7 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
          + flow_quick_links_block(g, current_path, with_css=True)
          + f'<div class="layout"><div class="main-col">{"".join(main_parts)}</div><aside class="side-col">{aside}</aside></div></main>'
          + flow_parts)
- og_url, og_size = game_og_image(g['game_id'])
+ og_url, og_size = game_og_image(g['game_id'], slug)
  page = page_shell(f'{title}：{topic_title(k)}',
                    f'{title}：{k["topic"]}の具体的な手順、失敗しやすい点、確認できた根拠を整理します。',
                    robots, f'/games/{slug}/{k["topic_slug"]}/', ld, body, og_image=og_url, og_image_size=og_size)
@@ -1539,7 +1544,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
                + 'の達成条件・ステップ・期限と確認記録を、情報源・確認日を区別して整理しています。')
  else:
   cond_desc = f'{title}のポイ活案件条件まとめ。現在、掲載中の案件はありません。終了した案件の達成条件と確認記録を整理しています。'
- og_url, og_size = game_og_image(g['game_id'])
+ og_url, og_size = game_og_image(g['game_id'], slug)
  page = page_shell(cond_title,
                    cond_desc[:140],
                    robots, f'/games/{slug}/conditions/', ld, body, og_image=og_url, og_image_size=og_size)
@@ -1986,7 +1991,11 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
     if fb in dims:
      og_rel = 'img/' + fb
      break
-  if og_rel:
+  if (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').is_file():
+   # ゲーム別OGPカード（同化型・1200x630）があれば最優先（ci_build が dist/img/ へ配信）
+   sm = social_meta(full_title, desc, cpath, BASE + f'/img/og-{slug}.webp',
+                    (1200, 630), 'article')
+  elif og_rel:
    sm = social_meta(full_title, desc, cpath, BASE + f'/games/{slug}/' + og_rel,
                     dims.get(og_rel.split('/')[-1]), 'article')
   else:
