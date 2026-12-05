@@ -2297,6 +2297,7 @@ _ROW_ITEM_RE = re.compile(
  r'(?:<div class="rmeta">(.*?)</div>)?'
  r'(?:<div class="rsum">(.*?)</div>)?</div></a>', re.S)
 _LISTTABLE_CSS = ('<style>.listtable td.lt-name{font-weight:700}'
+ '.listtable td.lt-name a{word-break:keep-all}'
  '.listtable td.lt-name img{width:40px;height:40px;border-radius:14%;'
  'object-fit:cover;vertical-align:middle;margin-right:8px;display:inline-block}'
  '.listtable .lt-sub{display:block;font-weight:400;font-size:11px;color:#777}'
