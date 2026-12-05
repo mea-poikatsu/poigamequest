@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>モッピー</h1>
 <p class="spd-tag">運営20年以上、累計会員1,400万人のポイントサイト</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">紹介特典で7,000円分</div><div class="bs">対象広告5,000P以上の承認で、紹介特典＋2,000P</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="7xaGA123"><span class="cl">招待コード</span><span class="cv">7xaGA123</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|moppy|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|moppy|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">このページのボタンから登録すると、紹介が自動で適用されます</p>
-<a class="spd-cta" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="svc_detail">モッピーに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|moppy|url@@" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="svc_detail">モッピーに無料登録する</a>
 <h2>モッピーの特徴</h2>
 <ul class="spd-feat"><li>1P＝1円で分かりやすい</li><li>運営は東証プライム上場の株式会社セレス</li><li>ゲーム案件の掲載が多く、ポイ活ゲーム探しに使いやすい</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからモッピーの登録ページを開く</li><li>無料で会員登録する</li><li>対象広告を利用して、特典の条件を進める</li></ol>
-<a class="spd-cta" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="svc_detail">モッピーに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|moppy|url@@" target="_blank" rel="noopener sponsored" data-ref-service="モッピー" data-ref-placement="svc_detail">モッピーに無料登録する</a>
 <ul class="spd-notes"><li>特典の達成期限は、入会月の翌々月末までです。</li><li>特典は、対象広告の条件を達成するともらえます。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月23日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
