@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>ハピタス</h1>
 <p class="spd-tag">ポイ活なら高還元率ポイントサイトのハピタス</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">紹介キャンペーンで2,300円分</div><div class="bs">2026年11月30日まで</div><ul><li>登録＋メール認証＋3日連続ログイン：100円分</li><li>広告利用：最大1,400円分</li><li>新規登録者向けキャンペーン：最大500円分</li><li>スマート設定：300円分</li></ul></div>
-<button type="button" class="spd-code spd-copy" data-copy="INXAHV"><span class="cl">招待コード</span><span class="cv">INXAHV</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|hapitas|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|hapitas|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">このページのボタンから登録すると、紹介が自動で適用されます。コードで登録する場合は、登録のときか、登録後48時間以内に入力してください</p>
-<a class="spd-cta" href="https://hapitas.jp/appinvite?i=26164523" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="svc_detail">ハピタスに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|hapitas|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="svc_detail">ハピタスに無料登録する</a>
 <h2>ハピタスの特徴</h2>
 <ul class="spd-feat"><li>1P＝1円で分かりやすく、300ptから交換できる</li><li>お買い物あんしん保証がある</li><li>紹介URLから登録すれば、コード入力は不要</li><li>コードは登録後48時間以内なら、後からでも入力できる</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからハピタスの登録ページを開く</li><li>無料で会員登録して、メール認証をする</li><li>3日連続ログインや広告利用で、特典を進める</li></ol>
-<a class="spd-cta" href="https://hapitas.jp/appinvite?i=26164523" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="svc_detail">ハピタスに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|hapitas|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ハピタス" data-ref-placement="svc_detail">ハピタスに無料登録する</a>
 <ul class="spd-notes"><li>キャンペーンは2026年11月30日までです。</li><li>特典は、それぞれの条件を達成するともらえます。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月23日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
