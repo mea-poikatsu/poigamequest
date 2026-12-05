@@ -1,0 +1,203 @@
+{
+  "_note": "生成台帳 services-data.json の写し（S02ビルドの値差し込み用）。直接編集せず、正本を直して sync-s02-services-canon.py で再生成する。",
+  "services": [
+    {
+      "slug": "freecash",
+      "name": "Freecash",
+      "code": "3BQLXB",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://freecash.com/r/3BQLXB",
+      "benefit": "毎日のルーレットで無条件ボーナス"
+    },
+    {
+      "slug": "warau",
+      "name": "ワラウ",
+      "code": "bEs7",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://www.warau.jp/friend/reg/bEs5",
+      "benefit": "2,500円分"
+    },
+    {
+      "slug": "hapitas",
+      "name": "ハピタス",
+      "code": "INXAHV",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://hapitas.jp/appinvite?i=26164523",
+      "benefit": "2,300円分"
+    },
+    {
+      "slug": "moppy",
+      "name": "モッピー",
+      "code": "7xaGA123",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123",
+      "benefit": "7,000円分"
+    },
+    {
+      "slug": "tiktok",
+      "name": "TikTok",
+      "code": "284097117",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://www.tiktok.com/d/2/ZS95eXT2BVYrj-ifnut/",
+      "benefit": "6,000円分"
+    },
+    {
+      "slug": "tiktok-lite",
+      "name": "TikTok Lite",
+      "code": "890270647",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/",
+      "benefit": "1,400円分"
+    },
+    {
+      "slug": "rakuten-mobile",
+      "name": "楽天モバイル",
+      "code": null,
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://r10.to/hgZk3d",
+      "benefit": "13,000円分"
+    },
+    {
+      "slug": "paypay",
+      "name": "PayPay",
+      "code": "02-49XLFP8",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://s.paypay.ne.jp/5HWsZW",
+      "benefit": "300円分"
+    },
+    {
+      "slug": "olive",
+      "name": "SMBC Olive（三井住友銀行）",
+      "code": "FF89103-3439377",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://www.smbc.co.jp/kojin/redirect/referral04/index.html",
+      "benefit": "1,000円分"
+    },
+    {
+      "slug": "airwallet",
+      "name": "エアウォレット",
+      "code": "6nzih9k",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://coinplus.go.link/jH372",
+      "benefit": "300円分"
+    },
+    {
+      "slug": "mercari",
+      "name": "メルカリ",
+      "code": "HKRDNM",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://link.jp.mercari.com/70tO/lpthbfqe",
+      "benefit": "500円分"
+    },
+    {
+      "slug": "orikuji",
+      "name": "オリくじ",
+      "code": "AZ3pOY",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://bit.ly/4fEUA8S",
+      "benefit": "500円分"
+    },
+    {
+      "slug": "pokekatsu",
+      "name": "ポケカツ",
+      "code": "2BGZ325P",
+      "friendCode": null,
+      "registrationId": null,
+      "url": null,
+      "benefit": "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン"
+    },
+    {
+      "slug": "muse",
+      "name": "Muse",
+      "code": "WYKA9Y",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://muse.ai/join",
+      "benefit": "10億Museトークン"
+    },
+    {
+      "slug": "sampo",
+      "name": "サンポ",
+      "code": "GTKZ6E",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://www.sampo.cash/r/GTKZ6E",
+      "benefit": "4,000pt"
+    },
+    {
+      "slug": "butamaru",
+      "name": "ぶたまる",
+      "code": "JUTN9FH",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://app.moneypig.gy/friend_code?friend_code=JUTN9FH",
+      "benefit": "500pt"
+    },
+    {
+      "slug": "dips",
+      "name": "dipsファーム",
+      "code": "MEAPOI",
+      "friendCode": "9RNR7N",
+      "registrationId": null,
+      "url": "https://dips.underduck.io/farm/invite",
+      "benefit": "水1,000g＋高級肥料10個"
+    },
+    {
+      "slug": "ecnavi",
+      "name": "ECナビ",
+      "code": "4o3cz",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://ecnavi.jp/invite/?id=4o3cz",
+      "benefit": "1,500pt"
+    },
+    {
+      "slug": "gettoma",
+      "name": "げっとま GetMoney!",
+      "code": null,
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://dietnavi.com/pc/special/startup/?id=3570157",
+      "benefit": "固定特典なし（紹介特典は紹介者側のみ）"
+    },
+    {
+      "slug": "pointtown",
+      "name": "ポイントタウン",
+      "code": "jYVXibYALfx2P",
+      "friendCode": null,
+      "registrationId": "jYVXib8GpEBSJ",
+      "url": "https://www.pointtown.com/registration?intrid=jYVXib8GpEBSJ",
+      "benefit": "ミッション達成で2,000円分"
+    },
+    {
+      "slug": "gendama",
+      "name": "げん玉",
+      "code": "4djvrxd2",
+      "friendCode": null,
+      "registrationId": null,
+      "url": "https://www.gendama.jp/invite/?frid=7578477&ref=90000-url",
+      "benefit": "入会で1,000円分＋ミッションクリアで5,000円分"
+    },
+    {
+      "slug": "pointi",
+      "name": "ポイントインカム",
+      "code": null,
+      "friendCode": null,
+      "registrationId": null,
+      "url": null,
+      "benefit": "最大2,000pt"
+    }
+  ]
+}
