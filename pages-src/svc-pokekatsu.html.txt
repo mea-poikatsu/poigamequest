@@ -56,7 +56,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>ポケカツ</h1>
 <p class="spd-tag">ポケモンカードのオンラインガチャ（オリパ）プラットフォーム</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">初回チャージ90%OFF</div><div class="bs">登録は無料です</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="2BGZ325P"><span class="cl">招待コード</span><span class="cv">2BGZ325P</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|pokekatsu|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|pokekatsu|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">招待コードの入力欄が表示された場合に、入力してください</p>
 <a class="spd-cta" href="https://pokekatsu.com/" target="_blank" rel="noopener sponsored" data-ref-service="ポケカツ" data-ref-placement="svc_detail">ポケカツ公式サイトを開く</a>
 <h2>ポケカツの特徴</h2>
