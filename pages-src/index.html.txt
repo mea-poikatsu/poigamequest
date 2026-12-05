@@ -76,6 +76,7 @@ h2 .h2sub{font-size:11.5px;font-weight:400;color:#DFF2FF}
 .car-body .badges{height:52px;overflow:hidden;align-content:flex-start;flex:0 0 auto}
 .car-card .guide-btn.coin{margin-top:auto}
 .kv{margin:0 -12px 4px}
+.kv img{width:100%;height:auto;display:block}
 .kv-link{display:block}
 .kv-link img{width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
 .kv-strip{display:block;background:linear-gradient(90deg,#EAF6FF,#FFF6DE);color:var(--navy);font-size:12.5px;font-weight:700;padding:8px 12px;border-bottom:2px solid var(--gold)}
@@ -536,8 +537,8 @@ section[id]{scroll-margin-top:58px}
     </article><article class="svc-card">
       <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-freecash.png" alt="Freecashのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-freecash big">Freecash</span></h3><p class="svc-pos">円建て表示で、ログインだけでも報酬がある海外発のサイト</p></div></div>
-      <p class="svc-benefit">招待コード入力後の初回ダウンロードで<b>1,430円分</b></p>
-      <ul class="svc-facts"><li>毎日のルーレットで無条件ボーナス</li><li>ゲームにログインするだけでもらえる報酬</li><li>高額案件が沢山</li><li>このサイトで掲載中のゲーム案件：6件</li></ul>
+      <p class="svc-benefit">@@VALUE|freecash|benefit@@</p>
+      <ul class="svc-facts"><li>ゲームにログインするだけでもらえる報酬</li><li>高額案件が沢山</li><li>このサイトで掲載中のゲーム案件：6件</li></ul>
       <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|freecash|code@@"><b>@@VALUE|freecash|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（登録時に入力してください）</span></p>
       <a class="cta cta-freecash" href="@@VALUE|freecash|url@@" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="top_service">Freecashを始める（無料）</a>
       <p class="svc-checked">特典・条件は2026年11月24日に公式確認</p>

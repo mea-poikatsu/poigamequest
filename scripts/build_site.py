@@ -2398,6 +2398,12 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons):
  return text
 
 
+# 生成対象から外す pages-src ページ（ROOT へ配置せず sitemap にも入れない）。
+# svc-muse.html：Muse は全排除（2026-12-05 創設者決定）のため、サービス
+# ページ自体を生成対象から落とす（2026-12-06 統括判断で実施）。
+PAGES_OVERLAY_EXCLUDE = {'svc-muse.html'}
+
+
 def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None):
     """pages-src/ の承認済みページ（新トップ／サービス詳細／お問い合わせ）を
     __BASE__/__BP__ を実値へ置換して ROOT へ配置し、sitemap 対象へ追加する。
@@ -2433,6 +2439,8 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
 
     for p in sorted(src_dir.glob('*.html.txt')):
         name = p.name[:-len('.txt')]
+        if name in PAGES_OVERLAY_EXCLUDE:
+            continue
         text = p.read_text(encoding='utf-8')
         text = inject_canon_values(text, name)
         text = text.replace('__BASE__', BASE).replace('__BP__', BP)
