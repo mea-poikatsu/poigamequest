@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>メルカリ</h1>
 <p class="spd-tag">国内最大級のフリマアプリ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">招待コード入力で500円分</div><div class="bs">アプリ登録のときに、コードを入力するともらえます</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="HKRDNM"><span class="cl">招待コード</span><span class="cv">HKRDNM</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|mercari|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|mercari|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">コードは、会員登録のときに入力してください</p>
-<a class="spd-cta" href="https://link.jp.mercari.com/70tO/lpthbfqe" target="_blank" rel="noopener sponsored" data-ref-service="メルカリ" data-ref-placement="svc_detail">メルカリを始める</a>
+<a class="spd-cta" href="@@VALUE|mercari|url@@" target="_blank" rel="noopener sponsored" data-ref-service="メルカリ" data-ref-placement="svc_detail">メルカリを始める</a>
 <h2>メルカリの特徴</h2>
 <ul class="spd-feat"><li>国内最大級のフリマアプリ</li><li>買うのも売るのも、アプリで完結する</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>メルカリのアプリをインストールする</li><li>会員登録のときに、招待コードを入力する</li></ol>
-<a class="spd-cta" href="https://link.jp.mercari.com/70tO/lpthbfqe" target="_blank" rel="noopener sponsored" data-ref-service="メルカリ" data-ref-placement="svc_detail">メルカリを始める</a>
+<a class="spd-cta" href="@@VALUE|mercari|url@@" target="_blank" rel="noopener sponsored" data-ref-service="メルカリ" data-ref-placement="svc_detail">メルカリを始める</a>
 <ul class="spd-notes"><li>登録が終わった後は、コードを入力できません。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
