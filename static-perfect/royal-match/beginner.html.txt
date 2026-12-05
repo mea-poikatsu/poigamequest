@@ -211,12 +211,12 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ロイヤルマッチ</a> &gt; 初心者ガイド・序盤の進め方</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>初心者ガイド・序盤の進め方</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 11,493円分（モッピー・iOS）／Android 9,578P</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>初心者ガイド・序盤の進め方</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 11,493円分（モッピー・iOS）／Android 9,578P</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
 <p class="lead">初めてロイヤルマッチを触る人向けに、序盤の進め方と、最初から意識したいコツをまとめます。ポイ活案件で始める人も同じ流れで進められます。</p>
 <figure class="boardfig"><img src="img/screen-board.webp" alt="ロイヤルマッチのゲーム画面"></figure>
 <p class="figcap" style="text-align:center">実際のゲーム画面。目標（上部の収集物や障害物）を確認してから動かすのが基本です。</p>
-<div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid9"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid9" aria-expanded="false">もっと見る ▼</button>
-<div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#flow">序盤の流れ<span class="arr">›</span></a><a href="#tips">序盤から効く5つのコツ<span class="arr">›</span></a><a href="#daily">毎日やること<span class="arr">›</span></a></nav></div>
+<div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid9"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="obstacles.html"><span class="mi">🧱</span>障害物図鑑</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid9" aria-expanded="false">もっと見る ▼</button>
+<div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#flow">序盤の流れ<span class="arr">›</span></a><a href="#tips">序盤から効く5つのコツ<span class="arr">›</span></a><a href="#daily">毎日やること<span class="arr">›</span></a><a href="#stuck">詰まったときの考え方<span class="arr">›</span></a></nav></div>
 <section class="sec" id="flow"><div class="sec-head"><h2>序盤の流れ</h2></div>
 <div class="flow">
 <div class="fbox"><div class="fn">序盤</div><div class="ft">レベルを進める</div><div class="fs">チュートリアルに沿ってクリアを重ね、星を集める</div></div>
@@ -236,13 +236,20 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <p class="figcap" style="text-align:center">障害物のあるレベルの一例（ストア掲載スクリーンショット）。目標を見てから動かすのが序盤のコツです。</p>
 <section class="sec" id="daily"><div class="sec-head"><h2>毎日やること</h2></div>
 <div class="blk"><ul>
-<li>ログインしてデイリーコインを受け取る（連続ログインで増えます）</li>
+<li>ボーナスレベルやエリアの宝箱など、その日に取れる報酬を取り切る</li>
 <li>ライフが回復したらレベルを進める</li>
 <li>開催中のイベントを確認し、無理のない範囲で参加する</li>
-<li>チームでライフを送り合う（レベル21以降）</li>
+<li>チームでライフを送り合う（レベル20クリアで解放）</li>
 </ul></div>
 <div class="rows"><a class="row" href="conditions.html"><div><div class="rtitle">案件条件の詳細</div><div class="rsum">ポイ活案件で始める場合の条件と注意点</div></div><span class="arr">›</span></a></div></section>
 
+<section class="sec" id="stuck"><div class="sec-head"><h2>詰まったときの考え方</h2></div>
+<div class="blk"><ul>
+<li>ハチミツのように広がる要素は、広がる前に早めに処理します。盤面が開くとパワーアップを作りやすくなります</li>
+<li>ゲーム内ブースターは手数を消費しません。「あと1手で目標に届く」場面で使うのが、最も無駄のない使い方です</li>
+<li>連勝中は、バトラーズギフト（レベル32〜）とスーパーライトボール（レベル292〜）の維持も意識します。どちらも負けるとリセットされます</li>
+<li>どうしても進めないレベルは、ライフの回復を待って仕切り直すのも正解です。コインのコンティニュー連用がいちばん高くつきます</li>
+</ul></div></section>
 <footer class="footer">
   <div class="flinks"><a href="#">ゲーム一覧</a><a href="#">ポイントが高い順</a><a href="#">案件条件の見方</a><a href="#">編集方針</a><a href="#">このサイトについて</a></div>
   <div class="xmedia">
@@ -255,7 +262,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
   <p style="margin-top:12px">掲載情報は確認時点の内容です。案件条件・掲載状況はサービスや時期により変更される場合があります。本サイトの案件リンクには、広告（紹介プログラム）のリンクが含まれる場合があります。ゲーム画像は各権利者に帰属します。</p>
 </footer>
 <div class="sticky-cta">
-  <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ロイヤルマッチ 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="conditions.html">📋 案件条件の詳細</a><a href="beginner.html">🌱 初心者ガイド</a><a href="powerups.html">💥 パワーアップ</a><a href="combos.html">🔀 組み合わせ</a><a href="boosters.html">🧰 ブースター</a><a href="free-coins-and-boosters.html">🪙 コインの集め方</a><a href="areas.html">🏰 エリアと星</a><a href="area-stage-conversion.html">🔢 エリア到達の換算</a><a href="events.html">🎪 イベント一覧</a><a href="tools.html">🛠️ 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
+  <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ロイヤルマッチ 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="conditions.html">📋 案件条件の詳細</a><a href="beginner.html">🌱 初心者ガイド</a><a href="powerups.html">💥 パワーアップ</a><a href="combos.html">🔀 組み合わせ</a><a href="boosters.html">🧰 ブースター</a><a href="obstacles.html">🧱 障害物図鑑</a><a href="free-coins-and-boosters.html">🪙 コインの集め方</a><a href="areas.html">🏰 エリアと星</a><a href="area-stage-conversion.html">🔢 エリア到達の換算</a><a href="events.html">🎪 イベント一覧</a><a href="tools.html">🛠️ 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
   <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
   <a class="sticky-cta-bar" id="stickyCtaBar" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123"><span class="sticky-cta-bubble">＼ 今すぐ『 モッピー 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 11,493円分 GET</span><span class="sticky-cta-arrow">›</span></a>
 </div>
