@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>ワラウ</h1>
 <p class="spd-tag">ポイ活ならワラウ。初心者でも貯まりやすく、安心してポイ活ができるポイントサイト</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">紹介キャンペーンで2,500円分</div><div class="bs">2027年1月31日まで</div><ul><li>はじめての方限定：500円分</li><li>はじめてのお買い物：500円分</li><li>アプリの広告案件：最大500円分</li><li>あんしん保証：1,000円分</li></ul></div>
-<button type="button" class="spd-code spd-copy" data-copy="bEs7"><span class="cl">招待コード</span><span class="cv">bEs7</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|warau|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|warau|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">このページのボタンから登録すると、紹介が自動で適用されます。コードで登録する場合は、登録情報入力ページの最下部「紹介コード（お持ちの方のみ）」欄に入力してください</p>
-<a class="spd-cta" href="https://www.warau.jp/friend/reg/bEs5" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="svc_detail">ワラウに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|warau|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="svc_detail">ワラウに無料登録する</a>
 <h2>ワラウの特徴</h2>
 <ul class="spd-feat"><li>1999年から続く、老舗のポイントサイト</li><li>広告案件は5,800件以上、交換先は40種類</li><li>あんしん保証（ポイント保証）つきで安心</li><li>1pt＝1円で分かりやすく、300pt（300円分）から交換できる</li><li>多くの交換先で手数料無料・即時交換ができる</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからワラウの登録ページを開く</li><li>無料で会員登録する（紹介経由で初回ボーナスが500ptにアップ）</li><li>案件やお買い物でポイントを貯める</li></ol>
-<a class="spd-cta" href="https://www.warau.jp/friend/reg/bEs5" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="svc_detail">ワラウに無料登録する</a>
+<a class="spd-cta" href="@@VALUE|warau|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="svc_detail">ワラウに無料登録する</a>
 <ul class="spd-notes"><li>あんしん保証のキャンペーン期間は2027年1月31日までです。アプリ広告・はじめてのお買い物は、登録から60日以内に条件を達成すると対象になります。</li><li>招待コードは登録のときだけ入力できます（登録後は入力できません）。</li><li>ポイントの有効期限は、最後にポイントを獲得してから1年です。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月25日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
