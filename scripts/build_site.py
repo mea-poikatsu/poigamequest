@@ -162,7 +162,7 @@ def jsonld(obj):
 
 
 # ---------- OGP・Twitterカード・画像寸法 ----------
-OG_COMMON_IMAGE_PATH = '/img/ogp-20261205.webp'  # ブランド共通のOGP画像（1200x630。ヒーローから書き出し、MEDIA_PRESETS のサイトOGP）
+OG_COMMON_IMAGE_PATH = '/img/ogp-brand-20261205.webp'  # ブランド共通のOGP画像（1200x630。ヒーローから書き出し、MEDIA_PRESETS のサイトOGP）
 OG_COMMON_IMAGE_SIZE = (1200, 630)
 LOGO_SYMBOL_SIZE = (256, 256)  # logo-symbol.png の実寸（logo_img の宣言と同一）
 ICONS = {}  # main() で data/icons.json を設定する
@@ -2000,7 +2000,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
                     dims.get(og_rel.split('/')[-1]), 'article')
   else:
    # ゲーム内素材が無い場合（例: bingo-blitz）は image_url=None とし、
-   # social_meta() 側の共通画像（img/ogp-20261205.webp、1200x630）に任せる。
+   # social_meta() 側の共通画像（img/ogp-brand-20261205.webp、1200x630）に任せる。
    sm = social_meta(full_title, desc, cpath, None, None, 'article')
   if sm:
    inject += sm + '\n'
