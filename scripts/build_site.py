@@ -264,7 +264,7 @@ def social_meta(title, desc, canonical_path, image_url=None, image_size=None, og
  if image_size:
   parts.append(f'<meta property="og:image:width" content="{image_size[0]}">')
   parts.append(f'<meta property="og:image:height" content="{image_size[1]}">')
- parts.append('<meta property="og:image:alt" content="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル（ファンタジーの冒険者とドラゴン、「そのゲーム案件、いくらで始める？」）">')
+ parts.append('<meta property="og:image:alt" content="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル（ちびキャラのRPGマップと宝箱、「そのゲーム案件、いくらで始める？」）">')
  parts.append('<meta name="twitter:card" content="summary_large_image">')
  parts.append(f'<meta name="twitter:title" content="{e(title)}">')
  if desc:
