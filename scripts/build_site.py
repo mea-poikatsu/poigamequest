@@ -2286,7 +2286,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons):
     if v is None:
      return m.group(0)
     vals.append(v)
-    return f'{m.group(1)}{v:,}円{m.group(3)}'
+    return f'{m.group(1)}{v:,}{m.group(3)}'
    para2 = re.sub(r'(<span class="svc-badge sb-\w+">([^<]+)</span>（)[\d,]+(円）)', _faq_amt2, para)
    if len(vals) >= 2:
     para2 = re.sub(r'で[\d,]+円分の差', f'で{max(vals) - min(vals):,}円分の差', para2)
