@@ -1402,11 +1402,42 @@ def top_menu_html(g, k, siblings):
          + script + '</div>')
 
 
+def topic_targets_section(g, cs):
+ """トピックページの「狙う案件」早見表（型③・2026-12-05）。大手攻略
+ サイトの型（情報表は本文より前に置く）に倣い、そのゲームの掲載中
+ 案件を campaigns.json の実データ（サービス／案件名／報酬／達成条件／
+ 期限）で表にする。数値・文面はデータのまま移し、無い項目は段階報酬
+ の件数表記か「—」で埋める（推定値は作らない）。掲載中案件が無い
+ ゲームでは節自体を出さない。詳細は条件ページへ誘導する。"""
+ active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS]
+ if not active:
+  return ''
+ rows = []
+ for c in active:
+  reward = c.get('reward_amount')
+  if not reward and c.get('reward_stages'):
+   reward = f'段階報酬（全{len(c["reward_stages"])}ステップ）'
+  rows.append('<tr>'
+              f'<td>{e(c.get("service_name"))}</td>'
+              f'<td>{e(c.get("campaign_title"))}</td>'
+              f'<td>{e(reward) if reward else "—"}</td>'
+              f'<td>{e(c.get("completion_condition"))}</td>'
+              f'<td>{e(c.get("deadline")) if c.get("deadline") else "—"}</td></tr>')
+ return ('<section class="panel" id="targets"><h2>この攻略で狙う案件（早見表）</h2>'
+         '<div class="tscroll"><table><tr><th>掲載サービス</th><th>案件</th>'
+         '<th>報酬</th><th>達成条件</th><th>期限</th></tr>'
+         + ''.join(rows) + '</table></div>'
+         f'<p><a href="{BP}/games/{e(g["slug"])}/conditions/">案件条件の詳細（ステップ内訳・確認記録）を確認する →</a></p></section>')
+
+
 def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  slug = g['slug']
  title = g['official_title']
  src = sources_by_id.get(k.get('source_id'))
+ targets_sec = topic_targets_section(g, cs)
  toc_items = [('結論', '#conclusion')]
+ if targets_sec:
+  toc_items.append(('狙う案件', '#targets'))
  if k.get('answer_scope'):
   toc_items.append(('事前確認', '#precheck'))
  toc_items.append(('手順', '#steps'))
@@ -1417,6 +1448,8 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  toc_items.append(('根拠と確認日', '#source'))
  toc = '<ul class="clean">' + ''.join(f'<li><a href="{a}">{e(t)}</a></li>' for t, a in toc_items) + '</ul>'
  main_parts = [f'<section class="panel" id="conclusion"><h2>結論</h2><p>{e(k.get("conclusion"))}</p></section>']
+ if targets_sec:
+  main_parts.append(targets_sec)
  if k.get('answer_scope'):
   main_parts.append(f'<section class="panel" id="precheck"><h2>事前確認</h2><p>{e(k["answer_scope"])}</p></section>')
  steps_html = []
