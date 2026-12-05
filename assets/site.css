@@ -45,6 +45,7 @@ h1{font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.35;font-weight:900;color:var
 .brand{font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap;text-decoration:none}
 .brand .lg-mark{display:inline-block;background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;margin-right:5px;font-size:18px}
 .brand .lg-logo{display:inline-block;width:30px;height:30px;vertical-align:-8px;margin-right:6px;border-radius:6px}
+.brand .lg-logo-full{display:block;height:32px;width:auto;max-width:72vw}
 .brand .lg-sub{font-size:9px;font-weight:700;color:var(--accent);vertical-align:super;margin-left:3px}
 .headersearch{flex:0 1 340px}
 .headersearch .box{display:flex;align-items:center;background:#f2f2f2;border-radius:16px;padding:0 12px}
