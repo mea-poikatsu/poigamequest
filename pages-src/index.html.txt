@@ -407,7 +407,7 @@ section[id]{scroll-margin-top:58px}
       <div class="badges"><span class="svc-badge sb-moppy">モッピー</span><span class="bd bd-boost">増量中</span></div><a class="guide-btn coin" href="https://mea-poikatsu.github.io/poigamequest/games/rock-n-cash-casino/">攻略を見る</a></div></article></div>
 </section>
 
-<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/2bf66d3fa0f7b313d221ccbe4ad2aaad"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/36245df0112ed5538fc93ea44079ca30"></script></div></div>
+<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/070dc2f4bed97f566d8cce4b75db6459"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/255fdbd489f89efbb457ad23f64bc1b3"></script></div></div>
 
 <section class="blk" id="popular">
   <h2>人気のポイ活ゲーム</h2>
@@ -568,7 +568,7 @@ section[id]{scroll-margin-top:58px}
     <div class="badges"><span class="bd bd-pt">最大36,968円</span><span class="svc-badge sb-moppy">モッピー</span><span class="svc-badge sb-hapitas">ハピタス</span><span class="svc-badge sb-warau">ワラウ</span><span class="bd bd-boost">増量中</span></div><a class="guide-btn" href="https://mea-poikatsu.github.io/poigamequest/games/township/">攻略を見る</a></div></article></div>
 </section>
 
-<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/f63c83e07a0650fb68334a0b14bab322"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/ba5c7a7702fcf065cc6027cd8e6b78d4"></script></div></div>
+<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/070dc2f4bed97f566d8cce4b75db6459"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/255fdbd489f89efbb457ad23f64bc1b3"></script></div></div>
 
 <section class="blk" id="updates">
   <h2>新着・更新<span class="h2sub">案件追加・条件変更</span></h2>
@@ -615,7 +615,7 @@ section[id]{scroll-margin-top:58px}
   </div>
 </section>
 
-<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/8acf2a21544e83d361a725925f6286e1"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/f995bd3106a4a6240a1f4a8621dcaa4e"></script></div></div>
+<div class="ad-slot"><div class="ad-label">広告</div><div class="ad-sp"><script src="https://adm.shinobi.jp/s/070dc2f4bed97f566d8cce4b75db6459"></script></div><div class="ad-pc"><script src="https://adm.shinobi.jp/s/255fdbd489f89efbb457ad23f64bc1b3"></script></div></div>
 
 
 <section class="blk">
