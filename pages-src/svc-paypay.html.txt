@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>PayPay</h1>
 <p class="spd-tag">国内最大級のスマホ決済</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">紹介コード入力と決済で300pt</div><div class="bs">新規登録から60日以内に、コード入力と1,000円以上の決済で</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="02-49XLFP8"><span class="cl">招待コード</span><span class="cv">02-49XLFP8</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|paypay|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|paypay|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">コード入力と決済は、どちらも新規登録から60日以内に済ませてください</p>
-<a class="spd-cta" href="https://s.paypay.ne.jp/5HWsZW" target="_blank" rel="noopener sponsored" data-ref-service="PayPay" data-ref-placement="svc_detail">PayPayを始める</a>
+<a class="spd-cta" href="@@VALUE|paypay|url@@" target="_blank" rel="noopener sponsored" data-ref-service="PayPay" data-ref-placement="svc_detail">PayPayを始める</a>
 <h2>PayPayの特徴</h2>
 <ul class="spd-feat"><li>国内最大級のスマホ決済サービス</li><li>使えるお店が多いキャッシュレス決済</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>PayPayアプリを入れて、新規登録する</li><li>紹介コードを入力する</li><li>1,000円以上の決済をする</li></ol>
-<a class="spd-cta" href="https://s.paypay.ne.jp/5HWsZW" target="_blank" rel="noopener sponsored" data-ref-service="PayPay" data-ref-placement="svc_detail">PayPayを始める</a>
+<a class="spd-cta" href="@@VALUE|paypay|url@@" target="_blank" rel="noopener sponsored" data-ref-service="PayPay" data-ref-placement="svc_detail">PayPayを始める</a>
 <ul class="spd-notes"><li>60日を過ぎると、特典がもらえない場合があります。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
