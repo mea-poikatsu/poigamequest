@@ -4,7 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 from collections import Counter
-import os, re, sys, xml.etree.ElementTree as ET
+import json, os, re, sys, xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,7 +77,7 @@ def local_target(page: Path, href: str):
 
 def main():
     errors=[]; warnings=[]
-    html_files=sorted(p for p in ROOT.rglob('*.html') if not any(x in p.parts for x in ('.git','__pycache__')))
+    html_files=sorted(p for p in ROOT.rglob('*.html') if not any(x in p.parts for x in ('.git','__pycache__','dist','_site')))
     parsed_docs={}
     for p in html_files:
         rel=p.relative_to(ROOT).as_posix(); d=Doc(); parsed_docs[p.resolve()]=d
@@ -152,6 +152,32 @@ def main():
         if ':focus-visible' not in c: warnings.append('CSS: 明示的なfocus-visibleスタイル未確認')
         if 'prefers-reduced-motion' not in c: warnings.append('CSS: 動きを抑える設定 prefers-reduced-motion 未確認')
         if 'overflow-wrap:' not in c and 'overflow-wrap :' not in c: warnings.append('CSS: 長い文字列の折返し制御未確認')
+    # 画像の付随物チェック：ゲーム別OGPカード（og-<slug>）・一覧
+    # サムネイル（art-<slug>）・各ゲームトップの og:image の組み合わせを
+    # 照合し、ヒーロー／カード差し替え時の付け替え漏れを検知する。
+    # 経路Bのヒーローと og:image は og-<slug> と同一ファイルで連動し、
+    # 経路Aの og:image もビルド時に og-<slug> を最優先で参照する。
+    try:
+        _games=json.loads((ROOT/'data'/'games.json').read_text(encoding='utf-8'))
+    except Exception:
+        _games=[]
+    _ELIG={'確認済み','confirmed'}; _PUB={'公開','published'}
+    for _g in _games:
+        if not isinstance(_g,dict): continue
+        if _g.get('eligibility_status') not in _ELIG or _g.get('publication_status') not in _PUB: continue
+        _slug=str(_g.get('slug') or '')
+        if not _slug: continue
+        _ogcard=(ROOT/'pages-assets'/f'og-{_slug}.webp.b64').is_file()
+        _art=(ROOT/'pages-assets'/f'art-{_slug}.webp.b64').is_file()
+        if not _ogcard: warnings.append(f'games/{_slug}/: OGPカード og-{_slug}.webp が無い（ヒーローと og:image がアイコンへ落ちる）')
+        if not _art: warnings.append(f'games/{_slug}/: 一覧サムネイル art-{_slug}.webp が無い')
+        _page=ROOT/'games'/_slug/'index.html'
+        if _page.is_file():
+            _m=re.search(r'property="og:image" content="([^"]+)"', _page.read_text(encoding='utf-8'))
+            if _m and _ogcard and not _m.group(1).endswith(f'/img/og-{_slug}.webp'):
+                warnings.append(f'games/{_slug}/: og:image が OGPカード（og-{_slug}.webp）を指していない: {_m.group(1)}')
+            if _m and not _ogcard and _m.group(1).endswith(f'/img/og-{_slug}.webp'):
+                warnings.append(f'games/{_slug}/: og:image が存在しない OGPカードを指している')
     print(f'HTML監査対象: {len(html_files)} files')
     for x in warnings: print('WARN:',x)
     for x in errors: print('ERROR:',x)

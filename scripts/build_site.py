@@ -588,6 +588,11 @@ def game_card(g, cs, icons=None):
  if _iu:
   icon = f'<img class="game-icon" src="{e(_iu)}" alt="{e(g["official_title"])}のアプリアイコン" loading="lazy" width="44" height="44">'
  credit = image_credit_html(g, _iu) if _iu else ''
+ svc_line = ''
+ _vals = _game_service_values(cs)
+ if _vals:
+  svc_line = ('<p class="small">掲載中の案件：'
+              + '／'.join(f'{e(s)} 最大{v:,}円' for s, v in _vals) + '</p>')
  art = ''
  _au = ARTS.get(g['game_id']) if ARTS else ''
  if _au:
@@ -600,6 +605,7 @@ def game_card(g, cs, icons=None):
          f'{icon}'
          f'<h3><a href="{BP}/games/{e(g["slug"])}/">{e(g["official_title"])}のポイ活攻略</a></h3>'
          f'<p>{e(g["wiki_summary"])}</p>'
+         f'{svc_line}'
          f'<p class="small muted">最終確認：{e(g.get("last_checked_at"))}</p>{badges}{credit}</article>')
 
 
@@ -748,9 +754,12 @@ FLOW_STICKY_CTA_JS = ("<script>(function(){"
 
 
 def flow_short_amount(reward_amount):
- """台帳の reward_amount（長文）から短い金額ラベルを抽出する。経路Aの
- short_amount と違い、OS別に複数額が併記される経路Bの文面でも最大額を
- 拾うよう、一致した中で最大のものを返す。"""
+ """台帳の reward_amount（長文）から短い金額ラベルを抽出する。合計
+ 宣言がある場合は campaign_total と同じ統一定義の総額（最大の合計
+ 宣言の一致文）を返し、表示額と計算額がずれないようにする。"""
+ totals = _declared_totals(reward_amount or '')
+ if totals:
+  return max(totals)[1]
  best = None
  for m in re.finditer(r'(最大|合計)?\s*¥\s*([\d,]+)', reward_amount or ''):
   v = int(m.group(2).replace(',', ''))
@@ -887,6 +896,80 @@ def flow_sticky_menu_html(g, ks, cs, icons, current_path, toc_entries=None, pane
          + FLOW_STICKY_MENU_JS + '<!-- /sticky-menu -->')
 
 
+_TOTAL_PATTERNS = (
+ re.compile(r'合計\s*¥\s*([\d,]+)'),
+ re.compile(r'合計\s*([\d,]+)\s*(?:円分|円|pt|P|ポイント)'),
+)
+_HEAD_TOTAL_RE = re.compile(r'^\s*(?:最大\s*)?([\d,]+)\s*(?:円分|円)')
+
+
+def _declared_totals(text):
+ """reward_amount の「合計」宣言（画面表示の正の総額）を (値, 一致文)
+ の組で集める。OS別に複数ある場合は全て返す。検算合計（可視内訳の
+ 検算値で、画面表示の合計とは別物）は除く。先頭の金額＋直後の括弧
+ 内に「合計」がある形（「113,308円分（全20ステップ合計…）」）も
+ 合計宣言として拾う。"""
+ out = []
+ t = text or ''
+ for pat in _TOTAL_PATTERNS:
+  for m in pat.finditer(t):
+   if m.start() >= 2 and t[m.start() - 2:m.start()] == '検算':
+    continue
+   out.append((int(m.group(1).replace(',', '')), m.group(0).replace(' ', '')))
+ hm = _HEAD_TOTAL_RE.match(t)
+ if hm and '合計' in t[:hm.end() + 30]:
+  out.append((int(hm.group(1).replace(',', '')), hm.group(0).strip()))
+ return out
+
+
+def _stage_reward_sum(stages):
+ """reward_stages の報酬数値（＝の右側）の合計。＝の左側にある条件
+ 金額（課金しきい値・ドル換算の併記）は報酬ではないので数えない。"""
+ total = 0
+ found = False
+ for s in stages or []:
+  st = str(s)
+  tail = st.rsplit('＝', 1)[-1] if '＝' in st else st
+  m = re.search(r'¥\s*([\d,]+)', tail) or re.search(r'([\d,]+)\s*(?:pt|P|円分|円|ポイント)', tail)
+  if m:
+   total += int(m.group(1).replace(',', ''))
+   found = True
+ return total if found else 0
+
+
+def campaign_total(c):
+ """案件の金額値（「最大」の統一定義・全ての面でこの1関数を使う）：
+ reward_amount の合計宣言を最優先し（OS別は最大のもの、「合計¥X」
+ 形式も拾う）、無ければ reward_stages の報酬数値の合計、それも
+ 無ければ reward_amount 中の最大の金額。"""
+ totals = _declared_totals(c.get('reward_amount') or '')
+ if totals:
+  return max(v for v, _ in totals)
+ ssum = _stage_reward_sum(c.get('reward_stages'))
+ if ssum:
+  return ssum
+ best = 0
+ for m in re.finditer(r'¥\s*([\d,]+)|([\d,]+)\s*(?:円分|円|pt|P|ポイント)', c.get('reward_amount') or ''):
+  v = m.group(1) or m.group(2)
+  if v:
+   best = max(best, int(v.replace(',', '')))
+ return best
+
+
+def _campaign_value(c):
+ """案件の金額値（campaign_total と同一の統一定義。最高額の案件の
+ 選定用で、表示には使わない）。"""
+ return campaign_total(c)
+
+
+def top_active_campaign(cs):
+ """掲載中（URL有り）案件の中で金額値が最大のもの。無い場合は None。"""
+ active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS and c.get('campaign_url')]
+ if not active:
+  return None
+ return max(active, key=_campaign_value)
+
+
 def flow_sticky_cta_html(g, cs):
  """D5 の下部案件CTA（全ページ標準部品）：最高額の掲載中案件へ直行。
  案件が全て終了したゲームでは、バナーを消さず「他のポイ活案件を見る」
@@ -905,15 +988,7 @@ def flow_sticky_cta_html(g, cs):
           + '<span class="sticky-cta-text">他のポイ活案件を見る</span> '
           + '<span class="sticky-cta-arrow">›</span></a></div>')
 
- def _val(c):
-  texts = [c.get('reward_amount') or ''] + list(c.get('reward_stages') or [])
-  best = 0
-  for t in texts:
-   for m in re.finditer(r'([\d][\d,]*)\s*(?:pt|P|円)', t or ''):
-    best = max(best, int(m.group(1).replace(',', '')))
-  return best
-
- top = max(active, key=_val)
+ top = top_active_campaign(cs)
  amt = flow_short_amount(top.get('reward_amount') or '')
  # 金額の台帳記録が無い案件（モノポリーGOのFreecash等）では、金額欄を
  # 空で出さず文面だけにする
@@ -929,6 +1004,98 @@ def flow_sticky_cta_html(g, cs):
          + f'<span class="sticky-cta-text">{amt_html}</span>'
          + '<span class="sticky-cta-arrow">›</span></a></div>'
          + FLOW_STICKY_CTA_JS)
+
+
+CAMPAIGN_BAND_CSS = ('<style>'
+ '.camp-band{margin:20px 0;padding:14px 16px;border:1.5px solid rgba(212,42,30,.45);border-radius:12px;background:rgba(240,86,63,.07)}'
+ '.camp-band h2{margin:0 0 10px;font-size:17px}'
+ '.camp-band ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}'
+ '.camp-band a.camp-band-link{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;color:#17263c;text-decoration:none;border:1px solid rgba(212,42,30,.35);border-radius:10px;padding:11px 14px;line-height:1.45}'
+ '.camp-band .cb-main{display:block;min-width:0}'
+ '.camp-band .cb-svc{display:block;font-size:12px;font-weight:700;color:#667}'
+ '.camp-band .cb-title{display:block;font-size:15px;font-weight:800}'
+ '.camp-band .cb-amt{white-space:nowrap;color:#d42a1e;font-weight:900;font-size:19px}'
+ '.camp-band .cb-note{margin:10px 0 0;font-size:13px}'
+ '</style>')
+
+
+def campaign_band_html(g, cs, placement='bottom', with_style=True, with_cond_link=True):
+ """中間・下部の案件リンク帯（2026-12-06 創設者指示：S03の板ページと
+ 同じく、案件リンクを中間と下部の両方に置く）。そのゲームの掲載中
+ 案件（campaign_url があるもの）へのリンクを、案件名＋報酬の短い
+ 金額ラベル（flow_short_amount＝メイン表記）でまとめた帯にする。
+ 数値・文面は campaigns.json の実データのまま移す（変更しない）。
+ 要素は均等に揃えず、重要度でサイズを決める（2026-12-06 創設者の
+ 物差し）：報酬を最も大きく（19px・極太・赤）、案件名を次に大きく、
+ サービス名は小さく添える。掲載中案件が無いゲームでは帯自体を
+ 出さない。計測は site.js の data-ref-* 方式に合わせる。"""
+ active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS and c.get('campaign_url')]
+ if not active:
+  return ''
+ # 帯の中も金額の大きい順（判断の階層をそろえる）
+ active = sorted(active, key=_campaign_value, reverse=True)
+ items = []
+ for c in active:
+  amt = flow_short_amount(c.get('reward_amount') or '')
+  amt_html = f'<span class="cb-amt">{e(amt)} ›</span>' if amt else '<span class="cb-amt">›</span>'
+  items.append(f'<li><a class="camp-band-link" href="{e(c["campaign_url"])}" target="_blank" '
+               f'rel="sponsored nofollow noopener" data-ref-service="{e(c.get("service_name"))}" '
+               f'data-ref-placement="{placement}"><span class="cb-main"><span class="cb-svc">{e(c.get("service_name"))}</span>'
+               f'<span class="cb-title">{e(c.get("campaign_title"))}</span></span>{amt_html}</a></li>')
+ note = ''
+ if with_cond_link:
+  note = f'<p class="cb-note"><a href="{BP}/games/{e(g["slug"])}/conditions/">案件条件の詳細を確認する →</a></p>'
+ return ((CAMPAIGN_BAND_CSS if with_style else '')
+         + f'<section class="panel camp-band"><h2>{e(g["official_title"])}の掲載中案件</h2><ul>'
+         + ''.join(items) + '</ul>' + note + '</section>')
+
+
+INVITE_BOX_CSS = ('<style>'
+ '.invite-box{margin:20px 0;padding:18px 16px;border:2px solid rgba(212,42,30,.55);border-radius:14px;background:linear-gradient(180deg,rgba(240,86,63,.12),rgba(240,86,63,.05));text-align:center}'
+ '.invite-box .ib-head{margin:0;font-size:13px;font-weight:800;color:#d42a1e;letter-spacing:.04em}'
+ '.invite-box .ib-amt{margin:6px 0 2px;font-size:32px;font-weight:900;color:#d42a1e;line-height:1.2}'
+ '.invite-box .ib-title{margin:2px 0 0;font-size:15px;font-weight:800;line-height:1.5}'
+ '.invite-box .ib-meta{margin:4px 0 0;font-size:12.5px;color:#667}'
+ '.invite-box a.ib-cta{display:block;margin:12px auto 0;max-width:420px;background:linear-gradient(180deg,#f0563f,#d42a1e);color:#fff;text-decoration:none;font-weight:900;font-size:16px;border-radius:999px;padding:13px 20px;box-shadow:0 5px 0 #8f1f16}'
+ '.invite-box .ib-game{margin:8px 0 0;font-size:12.5px}'
+ '</style>')
+
+
+def invite_box_html(g, cs, placement='invite', with_style=True, game_link=False,
+                    head='このゲームでいちばん高い案件', title_prefix=''):
+ """招待ボックス（2026-12-06 創設者指示：見比べ調査の改善形。案件
+ 早見表の直下などに置き、特典額を大きく出して最高額の案件へ誘導
+ する）。物差し（メイントップ・パズサバ）自体も底上げの対象とし、
+ この形をまず両者へ宛てがってから全体へ広げる。要素の大きさは
+ 重要度順（報酬＝最大・案件名＝次・サービス名と期限は小さく）。
+ 金額は flow_short_amount（メイン表記）、文面は campaigns.json の
+ 実データのまま。掲載中案件が無いゲームでは出さない。"""
+ top = top_active_campaign(cs)
+ if top is None:
+  return ''
+ amt = flow_short_amount(top.get('reward_amount') or '')
+ amt_html = f'<p class="ib-amt">{e(amt)}</p>' if amt else ''
+ meta = []
+ if top.get('deadline'):
+  meta.append(f'期限：{e(top["deadline"])}')
+ if top.get('reward_stages'):
+  meta.append(f'全{len(top["reward_stages"])}ステップ')
+ meta_html = f'<p class="ib-meta">{"／".join(meta)}</p>' if meta else ''
+ game_html = ''
+ if game_link:
+  game_html = (f'<p class="ib-game"><a href="{BP}/games/{e(g["slug"])}/">'
+               f'{e(g["official_title"])}の攻略・案件一覧を見る →</a></p>')
+ return ((INVITE_BOX_CSS if with_style else '')
+         + '<section class="panel invite-box">'
+         + f'<p class="ib-head">{e(head)}</p>'
+         + amt_html
+         + f'<p class="ib-title">{e(title_prefix)}{e(top.get("service_name"))}：{e(top.get("campaign_title"))}</p>'
+         + meta_html
+         + f'<a class="ib-cta" href="{e(top["campaign_url"])}" target="_blank" rel="sponsored nofollow noopener" '
+           f'data-ref-service="{e(top.get("service_name"))}" data-ref-placement="{placement}">'
+           f'{e(top.get("service_name"))}で案件を見る ›</a>'
+         + game_html
+         + '</section>')
 
 
 def search_block(input_id):
@@ -958,14 +1125,12 @@ def history_list(entries):
 
 # ---------- ページ生成 ----------
 def max_reward(gid, campaigns_by_game):
+ """ゲームの最大額（campaign_total の統一定義で、掲載中案件の最大）。"""
  best = 0
  for c in campaigns_by_game.get(gid, []):
   if c.get('campaign_status') not in ACTIVE_STATUS:
    continue
-  texts = [c.get('reward_amount') or ''] + list(c.get('reward_stages') or [])
-  for t in texts:
-   for m in re.finditer(r'([\d][\d,]*)\s*(?:pt|P|円)', t or ''):
-    best = max(best, int(m.group(1).replace(',', '')))
+  best = max(best, campaign_total(c))
  return best
 
 
@@ -1110,6 +1275,19 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  hero = ('<div class="hero"><h1>POIGAMEQUEST（ポイゲームクエスト）</h1>'
          '<p class="lead">ポイ活で遊べるゲームの案件条件・到達ステップ・攻略情報を、ゲームごとに整理しています。ゲームポイ活とは、ポイントサイトの案件として掲載されているゲームを遊び、達成条件を満たすとポイントが付く仕組みです。条件は公式掲載を確認した時点の情報です。</p></div>')
  search = f'<div class="search">{search_block("search-top")}</div>'
+ # メイントップの底上げ（2026-12-06）：全ゲームの最高額案件を特典額
+ # 大きめの招待ボックスで検索直下に出す（物差し自体も改善対象）。
+ feat_g = feat_cs = None
+ feat_val = -1
+ for g in games:
+  top_c = top_active_campaign(campaigns_by_game.get(g['game_id'], []))
+  if top_c is not None and _campaign_value(top_c) > feat_val:
+   feat_val = _campaign_value(top_c)
+   feat_g, feat_cs = g, campaigns_by_game.get(g['game_id'], [])
+ featured = ''
+ if feat_g is not None:
+  featured = invite_box_html(feat_g, feat_cs, placement='top-feature', game_link=True,
+                             head='いまいちばん高い案件', title_prefix=f'{feat_g["official_title"]}｜')
  if games:
   sections = f'<section class="sec" id="popular"><div class="sec-head"><h2>人気のポイ活ゲーム</h2><a href="{BP}/games/">ゲーム一覧 ＞</a></div><div class="pop-grid">{pop_tiles}</div></section>'
   if not rank_rows:
@@ -1139,7 +1317,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
            f'<a href="{BP}/about/">このサイトについて</a></nav>'
            '<p>掲載している金額・条件は、各ポイントサイトの公式掲載を確認した時点の情報です。最新の条件は各ポイントサイトでご確認ください。</p>'
            '<p>© POIGAMEQUEST（ポイゲームクエスト）</p></footer>')
- body = f'<body><div class="page">{header}{hero}{search}<main>{sections}</main>{footer}</div></body></html>'
+ body = f'<body><div class="page">{header}{hero}{search}<main>{featured}{sections}</main>{footer}</div></body></html>'
  # 法務・表示 1-2 適用点2：build_top の戻り値（オーバーレイが無い場合のトップ）
  _hosts = set()
  for _cs in campaigns_by_game.values():
@@ -1214,7 +1392,11 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
  elif cs:
   rows = []
   for c in active:
-   rows.append(f'<li>{e(c.get("service_name"))}：{e(c.get("campaign_title"))}'
+   title_html = e(c.get("campaign_title"))
+   if c.get('campaign_url'):
+    title_html = (f'<a href="{e(c["campaign_url"])}" target="_blank" rel="sponsored nofollow noopener" '
+                  f'data-ref-service="{e(c.get("service_name"))}" data-ref-placement="campaign">{title_html}</a>')
+   rows.append(f'<li>{e(c.get("service_name"))}：{title_html}'
                + (f'（報酬：{e(c["reward_amount"])}）' if c.get('reward_amount') else '')
                + (f'（期限：{e(c["deadline"])}）' if c.get('deadline') else '')
                + f' {campaign_status_badge(c.get("campaign_status"))}</li>')
@@ -1225,6 +1407,9 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
  sections = []
  if campaign_sec:
   sections.append(campaign_sec)
+  inv = invite_box_html(g, cs)
+  if inv:
+   sections.append(inv)
  if topics_sec:
   sections.append(topics_sec)
  if points_sec:
@@ -1252,6 +1437,9 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
  related = [f'<li><a href="{BP}/games/">ゲーム一覧</a></li>']
  if cs:
   related.insert(0, f'<li><a href="{BP}/games/{e(slug)}/conditions/">{e(title)}の{e(cond_label)}</a></li>')
+ band = campaign_band_html(g, cs)
+ if band:
+  sections.append(band)
  sections.append('<section class="panel"><h2>関連ページ</h2><ul class="clean">' + ''.join(related) + '</ul></section>')
  indexable = game_indexable(g, ks, sources_by_id)
  robots = 'index,follow' if indexable else 'noindex,follow'
@@ -1407,7 +1595,9 @@ def topic_targets_section(g, cs):
  案件を campaigns.json の実データ（サービス／案件名／報酬／達成条件／
  期限）で表にする。数値・文面はデータのまま移し、無い項目は段階報酬
  の件数表記か「—」で埋める（推定値は作らない）。掲載中案件が無い
- ゲームでは節自体を出さない。詳細は条件ページへ誘導する。"""
+ ゲームでは節自体を出さない。詳細は条件ページへ誘導する。
+ 2026-12-06：案件名を campaign_url へのリンクにし（中間の導線）、
+ 直下に招待ボックス（invite_box_html）を置く形へ底上げした。"""
  active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS]
  if not active:
   return ''
@@ -1416,9 +1606,13 @@ def topic_targets_section(g, cs):
   reward = c.get('reward_amount')
   if not reward and c.get('reward_stages'):
    reward = f'段階報酬（全{len(c["reward_stages"])}ステップ）'
+  title_html = e(c.get("campaign_title"))
+  if c.get('campaign_url'):
+   title_html = (f'<a href="{e(c["campaign_url"])}" target="_blank" rel="sponsored nofollow noopener" '
+                 f'data-ref-service="{e(c.get("service_name"))}" data-ref-placement="targets">{title_html}</a>')
   rows.append('<tr>'
               f'<td>{e(c.get("service_name"))}</td>'
-              f'<td>{e(c.get("campaign_title"))}</td>'
+              f'<td>{title_html}</td>'
               f'<td>{e(reward) if reward else "—"}</td>'
               f'<td>{e(c.get("completion_condition"))}</td>'
               f'<td>{e(c.get("deadline")) if c.get("deadline") else "—"}</td></tr>')
@@ -1449,6 +1643,9 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  main_parts = [f'<section class="panel" id="conclusion"><h2>結論</h2><p>{e(k.get("conclusion"))}</p></section>']
  if targets_sec:
   main_parts.append(targets_sec)
+  inv = invite_box_html(g, cs or [])
+  if inv:
+   main_parts.append(inv)
  if k.get('answer_scope'):
   main_parts.append(f'<section class="panel" id="precheck"><h2>事前確認</h2><p>{e(k["answer_scope"])}</p></section>')
  steps_html = []
@@ -1484,8 +1681,9 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
          + game_hero_html(g)
          + top_menu_html(g, k, siblings)
          + flow_quick_links_block(g, current_path, with_css=True)
-         + f'<div class="layout"><div class="main-col">{"".join(main_parts)}</div><aside class="side-col">{aside}</aside></div></main>'
-         + flow_parts)
+         + f'<div class="layout"><div class="main-col">{"".join(main_parts)}</div><aside class="side-col">{aside}</aside></div>'
+         + campaign_band_html(g, cs or [])
+         + '</main>' + flow_parts)
  og_url, og_size = game_og_image(g['game_id'], slug)
  page = page_shell(f'{title}：{topic_title(k)}',
                    f'{title}：{k["topic"]}の具体的な手順、失敗しやすい点、確認できた根拠を整理します。',
@@ -1498,6 +1696,23 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
 UNVERIFIED_NOTE = '<p class="small muted">公式との更新が遅れ異なる情報もございます。</p>'
 
 
+def stage_table_html(stages):
+ """段階報酬を箇条書きでなく表（ステップ／報酬）で出す（2026-12-06
+ 底上げ：条件ページの部品化）。文面はデータのまま移し、「＝」で
+ ステップと報酬に分けるだけ（値・文面は変更しない）。「＝」が無い
+ 行はそのまま1セルで出す。"""
+ rows = []
+ for s in stages:
+  st = str(s)
+  if '＝' in st:
+   step, reward = st.rsplit('＝', 1)
+   rows.append(f'<tr><td>{e(step)}</td><td>{e(reward)}</td></tr>')
+  else:
+   rows.append(f'<tr><td colspan="2">{e(st)}</td></tr>')
+ return ('<div class="tscroll"><table><tr><th>ステップ</th><th>報酬</th></tr>'
+         + ''.join(rows) + '</table></div>')
+
+
 def campaign_card(g, c, history_entries, sources_by_id):
  src = sources_by_id.get(c.get('source_id'))
  pairs = []
@@ -1505,7 +1720,7 @@ def campaign_card(g, c, history_entries, sources_by_id):
   pairs.append(('報酬', e(c['reward_amount'])))
  stages = c.get('reward_stages')
  if isinstance(stages, list) and stages:
-  pairs.append(('段階報酬', '<ul class="clean">' + ''.join(f'<li>{e(s)}</li>' for s in stages) + '</ul>'))
+  pairs.append(('段階報酬', stage_table_html(stages)))
  pairs.append(('達成条件', e(c.get('completion_condition'))))
  if c.get('completion_condition_original'):
   pairs.append(('達成条件（原文）', e(c['completion_condition_original'])))
@@ -1587,7 +1802,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
          + flow_quick_links_block(g, current_path, with_css=True)
          + '<p>掲載サービスごとの達成条件と確認記録を、情報源・確認日・バージョンを区別して整理します。サービスや時期によって条件は異なります。'
          + caution + '</p>'
-         + ''.join(parts) + menu_sec + '</main>' + flow_parts)
+         + ''.join(parts) + campaign_band_html(g, cs, with_cond_link=False) + menu_sec + '</main>' + flow_parts)
  active_parts = []
  for c in active:
   part = str(c.get('service_name') or '')
@@ -1872,7 +2087,318 @@ def inject_canon_values(text, name=''):
     return _VALUE_TOKEN_RE.sub(rep, text)
 
 
-def apply_pages_overlay(index_paths):
+# ---------- トップ（pages-src オーバーレイ）の生成化 ----------
+SVC_BADGE_CLASS = {'Freecash': 'sb-freecash', 'ハピタス': 'sb-hapitas',
+                   'モッピー': 'sb-moppy', 'ワラウ': 'sb-warau'}
+
+
+def _svc_badge(svc):
+ return f'<span class="svc-badge {SVC_BADGE_CLASS.get(svc, "sb-default")}">{e(svc)}</span>'
+
+
+_SERVICES_CANON = None
+
+
+def _services_canon():
+ """services-canon.json を slug → レコードで返す（読み込みは1回だけ）。"""
+ global _SERVICES_CANON
+ if _SERVICES_CANON is None:
+  try:
+   raw = json.loads((DATA / 'services-canon.json').read_text(encoding='utf-8'))
+   _SERVICES_CANON = {s['slug']: s for s in raw['services']}
+  except Exception:
+   _SERVICES_CANON = {}
+ return _SERVICES_CANON
+
+
+def _benefit_num(slug):
+ """サービスの特典（canon の benefit）から先頭の数値（カンマ区切り）を
+ 取り出す。数値が無い特典（Freecash のルーレット等）は '' を返す。"""
+ ben = str((_services_canon().get(slug) or {}).get('benefit') or '')
+ m = re.search(r'[\d,]+', ben)
+ return m.group(0) if m else ''
+
+
+def _game_service_values(cs):
+ """ゲームの掲載中案件をサービス別（最大 campaign_total）に集計し、
+ 値の降順で [(サービス名, 値)] を返す。"""
+ per = {}
+ for c in cs or []:
+  if c.get('campaign_status') not in ACTIVE_STATUS:
+   continue
+  v = campaign_total(c)
+  s = str(c.get('service_name') or '')
+  if s and v > per.get(s, 0):
+   per[s] = v
+ return sorted(per.items(), key=lambda kv: (-kv[1], kv[0]))
+
+
+def _site_checked_date(campaigns_by_game):
+ """掲載中（掲載中ステータス）案件の checked_at 最大値（'YYYY-MM-DD'）。
+ build_top のランキング注記と同じ定義。"""
+ dates = [str(c.get('checked_at')) for cs in campaigns_by_game.values() for c in cs
+          if c.get('campaign_status') == '掲載中' and c.get('checked_at')]
+ return max(dates) if dates else ''
+
+
+def _ranked_games(games, campaigns_by_game):
+ """最大額（統一定義）の降順。同額はタイトル順。"""
+ return sorted([g for g in games if max_reward(g['game_id'], campaigns_by_game) > 0],
+               key=lambda g: (-max_reward(g['game_id'], campaigns_by_game),
+                              str(g['official_title'])))
+
+
+def _top_ranking_blocks(games, campaigns_by_game, icons):
+ """トップのランキング（上位5のバー＋ポイントが高い順の上位10）を
+ データから生成する（静的転記を置き換える）。"""
+ ranked = _ranked_games(games, campaigns_by_game)
+ if not ranked:
+  return '', ''
+ topv = max_reward(ranked[0]['game_id'], campaigns_by_game)
+ bars = []
+ for i, g in enumerate(ranked[:5], 1):
+  v = max_reward(g['game_id'], campaigns_by_game)
+  w = round(v / topv * 100) if topv else 0
+  cls = 'bar-fill top' if i == 1 else 'bar-fill'
+  bars.append(f'<div class="bar-row"><div class="bar-name">{i}位：{e(g["official_title"])}</div>'
+              f'<div class="bar-line"><div class="bar-track"><div class="{cls}" style="width:{w}%"></div></div>'
+              f'<div class="bar-val">最大{v:,}円</div></div></div>')
+ rows = []
+ for i, g in enumerate(ranked[:10], 1):
+  v = max_reward(g['game_id'], campaigns_by_game)
+  icon = icon_url(icons, g['game_id'])
+  img = f'<img src="{e(icon)}" alt="{e(g["official_title"])}のアプリアイコン" loading="lazy">' if icon else ''
+  badges = ''.join(_svc_badge(s) for s, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
+  rows.append(f'<li><div class="rank-row"><a class="rank-link" href="{BASE or BP}/games/{g["slug"]}/">'
+              f'<span class="rk">{i}</span>{img}<span class="rk-main"><span class="rk-name">{e(g["official_title"])}</span>'
+              f'<span class="rk-sub">最大{v:,}円</span></span></a>'
+              f'<a class="guide-btn mini" href="{BASE or BP}/games/{g["slug"]}/">攻略を見る</a>'
+              f'<div class="rk-badges">{badges}</div></div></li>')
+ return ('<div class="bars">' + ''.join(bars) + '</div>',
+         '<ol class="rank" id="rank-points">' + ''.join(rows) + '</ol>')
+
+
+def _top_cmp_rows(games, campaigns_by_game, icons):
+ """サイト別金額比較の行をデータから生成する。対象は掲載中案件の
+ サービスが2つ以上あるゲーム（最大額の降順・上位10）。サービス別の
+ 金額はそのサービスの最大 campaign_total、並びは金額の降順、
+ 「最高」は最大のサービス、hl はハピタス（既定タブ連動の見た目）。"""
+ cand = []
+ for g in games:
+  svcs = _game_service_values(campaigns_by_game.get(g['game_id'], []))
+  if len(svcs) >= 2:
+   cand.append((max_reward(g['game_id'], campaigns_by_game), g, svcs))
+ cand.sort(key=lambda t: (-t[0], str(t[1]['official_title'])))
+ rows = []
+ for _, g, svcs in cand[:10]:
+  icon = icon_url(icons, g['game_id'])
+  img = f'<img class="cmp-art" src="{e(icon)}" alt="{e(g["official_title"])}のアプリアイコン" loading="lazy">' if icon else ''
+  parts = []
+  for j, (s, v) in enumerate(svcs):
+   cls = 'cmp-svc top' if j == 0 else 'cmp-svc'
+   if s == 'ハピタス':
+    cls += ' hl'
+   best = '<span class="bd bd-pt" style="margin-left:6px">最高</span>' if j == 0 else ''
+   parts.append(f'<div class="{cls}" data-svc="{e(s)}"><span class="cmp-svcname">{_svc_badge(s)}</span>'
+                f'<span class="cmp-amt">{v:,}円</span>{best}</div>')
+  dates = [str(c.get('checked_at')) for c in campaigns_by_game.get(g['game_id'], []) if c.get('checked_at')]
+  checked = max(dates).replace('-', '/') if dates else ''
+  diff = svcs[0][1] - svcs[-1][1]
+  rows.append(f'<div class="cmp-row">\n'
+              f'      <div class="cmp-top"><a class="cmp-game" href="{BASE or BP}/games/{g["slug"]}/">{img}<span>{e(g["official_title"])}</span></a>'
+              f'<a class="guide-btn mini" href="{BASE or BP}/games/{g["slug"]}/">攻略を見る</a></div>\n'
+              f'      <div class="cmp-svcs">' + ''.join(parts) + '</div>\n'
+              f'      <div class="cmp-meta">サイト間の差：{diff:,}円分／最終確認 {checked}</div>\n'
+              f'    </div>')
+ return ''.join(rows)
+
+
+def refresh_top_overlay(text, games, campaigns_by_game, icons):
+ """pages-src/index.html.txt（静的オーバーレイ）の金額・ランキング・
+ 比較表・組み合わせ合計・件数・FAQ内金額を、正本データから生成した
+ 値へ付け替える（正本を変えればトップも追随する形）。ニュース欄の
+ 金額（履歴性の記録）と出典注記は対象外。"""
+ if not games:
+  return text
+ icons = icons or {}
+ by_slug = {g['slug']: g for g in games}
+ title_to_game = {str(g['official_title']): g for g in games}
+ maxes = {g['slug']: max_reward(g['game_id'], campaigns_by_game) for g in games}
+ svc_counts = {}
+ for cs in campaigns_by_game.values():
+  for c in cs:
+   if c.get('campaign_status') in ACTIVE_STATUS:
+    svc_counts[c.get('service_name')] = svc_counts.get(c.get('service_name'), 0) + 1
+ name_to_slug = {str(s.get('name')): slug for slug, s in _services_canon().items()}
+
+ def svc_value(g, svc):
+  return dict(_game_service_values(campaigns_by_game.get(g['game_id'], []))).get(svc)
+
+ # 1) 統計（掲載ゲーム数・掲載中の案件数）
+ n_camp = sum(svc_counts.values())
+ text = re.sub(r'(<div class="stat"><div class="n">)[\d,]+(</div><div class="l">掲載ゲーム</div>)',
+               lambda m: f'{m.group(1)}{len(games)}{m.group(2)}', text)
+ text = re.sub(r'(<div class="stat"><div class="n">)[\d,]+(</div><div class="l">掲載中の案件</div>)',
+               lambda m: f'{m.group(1)}{n_camp}{m.group(2)}', text)
+
+ # 2) ランキング（バー＋ポイント順）を生成へ付け替え＋注記の確認日
+ bars, points = _top_ranking_blocks(games, campaigns_by_game, icons)
+ if bars:
+  text = re.sub(r'<div class="bars">.*?</ol>', bars + '\n  ' + points, text, count=1, flags=re.S)
+ sc = _site_checked_date(campaigns_by_game)
+ if sc:
+  text = re.sub(r'掲載情報は\d{4}年\d{1,2}月\d{1,2}日時点の確認内容です',
+                f'掲載情報は{jpdate(sc)}時点の確認内容です', text)
+
+ # 3) 比較表の行を生成へ付け替え
+ cmp_html = _top_cmp_rows(games, campaigns_by_game, icons)
+ if cmp_html:
+  text = re.sub(r'(<section class="blk" id="cmp">.*?<p class="note"[^>]*>.*?</p>).*?(<div class="sim">)',
+                lambda m: m.group(1) + '\n  ' + cmp_html + '\n    ' + m.group(2),
+                text, count=1, flags=re.S)
+
+ # 4) 組み合わせ例（sim）の金額と合計
+ sm = re.search(r'<p class="sim-body">(.*?)</p>', text, re.S)
+ if sm:
+  pairs = re.findall(r'([^<（）]+)(（<span class="svc-badge sb-\w+">([^<]+)</span>）)([\d,]+)円', sm.group(1))
+  if len(pairs) >= 2:
+   parts, total, ok = [], 0, True
+   for name, badge_full, svc, _a in pairs:
+    g = title_to_game.get(name.strip())
+    v = svc_value(g, svc) if g else None
+    if v is None:
+     ok = False
+     break
+    total += v
+    parts.append(f'{name}{badge_full}{v:,}円')
+   if ok:
+    text = text[:sm.start(1)] + ' ＋ '.join(parts) + f' ＝ <b>合計{total:,}円相当</b>' + text[sm.end(1):]
+
+ # 5) FAQの金額例（「Bingo Blitz」は…）の金額と差
+ fm = re.search(r'<p>違います。たとえば「([^」]+)」は.*?</p>', text, re.S)
+ if fm:
+  g = title_to_game.get(fm.group(1))
+  if g:
+   para = fm.group(0)
+   vals = []
+   def _faq_amt2(m):
+    v = svc_value(g, m.group(2))
+    if v is None:
+     return m.group(0)
+    vals.append(v)
+    return f'{m.group(1)}{v:,}円{m.group(3)}'
+   para2 = re.sub(r'(<span class="svc-badge sb-\w+">([^<]+)</span>（)[\d,]+(円）)', _faq_amt2, para)
+   if len(vals) >= 2:
+    para2 = re.sub(r'で[\d,]+円分の差', f'で{max(vals) - min(vals):,}円分の差', para2)
+   text = text[:fm.start()] + para2 + text[fm.end():]
+
+ # 6) サービス別件数（FAQ内の一覧表記）
+ def _count_sub(m):
+  v = svc_counts.get(m.group(2))
+  return m.group(0) if v is None else f'{m.group(1)}{v}件'
+ text = re.sub(r'(<span class="svc-badge sb-\w+">([^<]+)</span>)[\d,]+件', _count_sub, text)
+ if sc:
+  text = re.sub(r'です（\d{4}年\d{1,2}月\d{1,2}日確認）', f'です（{jpdate(sc)}確認）', text)
+
+ # 7) svcカード内のサービス別件数
+ def _card_sub(m):
+  chunk = m.group(0)
+  bm = re.search(r'<span class="svc-badge sb-\w+ big">([^<]+)</span>', chunk)
+  if not bm:
+   return chunk
+  v = svc_counts.get(bm.group(1))
+  if v is None:
+   return chunk
+  return re.sub(r'このサイトで掲載中のゲーム案件：[\d,]+件',
+                f'このサイトで掲載中のゲーム案件：{v}件', chunk)
+ text = re.sub(r'<article class="svc-card">.*?</article>', _card_sub, text, flags=re.S)
+
+ # 8) bigcta の既定表示（bcSub）と SVCCTA の金額
+ bm = re.search(r'(<p class="cta-sub" id="bcSub">「([^」]+)」を経由後、)(.+?)(をプレイして<b class="cta-amt">)[\d,]+(円</b>ゲット！</p>)', text)
+ if bm:
+  g = title_to_game.get(bm.group(3).strip())
+  v = svc_value(g, bm.group(2)) if g else None
+  if v is not None:
+   text = text[:bm.start()] + bm.group(1) + bm.group(3) + bm.group(4) + f'{v:,}' + bm.group(5) + text[bm.end():]
+ def _svccta_sub(m):
+  out = m.group(0)
+  g = title_to_game.get(m.group(2).strip())
+  v = svc_value(g, m.group(1)) if g else None
+  if v is not None:
+   out = out.replace(f'"amt": "{m.group(3)}円"', f'"amt": "{v:,}円"')
+  num = _benefit_num(name_to_slug.get(m.group(1), ''))
+  if num:
+   out = re.sub(r'(最大<span class=\\"cta-bonus\\">)[\d,]+(円</span>)',
+                lambda mm: f'{mm.group(1)}{num}{mm.group(2)}', out)
+  return out
+ text = re.sub(r'"([^"]+)": \{"catch": .*?"game": "([^"]+)", "amt": "([\d,]+)円"\}', _svccta_sub, text)
+
+ # 8b) サービス特典の見出し金額（svcカードの特典文・切り替えタブ・
+ # 既定キャッチ・キャンペーンタイルの aria-label）を services-canon の
+ # benefit の数値から付け替える。数値が無い特典は対象外。
+ def _card_benefit(m):
+  chunk = m.group(0)
+  bm = re.search(r'<span class="svc-badge sb-\w+ big">([^<]+)</span>', chunk)
+  if not bm:
+   return chunk
+  num = _benefit_num(name_to_slug.get(bm.group(1), ''))
+  if not num:
+   return chunk
+  return re.sub(r'(<p class="svc-benefit">.*?)最大[\d,]+円',
+                lambda mm: f'{mm.group(1)}最大{num}円', chunk, count=1, flags=re.S)
+ text = re.sub(r'<article class="svc-card">.*?</article>', _card_benefit, text, flags=re.S)
+ def _tab_sub(m):
+  num = _benefit_num(name_to_slug.get(m.group(1), ''))
+  if not num:
+   return m.group(0)
+  return re.sub(r'最大[\d,]+円', f'最大{num}円', m.group(0))
+ text = re.sub(r'<button[^>]*data-svc="([^"]+)"[^>]*>.*?</button>', _tab_sub, text, flags=re.S)
+ _default_num = _benefit_num(name_to_slug.get('ハピタス', ''))
+ if _default_num:
+  text = re.sub(r'(<p class="cta-catch" id="bcCatch">.*?<span class="cta-bonus">)[\d,]+(円</span>)',
+                lambda mm: f'{mm.group(1)}{_default_num}{mm.group(2)}', text, count=1, flags=re.S)
+ def _tile_sub(m):
+  num = _benefit_num(m.group(2))
+  if not num:
+   return m.group(0)
+  return f'{m.group(1)}{num}円分'
+ text = re.sub(r'(<a class="camp-tile[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html" aria-label="[^"]*?最大)[\d,]+円分',
+               _tile_sub, text)
+
+ # 9) 増量中カード（アンカー外のバッジ）の金額
+ def _boost_sub(m):
+  chunk = m.group(0)
+  gm = re.search(r'/games/([a-z0-9-]+)/', chunk)
+  if not gm:
+   return chunk
+  v = maxes.get(gm.group(1), 0)
+  if v <= 0:
+   return chunk
+  return re.sub(r'(<span class="bd bd-pt">)最大[\d,]+円(</span>)',
+                lambda mm: f'{mm.group(1)}最大{v:,}円{mm.group(2)}', chunk)
+ text = re.sub(r'<article class="rail-card">.*?</article>', _boost_sub, text, flags=re.S)
+
+ # 10) ゲームページへのアンカー内の金額ラベル（カルーセル・人気
+ # グリッド・レール・全ゲームグリッド・新着/期限リスト等）。
+ # ニュース行（履歴性の金額を含む）は対象外。
+ def _anchor_sub(m):
+  open_tag, slug, inner = m.group(1), m.group(2), m.group(3)
+  if 'news-row' in open_tag:
+   return m.group(0)
+  v = maxes.get(slug)
+  if v is None:
+   return m.group(0)
+  label = f'最大{v:,}円' if v > 0 else '掲載終了'
+  inner2 = re.sub(r'最大[\d,]+円', label, inner)
+  if v > 0:
+   inner2 = re.sub(r'掲載終了(?=<|／)', label, inner2)
+  return open_tag + inner2 + '</a>'
+ text = re.sub(r'(<a\b[^>]*href="[^"]*/games/([a-z0-9-]+)/"[^>]*>)(.*?)(</a>)',
+               _anchor_sub, text, flags=re.S)
+ return text
+
+
+def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None):
     """pages-src/ の承認済みページ（新トップ／サービス詳細／お問い合わせ）を
     __BASE__/__BP__ を実値へ置換して ROOT へ配置し、sitemap 対象へ追加する。
     ソースは preview-game8/topbuild/convert_prod.py が生成する。"""
@@ -1910,6 +2436,10 @@ def apply_pages_overlay(index_paths):
         text = p.read_text(encoding='utf-8')
         text = inject_canon_values(text, name)
         text = text.replace('__BASE__', BASE).replace('__BP__', BP)
+        if name == 'index.html' and games is not None and campaigns_by_game is not None:
+            # トップの金額・ランキング・比較表・件数・FAQ内金額を
+            # 正本データから生成した値へ付け替える（段2・3の生成化）
+            text = refresh_top_overlay(text, games, campaigns_by_game, icons)
         if name == 'index.html' and GUIDE_RAIL_MARKER in text:
             # 「新着・更新の攻略」レールは各ページの更新日から自動生成する
             text = text.replace(GUIDE_RAIL_MARKER, build_guide_rail(), 1)
@@ -1948,6 +2478,13 @@ def apply_pages_overlay(index_paths):
         if name in TOP_THEME_PAGES:
             text = text.replace('</body>', TOP_THEME_TOGGLE + '\n</body>', 1)
         text = add_img_dims(text, overlay_resolver)
+        if name == 'index.html' and top_featured:
+            # メイントップの底上げ（2026-12-06）：最高額案件の招待
+            # ボックスを、導入節の直後（検索節の直前＝ヒーロー直下の
+            # 位置）へ差し込む
+            anchor = '<section class="blk" id="search">'
+            if anchor in text:
+                text = text.replace(anchor, top_featured + '\n' + anchor, 1)
         if 'adm.shinobi.jp' not in text and '</body>' in text:
             # 広告（忍者AdMax）：</body> 直前へ1枠。既に広告タグを持つページ（トップ等）には二重に入れない
             text = text.replace('</body>', admax_slot() + '\n</body>', 1)
@@ -2144,7 +2681,8 @@ def normalize_hero_layout(text, slug, hero_html):
  return text
 
 
-def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None):
+def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
+                         middle_band='', bottom_band=''):
  text = normalize_hero_layout(text, slug, hero_html)
  full_title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
  _normalized = normalize_title(full_title)
@@ -2326,12 +2864,27 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
     if ld:
      inject += jsonld(ld) + '\n'
  inject += ga4_snippet() + f'\n<script src="{BP}/assets/site.js" defer></script>\n'
+ # 案件リンク帯（中間＝招待ボックス・下部＝リンク帯）のCSSも、この
+ # 経路は site.css を読まないため head へ注入する
+ if middle_band:
+  inject += INVITE_BOX_CSS + '\n'
+ if bottom_band:
+  inject += CAMPAIGN_BAND_CSS + '\n'
  # 広告（忍者AdMax）：この経路のページは site.css を読まないため、出し分けCSSを head へ注入する
  inject += f'<style>{ADMAX_CSS}</style>\n'
  text = text.replace('</head>', inject + '</head>', 1)
  text = text.replace('</header>', '</header>\n<main>', 1)
- # 広告（忍者AdMax）：</main> 直前（<footer 直前）へ1枠
- text = text.replace('<footer', admax_slot() + '\n</main>\n<footer', 1)
+ # 広告（忍者AdMax）：</main> 直前（<footer 直前）へ1枠。案件リンクの
+ # 下部帯も同じ位置（広告より前＝本文の末尾）に置く
+ _has_footer = '<footer' in text
+ text = text.replace('<footer', (bottom_band + '\n' if bottom_band else '') + admax_slot() + '\n</main>\n<footer', 1)
+ if bottom_band and not _has_footer:
+  text = text.replace('</body>', bottom_band + '\n</body>', 1)
+ # 案件リンクの中間帯：概要（lead）の直後＝本文の前半の区切りに置く
+ if middle_band:
+  lm = re.search(r'<p class="lead">.*?</p>', text, re.S)
+  if lm:
+   text = text[:lm.end()] + '\n' + middle_band + '\n' + text[lm.end():]
 
  def perfect_resolver(src):
   if src.startswith('img/'):
@@ -2513,7 +3066,7 @@ _LISTTABLE_PAGES = {
 }
 
 
-def apply_static_overlay(g, folder, icons=None):
+def apply_static_overlay(g, folder, icons=None, cs=None):
  slug = g['slug']
  icon_targets = {}
  if icons:
@@ -2555,7 +3108,13 @@ def apply_static_overlay(g, folder, icons=None):
  paths = []
  for txt in sorted(src_dir.glob('*.html.txt')):
   name = txt.name[:-4]
-  out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html)
+  # 案件リンク帯：下部は全ページ共通。中間は招待ボックス（最高額の
+  # 案件を特典額大きめで出す改善形）を概要の直後に置く。パズサバ等の
+  # 静的トップも同じ位置で底上げする（物差しも改善対象・2026-12-06）
+  mid_band = invite_box_html(g, cs, placement='middle', with_style=False)
+  bot_band = campaign_band_html(g, cs, placement='bottom', with_style=False)
+  out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html,
+                             middle_band=mid_band, bottom_band=bot_band)
   if name == 'conditions.html':
    out = tabify_step_lists(out)
   if name == 'faq.html':
@@ -2694,7 +3253,7 @@ def main():
    if p.is_dir() and p.name not in keep:
     shutil.rmtree(p)
   if static_mode:
-   index_paths.extend(apply_static_overlay(g, folder, icons))
+   index_paths.extend(apply_static_overlay(g, folder, icons, cs))
  list_page, list_robots = build_list(visible, campaigns_by_game, any(detail_indexable.values()), icons)
  (games_dir / 'index.html').write_text(list_page, encoding='utf-8')
  if list_robots.startswith('index'):
@@ -2706,7 +3265,19 @@ def main():
    shutil.rmtree(p)
  for rel, path in STATIC_PAGES:
   process_static(rel, path)
- apply_pages_overlay(index_paths)
+ # メイントップ用：全ゲームの最高額案件の招待ボックス（底上げ形）
+ _feat_g = _feat_cs = None
+ _feat_val = -1
+ for _g in visible:
+  _tc = top_active_campaign(campaigns_by_game.get(_g['game_id'], []))
+  if _tc is not None and _campaign_value(_tc) > _feat_val:
+   _feat_val = _campaign_value(_tc)
+   _feat_g, _feat_cs = _g, campaigns_by_game.get(_g['game_id'], [])
+ _top_featured = ''
+ if _feat_g is not None:
+  _top_featured = invite_box_html(_feat_g, _feat_cs, placement='top-feature', game_link=True,
+                                  head='いまいちばん高い案件', title_prefix=f'{_feat_g["official_title"]}｜')
+ apply_pages_overlay(index_paths, _top_featured, visible, campaigns_by_game, icons)
  build_404()
  write_discovery_files(sorted(set(index_paths), key=index_paths.index))
  print(f'PASS: トップ・一覧（{list_robots}）・ゲーム詳細{len(visible)}件・攻略{sum(len(knowledge_by_game.get(g["game_id"], [])) for g in visible)}件・条件ページ{sum(1 for g in visible if campaigns_by_game.get(g["game_id"]))}件を生成。index対象{len(set(index_paths))}URL、ベースパス={BP or "/"}、ホスト設定={"あり" if BASE else "なし"}')
