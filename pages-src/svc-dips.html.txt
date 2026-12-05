@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>dipsファーム</h1>
 <p class="spd-tag">コード入力で、ゲーム内アイテムがもらえる</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">水1,000g＋高級肥料10個</div><div class="bs">メア特別コードを、登録から24時間以内に入力するともらえます</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="MEAPOI"><span class="cl">メア特別コード</span><span class="cv">MEAPOI</span><span class="spd-copy-ui">タップでコピー</span></button><button type="button" class="spd-code spd-copy" data-copy="9RNR7N"><span class="cl">友達招待コード</span><span class="cv">9RNR7N</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|dips|code@@"><span class="cl">メア特別コード</span><span class="cv">@@VALUE|dips|code@@</span><span class="spd-copy-ui">タップでコピー</span></button><button type="button" class="spd-code spd-copy" data-copy="@@VALUE|dips|friendCode@@"><span class="cl">友達招待コード</span><span class="cv">@@VALUE|dips|friendCode@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">メア特別コードの入力期限は、登録から24時間以内です</p>
-<a class="spd-cta" href="https://dips.underduck.io/farm/invite" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
+<a class="spd-cta" href="@@VALUE|dips|url@@" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
 <h2>dipsファームの特徴</h2>
 <ul class="spd-feat"><li>メア特別コードで、水1,000g＋高級肥料10個</li><li>友達招待コードで、高級肥料5個</li><li>2つのコードは入力欄が別で、両方入力すると特典が両方もらえる</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからdipsファームを始める</li><li>登録から24時間以内に、メア特別コードを入力する</li><li>友達招待コードも、入力欄に入力する</li></ol>
-<a class="spd-cta" href="https://dips.underduck.io/farm/invite" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
+<a class="spd-cta" href="@@VALUE|dips|url@@" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
 <ul class="spd-notes"><li>2つのコードは入力欄が別です。両方入力すると、特典が両方もらえます。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
