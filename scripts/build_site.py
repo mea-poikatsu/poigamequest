@@ -390,10 +390,145 @@ def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, 
  return '\n'.join(parts)
 
 
-def site_header():
- links = ''.join(f'<a href="{BP}{p}">{t}</a>' for p, t in NAV)
- return (f'<header><div class="wrap head"><a class="brand" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img class="lg-logo-full" src="{BP}/img/logo-horizontal-a-20261206.webp" alt="{SITE_NAME}" width="1200" height="241"></a>'
-         f'<nav aria-label="メインナビゲーション">{links}</nav></div></header>')
+# ---------- 共通ヘッダー（案5 CTA常駐型・2026-12-06 確定仕様 SPEC §7） ----------
+# 基盤＝案5（CTA常駐型）。共通前提＝半分折りたたみ（下スクロールで帯だけに
+# 縮んで残り、上スクロールで復元。判定は±10pxのデッドゾーン）。
+# 組み込み部品：サイドメニュー（ドロワー）／追尾検索（帯から常時開ける
+# 検索パネル＋候補絞り込み）／進捗バー／テーマ切替／文字サイズ。
+# 自己完結（CSS・JS を内蔵）にして、経路A／B／トップの全経路で同じ物を出す。
+MH_GAMES = []  # main() が検索候補（表示中ゲーム）で埋める
+
+MH_CSS = ('<style>'
+'.mh{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 1px 5px rgba(23,43,73,.16)}'
+'.mh-band{display:flex;align-items:center;gap:6px;padding:7px 10px;background:linear-gradient(90deg,#172B49,#3977B8);color:#fff}'
+'.mh-burger{flex:0 0 auto;width:38px;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:19px;cursor:pointer}'
+'.mh-logo{flex:0 0 auto;display:flex;align-items:center}'
+'.mh-logo img{height:27px;width:auto;display:block}'
+'.mh-bacts{margin-left:auto;display:flex;gap:2px;flex:0 0 auto}'
+'.mh-ibtn{display:flex;flex-direction:column;align-items:center;border:0;background:transparent;color:#fff;font-size:15px;line-height:1.15;padding:3px 5px;cursor:pointer}'
+'.mh-ibtn span{font-size:9px}'
+'.mh-cta{flex:0 0 auto;background:#FF6900;color:#fff;font-weight:800;font-size:12.5px;text-decoration:none;border-radius:999px;padding:8px 11px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}'
+'.mh-nav{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:7px 10px;scrollbar-width:none;background:#fff}'
+'.mh-nav::-webkit-scrollbar{display:none}'
+'.mh-nav a{flex:0 0 auto;white-space:nowrap;font-size:12.5px;font-weight:700;color:#1B5FC1;background:#EAF2FC;border-radius:999px;padding:6px 11px;text-decoration:none}'
+'.mh-cur{flex:0 0 auto;margin-left:auto;font-size:11px;color:#5a6a7d;white-space:nowrap;padding-left:6px}'
+'.mh-search{padding:8px 10px 10px;background:#fff;border-top:1px solid #d7e1ec}'
+'.mh-search input{width:100%;box-sizing:border-box;font-size:15px;padding:9px 11px;border:1.5px solid #3977B8;border-radius:9px}'
+'.mh-results{display:flex;flex-direction:column;margin-top:6px}'
+'.mh-results a{padding:8px 6px;font-size:14px;color:#172B49;text-decoration:none;border-bottom:1px solid #eef2f6}'
+'.mh-results p{margin:6px;font-size:12.5px;color:#5a6a7d}'
+'.mh-progress{position:absolute;left:0;right:0;bottom:0;height:3px}'
+'.mh-progress span{display:block;height:100%;width:0;background:#FF6900}'
+'.mh.is-compact .mh-nav{display:none}'
+'.mh.is-compact .mh-band{padding:5px 10px}'
+'.mh.is-compact .mh-logo img{height:23px}'
+'.mh.is-compact .mh-cta{font-size:11.5px;padding:6px 9px}'
+'.mh-scrim{position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:110}'
+'.mh-drawer{position:fixed;top:0;left:0;bottom:0;width:min(84vw,320px);background:#fff;z-index:120;transform:translateX(-106%);transition:transform .25s ease;overflow-y:auto;box-shadow:2px 0 14px rgba(0,0,0,.25);padding:0 0 20px}'
+'.mh-drawer.open{transform:none}'
+'.mh-dhead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(90deg,#172B49,#3977B8);color:#fff;font-weight:800}'
+'.mh-dhead button{border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer}'
+'.mh-dnav{display:flex;flex-direction:column;padding:8px 10px}'
+'.mh-dnav a{padding:10px 8px;font-size:14.5px;font-weight:700;color:#172B49;text-decoration:none;border-bottom:1px solid #eef2f6}'
+'.mh-dsec{padding:12px 16px 2px;font-size:11.5px;font-weight:800;color:#5a6a7d}'
+'.mh-drow{display:flex;gap:6px;padding:8px 14px;flex-wrap:wrap}'
+'.mh-drow button{border:1.5px solid #3977B8;background:#fff;color:#1B5FC1;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer}'
+'.mh-dcta{display:block;margin:14px;text-align:center;font-size:14px;padding:12px}'
+'.sticky-menu{top:47px}'
+'html[data-theme="dark"] .mh{background:#1d2733}'
+'html[data-theme="dark"] .mh-nav{background:#1d2733}'
+'html[data-theme="dark"] .mh-nav a{background:#243447;color:#bcd7f5}'
+'html[data-theme="dark"] .mh-search{background:#1d2733}'
+'html[data-theme="dark"] .mh-drawer{background:#1d2733}'
+'html[data-theme="dark"] .mh-dnav a{color:#e8eef4;border-bottom-color:#2c3a49}'
+'html[data-theme="dark"] .mh-results a{color:#e8eef4}'
+'</style>')
+
+MH_JS = ('(function(){'
+'var mh=document.querySelector(".mh");if(!mh)return;'
+'var root=document.documentElement;'
+'function setTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("poigame-theme",t);localStorage.setItem("pq-theme",t);}catch(e){}}'
+'var saved=null;try{saved=localStorage.getItem("poigame-theme")||localStorage.getItem("pq-theme");}catch(e){}'
+'if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);'
+'else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)root.setAttribute("data-theme","dark");'
+'var fs=null;try{fs=localStorage.getItem("mh-font");}catch(e){}'
+'if(fs)root.style.fontSize=fs;'
+'var lastY=window.scrollY||0,tick=false;'
+'var bar=mh.querySelector("[data-mh-bar]");'
+'function upd(){var y=window.scrollY||0;if(y>80&&y>lastY+10)mh.classList.add("is-compact");else if(y<lastY-10||y<=50)mh.classList.remove("is-compact");lastY=y;var doc=document.documentElement;var max=doc.scrollHeight-doc.clientHeight;if(bar)bar.style.width=(max>0?Math.min(100,y/max*100):0)+"%";tick=false;}'
+'window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();'
+'var drawer=document.querySelector(".mh-drawer"),scrim=document.querySelector(".mh-scrim");'
+'function openD(o){if(drawer)drawer.classList.toggle("open",o);if(scrim)scrim.hidden=!o;var b=mh.querySelector("[data-mh-open]");if(b)b.setAttribute("aria-expanded",String(o));}'
+'var db=mh.querySelector("[data-mh-open]");if(db)db.addEventListener("click",function(){openD(true);});'
+'if(scrim)scrim.addEventListener("click",function(){openD(false);});'
+'document.querySelectorAll("[data-mh-close]").forEach(function(b){b.addEventListener("click",function(){openD(false);});});'
+'document.querySelectorAll("[data-mh-theme]").forEach(function(b){b.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");});});'
+'document.querySelectorAll("[data-mh-font]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-mh-font");root.style.fontSize=v;try{localStorage.setItem("mh-font",v);}catch(e){}});});'
+'var panel=mh.querySelector("[data-mh-panel]"),input=mh.querySelector("[data-mh-input]"),results=mh.querySelector("[data-mh-results]");'
+'var sb=mh.querySelector("[data-mh-search]");'
+'if(sb&&panel)sb.addEventListener("click",function(){var open=panel.hidden;panel.hidden=!open;sb.setAttribute("aria-expanded",String(open));if(open&&input)input.focus();});'
+'var INDEX=__MH_INDEX__;'
+'function render(q){if(!results)return;var list=INDEX.filter(function(it){return !q||it.t.indexOf(q)>=0||(it.k&&it.k.indexOf(q)>=0);}).slice(0,12);'
+'if(!list.length){results.innerHTML="<p>該当するゲームが見つかりませんでした。</p>";return;}'
+'results.innerHTML=list.map(function(it){return "<a href=\\""+it.u+"\\">"+it.t+"</a>";}).join("");}'
+'if(input){input.addEventListener("input",function(){render(input.value.trim());});render("");}'
+'})();')
+
+
+def common_header(current_label=''):
+ """共通ヘッダー（案5 CTA常駐型）の自己完結HTML。current_label は現在地表示。"""
+ idx = [{'t': 'ゲーム一覧', 'u': f'{BP}/games/'},
+        {'t': '金額ランキング', 'u': f'{BP}/#ranking'},
+        {'t': '新着・更新', 'u': f'{BP}/#updates'}]
+ for title, alias, slug in MH_GAMES:
+  ent = {'t': e(title), 'u': f'{BP}/games/{slug}/'}
+  if alias:
+   ent['k'] = e(alias)
+  idx.append(ent)
+ index_js = json.dumps(idx, ensure_ascii=False).replace('</', '<\\/')
+ nav = [('ゲーム一覧', f'{BP}/games/'), ('ランキング', f'{BP}/#ranking'),
+        ('新着・更新', f'{BP}/#updates'), ('サイトの案内', f'{BP}/about/')]
+ pills = ''.join(f'<a href="{u}">{t}</a>' for t, u in nav)
+ cur = f'<span class="mh-cur">現在地：{e(current_label)}</span>' if current_label else ''
+ dlinks = ''.join(f'<a href="{BP}{p}">{t}</a>' for p, t in NAV)
+ flinks = ''.join(f'<a href="{BP}{p}">{t}</a>' for p, t in FOOT_LINKS)
+ cta = f'{BP}/#ranking'
+ return (MH_CSS
+  + '<header class="mh" id="mh"><div class="mh-band">'
+  + '<button type="button" class="mh-burger" data-mh-open aria-label="メニューを開く" aria-expanded="false">☰</button>'
+  + f'<a class="mh-logo" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img src="{BP}/img/logo-horizontal-a-w-20261206.webp" alt="{SITE_NAME}" width="1200" height="241"></a>'
+  + '<div class="mh-bacts">'
+  + '<button type="button" class="mh-ibtn" data-mh-search aria-label="検索を開く" aria-expanded="false">🔍<span>検索</span></button>'
+  + '<button type="button" class="mh-ibtn" data-mh-theme aria-label="テーマを切り替える">🌙<span>テーマ</span></button>'
+  + '</div>'
+  + f'<a class="mh-cta" href="{cta}">特典・案件一覧へ</a>'
+  + '</div>'
+  + f'<nav class="mh-nav" aria-label="メインナビゲーション">{pills}{cur}</nav>'
+  + '<div class="mh-search" data-mh-panel hidden>'
+  + '<input type="search" data-mh-input placeholder="ゲーム名で検索" aria-label="ゲーム名で検索">'
+  + '<div class="mh-results" data-mh-results></div></div>'
+  + '<div class="mh-progress"><span data-mh-bar></span></div></header>'
+  + '<div class="mh-scrim" data-mh-scrim hidden></div>'
+  + '<aside class="mh-drawer" data-mh-drawer-panel aria-label="サイトメニュー">'
+  + '<div class="mh-dhead"><span>メニュー</span><button type="button" data-mh-close aria-label="メニューを閉じる">×</button></div>'
+  + f'<nav class="mh-dnav">{dlinks}<a href="{BP}/contact.html">お問い合わせ</a></nav>'
+  + '<div class="mh-dsec">ほかのサイト</div>'
+  + '<nav class="mh-dnav"><a href="https://mea-poikatsu.github.io/poinavia/">総合案内（POINAVIA）</a>'
+  + '<a href="https://mea-poikatsu.github.io/poilinka/">交流掲示板（POILINKA）</a></nav>'
+  + '<div class="mh-dsec">サイトの案内</div>'
+  + f'<nav class="mh-dnav">{flinks}</nav>'
+  + '<div class="mh-dsec">表示</div>'
+  + '<div class="mh-drow"><button type="button" data-mh-theme>テーマ切替</button>'
+  + '<button type="button" data-mh-font="15px">文字 小</button>'
+  + '<button type="button" data-mh-font="16px">文字 標準</button>'
+  + '<button type="button" data-mh-font="17.5px">文字 大</button></div>'
+  + f'<a class="mh-cta mh-dcta" href="{cta}">特典・案件一覧へ</a>'
+  + '</aside>'
+  + '<script>' + MH_JS.replace('__MH_INDEX__', index_js) + '</script>')
+
+
+def site_header(current_label=''):
+ return common_header(current_label)
 
 
 def bottom_nav():
@@ -412,7 +547,18 @@ def site_footer():
 
 def page_shell(title, desc, robots, canonical_path, ld, body, og_image=None, og_image_size=None, og_type='article'):
  # 法務・表示 1-2 適用点1：経路B（詳細／トピック／条件／一覧／静的案内／404）の合流点
- return sponsoredize(page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header() + '\n' + body + '\n' + admax_slot() + '\n' + site_footer() + '\n</body></html>\n')
+ cp = canonical_path or ''
+ if cp == '/':
+  label = 'ホーム'
+ elif cp.startswith('/games/') and cp.rstrip('/').count('/') >= 2:
+  label = 'ゲーム詳細'
+ elif cp.startswith('/games/'):
+  label = 'ゲーム一覧'
+ elif cp.startswith('/svc-'):
+  label = 'サービス詳細'
+ else:
+  label = 'サイトの案内'
+ return sponsoredize(page_head(title, desc, robots, canonical_path, ld, og_image, og_image_size, og_type) + '\n<body>\n' + site_header(label) + '\n' + body + '\n' + admax_slot() + '\n' + site_footer() + '\n</body></html>\n')
 
 
 def breadcrumb(items):
@@ -1266,12 +1412,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
    continue
   ev_items += f'<li><a href="{BP}/games/{slugs[gid]}/">{e(titles[gid])}</a>：{label}（{e(d)}）</li>'
 
- header = ('<header class="header"><div class="hrow">'
-           f'<a class="logo" href="{BP}/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ"><img class="logo-full" src="{BP}/img/logo-horizontal-a-20261206.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1200" height="241"></a></div>'
-           '<nav class="gnav">'
-           '<a href="#popular">人気ゲーム</a><a href="#updates">新着・更新</a>'
-           f'<a href="#ranking">ランキング</a><a href="{BP}/games/">ゲーム一覧</a>'
-           '</nav></header>')
+ header = common_header('ホーム')
  hero = ('<div class="hero"><h1>POIGAMEQUEST（ポイゲームクエスト）</h1>'
          '<p class="lead">ポイ活で遊べるゲームの案件条件・到達ステップ・攻略情報を、ゲームごとに整理しています。ゲームポイ活とは、ポイントサイトの案件として掲載されているゲームを遊び、達成条件を満たすとポイントが付く仕組みです。条件は公式掲載を確認した時点の情報です。</p></div>')
  search = f'<div class="search">{search_block("search-top")}</div>'
@@ -2496,6 +2637,15 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
         if 'adm.shinobi.jp' not in text and '</body>' in text:
             # 広告（忍者AdMax）：</body> 直前へ1枠。既に広告タグを持つページ（トップ等）には二重に入れない
             text = text.replace('</body>', admax_slot() + '\n</body>', 1)
+        # 共通ヘッダー（案5・SPEC §7）：旧ヘッダー（トップ／contact の
+        # header.site＋出現型 .topbar、svc の spd-head）を共通部品へ付け替える
+        _mh_label = 'ホーム' if name == 'index.html' else ('サービス詳細' if name.startswith('svc-') else 'お問い合わせ')
+        text, _n1 = re.subn(r'<header class="site">.*?</header>', '', text, count=1, flags=re.S)
+        text, _n2 = re.subn(r'<div class="topbar" id="topBar">.*?</div>', '', text, count=1, flags=re.S)
+        text = re.sub(r'<script>\(function\(\)\{var bar=document\.getElementById\(\'topBar\'\).*?</script>', '', text, count=1, flags=re.S)
+        text, _n3 = re.subn(r'<header class="spd-head">.*?</header>', '', text, count=1, flags=re.S)
+        if _n1 or _n2 or _n3:
+            text = re.sub(r'<body[^>]*>', lambda m: m.group(0) + '\n' + common_header(_mh_label), text, count=1)
         # 法務・表示 1-2 適用点4：apply_pages_overlay の書き出し直前（トップ／svc／contact）
         text = sponsoredize(text)
         (ROOT / name).write_text(text, encoding='utf-8')
@@ -2691,6 +2841,9 @@ def normalize_hero_layout(text, slug, hero_html):
 
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
                          middle_band='', bottom_band=''):
+ # 共通ヘッダー（案5・SPEC §7）：旧 .header を共通部品へ付け替える
+ text, _mhn = re.subn(r'<header class="header">.*?</header>',
+                      lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
  text = normalize_hero_layout(text, slug, hero_html)
  full_title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
  _normalized = normalize_title(full_title)
@@ -3157,7 +3310,7 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
  return paths
 
 def main():
- global BP, BASE, ICONS, ARTS, CAMPAIGN_HOSTS
+ global BP, BASE, ICONS, ARTS, CAMPAIGN_HOSTS, MH_GAMES
  BP, BASE = resolve_base()
  run_validate()
  games = load('games')
@@ -3211,6 +3364,7 @@ def main():
   seen.add(slug)
   if g.get('eligibility_status') in ELIGIBLE and g.get('publication_status') in PUBLISHED:
    visible.append(g)
+ MH_GAMES = [(str(g.get('official_title') or g['slug']), str(g.get('search_alias') or ''), g['slug']) for g in visible]
  games_dir = ROOT / 'games'
  games_dir.mkdir(exist_ok=True)
  index_paths = ['/', '/about/', '/editorial-policy/', '/how-to-read/', '/privacy/']
