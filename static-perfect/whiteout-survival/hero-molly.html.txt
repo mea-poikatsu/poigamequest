@@ -245,7 +245,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 <div class="sticky-cta">
   <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ホワイトアウト・サバイバル 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="whiteout-furnace-progression-guide.html">🔥 大溶鉱炉の進め方</a><a href="conditions.html">📋 案件条件の詳細</a><a href="heroes.html">🛡️ 英雄一覧</a><a href="tier.html">🏆 育成優先度</a><a href="bear-hunt.html">🐻 熊狩り編成</a><a href="buildings.html">🏠 施設一覧</a><a href="troops.html">⚔️ 兵種・ティア</a><a href="beginner.html">🌱 初心者ガイド</a><a href="events.html">🎪 イベント一覧</a><a href="gift-codes.html">🎟️ ギフトコード</a><a href="tools.html">🧰 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
   <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
-  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://hapitas.jp/appinvite?i=26164523"><span class="sticky-cta-bubble">＼ 今すぐ『 ハピタス 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 合計10,209pt GET</span><span class="sticky-cta-arrow">›</span></a>
+  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://mea-poikatsu.github.io/poigamequest/" style="background:#172B49 !important;color:#fff !important"><span class="sticky-cta-text">他のポイ活案件を見る</span><span class="sticky-cta-arrow">›</span></a>
 </div>
 <script>(function(){var b=document.getElementById('smBtn'),p=document.getElementById('smPanel');if(b&&p){b.addEventListener('click',function(){p.classList.toggle('open');});}})();</script>
 </div>

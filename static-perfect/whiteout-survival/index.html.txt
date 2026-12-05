@@ -203,25 +203,13 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ホワイトアウト・サバイバル</a> &gt; ホワイトアウト・サバイバル</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ホワイトアウト・サバイバル 攻略</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ホワイトアウト・サバイバル 攻略</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件（終了・過去の記録）：最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
 <p class="lead">極寒の世界で街を育てるサバイバル戦略ゲーム「ホワイトアウト・サバイバル」のポイ活案件と攻略まとめ。大溶鉱炉のレベル上げが案件条件の中心で、英雄71名・施設・イベントのデータと、案件の到達ラインを検証して掲載しています。</p>
 <figure class="keyart"><img src="img/keyart.webp" alt="ホワイトアウト・サバイバルのイメージ"></figure>
 <p class="figcap">※キービジュアルはイメージイラストです（実在のゲーム画面ではありません）。</p>
 <div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid1"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="whiteout-furnace-progression-guide.html"><span class="mi">🔥</span>大溶鉱炉の進め方</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="heroes.html"><span class="mi">🛡️</span>英雄一覧</a><a href="tier.html"><span class="mi">🏆</span>育成優先度</a><a href="bear-hunt.html"><span class="mi">🐻</span>熊狩り編成</a><a href="buildings.html"><span class="mi">🏠</span>施設一覧</a><a href="troops.html"><span class="mi">⚔️</span>兵種・ティア</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="gift-codes.html"><span class="mi">🎟️</span>ギフトコード</a><a href="tools.html"><span class="mi">🧰</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid1" aria-expanded="false">もっと見る ▼</button>
 <div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#campaign">ポイ活案件（ハピタス）<span class="arr">›</span></a><a href="#about">ゲーム概要<span class="arr">›</span></a><a href="#meyasu">案件の到達目安<span class="arr">›</span></a><a href="#heroes">注目英雄<span class="arr">›</span></a><a href="#data">攻略データ・ツール<span class="arr">›</span></a><a href="#topics">攻略トピック<span class="arr">›</span></a><a href="#history">確認記録<span class="arr">›</span></a></nav></div>
-<section class="sec" id="campaign"><div class="sec-head"><h2>ポイ活案件（ハピタス）</h2></div>
-<div class="blk"><div class="chips"><span class="chip">掲載 1件</span><span class="chip">ハピタス</span><span class="chip">Android</span><span class="chip">ステップアップ 全10ステップ</span><span class="chip bd-warn">成果受付 クリックから25日以内</span></div></div>
-<div class="tscroll" style="margin-top:10px"><table class="spec">
-<tr><th>最大</th><td><b>合計10,209pt</b>（全10ステップ合計）</td></tr>
-<tr><th>現実ライン</th><td><b>7,072pt</b>（大溶鉱炉Lv23までのレベルステップ1,843pt＋課金ステップ最大5,229pt）。検証の根拠は<a href="whiteout-furnace-progression-guide.html" style="color:#1565a8;font-weight:700">攻略ガイド</a>にまとめています</td></tr>
-<tr><th>無課金の場合</th><td>レベルステップのみで最大1,843pt（Lv23到達分まで）。Lv26ステップ（3,137pt）は25日期限内は到達が難しい見込みです</td></tr>
-<tr><th>期限</th><td>成果受付は広告クリックから25日以内／不備調査の受付は37日以内</td></tr>
-<tr><th>計測条件</th><td>クリックから1時間以内にアプリを初回起動すること</td></tr>
-</table></div>
-<div class="tscroll" style="margin-top:10px"><table class="data"><tr><th>ステップ</th><th style="text-align:right">ポイント</th></tr><tr><td>初回起動</td><td class="n">0pt</td></tr><tr><td>大溶鉱炉レベル3到達</td><td class="n">37pt</td></tr><tr><td>大溶鉱炉レベル10到達</td><td class="n">44pt</td></tr><tr><td>大溶鉱炉レベル18到達</td><td class="n">119pt</td></tr><tr><td>大溶鉱炉レベル21到達</td><td class="n">747pt</td></tr><tr class="hl"><td>大溶鉱炉レベル23到達</td><td class="n">896pt</td></tr><tr><td>大溶鉱炉レベル26到達</td><td class="n">3,137pt</td></tr><tr><td>ゲーム内課金（800円以上1,600円未満）</td><td class="n">747pt</td></tr><tr><td>ゲーム内課金（1,600円以上3,200円未満）</td><td class="n">1,494pt</td></tr><tr class="hl"><td>ゲーム内課金（3,200円以上・大溶鉱炉レベル23到達後）</td><td class="n">2,988pt</td></tr>
-<tr><td><b>合計</b></td><td class="n"><b>10,209pt</b></td></tr></table></div>
-<p class="note" style="padding:6px 12px 0">掲載確認：2026年11月25日（ハピタス公式の案件ページ）。条件の全文と却下条件は<a href="conditions.html" style="color:#1565a8;font-weight:700">案件条件の詳細</a>へ。</p>
-<div class="cta"><div class="cta-bonus">＼ ハピタス掲載中・全10ステップ 合計10,209pt ／</div><a class="cta-btn" href="https://hapitas.jp/appinvite?i=26164523">ハピタス経由でホワイトアウト・サバイバルを始める ›</a><p class="note">案件ページを経由してインストールし、クリックから1時間以内に初回起動することが計測条件です。条件の詳細は<a href="conditions.html" style="color:#1565a8;font-weight:700">案件条件の詳細</a>で確認してください。</p></div></section>
+<section class="sec" id="campaign"><div class="sec-head"><h2>ポイ活案件（ハピタス）</h2></div><div class="blk"><p><b>現在、ご案内できる案件はありません。</b></p><p>ホワイトアウト・サバイバルのポイ活案件は、現在ご案内できる掲載がありません。新しい案件が確認でき次第、このページでお知らせします。</p><p>終了した案件の条件・ステップは、<a href="conditions.html" style="color:#1565a8;font-weight:700">案件条件の詳細</a>に当時の記録として残しています（申込導線は設置していません）。</p><p class="note">掲載終了確認：2026年12月5日（ハピタス公式の案件ページで「この広告は終了しています」を確認）。</p></div></section>
 <section class="sec" id="about"><div class="sec-head"><h2>ゲーム概要</h2></div>
 <div class="blk"><p>氷に閉ざされた世界で、生き残った人々の街「大溶鉱炉」を中心に発展させていくサバイバル戦略ゲームです。資源の生産、施設の建設、英雄の育成、兵士の訓練を進めながら、同盟の仲間と協力して野獣狩りや王国対戦などのイベントに挑みます。</p>
 <p>ポイ活案件の条件は「大溶鉱炉のレベル到達」が中心です。大溶鉱炉のレベルは他の全施設の上限になるため、街全体を計画的に育てる進め方がそのまま案件攻略になります。</p></div>
@@ -277,7 +265,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 <div class="sticky-cta">
   <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ホワイトアウト・サバイバル 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="whiteout-furnace-progression-guide.html">🔥 大溶鉱炉の進め方</a><a href="conditions.html">📋 案件条件の詳細</a><a href="heroes.html">🛡️ 英雄一覧</a><a href="tier.html">🏆 育成優先度</a><a href="bear-hunt.html">🐻 熊狩り編成</a><a href="buildings.html">🏠 施設一覧</a><a href="troops.html">⚔️ 兵種・ティア</a><a href="beginner.html">🌱 初心者ガイド</a><a href="events.html">🎪 イベント一覧</a><a href="gift-codes.html">🎟️ ギフトコード</a><a href="tools.html">🧰 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
   <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
-  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://hapitas.jp/appinvite?i=26164523"><span class="sticky-cta-bubble">＼ 今すぐ『 ハピタス 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 合計10,209pt GET</span><span class="sticky-cta-arrow">›</span></a>
+  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://mea-poikatsu.github.io/poigamequest/" style="background:#172B49 !important;color:#fff !important"><span class="sticky-cta-text">他のポイ活案件を見る</span><span class="sticky-cta-arrow">›</span></a>
 </div>
 <script>(function(){var b=document.getElementById('smBtn'),p=document.getElementById('smPanel');if(b&&p){b.addEventListener('click',function(){p.classList.toggle('open');});}})();</script>
 </div>
