@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>SMBC Olive</h1>
 <p class="spd-tag">三井住友銀行の総合金融サービス</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">Vポイント1,000pt</div><div class="bs">エントリー＋Oliveアカウント契約＋翌月末時点で残高10,000円以上</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="FF89103-3439377"><span class="cl">招待コード</span><span class="cv">FF89103-3439377</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|olive|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|olive|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">エントリーのときに、この紹介コードを入力してください</p>
-<a class="spd-cta" href="https://www.smbc.co.jp/kojin/redirect/referral04/index.html" target="_blank" rel="noopener sponsored" data-ref-service="SMBC Olive" data-ref-placement="svc_detail">SMBC Oliveの紹介ページを開く</a>
+<a class="spd-cta" href="@@VALUE|olive|url@@" target="_blank" rel="noopener sponsored" data-ref-service="SMBC Olive" data-ref-placement="svc_detail">SMBC Oliveの紹介ページを開く</a>
 <h2>SMBC Oliveの特徴</h2>
 <ul class="spd-feat"><li>三井住友銀行の口座やカードを、まとめて管理できる</li><li>特典はVポイントで付与されます</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンから紹介ページを開き、紹介コードを入力してエントリーする</li><li>Oliveアカウントを契約する</li><li>契約日の翌月末時点で、残高10,000円以上をキープする</li></ol>
-<a class="spd-cta" href="https://www.smbc.co.jp/kojin/redirect/referral04/index.html" target="_blank" rel="noopener sponsored" data-ref-service="SMBC Olive" data-ref-placement="svc_detail">SMBC Oliveの紹介ページを開く</a>
+<a class="spd-cta" href="@@VALUE|olive|url@@" target="_blank" rel="noopener sponsored" data-ref-service="SMBC Olive" data-ref-placement="svc_detail">SMBC Oliveの紹介ページを開く</a>
 <ul class="spd-notes"><li>特典は、条件を全て満たすともらえます。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
