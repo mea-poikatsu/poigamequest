@@ -203,7 +203,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ホワイトアウト・サバイバル</a> &gt; 案件条件の詳細</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>案件条件の詳細（ハピタス）</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件（終了・過去の記録）：最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>案件条件の詳細（ハピタス）</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件（終了・過去の記録）：合計10,209円分（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
 <p class="lead">ハピタスに掲載されていたホワイトアウト・サバイバル案件（Android・ステップアップ全10ステップ。2026年12月5日に「この広告は終了しています」を確認）の条件全文と、当サイトが検証した到達ラインです。当時の記録として残しています（申込導線は設置していません）。</p>
 <div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid2"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="whiteout-furnace-progression-guide.html"><span class="mi">🔥</span>大溶鉱炉の進め方</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="heroes.html"><span class="mi">🛡️</span>英雄一覧</a><a href="tier.html"><span class="mi">🏆</span>育成優先度</a><a href="bear-hunt.html"><span class="mi">🐻</span>熊狩り編成</a><a href="buildings.html"><span class="mi">🏠</span>施設一覧</a><a href="troops.html"><span class="mi">⚔️</span>兵種・ティア</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="gift-codes.html"><span class="mi">🎟️</span>ギフトコード</a><a href="tools.html"><span class="mi">🧰</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid2" aria-expanded="false">もっと見る ▼</button>
 <div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#spec">案件スペック<span class="arr">›</span></a><a href="#steps">ステップ内訳<span class="arr">›</span></a><a href="#real">現実ラインの検証<span class="arr">›</span></a><a href="#terms">成果条件・却下条件<span class="arr">›</span></a><a href="#faq2">案件の注意点<span class="arr">›</span></a></nav></div>
@@ -211,7 +211,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 <div class="tscroll"><table class="spec">
 <tr><th>掲載サービス</th><td>ハピタス</td></tr>
 <tr><th>対応OS</th><td>Android（iOSは掲載なし・2026年11月25日確認）</td></tr>
-<tr><th>最大ポイント</th><td><b>合計10,209pt</b>（全10ステップ合計）</td></tr>
+<tr><th>最大ポイント</th><td><b>合計10,209円分</b>（全10ステップ合計）</td></tr>
 <tr><th>計測条件</th><td>広告クリックから<b>1時間以内</b>にアプリを初回起動</td></tr>
 <tr><th>成果受付期間</th><td>広告クリックから<b>25日以内</b>に条件達成</td></tr>
 <tr><th>調査受付期間</th><td>広告クリックから37日以内（ポイント未反映の調査依頼）</td></tr>
@@ -225,7 +225,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 <div class="blk" style="margin-top:8px"><p>ステップ8・9は課金額の帯（800円以上／1,600円以上）で判定され、ステップ10は「大溶鉱炉Lv23到達後」に3,200円以上の課金をしたときに達成します。課金の順番とタイミングを間違えると成果対象外になるため、進める前に<a href="whiteout-furnace-progression-guide.html" style="color:#1565a8;font-weight:700">攻略ガイドの課金ステップの注意点</a>を確認してください。</p></div></section>
 <section class="sec" id="real"><div class="sec-head"><h2>現実ラインの検証（7,072pt）</h2></div>
 <div class="blk"><p>全ステップ合計は10,209ptですが、ステップ7「大溶鉱炉Lv26到達」（3,137pt）は、25日という成果受付期間の中では到達が難しい見込みです。大溶鉱炉Lv26までの累計の基礎建設時間と前提施設の育成を含めた到達目安は推定36日で、国内の達成報告（Lv20到達11〜13日、Lv23開始14日）とも整合します。</p>
-<p>そのため当サイトでは、<b>レベルステップの現実分1,843pt（Lv23まで）＋課金ステップ最大5,229pt＝7,072pt</b>を現実ラインとして案内しています。Lv26ステップは「期限内に届けば上乗せ」として扱ってください。</p></div>
+<p>そのため当サイトでは、<b>レベルステップの現実分1,843pt（Lv23まで）＋課金ステップ5,229円分＝7,072pt</b>を現実ラインとして案内しています。Lv26ステップは「期限内に届けば上乗せ」として扱ってください。</p></div>
 <div class="stats"><div class="stat"><div class="n">1,843pt</div><div class="l">レベルステップ現実分（Lv23まで）</div></div><div class="stat"><div class="n">5,229pt</div><div class="l">課金ステップ最大（3ステップ）</div></div><div class="stat"><div class="n">7,072pt</div><div class="l">現実ライン合計</div></div></div></section>
 <section class="sec" id="terms"><div class="sec-head"><h2>成果条件・却下条件</h2></div>
 <div class="blk"><p>主な却下条件（公式の注意事項から要点を抜粋）:</p><ul>

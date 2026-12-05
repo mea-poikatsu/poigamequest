@@ -203,7 +203,7 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ホワイトアウト・サバイバル</a> &gt; <a href="heroes.html">英雄一覧</a> &gt; ルマク・ボカン</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ルマク・ボカンの評価・入手方法</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ルマク・ボカンの評価・入手方法</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 合計10,209円分（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
 <div class="pickup"><h2>📌 ルマク・ボカンの基本情報</h2><ul>
 <li>世代：第1世代（解放目安：開始直後）</li>
 <li>兵種：🔱 槍兵／レアリティ：エピック（SR）</li>

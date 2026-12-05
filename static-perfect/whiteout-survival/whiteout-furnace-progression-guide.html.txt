@@ -203,14 +203,14 @@ html[data-theme="dark"] .stepchk.done{background:#1b2836}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ホワイトアウト・サバイバル</a> &gt; 大溶鉱炉の進め方・案件攻略ガイド</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>大溶鉱炉の進め方・案件攻略ガイド</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 最大合計10,209pt（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
-<p class="lead">ハピタス案件（全10ステップ合計10,209pt。2026年12月5日に終了を確認・過去の記録）を、25日の成果受付期間の中で現実ライン7,072ptまで持っていくための進め方です。大溶鉱炉の到達ペース、課金ステップの順番、失敗しやすい点をまとめました。</p>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>大溶鉱炉の進め方・案件攻略ガイド</h1><div class="gmeta">ホワイトアウト・サバイバル（Century Games）／Android（案件確認）・iOS/Android</div><div class="gmax">ポイ活案件 合計10,209円分（ハピタス・ステップアップ）</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<p class="lead">ハピタス案件（全10ステップ合計10,209円分。2026年12月5日に終了を確認・過去の記録）を、25日の成果受付期間の中で現実ライン7,072ptまで持っていくための進め方です。大溶鉱炉の到達ペース、課金ステップの順番、失敗しやすい点をまとめました。</p>
 <div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid3"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="whiteout-furnace-progression-guide.html"><span class="mi">🔥</span>大溶鉱炉の進め方</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="heroes.html"><span class="mi">🛡️</span>英雄一覧</a><a href="tier.html"><span class="mi">🏆</span>育成優先度</a><a href="bear-hunt.html"><span class="mi">🐻</span>熊狩り編成</a><a href="buildings.html"><span class="mi">🏠</span>施設一覧</a><a href="troops.html"><span class="mi">⚔️</span>兵種・ティア</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="gift-codes.html"><span class="mi">🎟️</span>ギフトコード</a><a href="tools.html"><span class="mi">🧰</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid3" aria-expanded="false">もっと見る ▼</button>
 <div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#kekka">結論：現実ラインは7,072pt<span class="arr">›</span></a><a href="#road">日数別ロードマップ<span class="arr">›</span></a><a href="#kakin">課金ステップの順番と注意<span class="arr">›</span></a><a href="#report">国内の達成報告<span class="arr">›</span></a><a href="#miss">失敗しないための確認事項<span class="arr">›</span></a></nav></div>
 <section class="sec" id="kekka"><div class="sec-head"><h2>結論：現実ラインは7,072pt</h2></div>
-<div class="blk"><p>全10ステップ合計は10,209ptですが、ステップ7「大溶鉱炉Lv26到達」（3,137pt）は25日期限内の到達が難しい見込みです（到達目安は推定36日）。狙うべきは<b>Lv23までのレベルステップ1,843pt＋課金ステップ最大5,229pt＝7,072pt</b>です。</p></div>
+<div class="blk"><p>全10ステップ合計は10,209ptですが、ステップ7「大溶鉱炉Lv26到達」（3,137pt）は25日期限内の到達が難しい見込みです（到達目安は推定36日）。狙うべきは<b>Lv23までのレベルステップ1,843pt＋課金ステップ5,229円分＝7,072pt</b>です。</p></div>
 <div class="bar"><i style="width:69%"></i></div>
-<p class="note" style="padding:0 12px">現実ライン 7,072pt ／ 最大 10,209pt（約69%）</p>
+<p class="note" style="padding:0 12px">現実ライン 7,072pt ／ 10,209円分（約69%）</p>
 <div class="stats" style="margin-top:8px"><div class="stat"><div class="n">25日</div><div class="l">成果受付期間</div></div><div class="stat"><div class="n">Lv23</div><div class="l">レベルステップの現実的な到達点</div></div><div class="stat"><div class="n">14日</div><div class="l">国内報告のLv23到達例</div></div></div></section>
 <section class="sec" id="road"><div class="sec-head"><h2>日数別ロードマップ</h2></div>
 <div class="flow">
