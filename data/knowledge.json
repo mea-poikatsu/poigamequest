@@ -63,7 +63,8 @@
   "checked_at": "2026-11-25",
   "confidence_note": "Freecash公式アカデミーの記載に基づく。ゲーム内の数値や仕様はアップデートで変わる場合がある",
   "info_rank": "B",
-  "static_page": true
+  "static_page": true,
+  "page_file": "free-coins-and-boosters/index.html"
  },
  {
   "knowledge_id": "k003",
@@ -322,7 +323,8 @@
   "confidence_note": "出典はs068（スマホゲームNavi）に加え、独立した第2出典としてs199（ネットで稼ぐポイント生活：レベル70到達40日の一次実践記録・日別実測あり）、s200（はじめてのポイ活研究所：レベル60が現実的・レベル81は不可という評価）、s201（Gaming Route：XP源の数値・産業学会の仕様）、s202（ワラウ利用者口コミ：レベル51到達に29〜47日の複数報告）を追加し、複数裏付けが取れたためランクを引き上げた。レベル60の到達日数53〜55日という数値は第1出典と同一運営の別記事の参考値",
   "info_rank": "C",
   "condition_differences": "レベル81は必要経験値の換算でも60日を超える見込みで、到達実測は全出典でなし。産業学会の解放レベルの表記ゆれ（レベル22／レベル39）は未確認",
-  "static_page": true
+  "static_page": true,
+  "page_file": "player-level-progression/index.html"
  },
  {
   "knowledge_id": "k010",
@@ -356,7 +358,8 @@
   "confidence_note": "出典3件（s069〜s071）の進行記録・集計を照合した。所要時間は実践ベースの目安であり保証値ではない",
   "info_rank": "C",
   "condition_differences": "500ステージ（エリア19到達）は7〜12日・実プレイ20〜40時間と幅がある。約5,000ステージ（最終エリア完了）は200〜300時間以上の規模とされる",
-  "static_page": true
+  "static_page": true,
+  "page_file": "area-stage-conversion/index.html"
  },
  {
   "knowledge_id": "k011",
@@ -895,7 +898,8 @@
   "condition_differences": "",
   "checked_at": "2026-11-25",
   "info_rank": "C",
-  "static_page": true
+  "static_page": true,
+  "page_file": "chapter-progression-guide/index.html"
  },
  {
   "knowledge_id": "k025",
@@ -1007,7 +1011,8 @@
   "confidence_note": "出典はs214〜s224。ステップ構成は複数裏付けがあるが、進捗実績はs219の単独1件。一般攻略サイト（s221・s222）は一般論中心のため固有事実の裏付けには使っていない",
   "condition_differences": "",
   "checked_at": "2026-11-25",
-  "info_rank": "D"
+  "info_rank": "D",
+  "page_file": "chapter-clear-guide/index.html"
  },
  {
   "knowledge_id": "k028",
@@ -1509,7 +1514,8 @@
   "condition_differences": "現行StepUp版の期限の起算点（クリック基準かインストール基準か）は申込時の遷移先で要再確認。旧来の単発案件では『インストール後25日以内』表記だった",
   "checked_at": "2026-11-25",
   "info_rank": "C",
-  "static_page": true
+  "static_page": true,
+  "page_file": "whiteout-furnace-progression-guide/index.html"
  },
  {
   "knowledge_id": "k041",
