@@ -281,3 +281,7 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 .ad-label{font-size:11px;color:var(--muted);margin-bottom:2px}
 .ad-pc{display:none}
 @media(min-width:768px){.ad-sp{display:none}.ad-pc{display:block}}
+
+/* ---------- ゲームページのヒーロー（経路B共通・2026-12-05） ---------- */
+.game-hero{margin:10px 0}
+.game-hero img{width:100%;height:auto;display:block;border-radius:10px}
