@@ -62,7 +62,8 @@
     "source_id": "s008",
     "checked_at": "2026-11-25",
     "confidence_note": "Freecash公式アカデミーの記載に基づく。ゲーム内の数値や仕様はアップデートで変わる場合がある",
-    "info_rank": "B"
+    "info_rank": "B",
+    "static_page": true
   },
   {
     "knowledge_id": "k003",
@@ -353,7 +354,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典3件（s069〜s071）の進行記録・集計を照合した。所要時間は実践ベースの目安であり保証値ではない",
     "info_rank": "C",
-    "condition_differences": "500ステージ（エリア19到達）は7〜12日・実プレイ20〜40時間と幅がある。約5,000ステージ（最終エリア完了）は200〜300時間以上の規模とされる"
+    "condition_differences": "500ステージ（エリア19到達）は7〜12日・実プレイ20〜40時間と幅がある。約5,000ステージ（最終エリア完了）は200〜300時間以上の規模とされる",
+    "static_page": true
   },
   {
     "knowledge_id": "k011",
