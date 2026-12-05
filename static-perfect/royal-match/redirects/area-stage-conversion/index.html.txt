@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エリア到達条件の読み方とステージ数の目安へ移動しました｜POIGAMEQUEST（ポイゲームクエスト）</title>
+<meta name="description" content="ロイヤルマッチ エリア到達条件の読み方とステージ数の目安は新しいURLへ移動しました。自動で転送されます。">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://mea-poikatsu.github.io/poigamequest/games/royal-match/area-stage-conversion.html">
+<meta http-equiv="refresh" content="0; url=https://mea-poikatsu.github.io/poigamequest/games/royal-match/area-stage-conversion.html">
+<script>location.replace("https://mea-poikatsu.github.io/poigamequest/games/royal-match/area-stage-conversion.html");</script>
+</head><body>
+<main><h1>ページが移動しました</h1>
+<p>このページは <a href="https://mea-poikatsu.github.io/poigamequest/games/royal-match/area-stage-conversion.html">ロイヤルマッチ エリア到達条件の読み方とステージ数の目安</a> へ移動しました。</p></main>
+</body></html>
