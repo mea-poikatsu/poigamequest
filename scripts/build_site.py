@@ -2040,6 +2040,7 @@ def process_static(rel, canonical_path):
  text = p.read_text(encoding='utf-8')
  text = re.sub(r'<!-- build:head -->.*?<!-- /build:head -->', '', text, flags=re.S)
  text = re.sub(r'<!-- build:admax -->.*?<!-- /build:admax -->\n?', '', text, flags=re.S)
+ text = re.sub(r'<!-- build:mh -->.*?<!-- /build:mh -->\n?', '', text, flags=re.S)
  if BP:
   text = text.replace(f'href="{BP}/', 'href="/').replace(f'src="{BP}/', 'src="/')
   text = text.replace('href="/', f'href="{BP}/').replace('src="/', f'src="{BP}/')
@@ -2061,6 +2062,19 @@ def process_static(rel, canonical_path):
    inject += jsonld(breadcrumb_ld([('トップ', '/'), (short, None)], canonical_path))
  inject += ga4_snippet() + f'<script src="{BP}/assets/site.js" defer></script>'
  text = re.sub(r'</head>', '<!-- build:head -->' + inject + '<!-- /build:head --></head>', text, count=1, flags=re.I)
+ # 共通ヘッダー（§8形・全ページ搭載の仕様）：静的ページの旧ヘッダーを common_header へ
+ # 付け替える。マーカーで囲んで冪等にし、生成側で持つことで再ビルドでも消えない形にする。
+ # 旧ヘッダーが無い場合は <body> 直後へ挿入する。現在地ラベルはページの短いタイトル。
+ mh_label = ''
+ _tm = re.search(r'<title>(.*?)</title>', text, re.S)
+ if _tm:
+  mh_label = normalize_title(_tm.group(1).strip()).split('｜')[0].strip()
+ mh_html = '<!-- build:mh -->' + common_header(mh_label) + '<!-- /build:mh -->'
+ _old = re.search(r'(<body[^>]*>\s*)<header>.*?</header>', text, flags=re.S)
+ if _old:
+  text = text[:_old.start()] + _old.group(1) + mh_html + text[_old.end():]
+ else:
+  text = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + mh_html, text, count=1)
  # 広告（忍者AdMax）：書き戻し前に </body> 直前へ1枠。マーカーで囲み、再ビルド時は冒頭で除去してから入れ直す（冪等）。
  if '</body>' in text:
   text = text.replace('</body>', '<!-- build:admax -->' + admax_slot() + '<!-- /build:admax -->\n</body>', 1)
