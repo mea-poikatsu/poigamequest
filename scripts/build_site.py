@@ -1781,6 +1781,41 @@ html[data-theme="dark"] .tb-nav a{background:var(--dsurface2);color:var(--dsub)}
 TOP_THEME_TOGGLE = """<script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>"""
 
 
+# ---------- 正本サービスの値の差し込み（pages-src） ----------
+# pages-src/*.html.txt の固有値（紹介コード・紹介URL・友達コード・登録ID）は
+# @@VALUE|slug|field@@ トークンで保持し、ビルド時に data/services-canon.json
+# （生成台帳 services-data.json の写し）の値へ置換する。値を変える時は正本を
+# 直し、写しを再生成して差し替える（value-propagation-20261205 参照）。
+SERVICES_CANON_PATH = DATA / 'services-canon.json'
+_VALUE_TOKEN_RE = re.compile(r'@@VALUE\|([a-z0-9-]+)\|([a-zA-Z]+)@@')
+_services_canon_cache = None
+
+
+def inject_canon_values(text, name=''):
+    """pages-src の値トークンを正本写しの値へ置換する。トークンが無い
+    ページはそのまま返す。写しが無い／値が無い場合はビルドを止める。"""
+    global _services_canon_cache
+    if '@@VALUE|' not in text:
+        return text
+    if _services_canon_cache is None:
+        if not SERVICES_CANON_PATH.is_file():
+            raise SystemExit(f'ERROR: {SERVICES_CANON_PATH} がありません'
+                             '（正本サービスの写しが必要です）')
+        data = json.loads(SERVICES_CANON_PATH.read_text(encoding='utf-8'))
+        _services_canon_cache = {s['slug']: s for s in data['services']}
+    idx = _services_canon_cache
+
+    def rep(m):
+        slug, field = m.group(1), m.group(2)
+        svc = idx.get(slug)
+        value = svc.get(field) if svc else None
+        if value is None:
+            raise SystemExit(f'ERROR: {name}: 正本写しに値が無い {slug}.{field}')
+        return value
+
+    return _VALUE_TOKEN_RE.sub(rep, text)
+
+
 def apply_pages_overlay(index_paths):
     """pages-src/ の承認済みページ（新トップ／サービス詳細／お問い合わせ）を
     __BASE__/__BP__ を実値へ置換して ROOT へ配置し、sitemap 対象へ追加する。
@@ -1817,6 +1852,7 @@ def apply_pages_overlay(index_paths):
     for p in sorted(src_dir.glob('*.html.txt')):
         name = p.name[:-len('.txt')]
         text = p.read_text(encoding='utf-8')
+        text = inject_canon_values(text, name)
         text = text.replace('__BASE__', BASE).replace('__BP__', BP)
         if name == 'index.html' and GUIDE_RAIL_MARKER in text:
             # 「新着・更新の攻略」レールは各ページの更新日から自動生成する
