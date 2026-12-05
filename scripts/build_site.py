@@ -1278,7 +1278,10 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
                                      toc_entries=toc_entries, panel_css=True)
                + flow_sticky_cta_html(g, cs))
  body = ('<main class="wrap">' + breadcrumb(crumbs)
-         + f'<h1>{e(title_name)}のポイ活攻略</h1><p class="lead">{e(g["wiki_summary"])}</p>'
+         + f'<h1>{e(title_name)}のポイ活攻略</h1>'
+         + game_hero_html(g)
+         + top_menu_html(g, {}, ks)
+         + f'<p class="lead">{e(g["wiki_summary"])}</p>'
          + intro
          + ''.join(sections) + '</main>' + flow_parts)
  if active_cs and service_names:
@@ -1355,6 +1358,24 @@ def unified_menu_html(items):
          + script + '</div>')
 
 
+def game_hero_html(g):
+ """経路B共通のヒーロー（2026-12-05 創設者決定）：そのゲームのビジュアル
+ としてゲーム別OGPカード（1200×630）を使い、h1 の直下に置く。
+ 表示は assets/site.css の .game-hero（全幅・自然比）で、そのゲーム内の
+ 全ページ（詳細／トピック／条件）共通＝ゲーム内の基準サイズになる。
+ OGPカードが無いゲームはアイコンへフォールバックする。"""
+ slug = g['slug']
+ title = g['official_title']
+ if (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').is_file():
+  return (f'<figure class="game-hero"><img src="{BP}/img/og-{e(slug)}.webp" '
+          f'alt="{e(title)}のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
+ url, size = game_og_image(g['game_id'], slug)
+ if url:
+  wh = f' width="{size[0]}" height="{size[1]}"' if size else ''
+  return f'<figure class="game-hero"><img src="{e(url)}" alt="{e(title)}のキービジュアル"{wh} fetchpriority="high"></figure>'
+ return ''
+
+
 def top_menu_html(g, k, siblings):
  """攻略ページ上部メニュー（案A・2026-11-27 ベース組み込み）。
  静的ゲームではトップと同じメニュー（統一）、それ以外は
@@ -1428,6 +1449,7 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
                + flow_sticky_cta_html(g, cs or []))
  body = ('<main class="wrap">' + breadcrumb(crumbs)
          + f'<h1>{e(title)}：{e(topic_title(k))}</h1>'
+         + game_hero_html(g)
          + top_menu_html(g, k, siblings)
          + flow_quick_links_block(g, current_path, with_css=True)
          + f'<div class="layout"><div class="main-col">{"".join(main_parts)}</div><aside class="side-col">{aside}</aside></div></main>'
@@ -1528,9 +1550,11 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
              + ''.join(menu_links) + '</ul></section>')
  body = ('<main class="wrap">' + breadcrumb(crumbs)
          + f'<h1>{e(title)}のポイ活達成条件・確認記録</h1>'
+         + game_hero_html(g)
+         + top_menu_html(g, {}, ks or [])
+         + flow_quick_links_block(g, current_path, with_css=True)
          + '<p>掲載サービスごとの達成条件と確認記録を、情報源・確認日・バージョンを区別して整理します。サービスや時期によって条件は異なります。'
          + caution + '</p>'
-         + flow_quick_links_block(g, current_path, with_css=True)
          + ''.join(parts) + menu_sec + '</main>' + flow_parts)
  active_parts = []
  for c in active:
@@ -1959,6 +1983,18 @@ def _hero_figure_span(text, start, limit):
  return best
 
 
+def _wrap_blk_span(text, span):
+ """ヒーロー figure が <div class="blk"> の唯一の子として包まれている場合は
+ span をラッパーごとへ広げる（ビンゴの inset 表示をトップ・配下で保つ）。"""
+ s, e = span
+ pre = text[:s].rstrip()
+ if pre.endswith('<div class="blk">'):
+  post = text[e:].lstrip()
+  if post.startswith('</div>'):
+   return (len(pre) - len('<div class="blk">'), e + (len(text[e:]) - len(post)) + len('</div>'))
+ return span
+
+
 def normalize_hero_layout(text, slug, hero_html):
  """経路A（静的ページ）の並び統一（2026-12-05 創設者決定）：
  ghead＋dates の直後を「ヒーロー→攻略メニュー→チップ群」とし、
@@ -2012,6 +2048,8 @@ def normalize_hero_layout(text, slug, hero_html):
  hero_span = _hero_figure_span(text, anchor, menu_span[0] if menu_span else len(text))
  if hero_span and in_panel(hero_span[0]):
   hero_span = None
+ if hero_span:
+  hero_span = _wrap_blk_span(text, hero_span)
  # チップ群（インフロー分）
  chips_span = None
  ci = text.find('<div class="quicklinks-a">', anchor)
@@ -2235,6 +2273,125 @@ def tabify_step_lists(text):
  return out
 
 
+_BLK_QA_RE = re.compile(r'<div class="blk"><h3>(.*?)</h3>(.*?)</div>', re.S)
+
+
+def accordionize_faq_blks(text):
+ """FAQハブで .blk（h3＝質問＋後続＝回答）のまま残っているQ&Aを、
+ サイト既存部品 .acc（アコーディオン。CSS・開閉JSは各ページに既存）
+ へ変換する。本文に div を含む blk は変換しない（安全側）。
+ 文面・数値そのものは変更しない。"""
+ def _sub(m):
+  q, rest = m.group(1), m.group(2)
+  if '<div' in rest or '<h3' in rest:
+   return m.group(0)
+  return (f'<div class="acc"><button>{q}<span class="pm">＋</span></button>'
+          f'<div class="acc-body">{rest}</div></div>')
+ return _BLK_QA_RE.sub(_sub, text)
+
+
+_ROWS_BLOCK_RE = re.compile(r'<div class="rows">(.*?)</div>\s*(?=</section>)', re.S)
+_ROW_ITEM_RE = re.compile(
+ r'<a class="row" href="([^"]+)">(<img[^>]*>)?<div>'
+ r'<div class="rtitle">(.*?)</div>'
+ r'(?:<div class="rmeta">(.*?)</div>)?'
+ r'(?:<div class="rsum">(.*?)</div>)?</div></a>', re.S)
+_LISTTABLE_CSS = ('<style>.listtable td.lt-name{font-weight:700}'
+ '.listtable td.lt-name img{width:40px;height:40px;border-radius:14%;'
+ 'object-fit:cover;vertical-align:middle;margin-right:8px;display:inline-block}'
+ '.listtable .lt-sub{display:block;font-weight:400;font-size:11px;color:#777}'
+ '</style>')
+
+
+def _plain_text(html):
+ return re.sub(r'<[^>]+>', '', html or '').strip()
+
+
+def tabify_index_rows(text, variant):
+ """一覧ページの .rows（名前＋メタ情報＋概要の行リスト）を、大手攻略
+ サイトの一覧表の型（名前｜区分情報｜要点）へ変換する。行が1件でも
+ 解釈できないブロックは変換しない（安全側）。文面・数値・リンク・
+ 画像はそのまま移し、内容は変更しない。
+ variant='gm'：グランドマフィア heroes 用。rmeta の
+ 「海外版名：／入手：／バフ：」を列へ分解する。
+ variant='plain2'：名前｜メモ（rsum）の2列。
+ variant='plain3'：名前｜役割（rmeta）｜メモ（rsum）の3列。"""
+ converted = []
+
+ def _name_cell(href, img, title, sub=''):
+  cell = f'<a href="{href}">{img or ""}{title}</a>'
+  if sub:
+   cell += f'<span class="lt-sub">{sub}</span>'
+  return f'<td class="lt-name">{cell}</td>'
+
+ def _gm_row(m):
+  href, img, title, meta, rsum = m.groups()
+  meta_t = _plain_text(meta)
+  parts = {}
+  for k, v in re.findall(r'(海外版名|入手|バフ)：(.*?)(?=(?:海外版名|入手|バフ)：|$)',
+                         meta_t):
+   parts[k] = v.strip()
+  if meta_t and not parts:
+   return None
+  subs = []
+  if parts.get('海外版名'):
+   subs.append(f'海外版名：{e(parts["海外版名"])}')
+  rsum_t = _plain_text(rsum)
+  if rsum_t:
+   subs.append(e(rsum_t))
+  return ('<tr>' + _name_cell(href, img, title, '　'.join(subs))
+          + f'<td>{e(parts["入手"]) if parts.get("入手") else "—"}</td>'
+          + f'<td>{e(parts["バフ"]) if parts.get("バフ") else "—"}</td></tr>')
+
+ def _plain_row(m, cols):
+  href, img, title, meta, rsum = m.groups()
+  if cols == 2:
+   return ('<tr>' + _name_cell(href, img, title)
+           + f'<td>{rsum if rsum else "—"}</td></tr>')
+  return ('<tr>' + _name_cell(href, img, title)
+          + f'<td>{meta if meta else "—"}</td>'
+          + f'<td>{rsum if rsum else "—"}</td></tr>')
+
+ if variant == 'gm':
+  headers = ('英雄', '入手', 'バフ')
+  builder = _gm_row
+ elif variant == 'plain2':
+  headers = ('名前', '効果・メモ')
+  builder = lambda m: _plain_row(m, 2)
+ else:
+  headers = ('名前', '役割', 'メモ')
+  builder = lambda m: _plain_row(m, 3)
+
+ def _block(m):
+  inner = m.group(1)
+  items = list(_ROW_ITEM_RE.finditer(inner))
+  if not items:
+   return m.group(0)
+  rest = _ROW_ITEM_RE.sub('', inner).strip()
+  if rest:
+   return m.group(0)
+  rows = [builder(it) for it in items]
+  if any(r is None for r in rows):
+   return m.group(0)
+  converted.append(1)
+  th = ''.join(f'<th>{h}</th>' for h in headers)
+  return ('<div class="tscroll"><table class="listtable"><tr>' + th
+          + '</tr>' + ''.join(rows) + '</table></div>')
+
+ out = _ROWS_BLOCK_RE.sub(_block, text)
+ if converted and '.listtable' not in text:
+  out = out.replace('<div class="tscroll"><table class="listtable">',
+                    _LISTTABLE_CSS + '<div class="tscroll"><table class="listtable">', 1)
+ return out
+
+
+_LISTTABLE_PAGES = {
+ ('the-grand-mafia', 'heroes.html'): 'gm',
+ ('tenchi-eiyuden', 'heroes.html'): 'plain3',
+ ('tenchi-eiyuden', 'treasures.html'): 'plain2',
+}
+
+
 def apply_static_overlay(g, folder, icons=None):
  slug = g['slug']
  icon_targets = {}
@@ -2254,12 +2411,37 @@ def apply_static_overlay(g, folder, icons=None):
    sz = b64_image_size(b64f)
    if sz:
     img_dims[b64f.name[:-4]] = sz
+ # ヒーロー統一：ゲームトップの figure を配下ページへ複製する（同一
+ # ディレクトリの相対パスのため流用できる）。フォーティヴェイルは
+ # トップのヒーローが縦長の公式スクショのため、横長のゲーム別OGP
+ # カード（1200×630）へ付け替える（2026-12-05 創設者決定の横長化）。
+ hero_html = None
+ top_txt = src_dir / 'index.html.txt'
+ if top_txt.is_file():
+  top_text = top_txt.read_text(encoding='utf-8')
+  gi = top_text.find('<div class="ghead"')
+  if gi >= 0:
+   di = top_text.find('<div class="dates">', gi)
+   a0 = _div_close_end(top_text, di) if di >= 0 else _div_close_end(top_text, gi)
+   if a0:
+    sp = _hero_figure_span(top_text, a0, len(top_text))
+    if sp:
+     sp = _wrap_blk_span(top_text, sp)
+     hero_html = top_text[sp[0]:sp[1]]
+ if slug == 'fortivale-defenders':
+  hero_html = (f'<figure class="keyart"><img src="{BP}/img/og-fortivale-defenders.webp" '
+               'alt="フォーティヴェイルの勇者のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
  paths = []
  for txt in sorted(src_dir.glob('*.html.txt')):
   name = txt.name[:-4]
-  out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims)
+  out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html)
   if name == 'conditions.html':
    out = tabify_step_lists(out)
+  if name == 'faq.html':
+   out = accordionize_faq_blks(out)
+  _ltv = _LISTTABLE_PAGES.get((slug, name))
+  if _ltv:
+   out = tabify_index_rows(out, _ltv)
   (folder / name).write_text(out, encoding='utf-8')
   if name not in ('index.html', 'board.html'):
    paths.append(f'/games/{slug}/{name}')
