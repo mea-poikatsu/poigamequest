@@ -274,7 +274,7 @@ a.bannerlink img{width:100%;height:auto;display:block;border-radius:10px}
    .fig／.figc／.shotrow／.fcap は既存定義をそのまま使う。ここでは枠の外形と
    画像が無い場合のプレースホルダだけを定義する */
 .keyart{margin:2px 0 4px}
-.keyart img{width:100%;height:auto;display:block}
+.keyart img{width:100%;height:auto;display:block;aspect-ratio:2.15/1;object-fit:cover;object-position:center 35%}
 .keyart-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#eef0ee;border:1.5px dashed #9db0c0;border-radius:12px;color:#37485e;text-align:center;padding:10px}
 .keyart-noimg span{font-size:13px;font-weight:800;line-height:1.6}
 .fig-noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;background:#eef0ee;border:1.5px dashed #9db0c0;border-radius:10px;color:#37485e;font-size:12px;font-weight:800;text-align:center;padding:8px;line-height:1.6}
