@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>ぶたまる</h1>
 <p class="spd-tag">押すだけでポイント貯まるポイ活アプリ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">招待コード入力で500pt</div><div class="bs">ブタップ10回＋アカウント作成が条件です</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="JUTN9FH"><span class="cl">招待コード</span><span class="cv">JUTN9FH</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|butamaru|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|butamaru|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">アカウント作成のときに、このコードを入力してください</p>
-<a class="spd-cta" href="https://app.moneypig.gy/friend_code?friend_code=JUTN9FH" target="_blank" rel="noopener sponsored" data-ref-service="ぶたまる" data-ref-placement="svc_detail">ぶたまるを始める</a>
+<a class="spd-cta" href="@@VALUE|butamaru|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ぶたまる" data-ref-placement="svc_detail">ぶたまるを始める</a>
 <h2>ぶたまるの特徴</h2>
 <ul class="spd-feat"><li>世界累計100万DL突破、累計還元額9億円（公式）</li><li>1日のCM視聴上限なし、短いCMが特徴（公式）</li><li>交換は3,000ptから、13種類</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからぶたまるを始める</li><li>アカウントを作成する</li><li>招待コードを入力して、ブタップを10回押す</li></ol>
-<a class="spd-cta" href="https://app.moneypig.gy/friend_code?friend_code=JUTN9FH" target="_blank" rel="noopener sponsored" data-ref-service="ぶたまる" data-ref-placement="svc_detail">ぶたまるを始める</a>
+<a class="spd-cta" href="@@VALUE|butamaru|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ぶたまる" data-ref-placement="svc_detail">ぶたまるを始める</a>
 <ul class="spd-notes"><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
