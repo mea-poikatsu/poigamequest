@@ -211,10 +211,10 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ロイヤルマッチ</a> &gt; エリアと星の仕組み</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>エリアと星の仕組み</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 11,493円分（モッピー・iOS）／Android 9,578P</div></div></div><div class="dates"><span>更新日：<b>2026年12月5日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>エリアと星の仕組み</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 11,493円分（モッピー・iOS）／Android 9,578P</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
 <p class="lead">レベルをクリアして星を集め、星でエリアのタスクを進めるのがロイヤルマッチの基本の流れです。案件条件の「エリア到達」の土台になる仕組みを整理します。</p>
-<div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid3"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid3" aria-expanded="false">もっと見る ▼</button>
-<div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#flow">星とエリアの流れ<span class="arr">›</span></a><a href="#bonus">ボーナスレベル<span class="arr">›</span></a><a href="#unlock">レベルで解放される要素<span class="arr">›</span></a><a href="#conv">エリア到達の早見<span class="arr">›</span></a></nav></div>
+<div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid3"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="obstacles.html"><span class="mi">🧱</span>障害物図鑑</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid3" aria-expanded="false">もっと見る ▼</button>
+<div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#flow">星とエリアの流れ<span class="arr">›</span></a><a href="#bonus">ボーナスレベル<span class="arr">›</span></a><a href="#unlock">レベルで解放される要素<span class="arr">›</span></a><a href="#conv">エリア到達の早見<span class="arr">›</span></a><a href="#growth">エリアとレベルの増え方<span class="arr">›</span></a></nav></div>
 <section class="sec" id="flow"><div class="sec-head"><h2>星とエリアの流れ</h2></div>
 <div class="flow">
 <div class="fbox"><div class="fn">1</div><div class="ft">レベルをクリア</div><div class="fs">マッチ3パズルをクリアすると星が1個もらえます</div></div>
@@ -230,13 +230,19 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <figure class="boardfig"><img src="img/screen-bonus.webp" alt="ロイヤルマッチのボーナスレベルの画面" loading="lazy"></figure>
 <p class="figcap" style="text-align:center">ボーナスレベルの一例（ストア掲載スクリーンショット）</p></section>
 <section class="sec" id="unlock"><div class="sec-head"><h2>レベルで解放される要素</h2></div>
-<div class="tscroll"><table class="data"><tr><th>解放レベル</th><th>要素</th><th>内容</th></tr><tr><td>レベル21</td><td><b>チーム</b></td><td>ライフの送り合い、チームの宝箱、チーム対戦イベントへの参加が可能になります。</td></tr><tr><td>レベル32</td><td><b>バトラーズギフト</b></td><td>連勝を重ねると、開始時ブースターのパッケージが用意される仕組みです。</td></tr><tr><td>レベル41</td><td><b>コレクション</b></td><td>カード収集のイベント要素が解放されます。コイン報酬の規模が大きい要素です。</td></tr></table></div>
+<div class="tscroll"><table class="data"><tr><th>解放レベル</th><th>要素</th><th>内容</th></tr><tr><td>レベル20クリア</td><td><b>チーム</b></td><td>ライフの送り合い、チームの宝箱、チーム対戦イベントへの参加が可能になります。</td></tr><tr><td>レベル32</td><td><b>バトラーズギフト</b></td><td>連勝を重ねると、開始時ブースターのパッケージが用意される仕組みです。</td></tr><tr><td>レベル41</td><td><b>コレクション</b></td><td>カード収集のイベント要素が解放されます。コイン報酬の規模が大きい要素です。</td></tr><tr><td>レベル292</td><td><b>スーパーライトボール</b></td><td>10レベル連続で勝つと有効化され、ライトボールが2色分を消すようになります。負けるとリセットされます。</td></tr></table></div>
 <p class="note" style="padding:6px 12px 0">解放レベルは攻略情報の確認に基づきます。アップデートで変更される場合があります。</p></section>
 <section class="sec" id="conv"><div class="sec-head"><h2>エリア到達の早見</h2></div>
 <div class="tscroll"><table class="data"><tr><th>到達ライン</th><th style="text-align:right">累計ステージ</th></tr><tr><td>エリア12到達</td><td class="n">200ステージ</td></tr><tr><td>エリア15到達</td><td class="n">300ステージ</td></tr><tr><td>エリア16到達</td><td class="n">350ステージ</td></tr><tr><td>エリア19到達</td><td class="n">500ステージ</td></tr><tr><td>エリア22到達</td><td class="n">650ステージ</td></tr><tr><td>エリア27到達</td><td class="n">900ステージ</td></tr><tr><td>エリア30到達</td><td class="n">1,100ステージ</td></tr>
 <tr class="hl"><td>エリア68「鉄道の車両」完了</td><td class="n">約5,000ステージ</td></tr></table></div>
 <div class="rows" style="margin-top:10px"><a class="row" href="area-stage-conversion.html"><div><div class="rtitle">エリア到達条件の読み方（詳細）</div><div class="rsum">所要時間の目安と、期限つき案件での読み方</div></div><span class="arr">›</span></a></div></section>
 
+<section class="sec" id="growth"><div class="sec-head"><h2>エリアとレベルの増え方</h2></div>
+<div class="blk"><ul>
+<li>新レベルは約2週間ごとに約100レベル追加され、新しいエリアもあわせて増えていきます。エリア総数・レベル総数に固定の上限はありません</li>
+<li>2026年11月23日のアップデート（ver.40700）では、新エリア「コーヒーハウス」と新要素「フィルムプロジェクター」が追加されました（2026年12月6日確認時点の最新エリア）</li>
+<li>全レベルを完了したプレイヤーは、ロイヤルリーグで王冠の獲得数を競う形に移行します</li>
+</ul></div></section>
 <footer class="footer">
   <div class="flinks"><a href="#">ゲーム一覧</a><a href="#">ポイントが高い順</a><a href="#">案件条件の見方</a><a href="#">編集方針</a><a href="#">このサイトについて</a></div>
   <div class="xmedia">
@@ -249,7 +255,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
   <p style="margin-top:12px">掲載情報は確認時点の内容です。案件条件・掲載状況はサービスや時期により変更される場合があります。本サイトの案件リンクには、広告（紹介プログラム）のリンクが含まれる場合があります。ゲーム画像は各権利者に帰属します。</p>
 </footer>
 <div class="sticky-cta">
-  <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ロイヤルマッチ 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="conditions.html">📋 案件条件の詳細</a><a href="beginner.html">🌱 初心者ガイド</a><a href="powerups.html">💥 パワーアップ</a><a href="combos.html">🔀 組み合わせ</a><a href="boosters.html">🧰 ブースター</a><a href="free-coins-and-boosters.html">🪙 コインの集め方</a><a href="areas.html">🏰 エリアと星</a><a href="area-stage-conversion.html">🔢 エリア到達の換算</a><a href="events.html">🎪 イベント一覧</a><a href="tools.html">🛠️ 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
+  <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ロイヤルマッチ 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="conditions.html">📋 案件条件の詳細</a><a href="beginner.html">🌱 初心者ガイド</a><a href="powerups.html">💥 パワーアップ</a><a href="combos.html">🔀 組み合わせ</a><a href="boosters.html">🧰 ブースター</a><a href="obstacles.html">🧱 障害物図鑑</a><a href="free-coins-and-boosters.html">🪙 コインの集め方</a><a href="areas.html">🏰 エリアと星</a><a href="area-stage-conversion.html">🔢 エリア到達の換算</a><a href="events.html">🎪 イベント一覧</a><a href="tools.html">🛠️ 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
   <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
   <a class="sticky-cta-bar" id="stickyCtaBar" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123"><span class="sticky-cta-bubble">＼ 今すぐ『 モッピー 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 11,493円分 GET</span><span class="sticky-cta-arrow">›</span></a>
 </div>
