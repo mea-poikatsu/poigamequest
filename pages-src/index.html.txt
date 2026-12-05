@@ -511,7 +511,7 @@ section[id]{scroll-margin-top:58px}
 <section class="blk" id="svc">
   <h2>主要ポイントサイト<span class="h2sub">招待リンクから登録できます</span></h2>
   <div class="svc-cards"><article class="svc-card">
-      <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-hapitas.png" alt="ハピタスのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+      <div class="svc-head"><span class="svc-logo logo-wide"><img src="__BP__/img/svc-hapitas-brand.webp" alt="ハピタスのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-hapitas big">ハピタス</span></h3><p class="svc-pos">ゲーム案件の掲載数がいちばん多いサイト</p></div></div>
       <p class="svc-benefit">招待リンクからの登録で<b>最大2,300円</b>（2026年12月31日まで）</p>
       <ul class="svc-facts"><li>1ポイント＝1円、交換は300円分から</li><li>新規登録＋メール認証＋3日連続ログインで100円分</li><li>このサイトで掲載中のゲーム案件：38件</li></ul>
@@ -527,7 +527,7 @@ section[id]{scroll-margin-top:58px}
       <a class="cta cta-warau" href="@@VALUE|warau|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ワラウ" data-ref-placement="top_service">ワラウに無料登録する</a>
       <p class="svc-checked">特典・条件は2026年11月25日に公式確認</p>
     </article><article class="svc-card">
-      <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-moppy.png" alt="モッピーのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
+      <div class="svc-head"><span class="svc-logo logo-wide"><img src="__BP__/img/svc-moppy-brand.webp" alt="モッピーのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
       <div class="svc-namebox"><h3><span class="svc-badge sb-moppy big">モッピー</span></h3><p class="svc-pos">高額なゲーム案件がねらえるサイト</p></div></div>
       <p class="svc-benefit">招待リンクからの入会で<b>最大7,000円</b></p>
       <ul class="svc-facts"><li>1ポイント＝1円相当</li><li>対象広告5,000円分以上の承認で紹介特典＋2,000円分（達成期限は入会月の翌々月末まで）</li><li>このサイトで掲載中のゲーム案件：13件</li></ul>
