@@ -56,7 +56,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>TikTok</h1>
 <p class="spd-tag">世界中で人気のショート動画アプリ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">新規登録で6,000円分</div><div class="bs">報酬獲得チャンス（条件達成で獲得）</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="284097117"><span class="cl">招待コード</span><span class="cv">284097117</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|tiktok|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|tiktok|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">登録のときにコードを聞かれたら、このコードを入力してください</p>
 <a class="spd-cta" href="https://www.tiktok.com/d/2/ZS9f73DUaTHEE-3fczb/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok" data-ref-placement="svc_detail">TikTokを始める</a>
 <h2>TikTokの特徴</h2>
