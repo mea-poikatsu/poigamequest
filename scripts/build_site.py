@@ -2056,7 +2056,7 @@ def apply_static_overlay(g, folder, icons=None):
  img_dims = {}
  _img_dir = src_dir / 'img'
  if _img_dir.is_dir():
-  for b64f in sorted(_img_dir.glob('*.b64')):
+  for b64f in sorted(_img_dir.rglob('*.b64')):
    sz = b64_image_size(b64f)
    if sz:
     img_dims[b64f.name[:-4]] = sz
@@ -2071,9 +2071,12 @@ def apply_static_overlay(g, folder, icons=None):
  if img_dir.is_dir():
   out_img = folder / 'img'
   out_img.mkdir(exist_ok=True)
-  for b64f in sorted(img_dir.glob('*.b64')):
+  for b64f in sorted(img_dir.rglob('*.b64')):
    data = base64.b64decode(re.sub(r'\s+', '', b64f.read_text(encoding='ascii')))
-   (out_img / b64f.name[:-4]).write_bytes(data)
+   rel = b64f.relative_to(img_dir)
+   dest = out_img / rel.parent / rel.name[:-4]
+   dest.parent.mkdir(parents=True, exist_ok=True)
+   dest.write_bytes(data)
  # 転送ページ（static-perfect/<slug>/redirects/<name>/index.html.txt）は
  # head 注入をせず、そのまま <name>/index.html として置く（旧URLの継続性用。
  # canonical は転送先を指す。sitemap には載せない）
