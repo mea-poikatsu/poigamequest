@@ -56,14 +56,14 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>Freecash</h1>
 <p class="spd-tag">ゲームやアンケートでポイントが貯まる、海外発のポイントサイト</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">初回DLで1,430円分</div><div class="bs">招待リンクから登録すると適用されます</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="3BQLXB"><span class="cl">招待コード</span><span class="cv">3BQLXB</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|freecash|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|freecash|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">登録のときにコードを聞かれたら、このコードを入力してください</p>
-<a class="spd-cta" href="https://freecash.com/r/3BQLXB" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="svc_detail">Freecashに登録する</a>
+<a class="spd-cta" href="@@VALUE|freecash|url@@" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="svc_detail">Freecashに登録する</a>
 <h2>Freecashの特徴</h2>
 <ul class="spd-feat"><li>初回DLで1,430円分がもらえる</li><li>毎日のルーレットで、無条件でもらえるボーナスがある</li><li>ゲームにログインするだけでもらえる報酬がある</li><li>高額案件が沢山そろっている</li><li>報酬はポイントではなく円で表示されるので分かりやすい</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからFreecashの登録ページを開く</li><li>アカウントを登録する</li><li>気になるゲーム案件を選んで遊び、報酬を貯める</li></ol>
-<a class="spd-cta" href="https://freecash.com/r/3BQLXB" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="svc_detail">Freecashに登録する</a>
+<a class="spd-cta" href="@@VALUE|freecash|url@@" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="svc_detail">Freecashに登録する</a>
 <ul class="spd-notes"><li>運営はドイツ・ベルリンのAlmedia GmbH（2020年から運営）です。サポートは英語が中心です。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
