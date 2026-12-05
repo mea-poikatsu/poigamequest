@@ -56,7 +56,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h1>TikTok Lite</h1>
 <p class="spd-tag">TikTokの軽量版アプリ</p>
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">新規登録で1,400円分</div><div class="bs">報酬獲得チャンス（条件達成で獲得）</div></div>
-<button type="button" class="spd-code spd-copy" data-copy="890270647"><span class="cl">招待コード</span><span class="cv">890270647</span><span class="spd-copy-ui">タップでコピー</span></button>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|tiktok-lite|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|tiktok-lite|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">登録のときにコードを聞かれたら、このコードを入力してください</p>
 <a class="spd-cta" href="https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok Lite" data-ref-placement="svc_detail">TikTok Liteを始める</a>
 <h2>TikTok Liteの特徴</h2>
