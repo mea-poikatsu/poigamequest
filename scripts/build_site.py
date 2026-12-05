@@ -1911,7 +1911,135 @@ def perfect_description(text, title):
  return raw[:124]
 
 
-def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
+def _div_close_end(text, start):
+ """start 位置の <div> に対応する </div> の直後インデックスを返す。"""
+ depth = 0
+ for m in re.finditer(r'<div\b|</div>', text[start:]):
+  if m.group(0) == '</div>':
+   depth -= 1
+   if depth == 0:
+    return start + m.end()
+  else:
+   depth += 1
+ return None
+
+
+def _extend_menu_block(text, end):
+ """メニューブロックの末尾に続くトグルボタンと配線スクリプトも含める。"""
+ i = end
+ while True:
+  j = i
+  while j < len(text) and text[j] in ' \t\r\n':
+   j += 1
+  if text.startswith('<button', j) and 'menu-toggle' in text[j:j + 300]:
+   b = text.find('</button>', j)
+   if b < 0:
+    break
+   i = b + len('</button>')
+   continue
+  if text.startswith('<script', j) and ('menuToggle' in text[j:j + 500] or 'menuGrid' in text[j:j + 500]):
+   b = text.find('</script>', j)
+   if b < 0:
+    break
+   i = b + len('</script>')
+   continue
+  break
+ return i
+
+
+def _hero_figure_span(text, start, limit):
+ """start〜limit の範囲で最初のヒーロー figure（keyart／hero-art）の span。"""
+ best = None
+ for pat in ('<figure class="keyart">', '<figure class="fig hero-art">'):
+  i = text.find(pat, start)
+  if i >= 0 and i < limit:
+   e = text.find('</figure>', i)
+   if e >= 0 and (best is None or i < best[0]):
+    best = (i, e + len('</figure>'))
+ return best
+
+
+def normalize_hero_layout(text, slug, hero_html):
+ """経路A（静的ページ）の並び統一（2026-12-05 創設者決定）：
+ ghead＋dates の直後を「ヒーロー→攻略メニュー→チップ群」とし、
+ 概要（lead）はその下に残す。ヒーローはゲームトップの figure を複製し、
+ 表示サイズは各ゲームのトップに合わせる（ゲーム内で統一）。"""
+ gi = text.find('<div class="ghead"')
+ if gi < 0:
+  return text
+ di = text.find('<div class="dates">', gi)
+ anchor = _div_close_end(text, di) if di >= 0 else _div_close_end(text, gi)
+ if not anchor:
+  return text
+ panel = None
+ pi = text.find('<div class="sticky-menu"')
+ if pi >= 0:
+  pe = _div_close_end(text, pi)
+  if pe:
+   panel = (pi, pe)
+
+ def in_panel(i):
+  return panel is not None and panel[0] <= i < panel[1]
+
+ # 攻略メニュー（インフロー分）の span を特定する
+ menu_span = None
+ ti = text.find('<div class="topmenu-a">', anchor)
+ if ti >= 0 and not in_panel(ti):
+  e = _div_close_end(text, ti)
+  if e:
+   menu_span = (ti, _extend_menu_block(text, e))
+ if menu_span is None:
+  li = text.find('<div class="menu-label">', anchor)
+  if li >= 0 and not in_panel(li):
+   lend = _div_close_end(text, li)
+   if lend:
+    m = re.compile(r'<div class="menu').search(text, lend)
+    if m and not text[lend:m.start()].strip():
+     de = _div_close_end(text, m.start())
+     if de:
+      menu_span = (li, _extend_menu_block(text, de))
+   if menu_span is None:
+    menu_span = (li, lend)
+ if menu_span is None:
+  for pat in ('<div class="menu folded"', '<div class="menu">'):
+   mi = text.find(pat, anchor)
+   if mi >= 0 and not in_panel(mi):
+    de = _div_close_end(text, mi)
+    if de:
+     menu_span = (mi, _extend_menu_block(text, de))
+    break
+ # 既存ヒーロー（メニューより前にあるものだけをヒーローとみなす）
+ hero_span = _hero_figure_span(text, anchor, menu_span[0] if menu_span else len(text))
+ if hero_span and in_panel(hero_span[0]):
+  hero_span = None
+ # チップ群（インフロー分）
+ chips_span = None
+ ci = text.find('<div class="quicklinks-a">', anchor)
+ if ci >= 0 and not in_panel(ci):
+  ce = _div_close_end(text, ci)
+  if ce:
+   chips_span = (ci, ce)
+ hero_final = hero_html
+ if hero_span is not None and slug != 'fortivale-defenders':
+  hero_final = text[hero_span[0]:hero_span[1]]
+ parts = []
+ if hero_final:
+  parts.append(hero_final)
+ if menu_span:
+  parts.append(text[menu_span[0]:menu_span[1]])
+ if chips_span:
+  parts.append(text[chips_span[0]:chips_span[1]])
+ if not parts:
+  return text
+ spans = sorted((s for s in (hero_span, menu_span, chips_span) if s), reverse=True)
+ for s, e in spans:
+  text = text[:s] + text[e:]
+ text = text[:anchor] + '\n' + '\n'.join(parts) + '\n' + text[anchor:]
+ return text
+
+
+def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None):
+ text = normalize_hero_layout(text, slug, hero_html)
  full_title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
  _normalized = normalize_title(full_title)
  if _normalized != full_title:
@@ -1976,6 +2104,19 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
              '.header .logo .lg-sub{display:block!important;margin:1px 0 0 40px!important}'
              '.header-icons{margin-left:auto!important}'
              '}</style>\n')
+ # ヒーロー統一のCSS補正（2026-12-05）：メメントモリ配下ページのソースには
+ # トップの .keyart img 比率指定とクレジット行の指定が無いため、トップと
+ # 同じ表示になるよう補う（トップ側に既にある場合は二重に入れない）。
+ if slug == 'memento-mori':
+  if not re.search(r'\.keyart img\s*\{[^}]*aspect-ratio', text):
+   inject += '<style>.keyart img{aspect-ratio:2.15/1;object-fit:cover;object-position:center 35%}</style>\n'
+  if not re.search(r'\.imgcredit\s*\{', text):
+   inject += '<style>.imgcredit{font-size:10.5px;line-height:1.55;color:#667;margin:4px 0 0;text-align:left}</style>\n'
+ # パズサバ／ビンゴ：.fig.hero-art img の 2.15/1 強制で元絵の上下が
+ # 切り取られる（約11%／約17%）ため、自然比表示へ付け替える。
+ # ゲーム内の基準はトップの自然比表示とし、配下もそれに一致する。
+ if slug in ('puzzles-and-survival', 'bingo-blitz'):
+  inject += '<style>.fig.hero-art img{aspect-ratio:auto}</style>\n'
  if BASE:
   inject += f'<link rel="canonical" href="{e(BASE + cpath)}">\n'
   # B14: og:image は実在素材（img_dims＝static-perfect/<slug>/img の実在一覧）から
@@ -2050,6 +2191,50 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None):
  return sponsoredize(text)
 
 
+_STEP_HDR_RE = re.compile(r'(<p class="kv"><b>ステップ内訳（全\d+件）</b></p>)\s*<ul>(.*?)</ul>', re.S)
+_STEP_DL_RE = re.compile(r'^(.{1,16}以内)：(.+)$', re.S)
+_ST_DL_CSS = ('<style>.st-dl{display:inline-block;font-size:11px;font-weight:800;'
+              'color:#8a5f0c;background:#fbeed3;border-radius:3px;padding:0 5px;margin-right:4px}</style>')
+
+
+def tabify_step_lists(text):
+ """案件条件ページでステップ内訳が ul 羅列のままの箇所を、標準部品
+ steptable（期限バッジ .st-dl 付き）へ変換する。他タイトルで確立済みの
+ 表形式へ揃えるための変換で、文面・数値そのものは変更しない。
+ 1件でも「＝」を含まない li があるリストは変換しない（安全側）。"""
+ converted = []
+
+ def _row(li_html):
+  plain = re.sub(r'<[^>]+>', '', li_html).strip()
+  if '＝' not in plain:
+   return None
+  left, _, reward = plain.rpartition('＝')
+  m = _STEP_DL_RE.match(left.strip())
+  if m:
+   cell = f'<span class="st-dl">{e(m.group(1))}</span> {e(m.group(2).strip())}'
+  else:
+   cell = e(left.strip())
+  return f'<tr><td>{cell}</td><td class="pt">{e(reward.strip())}</td></tr>'
+
+ def _sub(m):
+  items = re.findall(r'<li>(.*?)</li>', m.group(2), re.S)
+  if not items:
+   return m.group(0)
+  rows = [_row(it) for it in items]
+  if any(r is None for r in rows):
+   return m.group(0)
+  converted.append(1)
+  return (m.group(1) + '<div class="tscroll"><table class="steptable">'
+          '<tr><th>達成条件</th><th class="pt">ポイント</th></tr>'
+          + ''.join(rows) + '</table></div>')
+
+ out = _STEP_HDR_RE.sub(_sub, text)
+ if converted and '.st-dl{' not in out:
+  out = out.replace('<div class="tscroll"><table class="steptable">',
+                    _ST_DL_CSS + '<div class="tscroll"><table class="steptable">', 1)
+ return out
+
+
 def apply_static_overlay(g, folder, icons=None):
  slug = g['slug']
  icon_targets = {}
@@ -2073,6 +2258,8 @@ def apply_static_overlay(g, folder, icons=None):
  for txt in sorted(src_dir.glob('*.html.txt')):
   name = txt.name[:-4]
   out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims)
+  if name == 'conditions.html':
+   out = tabify_step_lists(out)
   (folder / name).write_text(out, encoding='utf-8')
   if name not in ('index.html', 'board.html'):
    paths.append(f'/games/{slug}/{name}')
