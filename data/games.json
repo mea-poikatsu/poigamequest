@@ -320,11 +320,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/104246/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "doomsday-last-survivors",
-    "wiki_summary": "ゾンビに侵食された世界で生存者のシェルターを守る、サバイバル要素のあるリアルタイムストラテジー。ヒーローを集めて育成し、同盟を組んで戦う。ハピタスではiOS・Android両OS同額の掲載（合計22,340円分・全12ステップ）が公式ページで確認されている。",
-    "info_rank": "C"
+    "wiki_summary": "ゾンビに侵食された世界で生存者のシェルターを守るリアルタイムストラテジー（IGG.COM）。ヒーローを集めて育成し、同盟を組んで戦う。ハピタスのiOS掲載・Android掲載とも合計22,340円分・全12ステップで、2026年12月6日に公式ページで掲載中を確認した。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g018",
