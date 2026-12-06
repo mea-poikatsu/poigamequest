@@ -748,7 +748,7 @@
     "history_id": "h070",
     "campaign_id": "c006",
     "changed_at": "2026-12-06",
-    "change_type": "再掲載・報酬変更",
+    "change_type": "再開",
     "field": "campaign_status/reward_amount/reward_stages/campaign_url",
     "old_value": "掲載終了・合計10,930円分・全13ステップ（point_id 209373）",
     "new_value": "掲載中・合計16,570円分・全15ステップ（point_id 210005）",
