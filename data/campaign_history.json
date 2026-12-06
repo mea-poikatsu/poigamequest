@@ -963,5 +963,49 @@
     "new_value": "終了",
     "source_id": "s008",
     "note": "外部情報ベースのランクC記録で、2026-11-25の日本向けログイン実読ではFreecash未掲載だった。台帳の「掲載中」が実態と食い違うため、2026-12-06に「終了」へ修正した。"
+  },
+  {
+    "history_id": "h090",
+    "campaign_id": "c098",
+    "changed_at": "2026-12-07",
+    "change_type": "掲載開始",
+    "field": "campaign_status",
+    "old_value": "未登録",
+    "new_value": "掲載中・表示合計¥129,509・8倍（iOS掲載・2026-12-07確認）",
+    "source_id": "s501",
+    "note": "2026-12-07にFreecash案件ページをログイン実読し、掲載中と全ステップを確認して新規登録。"
+  },
+  {
+    "history_id": "h091",
+    "campaign_id": "c099",
+    "changed_at": "2026-12-07",
+    "change_type": "掲載開始",
+    "field": "campaign_status",
+    "old_value": "未登録",
+    "new_value": "掲載中・表示合計¥289,228・8倍（iOS掲載・2026-12-07確認）",
+    "source_id": "s503",
+    "note": "2026-12-07にFreecash案件ページをログイン実読し、掲載中と全ステップを確認して新規登録。"
+  },
+  {
+    "history_id": "h092",
+    "campaign_id": "c100",
+    "changed_at": "2026-12-07",
+    "change_type": "掲載開始",
+    "field": "campaign_status",
+    "old_value": "未登録",
+    "new_value": "掲載中・表示合計¥102,055・5倍（iOS掲載・2026-12-07確認）",
+    "source_id": "s505",
+    "note": "2026-12-07にFreecash案件ページをログイン実読し、掲載中と全ステップを確認して新規登録。"
+  },
+  {
+    "history_id": "h093",
+    "campaign_id": "c101",
+    "changed_at": "2026-12-07",
+    "change_type": "掲載開始",
+    "field": "campaign_status",
+    "old_value": "未登録",
+    "new_value": "掲載中・表示合計¥164,924・5倍（Android掲載・2026-12-07確認）",
+    "source_id": "s507",
+    "note": "2026-12-07にFreecash案件ページをログイン実読し、掲載中と全ステップを確認して新規登録。"
   }
 ]
