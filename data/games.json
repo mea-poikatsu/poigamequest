@@ -187,12 +187,13 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=205785",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "wild-survival",
-    "wiki_summary": "荒野を舞台に獣の襲撃から拠点を守る、放置要素のあるタワーディフェンスRPG。ワラウでStepUp案件（両OS同一条件・31,000円分・全16ステップ）と、ワラウ経由GF Rewards版（65,832円分・全19ステップ）が確認されている。条件は難易度レベル（GF版ではティア）ごとの最高ラウンド（ウェーブ）到達と、一部の購入ステップ",
+    "wiki_summary": "荒野を舞台に獣の襲撃から拠点を守る、放置要素のあるタワーディフェンスRPG。掲載中案件は3件で、モッピー経由GF Rewards掲載109,790円分・全19ステップ、ワラウ経由GF Rewards掲載65,832円分・全19ステップ、ワラウ通常掲載31,000円分・全16ステップ（2026年12月6日に公式ページで一致確認）。条件はティア（難易度レベル）ごとのウェーブ（最高ラウンド）到達と購入ステップで、期限は30日以内。",
     "info_rank": "C",
-    "search_alias": "ワイルドサバイバル"
+    "search_alias": "ワイルドサバイバル",
+    "page_mode": "static"
   },
   {
     "game_id": "g010",
