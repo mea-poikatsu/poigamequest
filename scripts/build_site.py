@@ -3319,13 +3319,127 @@ def build_404():
  (ROOT / '404.html').write_text(page, encoding='utf-8')
 
 
-def write_discovery_files(index_paths):
+
+def seo_finalize():
+ """検索最大化の最終処理（2026-12-06）：全生成ページへ一括適用する。
+ description補完（70字未満）・title/description重複解消・JSON-LD補完・
+ 空alt補完・広告欠け補完を行い、sitemap用lastmod（ページ内の更新日／
+ 確認日の最新、無ければファイル更新日）を返す。noindexページは
+ JSON-LD・広告を入れない（転送スタブ等）。"""
+ import datetime
+ files = []
+ for pat in ('index.html', 'contact.html', 'svc-*.html', 'about/index.html',
+             'editorial-policy/index.html', 'how-to-read/index.html',
+             'privacy/index.html', 'games/**/*.html'):
+  files.extend(sorted(ROOT.glob(pat)))
+ files = [f for f in dict.fromkeys(files) if f.is_file() and f.name != '404.html']
+ infos = []
+ for f in files:
+  text = f.read_text(encoding='utf-8', errors='ignore')
+  rel = f.relative_to(ROOT).as_posix()
+  cpath = '/' if rel == 'index.html' else ('/' + rel[:-len('index.html')] if rel.endswith('/index.html') else '/' + rel)
+  tm = re.search(r'<title>(.*?)</title>', text, re.S)
+  dm = re.search(r'<meta name="description" content="([^"]*)"', text)
+  infos.append({'f': f, 'rel': rel, 'cpath': cpath, 'text': text,
+                'title': html.unescape(tm.group(1).strip()) if tm else '',
+                'desc': html.unescape(dm.group(1)) if dm else '',
+                'noindex': 'noindex' in text[:4000]})
+ from collections import Counter
+ title_dup = {k for k, v in Counter(i['title'] for i in infos if i['title']).items() if v > 1}
+ desc_dup = {k for k, v in Counter(i['desc'] for i in infos if i['desc']).items() if v > 1}
+ lastmods = {}
+ for i in infos:
+  text, title, desc = i['text'], i['title'], i['desc']
+  short = title.split('｜')[0].strip()
+  if title in title_dup:
+   stem = Path(i['rel']).stem
+   if stem.endswith('-choten'):
+    qual = '頂天'
+   elif stem.endswith('-ssr-awakened'):
+    qual = 'SSR覚醒'
+   elif stem.endswith('-ssr'):
+    qual = 'SSR'
+   elif stem == 'index':
+    qual = Path(i['rel']).parent.parent.name
+   else:
+    qual = stem
+   parts = title.split('｜')
+   parts[0] = parts[0].strip() + f'（{qual}）'
+   title = '｜'.join(parts)
+   short = title.split('｜')[0].strip()
+   text = replace_title_tag(text, e(title))
+  if desc and desc in desc_dup and not desc.startswith(short):
+   desc = f'{short}｜' + desc
+  if desc and len(desc) < 70 and not i['noindex']:
+   desc = (desc.rstrip('。') + f'。{short}について、攻略の要点・案件条件・報酬・期限・確認日をまとめています。')[:160]
+  if desc and desc != i['desc']:
+   text = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                 lambda m: m.group(1) + e(desc) + m.group(2), text, count=1)
+   text = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                 lambda m: m.group(1) + e(desc) + m.group(2), text, count=1)
+   text = re.sub(r'(<meta name="twitter:description" content=")[^"]*(")',
+                 lambda m: m.group(1) + e(desc) + m.group(2), text, count=1)
+  if title != i['title']:
+   text = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                 lambda m: m.group(1) + e(title) + m.group(2), text, count=1)
+   text = re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',
+                 lambda m: m.group(1) + e(title) + m.group(2), text, count=1)
+  def _alt_sub(m):
+   tag = m.group(0)
+   sm = re.search(r'src="([^"]*)"', tag)
+   src = sm.group(1) if sm else ''
+   base = src.split('/')[-1].rsplit('.', 1)[0]
+   gm = re.search(r'games/([a-z0-9-]+)/', i['rel'])
+   if base in ('app-icon', 'icon') and gm:
+    alt = f'{gm.group(1)}のアプリアイコン'
+   elif base.startswith('icon-'):
+    alt = f'{base[len("icon-"):]}のアプリアイコン'
+   elif base.startswith('char-'):
+    alt = f'{base[len("char-"):]}のキャラクター画像'
+   elif base:
+    alt = f'{base}の画像'
+   else:
+    alt = f'{short}の画像'
+   return tag.replace('alt=""', f'alt="{e(alt)}"', 1)
+  text = re.sub(r'<img\b[^>]*alt=""[^>]*>', _alt_sub, text)
+  if not i['noindex'] and BASE and 'application/ld+json' not in text and '</head>' in text:
+   ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': short,
+         'description': desc, 'url': BASE + i['cpath'],
+         'isPartOf': {'@type': 'WebSite', 'name': SITE_NAME, 'url': BASE + '/'}}
+   inject = jsonld(ld)
+   bc = breadcrumb_ld([('トップ', '/'), (short, None)], i['cpath'])
+   if bc:
+    inject += '\n' + jsonld(bc)
+   text = text.replace('</head>', inject + '\n</head>', 1)
+  if not i['noindex'] and 'adm.shinobi.jp' not in text and '</body>' in text:
+   if '.ad-slot{' not in text and '</head>' in text:
+    text = text.replace('</head>', '<style>' + ADMAX_CSS + '</style>\n</head>', 1)
+   text = text.replace('</body>', admax_slot() + '\n</body>', 1)
+  dates = []
+  for m in re.finditer(r'(?:更新日|最終更新|確認日)[^0-9]{0,8}(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})', text):
+   try:
+    dates.append(datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
+   except ValueError:
+    pass
+  if dates:
+   lastmods[i['cpath']] = max(dates).isoformat()
+  else:
+   lastmods[i['cpath']] = datetime.date.fromtimestamp(i['f'].stat().st_mtime).isoformat()
+  if text != i['text']:
+   i['f'].write_text(text, encoding='utf-8')
+ return lastmods
+
+
+def write_discovery_files(index_paths, lastmods=None):
  robots = ROOT / 'robots.txt'
  sitemap = ROOT / 'sitemap.xml'
  prefix = BASE if BASE else PLACEHOLDER_HOST + BP
  robots.write_text(f'User-agent: *\nAllow: /\nSitemap: {prefix}/sitemap.xml\n', encoding='utf-8')
- body = ''.join(f'  <url><loc>{e(prefix + u)}</loc></url>\n' for u in index_paths)
+ body = ''.join(f'  <url><loc>{e(prefix + u)}</loc>' + (f'<lastmod>{lastmods[u]}</lastmod>' if lastmods and u in lastmods else '') + '</url>\n' for u in index_paths)
  sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n', encoding='utf-8')
+ # GSC/Bingへ送信済みの sitemap-index.xml（2026-11-29送信）でも辿れるよう、正の sitemap.xml を指す index も出す
+ _lm = max(lastmods.values()) if lastmods else ''
+ (ROOT / 'sitemap-index.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap><loc>' + e(prefix + '/sitemap.xml') + '</loc>' + (f'<lastmod>{_lm}</lastmod>' if _lm else '') + '</sitemap>\n</sitemapindex>\n', encoding='utf-8')
 
 
 
@@ -4150,7 +4264,8 @@ def main():
                                   head='いまいちばん高い案件', title_prefix=f'{_feat_g["official_title"]}｜')
  apply_pages_overlay(index_paths, _top_featured, visible, campaigns_by_game, icons, history)
  build_404()
- write_discovery_files(sorted(set(index_paths), key=index_paths.index))
+ _lastmods = seo_finalize()
+ write_discovery_files(sorted(set(index_paths), key=index_paths.index), _lastmods)
  print(f'PASS: トップ・一覧（{list_robots}）・ゲーム詳細{len(visible)}件・攻略{sum(len(knowledge_by_game.get(g["game_id"], [])) for g in visible)}件・条件ページ{sum(1 for g in visible if campaigns_by_game.get(g["game_id"]))}件を生成。index対象{len(set(index_paths))}URL、ベースパス={BP or "/"}、ホスト設定={"あり" if BASE else "なし"}')
  return 0
 
