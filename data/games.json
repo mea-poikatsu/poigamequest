@@ -561,12 +561,13 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=206463",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-07",
     "publication_status": "公開",
     "slug": "war-of-towers",
-    "wiki_summary": "タワーや武器を配置して押し寄せる敵を迎え撃つ、見下ろし型のタワーディフェンスシューティング（開発：MiyoNet）。ワラウではAndroid専用のStepUp掲載（16,000円分・全16ステップ）が公式ページで確認されている。条件は『ステージ○ 最高の波（ウェーブ）○○をクリア』型のゲームプレイ11ステップと購入ステップ5件（計2,035円分）。",
+    "wiki_summary": "タワーや武器を配置して押し寄せる敵を迎え撃つタワーディフェンスシューティング（MiyoNet）。ワラウのAndroid掲載は合計16,000円分・全16ステップで、2026年12月7日に公式ページで掲載継続を確認した。内訳はゲームプレイ11ステップ13,965円分と購入5件2,035円分。期限30日内に見込みがあるのはステージ1の波300までで、部分取り前提が現実ライン。",
     "info_rank": "C",
-    "search_alias": "ウォーオブタワーズ"
+    "search_alias": "ウォーオブタワーズ",
+    "page_mode": "static"
   },
   {
     "game_id": "g033",
