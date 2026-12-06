@@ -4,6 +4,8 @@
 //   絞り込みはゲーム名のみ。ジャンル・難易度・OS等の追加フィルタは仕様外のため実装しない。
 // ・referral_click 計測：案件CTA（data-ref-service / data-ref-placement 属性付きリンク）の
 //   クリックを GA4 イベントとして送信する。site_id は 's07' で統一する。
+//   媒体別UTM（utm_source / utm_medium / utm_campaign / utm_content / utm_term）が
+//   URLに付いている場合は、同じイベントへそのまま含めて媒体別の帰属を測れるようにする。
 (function () {
   'use strict';
 
@@ -58,11 +60,17 @@
     var a = t && t.closest ? t.closest('a[data-ref-service]') : null;
     if (!a) return;
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'referral_click', {
+      var params = new URLSearchParams(location.search);
+      var eventParams = {
         service: a.getAttribute('data-ref-service') || '',
         placement: a.getAttribute('data-ref-placement') || '',
         site_id: 's07'
+      };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
+        var value = params.get(key);
+        if (value) eventParams[key] = value;
       });
+      window.gtag('event', 'referral_click', eventParams);
     }
   });
 })();
