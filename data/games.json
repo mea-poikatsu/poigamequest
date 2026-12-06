@@ -254,13 +254,14 @@
     "supported_os": "iOS/Android",
     "official_game_url": "https://mafia.phantixgames.com/ja/",
     "eligibility_status": "確認済み",
-    "eligibility_evidence": "https://hapitas.jp/",
+    "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/102254/",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "mafia-city",
-    "wiki_summary": "マフィアをテーマにしたストラテジー。別荘を管理し、同盟を結んで縄張りを広げ、富を築いて頂点を目指す。ハピタスでAndroid専用のステップアップ案件（合計47,215円分・全9ステップ）が公式ページで確認されている。",
-    "info_rank": "B"
+    "wiki_summary": "マフィアをテーマにしたストラテジー。別荘を管理し、同盟を結んで縄張りを広げる。ハピタスのAndroid専用ステップアップ掲載（合計47,215円分・全9ステップ）は2026年12月6日に公式ページで掲載終了を確認し、現在掲載中の案件はない。",
+    "info_rank": "B",
+    "page_mode": "static"
   },
   {
     "game_id": "g014",
