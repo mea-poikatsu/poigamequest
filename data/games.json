@@ -511,11 +511,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/100429/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "disney-solitaire",
-    "wiki_summary": "ディズニー／ピクサー作品のシーンを巡るTriPeaks形式のソリティアカードゲーム（開発：SuperPlay）。ハピタスではiOS・Android両OS同額・同ステップの掲載（合計13,216円分・全16ステップ）が公式ページで確認されている。シーン到達のほか、課金回数も条件に含まれる。",
-    "info_rank": "C"
+    "wiki_summary": "ディズニー／ピクサー作品のシーンを巡るTriPeaks形式のソリティアカードゲーム（開発：SuperPlay）。ハピタスのiOS掲載・Android掲載とも合計13,216円分・全16ステップだったが、2026年12月6日に公式ページで両掲載とも掲載終了を確認した。現在掲載はない。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g030",
