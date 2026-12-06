@@ -432,11 +432,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=206031",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-07",
     "publication_status": "公開",
     "slug": "top-war",
-    "wiki_summary": "ユニットや建物を合成して即座に強化するストラテジー。ポイ活案件ではユーザーレベルの到達と初心者向け特典等の購入が条件になる。ワラウではStepUp（iOS17,430円分／Android14,750円分・各13ステップ）があり、OSでステップ構成が異なることが公式ページで確認されている。",
-    "info_rank": "C"
+    "wiki_summary": "ユニットや建物を合成して即座に強化するストラテジー（River Game HK Limited）。ワラウのiOS掲載は合計17,430円分・全13ステップで、2026年12月7日に公式ページで掲載継続を確認した（Android14,750円分は掲載終了）。報酬の約46％はLv75・Lv80到達に配分され、30日期限での満額到達は前提にできないため、Lv55までの部分取りが現実ライン。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g025",
