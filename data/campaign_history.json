@@ -787,5 +787,27 @@
     "new_value": "掲載終了・合計19,140円分（Android掲載・新規挑戦受付2026/11/27終了）",
     "source_id": "s053",
     "note": "2026-12-06にハピタス公式詳細ページを実読し、「この広告は終了しています」表示を確認。"
+  },
+  {
+    "history_id": "h074",
+    "campaign_id": "c039",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計16,784円分・全20ステップ（iOS掲載）",
+    "new_value": "掲載終了・合計16,784円分・全20ステップ（iOS掲載）",
+    "source_id": "s056",
+    "note": "2026-12-06にハピタス公式詳細ページを実読し、「この広告は終了しています」表示を確認。"
+  },
+  {
+    "history_id": "h075",
+    "campaign_id": "c040",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計16,139円分・全21ステップ（Android掲載）",
+    "new_value": "掲載終了・合計16,139円分・全21ステップ（Android掲載）",
+    "source_id": "s057",
+    "note": "2026-12-06にハピタス公式詳細ページを実読し、「この広告は終了しています」表示を確認。"
   }
 ]
