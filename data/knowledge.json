@@ -3806,5 +3806,37 @@
     "condition_differences": "",
     "page_file": "castle.html",
     "menu_label": "城レベルの上げ方"
+  },
+  {
+    "knowledge_id": "k118",
+    "game_id": "g016",
+    "topic": "センターキャッスルの上げ方と到達ライン",
+    "topic_slug": "castle",
+    "conclusion": "前提施設（特にウォール）を先行し建設2枠を常時稼働、研究・才能・ヒーロースキルで建設短縮を積み、加速を毎日確保するのが土台。無課金で現実的なのはLv17まで（約8〜10日）で複数報告が一致し、Lv25以上は課金前提の領域",
+    "answer_scope": "パズル＆カオスのセンターキャッスルレベル上げと到達目安",
+    "steps": [
+      {
+        "heading": "前提施設から上げる",
+        "text": "ウォールを先行し本体と交互に進める"
+      },
+      {
+        "heading": "加速を毎日確保する",
+        "text": "イベント・ストア・デイリー報酬を回収し城と前提施設へ集中"
+      },
+      {
+        "heading": "採集を常時回す",
+        "text": "Lv11から石材、Lv17からインゴットを確保"
+      }
+    ],
+    "cautions": "到達目安は実践報告ベース。ステップ期限は掲載ごとに異なるため開始時に確認する",
+    "source_type": "第三者",
+    "source_id": "s109",
+    "checked_at": "2026-12-06",
+    "confidence_note": "攻略情報（s109）と実践報告（s105〜s108）で2026-12-06に再確認。作り直しで新設した静的ページに対応",
+    "info_rank": "B",
+    "static_page": true,
+    "condition_differences": "",
+    "page_file": "castle.html",
+    "menu_label": "センターキャッスルの上げ方"
   }
 ]
