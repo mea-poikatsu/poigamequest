@@ -5,12 +5,12 @@
       "declared_values": [
         {
           "campaign_id": "c086",
-          "value": 150790
+          "value": 136916
         }
       ],
-      "note": "生成1枚絵候補を目視照合し、キングショット／Freecash／iOS版／150,790円を確認して差し替え",
+      "note": "キングショット／Freecash／iOS版／136,916円へ差し替え（2026-12-07公式表示再確認）",
       "path": "static-perfect/kingshot/img/inf-campaign.webp.b64",
-      "visual_checked_at": "2026-12-06"
+      "visual_checked_at": "2026-12-07"
     },
     {
       "amount_bearing": false,
