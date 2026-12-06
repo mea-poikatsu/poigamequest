@@ -335,11 +335,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/103950/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "kinoko-densetsu",
-    "wiki_summary": "小さなキノコが魔法のランプの力で勇者となり冒険する放置RPG。ストアでの正式表記は『キノコ伝説：勇者と魔法のランプ』。装備集めやクラス選択、同盟や庭園づくりが要素として案内されている。ハピタスではiOS・Android両OS同額の掲載（合計19,140円分）が公式ページで確認されている。ステップごとの内訳は遷移先で確認できます。",
-    "info_rank": "C"
+    "wiki_summary": "小さなキノコが魔法のランプの力で勇者となり冒険する放置RPG。ストアでの正式表記は『キノコ伝説：勇者と魔法のランプ』。ハピタスのiOS・Android両掲載（各合計19,140円分）は2026年12月6日に公式ページで掲載終了を確認し、現在掲載中の案件はない。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g019",
