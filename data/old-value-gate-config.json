@@ -32,45 +32,75 @@
       "line_regex": "2026-11-(25|30)にFreecash",
       "path_glob": "_site/games/*/conditions/index.html",
       "reason": "条件ページへ生成される日付つき出典履歴。現在の表示値ではない"
+    },
+    {
+      "line_regex": "\"old_value\": \"合計¥(144,754|150,790|237,695|334,388).*2026-12-06",
+      "path": "data/campaign_history.json",
+      "reason": "日付つき報酬変更履歴の旧値。現在の表示値ではない"
+    },
+    {
+      "line_regex": "\"new_value\": \"合計¥(144,754|150,790|237,695|334,388)",
+      "path": "data/campaign_history.json",
+      "reason": "2026-12-06報酬変更履歴の当時新値。現在の表示値ではない"
     }
   ],
   "campaigns": {
     "c085": {
       "label": "キングショット Android",
-      "value": 144754
+      "value": 127329
     },
     "c086": {
       "label": "キングショット iOS",
-      "value": 150790
+      "value": 136916
     },
     "c087": {
       "label": "Bingo Blitz Android",
-      "value": 237695
+      "value": 250078
     },
     "c088": {
       "label": "Bingo Blitz iOS",
-      "value": 334388
+      "value": 317618
     }
   },
   "new_values": [
     {
-      "label": "Bingo Blitz iOS 新合計",
-      "value": 334388
-    },
-    {
-      "label": "Bingo Blitz Android 新合計",
-      "value": 237695
+      "label": "キングショット Android 新合計",
+      "value": 127329
     },
     {
       "label": "キングショット iOS 新合計",
-      "value": 150790
+      "value": 136916
     },
     {
-      "label": "キングショット Android 新合計",
-      "value": 144754
+      "label": "Bingo Blitz Android 新合計",
+      "value": 250078
+    },
+    {
+      "label": "Bingo Blitz iOS 新合計",
+      "value": 317618
     }
   ],
   "old_values": [
+    {
+      "label": "キングショット Android 旧合計（2026-12-06）",
+      "old": true,
+      "value": 144754
+    },
+    {
+      "label": "キングショット iOS 旧合計（2026-12-06）",
+      "old": true,
+      "value": 150790
+    },
+    {
+      "label": "Bingo Blitz Android 旧合計（2026-12-06）",
+      "old": true,
+      "value": 237695
+    },
+    {
+      "label": "Bingo Blitz iOS 旧合計（2026-12-06）",
+      "old": true,
+      "value": 334388
+    },
     {
       "label": "Bingo Blitz 旧合計",
       "old": true,
