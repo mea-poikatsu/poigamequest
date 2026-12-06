@@ -604,7 +604,7 @@ html[data-theme="dark"] .field label.file-btn{color:#0b3a44}
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>Tiles Mystery: Stacked Match掲示板</h1>
 <div class="gmeta">Tiles Mystery: Stacked Match（Wiikapo Game）／Android</div>
 <div class="gmax">ポイ活案件 17,480円分（ワラウ・Android）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月26日</b></span></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 <p class="lead">Tiles Mystery: Stacked Match専用の掲示板です。わからないことの質問、プレイヤー同士の雑談、同盟（ギルド）のメンバー募集に使ってください。ログイン不要で投稿できます。</p>
 <div class="board-wrap">
   <div class="read-note">楽しく使うためのルール：他人を不快にさせる書き込み／外部サイトへの誘導・宣伝／アカウント売買など金銭が絡む書き込みは禁止です。URL・メールアドレス・電話番号を含む投稿は自動でブロックされます。投稿はすぐに公開され、運営が後から確認します（問題のある投稿は予告なく非表示にすることがあります）。</div>
