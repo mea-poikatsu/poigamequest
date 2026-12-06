@@ -21,6 +21,7 @@
 - `assets/`：CSS / JS（ゲーム名検索と referral_click 計測）
 
 ## データの約束（確定仕様）
+- 台帳の正本はこのリポジトリの `data/`（ローカルでは `~/workspace/s07-gamewiki-2026-11-25/repo-new/data/`）。`campaigns.json`・`sources.json`・`campaign_history.json` を含む5台帳はここだけを更新し、旧複製 `~/workspace/s07-gamewiki-2026-11-25/work/data/` は履歴複製として参照・更新しない。朝確認ジョブ等の参照先も正本側へ合わせる。
 - 攻略本文は `knowledge.json` に一本化する。`games.json` に `guide_sections` は持たない。
 - `knowledge.topic_slug` は必須（小文字英数字とハイフン、同一ゲーム内で一意）。URLは `/games/{game-slug}/{topic-slug}/`。
 - `campaigns.source_id` で出典台帳へ接続する。案件原文（`completion_condition_original`）と要約（`completion_condition`）は区別する。
@@ -50,7 +51,7 @@ python tests/test_audit.py
 - 未設定の場合は canonical を出力せず、robots/sitemap のホストはプレースホルダーに戻す。架空のホストを設定してはならない。
 
 ## 計測
-全ページに GA4（`G-8BB8V3DRW8`）を組み込む。案件CTA（条件ページの掲載中案件リンク）には `data-ref-service` / `data-ref-placement="conditions"` を付け、`assets/site.js` が `referral_click` イベント（`service` / `placement` / `site_id: 's07'`）を送信する。終了案件にはCTAを設置しない。広告は入れない。開示はフッター表記のみとする。
+全ページに GA4（`G-8BB8V3DRW8`）を組み込む。案件CTA（条件ページの掲載中案件リンク）には `data-ref-service` / `data-ref-placement="conditions"` を付け、`assets/site.js` が `referral_click` イベント（`service` / `placement` / `site_id: 's07'`）を送信する。URLに媒体別UTM（`utm_source` / `utm_medium` / `utm_campaign` / `utm_content` / `utm_term`）が付いている場合は、同じイベントへ含める。終了案件にはCTAを設置しない。広告は入れない。開示はフッター表記のみとする。
 
 ## 検索
 ゲーム名検索のみをトップとゲーム一覧に実装している。静的HTML内のゲームカードをJavaScriptで絞り込む方式で、外部通信は行わない。JavaScript無効時でも一覧のリンクからゲームに到達できる。ジャンル・難易度・OS等の絞り込みは仕様外のため追加しない。
