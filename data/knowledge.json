@@ -3870,5 +3870,37 @@
     "condition_differences": "GF掲載はティア×ウェーブ、ワラウ通常掲載は難易度レベル×最高ラウンド表記",
     "page_file": "castle.html",
     "menu_label": "ティア・ウェーブ到達の進め方"
+  },
+  {
+    "knowledge_id": "k120",
+    "game_id": "g030",
+    "topic": "火炉レベルの上げ方と到達ライン",
+    "topic_slug": "castle",
+    "conclusion": "民心を早めに100まで上げ、第2建設枠を常時確保して前提施設を先回り建築し、加速はレベル22以降に温存するのが土台。火炉Lv25は無課金26日・少額課金16日の実績報告があり30日以内到達可能だが、同盟の活動量で差が大きい",
+    "answer_scope": "ブレードウォー三国の火炉レベル上げと到達目安",
+    "steps": [
+      {
+        "heading": "民心を100まで上げる",
+        "text": "緊急労役を長時間建築の開始直前に使う"
+      },
+      {
+        "heading": "第2建設枠を常時確保する",
+        "text": "前提施設を先回り建築する"
+      },
+      {
+        "heading": "加速を後半に温存する",
+        "text": "レベル22以降の長時間建築へ集中する"
+      }
+    ],
+    "cautions": "到達目安は実践報告ベース。満額には課金ステップが含まれる",
+    "source_type": "第三者",
+    "source_id": "s266",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s266〜s268とワラウ掲載クチコミを2026-12-06に再確認。作り直しで新設した静的ページに対応",
+    "info_rank": "B",
+    "static_page": true,
+    "condition_differences": "",
+    "page_file": "castle.html",
+    "menu_label": "火炉レベルの上げ方"
   }
 ]
