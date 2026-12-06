@@ -3902,5 +3902,37 @@
     "condition_differences": "",
     "page_file": "castle.html",
     "menu_label": "火炉レベルの上げ方"
+  },
+  {
+    "knowledge_id": "k121",
+    "game_id": "g007",
+    "topic": "ボード到達の進め方とサイコロ管理",
+    "topic_slug": "castle",
+    "conclusion": "無料ギフトを8時間ごとに回収し、クイックウィンを消化し、サイコロはキャッシュブースト時に高倍率で集中して振るのが土台。モントリオール到達型では所要10〜20日の目安が複数出典で一致するが、運要素と期限で狙う段階を調整する",
+    "answer_scope": "MONOPOLY GO!のボード到達型ポイ活案件全般",
+    "steps": [
+      {
+        "heading": "無料ギフトを回収する",
+        "text": "8時間ごとの無料ギフトとクイックウィンを欠かさない"
+      },
+      {
+        "heading": "サイコロを集中消費する",
+        "text": "キャッシュブースト時に手持ちに応じた倍率で振る"
+      },
+      {
+        "heading": "キャッシュを建設へ回す",
+        "text": "抱え込まずランドマーク建設に回し、シールドを維持する"
+      }
+    ],
+    "cautions": "金額・到達先・期限は各自のオファーページ表示が正。公式無料ダイスリンクはmply.ioドメインを確認する",
+    "source_type": "第三者",
+    "source_id": "s182",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s181〜s186と外部情報を2026-12-06に再確認。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "",
+    "page_file": "castle.html",
+    "menu_label": "ボード到達の進め方"
   }
 ]
