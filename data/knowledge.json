@@ -3774,5 +3774,37 @@
     "condition_differences": "",
     "page_file": "orders.html",
     "menu_label": "注文と施設強化"
+  },
+  {
+    "knowledge_id": "k117",
+    "game_id": "g010",
+    "topic": "城レベルの上げ方と資源管理",
+    "topic_slug": "castle",
+    "conclusion": "城レベル上げは前提施設と資源（特に鉄鋼・金貨）が律速。加速は城と前提施設へ集中し、建設スキルを優先、クランヘルプと採集で補う。城Lv22前後が無課金の現実的な到達ラインという報告が多い",
+    "answer_scope": "パズル＆コンクエストの城レベル上げと資源管理",
+    "steps": [
+      {
+        "heading": "前提施設から上げる",
+        "text": "城の次レベル条件を確認し条件施設を先に進める"
+      },
+      {
+        "heading": "加速を集中する",
+        "text": "クラン支援を受けてから城と前提施設へ使う"
+      },
+      {
+        "heading": "採集を速く回す",
+        "text": "騎兵のみで派兵し進軍枠を増やす"
+      }
+    ],
+    "cautions": "到達目安は提供情報・到達報告に基づく。案件期限は30日以内",
+    "source_type": "第三者",
+    "source_id": "s500",
+    "checked_at": "2026-12-06",
+    "confidence_note": "攻略情報（s500）で2026-12-06に確認。作り直しで新設した静的ページに対応",
+    "info_rank": "B",
+    "static_page": true,
+    "condition_differences": "",
+    "page_file": "castle.html",
+    "menu_label": "城レベルの上げ方"
   }
 ]
