@@ -557,7 +557,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>FAQ・つまずき</h1>
 <div class="gmeta">モーマンタイム（G-CONG NETWORK TECHNOLOGY CO. LIMITED）／iOS/Android</div>
 <div class="gmax">ポイ活案件 14,916円分（ハピタス・Android掲載）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月26日</b></span></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 
 
 
