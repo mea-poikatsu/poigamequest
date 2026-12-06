@@ -941,5 +941,27 @@
     "new_value": "掲載中・合計8,885円分・全9ステップ（Android掲載・2026-12-06確認）",
     "source_id": "s365",
     "note": "2026-12-06にハピタス公式詳細ページを実読し、掲載中とステップ内訳合計の一致を確認。"
+  },
+  {
+    "history_id": "h088",
+    "campaign_id": "c008",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中",
+    "new_value": "終了",
+    "source_id": "s009",
+    "note": "外部情報ベースのランクC記録で、2026-11-25の日本向けログイン実読ではFreecash未掲載だった。台帳の「掲載中」が実態と食い違うため、2026-12-06に「終了」へ修正した。"
+  },
+  {
+    "history_id": "h089",
+    "campaign_id": "c009",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中",
+    "new_value": "終了",
+    "source_id": "s008",
+    "note": "外部情報ベースのランクC記録で、2026-11-25の日本向けログイン実読ではFreecash未掲載だった。台帳の「掲載中」が実態と食い違うため、2026-12-06に「終了」へ修正した。"
   }
 ]
