@@ -4654,5 +4654,37 @@
     "condition_differences": "内訳・期限は遷移先表示が正。申込時点の表示が正",
     "page_file": "castle.html",
     "menu_label": "Mega Offerの進め方"
+  },
+  {
+    "knowledge_id": "k144",
+    "game_id": "g044",
+    "topic": "現在の公式掲載とMega Offer",
+    "topic_slug": "castle",
+    "conclusion": "ハピタス公式では2026年12月7日にAndroid掲載・合計10,453ptの掲載中を確認。ステップ内訳・達成期限は公式詳細ページに記載がなく遷移先表示が適用されるため、期限内達成の判定はできない。条件の中心はMega Offerの消化である可能性が高く、別掲載（1,758pt版）ではMegaOfferを10回コンプリートが明記されている",
+    "answer_scope": "Color Rushのハピタス掲載全般。内訳・期限は遷移先表示が正",
+    "steps": [
+      {
+        "heading": "着手前に遷移先で最終ステップを確認する",
+        "text": "総量と期限で所要量が大きく変わるため、インストール前に遷移先表示を見る"
+      },
+      {
+        "heading": "対象アプリを照合する",
+        "text": "同名タイトルが多いため、開発元Rayole Gamesとパッケージ名で照合する"
+      },
+      {
+        "heading": "ジェムは温存する",
+        "text": "ジェムでMega Offerを解放する工程が含まれる場合がある"
+      }
+    ],
+    "cautions": "達成日数の実践報告は確認できていない。同一アプリ1人1回限り。ストア削除表示の現況は遷移先で確認する",
+    "source_type": "公式",
+    "source_id": "s275",
+    "checked_at": "2026-12-07",
+    "confidence_note": "ハピタス公式掲載（s275）の2026-12-07実読と既存knowledge k038を照合。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "内訳・期限は遷移先表示が正。申込時点の表示が正",
+    "page_file": "castle.html",
+    "menu_label": "Mega Offerの進め方"
   }
 ]
