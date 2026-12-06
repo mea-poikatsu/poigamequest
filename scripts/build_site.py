@@ -399,7 +399,7 @@ def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, 
 MH_GAMES = []  # main() が検索候補（表示中ゲーム）で埋める
 
 MH_CSS = ('<style>'
-':root{--mh-h:93px}'
+':root{--mh-h:93px;--pq-navy:#172B49;--pq-sky:#2EA3F2;--pq-blue:#3977B8;--pq-deep:#1B5FC1;--pq-gold:#F5B800;--pq-cta:#FF6900;--pq-tint:#EAF2FC}'
 '.mh{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 1px 5px rgba(23,43,73,.16)}'
 '.mh-band{display:flex;align-items:center;gap:6px;padding:7px 10px 6px;background:linear-gradient(90deg,#172B49,#3977B8);color:#fff}'
 '.mh-burger{flex:0 0 auto;width:36px;height:36px;border:0;border-radius:9px;background:rgba(255,255,255,.14);color:#fff;font-size:19px;cursor:pointer}'
@@ -573,9 +573,9 @@ PARTS_CSS = ('<style>'
 # 週カレンダー帯
 'table.cal{table-layout:fixed;min-width:0!important;width:100%}'
 'table.cal .rl{width:64px}'
-'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal td{border-color:#453b32}'
-'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal .rl{background:#262019;color:#e8e0d4}'
-'html[data-theme="dark"] table.cal .off{background:#1f1b17;color:#5c554c}'
+'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal td{border-color:#2A435F}'
+'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal .rl{background:#132539;color:#E8EFF7}'
+'html[data-theme="dark"] table.cal .off{background:#0E1E33;color:#5f748c}'
 'html[data-theme="dark"] table.cal .b-week{background:#3a2a1c;color:#f2c48d}'
 'html[data-theme="dark"] table.cal .b-norm{background:#33201b;color:#f0b48d}'
 'html[data-theme="dark"] table.cal .b-ace,html[data-theme="dark"] table.cal .b-scav{background:#1d2c3d;color:#a9c8e8}'
@@ -589,22 +589,22 @@ PARTS_CSS = ('<style>'
 'html[data-theme="dark"] table.cal .today{box-shadow:inset 0 0 0 2px #ff7a6e}'
 '.wb-today-summary{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}'
 '.wb-today-summary .lbl{font-size:12px;font-weight:800}'
-'.wb-today-summary .chip{font-size:12px;font-weight:800;border:1.5px solid #c9332b;color:#c9332b;border-radius:999px;padding:4px 10px}'
-'html[data-theme="dark"] .wb-today-summary .chip{border-color:#ff7a6e;color:#ff7a6e}'
+'.wb-today-summary .chip{font-size:12px;font-weight:800;border:1.5px solid var(--pq-gold);background:#FFF7DB;color:var(--pq-navy);border-radius:999px;padding:4px 10px}'
+'html[data-theme="dark"] .wb-today-summary .chip{border-color:var(--pq-gold);background:#2a2410;color:#ffe680}'
 # 条件積み上げバー
 '.stackbar{margin:8px 0 4px}'
-'.stackbar .sb-track{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#eee}'
+'.stackbar .sb-track{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--pq-tint);box-shadow:inset 0 0 0 1px #c9def5}'
 '.stackbar .sb-seg{min-width:2px}'
-'.stackbar .sb-cap{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:3px;color:#5a6a7d}'
+'.stackbar .sb-cap{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:3px;color:var(--pq-navy)}'
 '.stackbar .sb-cap b{color:#e05e00;font-size:13px}'
 'html[data-theme="dark"] .stackbar .sb-track{background:#2c3a49}'
 'html[data-theme="dark"] .stackbar .sb-cap{color:#a9b8c7}'
 'html[data-theme="dark"] .stackbar .sb-cap b{color:#ffb066}'
 # 表形式FAQの開閉化（変換分だけに付く pq-acc。既存 .acc の見た目は変えない）
-'.pq-acc{border:1px solid #e5e5e5;border-radius:8px;margin:8px 0;overflow:hidden}'
-'.pq-acc>button{width:100%;background:#fafafa;border:0;text-align:left;font-size:13.5px;font-weight:800;color:#333;padding:11px 12px;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px}'
-'.pq-acc .pm{color:#b57e14;font-size:15px;flex:0 0 auto}'
-'.pq-acc .pq-acc-body{display:none;padding:10px 12px;font-size:13px;line-height:1.7;border-top:1px solid #eee}'
+'.pq-acc{border:1.5px solid #c9def5;border-radius:12px;margin:8px 0;overflow:hidden;background:#fff}'
+'.pq-acc>button{width:100%;min-height:48px;background:linear-gradient(180deg,#F4FAFF,var(--pq-tint));border:0;text-align:left;font-size:13.5px;font-weight:800;color:var(--pq-navy);padding:11px 12px;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px}'
+'.pq-acc .pm{color:#B57E14;font-size:15px;flex:0 0 auto}'
+'.pq-acc .pq-acc-body{display:none;padding:10px 12px;font-size:13px;line-height:1.7;border-top:1px solid #d7e8f8}'
 '.pq-acc.open .pq-acc-body{display:block}'
 'html[data-theme="dark"] .pq-acc{border-color:#2c3a49}'
 'html[data-theme="dark"] .pq-acc>button{background:#243447;color:#e8eef4}'
@@ -612,10 +612,10 @@ PARTS_CSS = ('<style>'
 # 共有行
 '.pq-share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 12px 4px}'
 '.pq-share .pq-share-lbl{font-size:12px;font-weight:800;color:#5a6a7d}'
-'.pq-share a,.pq-share button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #3977B8;background:#fff;color:#1B5FC1;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit}'
+'.pq-share a,.pq-share button{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--pq-blue);background:var(--pq-tint);color:var(--pq-deep);font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit}'
 'html[data-theme="dark"] .pq-share a,html[data-theme="dark"] .pq-share button{background:#243447;color:#bcd7f5;border-color:#3977B8}'
 # トップへ戻る（下層展開分。追従CTAの上に置く）
-'.pq-totop{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:58;display:none;width:42px;height:42px;border-radius:50%;border:0;background:#3977B8;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
+'.pq-totop{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:58;display:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--pq-gold);background:linear-gradient(180deg,var(--pq-sky),var(--pq-deep));color:#fff;font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(23,43,73,.35)}'
 '.pq-totop.show{display:block}'
 'body.mh-layer-open .pq-totop{visibility:hidden}'
 # フォーム送信ローディング
@@ -623,6 +623,8 @@ PARTS_CSS = ('<style>'
 'button.pq-loading::after{content:"";display:inline-block;width:12px;height:12px;margin-left:8px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:pq-spin .7s linear infinite}'
 '@keyframes pq-spin{to{transform:rotate(360deg)}}'
 '@media(prefers-reduced-motion:reduce){button.pq-loading::after{animation:none}}'
+'.pq-acc>button:focus-visible,.pq-share a:focus-visible,.pq-share button:focus-visible,.pq-totop:focus-visible{outline:3px solid var(--pq-gold);outline-offset:2px}'
+'@media(prefers-reduced-motion:reduce){.mh-drawer,.mh-sheet{transition:none}}'
 '</style>')
 
 PARTS_JS = ('(function(){'
@@ -690,8 +692,8 @@ PARTS_JS = ('(function(){'
 'var n=0,iv=setInterval(function(){init();if(++n>40||document.readyState==="complete")clearInterval(iv);},400);'
 '})();')
 
-_STACK_COLORS = ['#ff6900', '#3977b8', '#2e9e6b', '#e0a800', '#8e6cc8',
-                 '#d45d7a', '#3aa6a0', '#7a8a99', '#c96a2c', '#5b7fd4']
+_STACK_COLORS = ['#FF6900', '#2EA3F2', '#F5B800', '#3977B8', '#17BEBB',
+                 '#172B49', '#7CC7FF', '#E0A800', '#1B5FC1', '#FFB020']
 
 
 def _reward_value(reward):
@@ -1072,15 +1074,15 @@ FLOW_STICKY_MENU_CSS = """<style>
 .sticky-menu .sm-panel{display:none;background:#fff;border-bottom:1px solid #d7e1ec;box-shadow:0 12px 20px rgba(23,43,73,.18);padding:4px 0 12px}
 .sticky-menu.open .sm-panel{display:block}
 .sticky-menu .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}
-.sticky-menu .menu a{border:1px solid #e3e3e3;border-radius:6px;background:#fff;text-align:center;padding:10px 2px 8px;font-size:12px;font-weight:700;color:#444;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.sticky-menu .menu a{border:1.5px solid #c9def5;border-radius:10px;background:#F4FAFF;text-align:center;padding:10px 2px 8px;font-size:12px;font-weight:700;color:#172B49;box-shadow:0 1px 2px rgba(23,43,73,.06)}
 .sticky-menu .menu a .mi{display:block;font-size:19px;margin-bottom:3px}
 .sticky-menu .menu a.hot{border-color:#e08a7d;background:#fdf0ec;color:#9c2418}
 .sticky-menu .menu a.now{position:relative;border-color:#3977b8;background:#EAF2FC;color:#1B5FC1}
 .sticky-menu .menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}
 html[data-theme="dark"] .sticky-menu .sm-bar{background:rgba(29,26,23,.97);border-bottom-color:#453b32}
 html[data-theme="dark"] .sticky-menu .sm-name{color:#f2ede8}
-html[data-theme="dark"] .sticky-menu .sm-panel{background:#241f1b;border-bottom-color:#453b32}
-html[data-theme="dark"] .sticky-menu .menu a{background:#241f1b;border-color:#453b32;color:#e8e2dc}
+html[data-theme="dark"] .sticky-menu .sm-panel{background:#132539;border-bottom-color:#2A435F}
+html[data-theme="dark"] .sticky-menu .menu a{background:#1B3552;border-color:#33527A;color:#E8EFF7}
 html[data-theme="dark"] .sticky-menu .menu a.hot{background:#33201b;border-color:#e0584d;color:#f0a294}
 html[data-theme="dark"] .sticky-menu .menu a.now{background:#EAF2FC;border-color:#3977b8;color:#1B5FC1}
 body>header{transition:transform .25s ease}
@@ -1595,7 +1597,7 @@ a{color:#3977B8}
 .search button{padding:9px 14px;border:0;border-radius:8px;background:#172B49;color:#fff;font-weight:700}
 .search .small{font-size:11.5px;color:#888;margin-top:5px}
 .sec{padding:14px 0 4px}
-.sec-head{display:flex;align-items:center;justify-content:space-between;background:#fdf3e3;border-left:5px solid #ff6900;padding:7px 10px 7px 9px;margin:0 0 10px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;background:#EAF2FC;border-left:5px solid #FF6900;padding:7px 10px 7px 9px;margin:0 0 10px}
 .sec-head h2{font-size:16px;font-weight:800}
 .sec-head a{font-size:12px;font-weight:700;text-decoration:none}
 .pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:0 12px}
@@ -1627,8 +1629,8 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 .game-icon{width:44px;height:44px;border-radius:10px;float:left;margin:2px 10px 6px 0}
 .game-art{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;margin:0 0 8px}
 .guide-links{display:grid;grid-template-columns:1fr;gap:8px;padding:0 12px}
-.guide-links a{display:block;border:1px solid #e3ddf2;background:#F0ECFA;color:#463a75;border-radius:10px;padding:11px 12px;font-weight:800;text-decoration:none}
-.guide-links a span{float:right;color:#7a68b8}
+.guide-links a{display:block;border:1.5px solid #c9def5;background:#EAF2FC;color:#172B49;border-radius:10px;padding:11px 12px;font-weight:800;text-decoration:none}
+.guide-links a span{float:right;color:#1B5FC1}
 .footer{margin-top:30px;background:#f7f7f7;border-top:1px solid #e5e5e5;padding:16px 12px 28px}
 .footer nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
 .footer nav a{font-size:12px;color:#3977B8;text-decoration:none}
