@@ -557,7 +557,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>Mistplay 課金判断</h1>
 <div class="gmeta">Mistplay（Mistplay Inc.）／iOS/Android</div>
 <div class="gmax">ポイ活案件 15,921円分（ハピタス・iOS）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月27日</b></span></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 
 
 
