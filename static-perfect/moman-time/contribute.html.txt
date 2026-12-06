@@ -627,7 +627,7 @@ html[data-theme="dark"] .field label.file-btn{color:#0b3a44}
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>モーマンタイム 画像・情報の提供</h1>
 <div class="gmeta">モーマンタイム（G-CONG NETWORK TECHNOLOGY CO. LIMITED）／iOS/Android</div>
 <div class="gmax">ポイ活案件 14,916円分（ハピタス・Android掲載）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月26日</b></span></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 <p class="lead">このサイトは、プレイヤーのみなさんからの情報提供で成り立っています。攻略情報、ゲーム画面のスクリーンショット、掲載中の数値の間違いなど、気づいたことがあればこのページから送ってください。ログイン不要で、そのまま送信できます。</p>
 
 <div class="sec">
