@@ -543,11 +543,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/96773/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "zombie-panic",
-    "wiki_summary": "襲い来るゾンビを撃って生き残る3Dローグライクシューティング（海外表記は「Zombie Waves」）。片手操作で、レベルアップ時にスキルを選んでビルドを組む形式。ハピタスではiOS・Android両OS同額・同ステップの掲載（合計10,988円分・全7ステップ）が公式ページで確認されている。2026年12月05日の再確認で「終了間近」の表示は消滅している（掲載中・10,988円分・全7ステップに変化なし）。",
-    "info_rank": "C"
+    "wiki_summary": "襲い来るゾンビを撃って生き残る3Dローグライクシューティング（海外表記は「Zombie Waves」、FUN FORMULA PTE. LTD.）。ハピタスのiOS掲載・Android掲載とも合計10,988円分・全7ステップで、2026年12月6日に公式ページで掲載中を確認した。最終ステップのステージ60は30日以内の到達が極めて困難で、現実ラインはステージ35まで。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g032",
