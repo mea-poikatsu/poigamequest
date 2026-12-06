@@ -3240,7 +3240,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
 # 生成対象から外す pages-src ページ（ROOT へ配置せず sitemap にも入れない）。
 # svc-muse.html：Muse は全排除（2026-12-05 創設者決定）のため、サービス
 # ページ自体を生成対象から落とす（2026-12-06 統括判断で実施）。
-PAGES_OVERLAY_EXCLUDE = {'svc-muse.html', 'svc-tokueru.html'}
+PAGES_OVERLAY_EXCLUDE = {'svc-muse.html', 'svc-tokueru.html', 'svc-olive.html'}
 
 
 def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None, history=None):
