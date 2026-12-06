@@ -8,7 +8,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://freecash.com/r/3BQLXB",
-      "benefit": "1,430円分＋毎日のルーレットで無条件ボーナス"
+      "benefit": "1,430円分＋毎日のルーレットで無条件ボーナス",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "warau",
@@ -17,7 +19,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://www.warau.jp/friend/reg/bEs5",
-      "benefit": "2,500円分"
+      "benefit": "2,500円分",
+      "deadline": "キャンペーンは2027-01-31まで（個別条件は登録から60日以内に達成）",
+      "verified": "2026-12-03"
     },
     {
       "slug": "hapitas",
@@ -26,7 +30,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://hapitas.jp/appinvite?i=26164523",
-      "benefit": "2,300円分"
+      "benefit": "2,300円分",
+      "deadline": "12月紹介キャンペーンは2026-12-31まで（有効判定期限は2027-01-31まで）",
+      "verified": "2026-12-03"
     },
     {
       "slug": "moppy",
@@ -35,7 +41,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://pc.moppy.jp/entry/invite.php?invite=7xaGA123",
-      "benefit": "7,000円分"
+      "benefit": "7,000円分",
+      "deadline": null,
+      "verified": "2026-12-03"
     },
     {
       "slug": "tiktok",
@@ -44,7 +52,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://www.tiktok.com/d/2/ZS95eXT2BVYrj-ifnut/",
-      "benefit": "6,000円分"
+      "benefit": "6,000円分",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "tiktok-lite",
@@ -53,7 +63,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/",
-      "benefit": "1,400円分"
+      "benefit": "1,400円分",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "rakuten-mobile",
@@ -62,7 +74,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://r10.to/hgZk3d",
-      "benefit": "13,000円分"
+      "benefit": "13,000円分",
+      "deadline": null,
+      "verified": "2026-11-28"
     },
     {
       "slug": "paypay",
@@ -71,7 +85,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://s.paypay.ne.jp/5HWsZW",
-      "benefit": "300円分"
+      "benefit": "300円分",
+      "deadline": null,
+      "verified": "2026-11-28"
     },
     {
       "slug": "olive",
@@ -80,7 +96,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://www.smbc.co.jp/kojin/redirect/referral04/index.html",
-      "benefit": "1,000円分"
+      "benefit": "1,000円分",
+      "deadline": null,
+      "verified": "2026-12-03"
     },
     {
       "slug": "airwallet",
@@ -89,7 +107,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://coinplus.go.link/jH372",
-      "benefit": "300円分"
+      "benefit": "300円分",
+      "deadline": "新ラウンドは2026-12-21まで",
+      "verified": "2026-11-24"
     },
     {
       "slug": "mercari",
@@ -98,7 +118,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://link.jp.mercari.com/70tO/lpthbfqe",
-      "benefit": "500円分"
+      "benefit": "500円分",
+      "deadline": null,
+      "verified": "2026-11-28"
     },
     {
       "slug": "orikuji",
@@ -107,7 +129,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://bit.ly/4fEUA8S",
-      "benefit": "500円分"
+      "benefit": "500円分",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "pokekatsu",
@@ -116,7 +140,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": null,
-      "benefit": "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン"
+      "benefit": "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン",
+      "deadline": null,
+      "verified": "2026-11-23"
     },
     {
       "slug": "muse",
@@ -125,7 +151,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://muse.ai/join",
-      "benefit": "10億Museトークン"
+      "benefit": "10億Museトークン",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "sampo",
@@ -134,7 +162,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://www.sampo.cash/r/GTKZ6E",
-      "benefit": "4,000pt"
+      "benefit": "4,000pt",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "butamaru",
@@ -143,7 +173,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://app.moneypig.gy/friend_code?friend_code=JUTN9FH",
-      "benefit": "500pt"
+      "benefit": "500pt",
+      "deadline": null,
+      "verified": "2026-11-24"
     },
     {
       "slug": "dips",
@@ -152,7 +184,9 @@
       "friendCode": "9RNR7N",
       "registrationId": null,
       "url": "https://dips.underduck.io/farm/invite",
-      "benefit": "水1,000g＋高級肥料10個"
+      "benefit": "水1,000g＋高級肥料10個",
+      "deadline": null,
+      "verified": "2026-11-29"
     },
     {
       "slug": "ecnavi",
@@ -161,7 +195,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://ecnavi.jp/invite/?id=4o3cz",
-      "benefit": "1,500pt"
+      "benefit": "1,500pt",
+      "deadline": null,
+      "verified": "2026-11-29"
     },
     {
       "slug": "gettoma",
@@ -170,7 +206,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://dietnavi.com/pc/special/startup/?id=3570157",
-      "benefit": "固定特典なし（紹介特典は紹介者側のみ）"
+      "benefit": "固定特典なし（紹介特典は紹介者側のみ）",
+      "deadline": null,
+      "verified": "2026-11-29"
     },
     {
       "slug": "pointtown",
@@ -179,7 +217,9 @@
       "friendCode": null,
       "registrationId": "jYVXib8GpEBSJ",
       "url": "https://www.pointtown.com/registration?intrid=jYVXib8GpEBSJ",
-      "benefit": "ミッション達成で2,000円分"
+      "benefit": "ミッション達成で2,000円分",
+      "deadline": null,
+      "verified": "2026-11-29"
     },
     {
       "slug": "gendama",
@@ -188,7 +228,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": "https://www.gendama.jp/invite/?frid=7578477&ref=90000-url",
-      "benefit": "入会で1,000円分＋ミッションクリアで5,000円分"
+      "benefit": "入会で1,000円分＋ミッションクリアで5,000円分",
+      "deadline": null,
+      "verified": "2026-11-29"
     },
     {
       "slug": "pointi",
@@ -197,7 +239,9 @@
       "friendCode": null,
       "registrationId": null,
       "url": null,
-      "benefit": "最大2,000pt"
+      "benefit": "最大2,000pt",
+      "deadline": null,
+      "verified": "2026-11-30"
     }
   ]
 }

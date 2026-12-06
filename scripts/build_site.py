@@ -1367,7 +1367,7 @@ def history_list(entries):
  if not entries:
   return ''
  items = []
- for h in sorted(entries, key=lambda x: str(x.get('changed_at') or ''), reverse=True):
+ for h in sorted(entries, key=lambda x: (str(x.get('changed_at') or ''), str(x.get('history_id') or '')), reverse=True):
   detail = e(h.get('change_type'))
   if h.get('field'):
    detail += '（' + e(h['field']) + '）'
@@ -1506,20 +1506,34 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
    camp_game[c['campaign_id']] = gid
  titles = {g['game_id']: g['official_title'] for g in games}
  slugs = {g['game_id']: g['slug'] for g in games}
+ # 新着・更新は campaign_history の日付降順（同日は history_id 降順）。
+ # 種別は履歴の change_type をそのまま出し、全件「条件変更」にしない。
+ # 履歴の無い案件は checked_at（正本の確認日）で「案件情報を確認」。
+ _label = {'掲載開始': '案件追加', '終了': '掲載終了', '報酬変更': '報酬変更',
+           '条件変更': '条件変更', '訂正': '条件表記を訂正',
+           '状態変更': '掲載情報を更新'}
+ camp_by_id = {c['campaign_id']: c for cs in campaigns_by_game.values() for c in cs}
  events = []
  for h in history:
-  events.append((str(h.get('changed_at') or ''), '条件変更', h['campaign_id']))
+  c = camp_by_id.get(h.get('campaign_id'))
+  if not c or c.get('service_name') in EXCLUDED_SERVICES:
+   continue
+  if camp_game.get(h['campaign_id']) not in titles:
+   continue
+  events.append((str(h.get('changed_at') or ''),
+                 str(h.get('history_id') or ''),
+                 _label.get(h.get('change_type'), '掲載情報を更新'),
+                 h['campaign_id']))
  known = {h['campaign_id'] for h in history}
  for cs in campaigns_by_game.values():
   for c in cs:
-   if c['campaign_id'] not in known:
-    events.append((str(c.get('last_checked_at') or ''), '案件情報を確認', c['campaign_id']))
- events.sort(key=lambda x: x[0], reverse=True)
+   if c['campaign_id'] not in known and c.get('service_name') not in EXCLUDED_SERVICES:
+    events.append((str(c.get('checked_at') or ''), '', '案件情報を確認', c['campaign_id']))
+ events = [ev for ev in events if ev[0]]
+ events.sort(key=lambda x: (x[0], x[1]), reverse=True)
  ev_items = ''
- for d, label, cid in events[:6]:
+ for d, _hid, label, cid in events[:6]:
   gid = camp_game.get(cid)
-  if not gid or gid not in titles:
-   continue
   ev_items += f'<li><a href="{BP}/games/{slugs[gid]}/">{e(titles[gid])}</a>：{label}（{e(d)}）</li>'
 
  header = common_header('ホーム')
@@ -2479,11 +2493,227 @@ def _top_cmp_rows(games, campaigns_by_game, icons):
  return ''.join(rows)
 
 
-def refresh_top_overlay(text, games, campaigns_by_game, icons):
+# 全排除サービス（2026-12-05 創設者決定ほか）。新着・ランキング・増量中など
+# 生成面には出さない（正本に残っていても表示側で落とす）。
+EXCLUDED_SERVICES = {'トクエル', 'ミラポイ', 'アメフリ', 'ちょびリッチ',
+                     'ポイントインカム', 'Muse'}
+
+
+def _history_amount(h, c):
+ """履歴1件の表示金額。履歴の new_value（正本の履歴値）の合計宣言を
+ 最優先し、無ければ「最大X」表記、それも無ければ現行案件の
+ campaign_total（統一定義）を使う。金額を手書き固定しない。"""
+ nv = str(h.get('new_value') or '')
+ totals = _declared_totals(nv)
+ if totals:
+  return max(v for v, _ in totals)
+ m = re.search(r'(?:合計|最大)\s*¥?\s*([\d,]+)\s*(?:円分|円|pt|P|ポイント)', nv)
+ if m:
+  return int(m.group(1).replace(',', ''))
+ return campaign_total(c) if c else 0
+
+
+def _os_label(c):
+ """単一OS掲載の区別表記（iOS/Android別掲載の同文行を区別する）。
+ 両OS掲載では空。判定は正本の campaign_title／eligible_os から。"""
+ title = str(c.get('campaign_title') or '')
+ os_ = str(c.get('eligible_os') or '')
+ if 'iOS掲載' in title or os_.startswith('iOS（'):
+  return '（iOS掲載）'
+ if 'Android掲載' in title or os_.startswith('Android（'):
+  return '（Android掲載）'
+ return ''
+
+
+def _news_feed_html(games, campaigns_by_game, history, icons, limit=10):
+ """トップ「新着・更新」を campaign_history.json から日付降順で生成する。
+ 固定ID・固定日付の手書き追加はしない（案件追加は履歴の「掲載開始」）。
+ 重複除外は同一履歴の完全一致だけ（ゲーム＋文面で落とすと同日の
+ 別案件・最新履歴が消えるため）。終了済み案件の追加行には終了確認日を
+ 添え、新規扱いのまま残さない。"""
+ by_gid = {g['game_id']: g for g in games}
+ camp_by_id = {}
+ for gid, cs in campaigns_by_game.items():
+  for c in cs:
+   camp_by_id[c.get('campaign_id')] = c
+ ended_at = {}
+ for h in history or []:
+  if h.get('change_type') == '終了' and h.get('changed_at'):
+   ended_at[h.get('campaign_id')] = str(h['changed_at'])
+ rows = []
+ seen = set()
+ for h in history or []:
+  if not isinstance(h, dict):
+   continue
+  date = str(h.get('changed_at') or '')
+  if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+   continue
+  c = camp_by_id.get(h.get('campaign_id'))
+  if not c or c.get('service_name') in EXCLUDED_SERVICES:
+   continue
+  g = by_gid.get(c.get('game_id'))
+  if not g:
+   continue
+  key = (h.get('campaign_id'), date, h.get('change_type'),
+         h.get('field'), h.get('new_value'))
+  if key in seen:
+   continue
+  seen.add(key)
+  rows.append((date, str(h.get('history_id') or ''), h, c, g))
+ rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+ out = []
+ for date, _hid, h, c, g in rows[:limit]:
+  svc = str(c.get('service_name') or '')
+  badge = _svc_badge(svc) + e(_os_label(c))
+  ct = h.get('change_type')
+  amt = _history_amount(h, c)
+  if ct == '掲載開始':
+   tag, cls = '案件追加', 'tag-add'
+   line = f'{badge}に案件を追加'
+   if amt:
+    line += f'（最大{amt:,}円）'
+   end = ended_at.get(c.get('campaign_id'))
+   if end and end >= date:
+    line += f'（{end}に終了を確認）'
+  elif ct == '終了':
+   tag, cls = '掲載終了', 'tag-chg'
+   line = f'{badge}の掲載終了を確認'
+  elif ct == '報酬変更':
+   tag, cls = '条件変更', 'tag-chg'
+   line = f'{badge}の報酬を変更'
+   if amt:
+    line += f'（合計{amt:,}円）'
+  elif ct == '条件変更':
+   tag, cls = '条件変更', 'tag-chg'
+   line = f'{badge}の条件を変更'
+  elif ct == '状態変更' and h.get('field') == 'checked_at':
+   tag, cls = '条件変更', 'tag-chg'
+   line = f'{badge}の掲載情報を再確認'
+  elif ct == '訂正':
+   tag, cls = '条件変更', 'tag-chg'
+   line = f'{badge}の条件表記を訂正'
+  else:
+   tag, cls = '条件変更', 'tag-chg'
+   line = f'{badge}の掲載情報を更新'
+  url = f"{BASE or BP}/games/{g['slug']}/conditions/"
+  icon = icon_url(icons, g['game_id'])
+  img = (f'<img class="news-ic" src="{e(icon)}" '
+         f'alt="{e(g["official_title"])}のアプリアイコン" loading="lazy">') if icon else ''
+  out.append(
+   f'<li><a class="news-row" href="{e(url)}">{img}'
+   f'<span class="tag {cls}">{tag}</span><span class="news-main">'
+   f'<span class="news-date">{date.replace("-", "/")}</span>'
+   f'<span class="news-title">{e(g["official_title"])}：{line}</span>'
+   f'</span></a></li>')
+ return ''.join(out)
+
+
+def _rank_rows_html(ranked, campaigns_by_game, icons):
+ """ランキング行（ポイント順と同一の行形式）を生成する。"""
+ rows = []
+ for i, g in enumerate(ranked[:10], 1):
+  v = max_reward(g['game_id'], campaigns_by_game)
+  icon = icon_url(icons, g['game_id'])
+  img = f'<img src="{e(icon)}" alt="{e(g["official_title"])}のアプリアイコン" loading="lazy">' if icon else ''
+  badges = ''.join(_svc_badge(s) for s, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
+  rows.append(f'<li><div class="rank-row"><a class="rank-link" href="{BASE or BP}/games/{g["slug"]}/">'
+              f'<span class="rk">{i}</span>{img}<span class="rk-main"><span class="rk-name">{e(g["official_title"])}</span>'
+              f'<span class="rk-sub">最大{v:,}円</span></span></a>'
+              f'<a class="guide-btn mini" href="{BASE or BP}/games/{g["slug"]}/">攻略を見る</a>'
+              f'<div class="rk-badges">{badges}</div></div></li>')
+ return ''.join(rows)
+
+
+def _new_ranked_games(games, campaigns_by_game, history):
+ """新着順：ゲームごとの最新の「掲載開始」履歴日（無ければ
+ first_checked_at）の降順、同日は game_id の降順。掲載中案件が
+ あり最大額が出るゲームだけ（終了済みを新着に残さない）。"""
+ camp_game = {}
+ for gid, cs in campaigns_by_game.items():
+  for c in cs:
+   camp_game[c.get('campaign_id')] = gid
+ latest_start = {}
+ for h in history or []:
+  if h.get('change_type') != '掲載開始':
+   continue
+  gid = camp_game.get(h.get('campaign_id'))
+  d = str(h.get('changed_at') or '')
+  if gid and d > latest_start.get(gid, ''):
+   latest_start[gid] = d
+
+ def gid_num(g):
+  m = re.search(r'(\d+)', str(g.get('game_id') or ''))
+  return int(m.group(1)) if m else 0
+ cand = [g for g in games if max_reward(g['game_id'], campaigns_by_game) > 0]
+ return sorted(cand, key=lambda g: (latest_start.get(g['game_id'])
+                                    or str(g.get('first_checked_at') or ''),
+                                    gid_num(g)), reverse=True)
+
+
+def _deadline_days(c):
+ """案件の期限日数（deadline 文中の「N日以内」の最大値）。無ければ None。"""
+ t = re.split(r'調査|問い合わせ', str(c.get('deadline') or ''))[0]
+ nums = [int(x) for x in re.findall(r'(\d+)\s*日以内', t)]
+ return max(nums) if nums else None
+
+
+def _deadline_ranked_games(games, campaigns_by_game):
+ """期限が近い順：掲載中案件の期限日数の最小値の昇順、同日数は
+ 最大額の降順。期限が読めない・終了済みのゲームは入れない。"""
+ cand = []
+ for g in games:
+  if max_reward(g['game_id'], campaigns_by_game) <= 0:
+   continue
+  days = [_deadline_days(c) for c in campaigns_by_game.get(g['game_id'], [])
+          if c.get('campaign_status') in ACTIVE_STATUS]
+  days = [d for d in days if d]
+  if days:
+   cand.append((min(days), -max_reward(g['game_id'], campaigns_by_game),
+                str(g['official_title']), g))
+ cand.sort(key=lambda x: x[:3])
+ return [g for *_x, g in cand]
+
+
+def _boost_games(games, campaigns_by_game):
+ """増量中：掲載中案件の reward_amount に「増量」が入る公開ゲームを
+ 最大額の降順で返す（顔ぶれ・並び・件数を正本から生成する）。"""
+ out = []
+ for g in games:
+  cs = [c for c in campaigns_by_game.get(g['game_id'], [])
+        if c.get('campaign_status') in ACTIVE_STATUS
+        and c.get('service_name') not in EXCLUDED_SERVICES
+        and '増量' in str(c.get('reward_amount') or '')]
+  if cs and max_reward(g['game_id'], campaigns_by_game) > 0:
+   out.append((g, cs))
+ out.sort(key=lambda gc: -max_reward(gc[0]['game_id'], campaigns_by_game))
+ return out
+
+
+def _boost_cards_html(games, campaigns_by_game, icons):
+ cards = []
+ for g, _cs in _boost_games(games, campaigns_by_game)[:8]:
+  v = max_reward(g['game_id'], campaigns_by_game)
+  art = (ARTS.get(g['game_id']) if ARTS else '') or icon_url(icons, g['game_id'])
+  badges = ''.join(_svc_badge(s) for s, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
+  url = f"{BASE or BP}/games/{g['slug']}/"
+  cards.append(
+   f'<article class="rail-card"><a class="rail-art" href="{e(url)}" '
+   f'aria-label="{e(g["official_title"])}の攻略を見る">'
+   f'<img src="{e(art)}" alt="{e(g["official_title"])}の公式ビジュアル" loading="lazy"></a>'
+   f'<div class="rail-body"><a class="rail-main" href="{e(url)}">'
+   f'<span class="rail-name">{e(g["official_title"])}</span></a>'
+   f'<div class="badges"><span class="bd bd-pt">最大{v:,}円</span>{badges}'
+   f'<span class="bd bd-boost">増量中</span></div>'
+   f'<a class="guide-btn" href="{e(url)}">攻略を見る</a></div></article>')
+ return ''.join(cards)
+
+
+def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  """pages-src/index.html.txt（静的オーバーレイ）の金額・ランキング・
  比較表・組み合わせ合計・件数・FAQ内金額を、正本データから生成した
- 値へ付け替える（正本を変えればトップも追随する形）。ニュース欄の
- 金額（履歴性の記録）と出典注記は対象外。"""
+ 値へ付け替える（正本を変えればトップも追随する形）。新着・更新
+ （campaign_history）・新着順／期限順ランキング・増量中も生成へ
+ 付け替える。出典注記（履歴性の記録）は対象外。"""
  if not games:
   return text
  icons = icons or {}
@@ -2661,6 +2891,77 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons):
   return open_tag + inner2 + '</a>'
  text = re.sub(r'(<a\b[^>]*href="[^"]*/games/([a-z0-9-]+)/"[^>]*>)(.*?)(</a>)',
                _anchor_sub, text, flags=re.S)
+
+ # 11) 新着・更新（campaign_history から日付降順で生成。静的転記を置換）
+ if history is not None:
+  feed = _news_feed_html(games, campaigns_by_game, history, icons)
+  if feed:
+   text = re.sub(r'<ul class="news">.*?</ul>',
+                 lambda m: '<ul class="news">' + feed + '</ul>',
+                 text, count=1, flags=re.S)
+  # 12) ランキングの新着順・期限が近い順（顔ぶれ・並びを生成へ付け替え）
+  new_rows = _rank_rows_html(_new_ranked_games(games, campaigns_by_game, history),
+                             campaigns_by_game, icons)
+  if new_rows:
+   text = re.sub(r'(<ol class="rank" id="rank-new"[^>]*>).*?(</ol>)',
+                 lambda m: m.group(1) + new_rows + m.group(2),
+                 text, count=1, flags=re.S)
+ dl_rows = _rank_rows_html(_deadline_ranked_games(games, campaigns_by_game),
+                           campaigns_by_game, icons)
+ if dl_rows:
+  text = re.sub(r'(<ol class="rank" id="rank-deadline"[^>]*>).*?(</ol>)',
+                lambda m: m.group(1) + dl_rows + m.group(2),
+                text, count=1, flags=re.S)
+ # 13) 増量中カードと件数チップ（顔ぶれ・並び・件数を生成へ付け替え）
+ boost = _boost_games(games, campaigns_by_game)
+ boost_html = _boost_cards_html(games, campaigns_by_game, icons)
+ if boost_html:
+  text = re.sub(r'(<section class="blk" id="boost">.*?<div class="rail">).*?(</div>\s*</section>)',
+                lambda m: m.group(1) + boost_html + m.group(2),
+                text, count=1, flags=re.S)
+ text = re.sub(r'増量中（[\d,]+件）', f'増量中（{len(boost)}件）', text)
+
+ # 14) サービス特典の確認日・キャンペーン期限（services-canon の
+ # verified／deadline から生成。手書き日付を残さない）
+ canon_by_name = {str(s.get('name')): s for s in _services_canon().values()}
+
+ def _deadline_jp(svc):
+  m = re.search(r'(\d{4}-\d{2}-\d{2})', str((svc or {}).get('deadline') or ''))
+  return jpdate(m.group(1)) if m else ''
+
+ def _svc_card_dates(m):
+  chunk = m.group(0)
+  bm = re.search(r'<span class="svc-badge sb-\w+ big">([^<]+)</span>', chunk)
+  svc = canon_by_name.get(bm.group(1)) if bm else None
+  if not svc:
+   return chunk
+  if svc.get('verified'):
+   chunk = re.sub(r'特典・条件は\d{4}年\d{1,2}月\d{1,2}日に公式確認',
+                  f"特典・条件は{jpdate(str(svc['verified']))}に公式確認", chunk)
+  dl = _deadline_jp(svc)
+  if dl:
+   chunk = re.sub(r'(<p class="svc-benefit">.*?)（\d{4}年\d{1,2}月\d{1,2}日まで）',
+                  lambda mm: f'{mm.group(1)}（{dl}まで）', chunk, count=1, flags=re.S)
+  return chunk
+ text = re.sub(r'<article class="svc-card">.*?</article>', _svc_card_dates, text, flags=re.S)
+ # 期限ストリップ（サービス名バッジ＋日付）
+ def _strip_sub(m):
+  svc = canon_by_name.get(m.group(2))
+  dl = _deadline_jp(svc)
+  return m.group(0) if not dl else f'{m.group(1)}{dl}まで{m.group(3)}'
+ text = re.sub(r'(<div class="camp-strip">.*?<span class="svc-badge sb-\w+">([^<]+)</span>の紹介キャンペーンは<b>)\d{4}年\d{1,2}月\d{1,2}日まで(</b></div>)',
+               _strip_sub, text, flags=re.S)
+ # タイル aria-label／alt 内の期限日付
+ for slug, svc in _services_canon().items():
+  dl = _deadline_jp(svc)
+  if not dl:
+   continue
+  # 対象タイルだけに当てる（他サービスの期限を書き換えない）
+  def _tile_date(m, dl=dl):
+   return re.sub(r'(?:\d{4}年)?\d{1,2}月\d{1,2}日まで', f'{dl}まで', m.group(0))
+  text = re.sub(r'<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-'
+                + re.escape(slug) + r'\.html"[^>]*>.*?</a>',
+                _tile_date, text, flags=re.S)
  return text
 
 
@@ -2670,7 +2971,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons):
 PAGES_OVERLAY_EXCLUDE = {'svc-muse.html'}
 
 
-def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None):
+def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None, history=None):
     """pages-src/ の承認済みページ（新トップ／サービス詳細／お問い合わせ）を
     __BASE__/__BP__ を実値へ置換して ROOT へ配置し、sitemap 対象へ追加する。
     ソースは preview-game8/topbuild/convert_prod.py が生成する。"""
@@ -2709,11 +3010,23 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
             continue
         text = p.read_text(encoding='utf-8')
         text = inject_canon_values(text, name)
+        if name.startswith('svc-') and name.endswith('.html'):
+            # サービス詳細の確認日・キャンペーン期限を services-canon の
+            # verified／deadline から生成する（手書き日付を残さない）
+            _svc = _services_canon().get(name[len('svc-'):-len('.html')])
+            if _svc:
+                if _svc.get('verified'):
+                    text = re.sub(r'特典・条件は\d{4}年\d{1,2}月\d{1,2}日に公式確認',
+                                  f"特典・条件は{jpdate(str(_svc['verified']))}に公式確認", text)
+                _dm = re.search(r'(\d{4}-\d{2}-\d{2})', str(_svc.get('deadline') or ''))
+                if _dm:
+                    text = re.sub(r'\d{4}年\d{1,2}月\d{1,2}日まで',
+                                  f"{jpdate(_dm.group(1))}まで", text)
         text = text.replace('__BASE__', BASE).replace('__BP__', BP)
         if name == 'index.html' and games is not None and campaigns_by_game is not None:
             # トップの金額・ランキング・比較表・件数・FAQ内金額を
             # 正本データから生成した値へ付け替える（段2・3の生成化）
-            text = refresh_top_overlay(text, games, campaigns_by_game, icons)
+            text = refresh_top_overlay(text, games, campaigns_by_game, icons, history)
         if name == 'index.html' and GUIDE_RAIL_MARKER in text:
             # 「新着・更新の攻略」レールは各ページの更新日から自動生成する
             text = text.replace(GUIDE_RAIL_MARKER, build_guide_rail(), 1)
@@ -3577,7 +3890,7 @@ def main():
  if _feat_g is not None:
   _top_featured = invite_box_html(_feat_g, _feat_cs, placement='top-feature', game_link=True,
                                   head='いまいちばん高い案件', title_prefix=f'{_feat_g["official_title"]}｜')
- apply_pages_overlay(index_paths, _top_featured, visible, campaigns_by_game, icons)
+ apply_pages_overlay(index_paths, _top_featured, visible, campaigns_by_game, icons, history)
  build_404()
  write_discovery_files(sorted(set(index_paths), key=index_paths.index))
  print(f'PASS: トップ・一覧（{list_robots}）・ゲーム詳細{len(visible)}件・攻略{sum(len(knowledge_by_game.get(g["game_id"], [])) for g in visible)}件・条件ページ{sum(1 for g in visible if campaigns_by_game.get(g["game_id"]))}件を生成。index対象{len(set(index_paths))}URL、ベースパス={BP or "/"}、ホスト設定={"あり" if BASE else "なし"}')
