@@ -4094,5 +4094,37 @@
     "condition_differences": "ハピタスiOS・Android各17,033pt・全14ステップ・45日期限。別額掲載14,971円分も併存と記録",
     "page_file": "castle.html",
     "menu_label": "投資ループと60周目"
+  },
+  {
+    "knowledge_id": "k127",
+    "game_id": "g020",
+    "topic": "本部Lv20確保ラインと掲載終了の確認",
+    "topic_slug": "castle",
+    "conclusion": "ハピタス両掲載は2026年12月6日に掲載終了を確認。本部Lv20までは無課金20〜24日の報告が複数ある一方、Lv24は課金ステップ購入でも31日の報告1件のみで、再掲載時の確保ラインはLv20まで",
+    "answer_scope": "ヴァイキングライズの首領本部レベル到達型案件全般。所要日数は実践報告の目安",
+    "steps": [
+      {
+        "heading": "本部Lv5で上位クランへ入る",
+        "text": "クランヘルプ・ギフト・領地バフを確保する"
+      },
+      {
+        "heading": "前提施設を先回りして上げる",
+        "text": "防御壁と指定施設、Lv18以降は英霊祭壇を見落とさない"
+      },
+      {
+        "heading": "資源はBOXのまま保持する",
+        "text": "建設直前まで開封しない"
+      }
+    ],
+    "cautions": "課金回数ステップは期限が1日〜30日と短い。購入価格は案件ページに表示されないため、アプリ内価格を確認する",
+    "source_type": "第三者",
+    "source_id": "s098",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s098〜s104とハピタス公式掲載終了表示を2026-12-06に照合。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "終了した掲載はiOS16,784pt・全20ステップ／Android16,139pt・全21ステップ。再掲載時は条件が変わる場合がある",
+    "page_file": "castle.html",
+    "menu_label": "首領本部の上げ方"
   }
 ]
