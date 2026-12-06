@@ -770,12 +770,13 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/101294/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-07",
     "publication_status": "公開",
     "slug": "color-link",
-    "wiki_summary": "ハピタスでAndroid掲載（10,453円分）が確認されている案件。対象アプリはRayole Gamesの『Color Link』（com.rayole.games.color.link）と特定できた（確度・高。ハピタスの説明文とストア説明の一致による）。ジャンルはパズル（Numberlink系）。ステップ内訳・期限は遷移先で確認できます。条件の中心はレベル到達ではなくゲーム内オファー『Mega Offer』の消化である可能性が高い。",
+    "wiki_summary": "同色の点どうしを線でつなぎ、グリッドを全部埋める線つなぎパズル（Rayole Games、Numberlink系）。ハピタス公式ではAndroid掲載・合計10,453ptの掲載中を2026年12月7日に確認した。ステップ内訳・達成期限は公式詳細ページに記載がなく、遷移先表示が適用される。条件の中心はMega Offerのマイルストーン消化である可能性が高い。",
     "info_rank": "C",
-    "search_alias": "カラーリンク"
+    "search_alias": "カラーリンク",
+    "page_mode": "static"
   },
   {
     "game_id": "g046",
