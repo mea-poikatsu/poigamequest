@@ -384,11 +384,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=208977",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-07",
     "publication_status": "公開",
     "slug": "hero-wars-alliance",
-    "wiki_summary": "英雄を集めてチームを編成し戦う放置系RPG。ポイ活案件ではチームレベルの到達と累計購入額が条件になる。ワラウではStepUp（iOS24,500円分／Android17,650円分・各9ステップ）が公式ページで確認されていたが、2026年12月5日に両OSとも掲載終了を確認。チームLv.120到達の高難易度ステップに全体の約8割のポイントが配分されていた。",
-    "info_rank": "C"
+    "wiki_summary": "英雄を集めてチームを編成し戦う放置系RPG（Nexters Global LTD）。ワラウのiOS掲載は合計19,860円分・全9ステップで、2026年12月7日に公式ページで掲載中を確認した（旧掲載iOS24,500円分／Android17,650円分は掲載終了）。報酬の約76％はチームレベル120到達に配分され、60日期限での満額到達は前提にできないため、Lv80までの部分取りが現実ライン。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g022",
