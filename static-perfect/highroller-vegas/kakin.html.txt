@@ -557,7 +557,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ハイローラーベガス 購入ステップの判断</h1>
 <div class="gmeta">ハイローラー ベガス（PLAYLINKS Corp.）／iOS/Android</div>
 <div class="gmax">ポイ活案件 123,946円分（モッピー・増量中の額）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月26日</b></span></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 
 
 
