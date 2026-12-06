@@ -804,7 +804,7 @@
     "campaign_url": "https://pc.moppy.jp/ad/detail.php?site_id=161125",
     "point_grant_timing": "確定反映は30分程度（案件ページ記載）。期限・付与時期の別記なし",
     "campaign_status": "掲載中",
-    "checked_at": "2026-12-06",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
     "reward_stages": [
       "レベル10到達＝47P（通常39P・1.2倍増量中）",
@@ -823,7 +823,7 @@
       "累計$50以上購入＝1,978P（増量対象外）",
       "累計$100以上購入＝3,165P（増量対象外）"
     ],
-    "freshness_note": "2026-11-27にモッピー詳細ページ（https://pc.moppy.jp/ad/detail.php?site_id=161125）を実読し、合計123,946Pの表示と一致を確認。詳細ページには「1.2倍増量中」の表示が無く、増量の有無はこのページからは確認できない。15ステップの内訳は詳細ページに無く遷移先（スマホ側ミッション一覧）にのみあるため再確認は未実施。合計が完全一致しているためステップ記録は現行のまま維持する",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。2026-11-27にモッピー詳細ページ（https://pc.moppy.jp/ad/detail.php?site_id=161125）を実読し、合計123,946Pの表示と一致を確認。詳細ページには「1.2倍増量中」の表示が無く、増量の有無はこのページからは確認できない。15ステップの内訳は詳細ページに無く遷移先（スマホ側ミッション一覧）にのみあるため再確認は未実施。合計が完全一致しているためステップ記録は現行のまま維持する",
     "trust_status": "未確認"
   },
   {
@@ -1456,9 +1456,9 @@
     "campaign_url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=209265",
     "point_grant_timing": "条件達成後、ポイント付与までに最大24時間。各Step達成ごとにポイント通帳へ追加される（通帳記載は起動後最短30分、判定期間は条件達成後24時間以内。表示バッジ：あんしん保証・即日付与）",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-27",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "freshness_note": "2026-11-27 ワラウ公開案件ページ（point_id=209265）を実読し、最大17,480pt・全16ステップ・60日以内が台帳と完全一致を確認。掲載継続中",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。2026-11-27 ワラウ公開案件ページ（point_id=209265）を実読し、最大17,480pt・全16ステップ・60日以内が台帳と完全一致を確認。掲載継続中",
     "trust_status": "未確認"
   },
   {
@@ -1711,9 +1711,9 @@
     "campaign_url": "https://hapitas.jp/item/detail/itemid/101436/apn/navigation_category",
     "point_grant_timing": "判定・通帳記載は達成後15分以内目安",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-25",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
     "trust_status": "未確認"
   },
   {
@@ -1745,9 +1745,9 @@
     "tracking_conditions": "ハピタス経由で開始すること",
     "campaign_url": "https://hapitas.jp/item/detail/itemid/101547/apn/navigation_category",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-25",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "freshness_note": "本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
     "trust_status": "未確認"
   },
   {
@@ -1775,9 +1775,9 @@
     "tracking_conditions": "ハピタス経由で開始すること",
     "campaign_url": "https://hapitas.jp/item/detail/itemid/102497/apn/navigation_category",
     "campaign_status": "掲載中",
-    "checked_at": "2026-12-05",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "freshness_note": "本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
     "trust_status": "未確認"
   },
   {
@@ -1795,9 +1795,9 @@
     "tracking_conditions": "ハピタス経由でインストールし、クリックから1時間以内に初回起動すること",
     "campaign_url": "https://hapitas.jp/item/detail/itemid/102288/apn/navigation_category",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-27",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
     "trust_status": "未確認"
   },
   {
@@ -2209,9 +2209,10 @@
     "campaign_url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=208861",
     "point_grant_timing": "条件達成後、ポイント付与までに最大24時間。各Step達成ごとにポイント通帳へ追加される（通帳記載は起動後最短30分、判定期間は条件達成後24時間以内。表示バッジ：あんしん保証・即日付与）",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-25",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "未確認",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。"
   },
   {
     "campaign_id": "c068",
@@ -2241,9 +2242,10 @@
     "campaign_url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=205072",
     "point_grant_timing": "条件達成後、ポイント付与までに最大24時間。各Step達成ごとにポイント通帳へ追加される（通帳記載は起動後最短30分、判定期間は条件達成後24時間以内。表示バッジ：あんしん保証・即日付与）",
     "campaign_status": "掲載中",
-    "checked_at": "2026-11-25",
+    "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "未確認",
+    "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。"
   },
   {
     "campaign_id": "c069",
