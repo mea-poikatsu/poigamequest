@@ -545,11 +545,193 @@ def common_header(current_label=''):
   + '<div class="mh-sheet-head"><span>ゲーム検索</span><button type="button" data-mh-close aria-label="検索を閉じる">×</button></div>'
   + '<div class="mh-search"><input type="search" data-mh-input placeholder="ゲーム名を入力" aria-label="ゲーム名を入力">'
   + '<div class="mh-results" data-mh-results></div></div></div>'
-  + '<script>' + MH_JS.replace('__MH_INDEX__', index_js) + '</script>')
+  + '<script>' + MH_JS.replace('__MH_INDEX__', index_js) + '</script>'
+  + PARTS_CSS + '<script>' + PARTS_JS + '</script>')
 
 
 def site_header(current_label=''):
  return common_header(current_label)
+
+
+# ---------- 共通部品（部品カタログ採用29件のページ側展開・2026-12-06） ----------
+# 適用表の正は ~/workspace/parts-rollout-20261206/S02.md。ここは全ページ共通で
+# 効く部品だけを置く（ページ型固有の部品は各生成関数の側）。
+#  - 週カレンダー帯: table.cal の欠け3件（ダーク規則なし／今日枠が colspan 帯で
+#    途切れる／min-width で393px見切れ）を共通側で修正し、今日要約チップを
+#    表そのものから自動生成する（原典パズサバ event-calendar。周期データの
+#    無いタイトルへは帯を作らない＝推測で埋めない）
+#  - 共有ボタン（要素26）: フッター直前に X共有＋リンクコピー（作動する物だけ）
+#  - トップへ戻る（要素4）: トップ専用 chrome の無い下層へも展開（600px超で出現。
+#    追従CTAと重ならない高さに置く）
+#  - FAQ開閉（要素17）の補助: 既存 .acc の aria-expanded 同期。表形式FAQの
+#    開閉化は faq_table_to_acc() が生成時に行う
+#  - ローディング表示（要素28）: フォーム送信中のボタン無効化＋進行表示
+#    （実在の待ち時間にだけ出す。疑似遅延は作らない）
+#  - 条件積み上げバー（要素30の条件ページ形）: stack_bar_html() が生成し、
+#    CSSはここで共通化する
+PARTS_CSS = ('<style>'
+# 週カレンダー帯
+'table.cal{table-layout:fixed;min-width:0!important;width:100%}'
+'table.cal .rl{width:64px}'
+'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal td{border-color:#453b32}'
+'html[data-theme="dark"] table.cal th,html[data-theme="dark"] table.cal .rl{background:#262019;color:#e8e0d4}'
+'html[data-theme="dark"] table.cal .off{background:#1f1b17;color:#5c554c}'
+'html[data-theme="dark"] table.cal .b-week{background:#3a2a1c;color:#f2c48d}'
+'html[data-theme="dark"] table.cal .b-norm{background:#33201b;color:#f0b48d}'
+'html[data-theme="dark"] table.cal .b-ace,html[data-theme="dark"] table.cal .b-scav{background:#1d2c3d;color:#a9c8e8}'
+'html[data-theme="dark"] table.cal .b-shishi{background:#3a2f18;color:#f2d38d}'
+'html[data-theme="dark"] table.cal .b-dead{background:#3d1f1c;color:#f0a294}'
+'html[data-theme="dark"] table.cal .b-strike{background:#1e3324;color:#9fd8ae}'
+'html[data-theme="dark"] table.cal .b-king{background:#2a2440;color:#c4b8ec}'
+'html[data-theme="dark"] table.cal .b-spec{background:#17332e;color:#8fd8c4}'
+'html[data-theme="dark"] table.cal .b-dest{background:#3a1e2a;color:#f2a9c4}'
+'html[data-theme="dark"] table.cal .b-fes{background:#2c2145;color:#cdbcf2}'
+'html[data-theme="dark"] table.cal .today{box-shadow:inset 0 0 0 2px #ff7a6e}'
+'.wb-today-summary{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}'
+'.wb-today-summary .lbl{font-size:12px;font-weight:800}'
+'.wb-today-summary .chip{font-size:12px;font-weight:800;border:1.5px solid #c9332b;color:#c9332b;border-radius:999px;padding:4px 10px}'
+'html[data-theme="dark"] .wb-today-summary .chip{border-color:#ff7a6e;color:#ff7a6e}'
+# 条件積み上げバー
+'.stackbar{margin:8px 0 4px}'
+'.stackbar .sb-track{display:flex;height:18px;border-radius:9px;overflow:hidden;background:#eee}'
+'.stackbar .sb-seg{min-width:2px}'
+'.stackbar .sb-cap{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;margin-top:3px;color:#5a6a7d}'
+'.stackbar .sb-cap b{color:#e05e00;font-size:13px}'
+'html[data-theme="dark"] .stackbar .sb-track{background:#2c3a49}'
+'html[data-theme="dark"] .stackbar .sb-cap{color:#a9b8c7}'
+'html[data-theme="dark"] .stackbar .sb-cap b{color:#ffb066}'
+# 表形式FAQの開閉化（変換分だけに付く pq-acc。既存 .acc の見た目は変えない）
+'.pq-acc{border:1px solid #e5e5e5;border-radius:8px;margin:8px 0;overflow:hidden}'
+'.pq-acc>button{width:100%;background:#fafafa;border:0;text-align:left;font-size:13.5px;font-weight:800;color:#333;padding:11px 12px;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:center;gap:8px}'
+'.pq-acc .pm{color:#b57e14;font-size:15px;flex:0 0 auto}'
+'.pq-acc .pq-acc-body{display:none;padding:10px 12px;font-size:13px;line-height:1.7;border-top:1px solid #eee}'
+'.pq-acc.open .pq-acc-body{display:block}'
+'html[data-theme="dark"] .pq-acc{border-color:#2c3a49}'
+'html[data-theme="dark"] .pq-acc>button{background:#243447;color:#e8eef4}'
+'html[data-theme="dark"] .pq-acc .pq-acc-body{border-top-color:#2c3a49;color:#d7e1ec}'
+# 共有行
+'.pq-share{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:18px 12px 4px}'
+'.pq-share .pq-share-lbl{font-size:12px;font-weight:800;color:#5a6a7d}'
+'.pq-share a,.pq-share button{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid #3977B8;background:#fff;color:#1B5FC1;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;font-family:inherit}'
+'html[data-theme="dark"] .pq-share a,html[data-theme="dark"] .pq-share button{background:#243447;color:#bcd7f5;border-color:#3977B8}'
+# トップへ戻る（下層展開分。追従CTAの上に置く）
+'.pq-totop{position:fixed;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:58;display:none;width:42px;height:42px;border-radius:50%;border:0;background:#3977B8;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
+'.pq-totop.show{display:block}'
+'body.mh-layer-open .pq-totop{visibility:hidden}'
+# フォーム送信ローディング
+'button.pq-loading{opacity:.65;pointer-events:none}'
+'button.pq-loading::after{content:"";display:inline-block;width:12px;height:12px;margin-left:8px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;vertical-align:-2px;animation:pq-spin .7s linear infinite}'
+'@keyframes pq-spin{to{transform:rotate(360deg)}}'
+'@media(prefers-reduced-motion:reduce){button.pq-loading::after{animation:none}}'
+'</style>')
+
+PARTS_JS = ('(function(){'
+# 広告等の外部スクリプトで DOMContentLoaded が遅れても部品が死なないよう、
+# 初期化は冪等にして一定間隔で再試行する（要素が揃った分から効く）
+'function init(){'
+# 週カレンダー帯: 今日列（colspan帯込み）＋今日要約チップ
+'document.querySelectorAll("table.cal").forEach(function(tbl){'
+'var dow=new Date().getDay();dow=dow===0?7:dow;'
+'var names=["月","火","水","木","金","土","日"];var items=[];'
+'tbl.querySelectorAll("tr").forEach(function(tr){'
+'var col=0,label="",sub="";'
+'Array.prototype.forEach.call(tr.children,function(cell){'
+'var span=cell.colSpan||1;'
+'if(cell.classList.contains("rl")){var sm=cell.querySelector("small");sub=sm?sm.textContent.trim():"";label=cell.textContent.replace(sub,"").replace(/\\s+/g," ").trim();}'
+'if(col>=1&&dow>=col&&dow<col+span){cell.classList.add("today");'
+'if(label&&!cell.classList.contains("off")&&tr.querySelector("td")&&label!=="週テーマ"&&label!=="曜日テーマ"){'
+'items.push(label+((sub.indexOf("隔週")>=0||sub.indexOf("のみ")>=0)?"（開催週の場合）":""));}}'
+'col+=span;});});'
+'var host=tbl.closest(".tscroll")||tbl;'
+'if(host.parentNode&&!host.parentNode.querySelector(".wb-today-summary")){'
+'var box=document.createElement("div");box.className="wb-today-summary";'
+'var html="<span class=\\"lbl\\">今日（"+names[dow-1]+"曜）帯にかかる開催:</span>";'
+'html+=items.length?items.map(function(t){var s=document.createElement("span");s.className="chip";s.textContent=t;return s.outerHTML;}).join(""):"<span class=\\"chip\\">なし</span>";'
+'box.innerHTML=html;host.parentNode.insertBefore(box,host);}});'
+# FAQ開閉: 既存 .acc の aria 同期＋変換分 .pq-acc の開閉
+'document.querySelectorAll(".acc>button").forEach(function(b){if(b.dataset.pqBound)return;b.dataset.pqBound="1";'
+'b.setAttribute("aria-expanded",b.parentElement.classList.contains("open")?"true":"false");'
+'b.addEventListener("click",function(){var acc=b.parentElement,open=acc.classList.toggle("open");'
+'b.setAttribute("aria-expanded",open?"true":"false");var pm=b.querySelector(".pm");if(pm)pm.textContent=open?"－":"＋";});});'
+'document.querySelectorAll(".pq-acc>button").forEach(function(b){if(b.dataset.pqBound)return;b.dataset.pqBound="1";'
+'b.setAttribute("aria-expanded","false");'
+'b.addEventListener("click",function(){var acc=b.parentElement,open=acc.classList.toggle("open");'
+'b.setAttribute("aria-expanded",open?"true":"false");var pm=b.querySelector(".pm");if(pm)pm.textContent=open?"－":"＋";});});'
+# 共有行（要素26）: フッター直前。既に共有導線があるページには付けない
+'if(!document.querySelector("[data-pq-share]")&&(document.querySelector("footer")||document.readyState!=="loading")){'
+'var foot=document.querySelector("main")||document.querySelector("footer");'
+'if(foot){var url=location.href.split("#")[0];var title=document.title;'
+'var row=document.createElement("div");row.className="pq-share";row.setAttribute("data-pq-share","");'
+'row.innerHTML="<span class=\\"pq-share-lbl\\">このページを共有</span>"'
+'+"<a target=\\"_blank\\" rel=\\"noopener\\" href=\\"https://twitter.com/intent/tweet?text="+encodeURIComponent(title)+"&url="+encodeURIComponent(url)+"\\">Xで共有</a>"'
+'+"<button type=\\"button\\" data-pq-copy>リンクをコピー</button>";'
+'if(foot.tagName==="MAIN")foot.appendChild(row);else foot.parentNode.insertBefore(row,foot);'
+'var cb=row.querySelector("[data-pq-copy]");'
+'cb.addEventListener("click",function(){'
+'function done(){cb.textContent="コピーしました ✓";setTimeout(function(){cb.textContent="リンクをコピー";},1800);}'
+'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){cb.textContent="コピーできませんでした";});}'
+'else{var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();'
+'try{document.execCommand("copy");done();}catch(e){cb.textContent="コピーできませんでした";}ta.remove();}});}}'
+# トップへ戻る（要素4）: トップ専用 chrome のあるページには二重に付けない
+'if(!document.querySelector("[data-mh-totop]")){'
+'var tt=document.createElement("button");tt.type="button";tt.className="pq-totop";'
+'tt.setAttribute("aria-label","トップへ戻る");tt.textContent="↑";document.body.appendChild(tt);'
+'var tick=false;function upd(){tt.classList.toggle("show",(window.scrollY||0)>600);tick=false;}'
+'window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});upd();'
+'tt.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});}'
+# フォーム送信ローディング（要素28）
+'document.querySelectorAll("form").forEach(function(f){if(f.dataset.pqBound)return;f.dataset.pqBound="1";'
+'f.addEventListener("submit",function(){'
+'var btn=f.querySelector("button[type=submit],input[type=submit],button:not([type])");'
+'if(btn&&!btn.disabled){btn.disabled=true;btn.classList.add("pq-loading");btn.setAttribute("aria-busy","true");'
+'setTimeout(function(){btn.disabled=false;btn.classList.remove("pq-loading");btn.removeAttribute("aria-busy");},15000);}});});'
+'}'
+'init();document.addEventListener("DOMContentLoaded",init);'
+'var n=0,iv=setInterval(function(){init();if(++n>40||document.readyState==="complete")clearInterval(iv);},400);'
+'})();')
+
+_STACK_COLORS = ['#ff6900', '#3977b8', '#2e9e6b', '#e0a800', '#8e6cc8',
+                 '#d45d7a', '#3aa6a0', '#7a8a99', '#c96a2c', '#5b7fd4']
+
+
+def _reward_value(reward):
+ """報酬表記（例 1,360P／592pt／500円分）から (数値, 単位) を取る。
+ 解釈できない表記は None（積み上げバーを出さない安全側）。"""
+ m = re.fullmatch(r'\s*([0-9][0-9,]*)\s*(P|pt|円分|円)\s*', str(reward))
+ if not m:
+  return None
+ return int(m.group(1).replace(',', '')), m.group(2)
+
+
+def stack_bar_html(pairs):
+ """条件積み上げバー: [(ステップ名, 報酬表記), ...] の累計を横棒で示す。
+ 全行が同一単位で解釈でき、合計が正の時だけ出す（値の改変はしない。
+ 合計は表示中の各ステップ報酬の単純合計）。"""
+ vals = []
+ unit = None
+ for _step, reward in pairs:
+  rv = _reward_value(reward)
+  if rv is None:
+   return ''
+  if unit is None:
+   unit = rv[1]
+  elif rv[1] != unit:
+   return ''
+  vals.append(rv[0])
+ total = sum(vals)
+ if len(vals) < 2 or total <= 0:
+  return ''
+ segs = []
+ for i, ((step, reward), v) in enumerate(zip(pairs, vals)):
+  pct = v / total * 100
+  segs.append(f'<span class="sb-seg" style="width:{pct:.2f}%;'
+              f'background:{_STACK_COLORS[i % len(_STACK_COLORS)]}" '
+              f'title="{e(step)}＝{e(reward)}"></span>')
+ return ('<div class="stackbar" role="img" '
+         f'aria-label="ステップ報酬の積み上げ（全{len(vals)}ステップ・合計{total:,}{e(unit)}）">'
+         '<div class="sb-track">' + ''.join(segs) + '</div>'
+         f'<div class="sb-cap"><span>ステップ報酬の積み上げ（全{len(vals)}件）</span>'
+         f'<span>合計 <b>{total:,}{e(unit)}</b></span></div></div>')
 
 
 def top_chrome(boost_count=0):
@@ -1967,14 +2149,17 @@ def stage_table_html(stages):
  ステップと報酬に分けるだけ（値・文面は変更しない）。「＝」が無い
  行はそのまま1セルで出す。"""
  rows = []
+ pairs = []
  for s in stages:
   st = str(s)
   if '＝' in st:
    step, reward = st.rsplit('＝', 1)
+   pairs.append((step, reward))
    rows.append(f'<tr><td>{e(step)}</td><td>{e(reward)}</td></tr>')
   else:
    rows.append(f'<tr><td colspan="2">{e(st)}</td></tr>')
- return ('<div class="tscroll"><table><tr><th>ステップ</th><th>報酬</th></tr>'
+ bar = stack_bar_html(pairs) if len(pairs) == len(rows) else ''
+ return (bar + '<div class="tscroll"><table><tr><th>ステップ</th><th>報酬</th></tr>'
          + ''.join(rows) + '</table></div>')
 
 
@@ -2968,7 +3153,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
 # 生成対象から外す pages-src ページ（ROOT へ配置せず sitemap にも入れない）。
 # svc-muse.html：Muse は全排除（2026-12-05 創設者決定）のため、サービス
 # ページ自体を生成対象から落とす（2026-12-06 統括判断で実施）。
-PAGES_OVERLAY_EXCLUDE = {'svc-muse.html'}
+PAGES_OVERLAY_EXCLUDE = {'svc-muse.html', 'svc-tokueru.html'}
 
 
 def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None, history=None):
@@ -3004,6 +3189,14 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
             return store_image_size(src)
         return None
 
+    _src_names = {p.name[:-len('.txt')] for p in src_dir.glob('*.html.txt')}
+    # 生成元の無い svc-*.html（除外サービス・旧ファイル）は共通ヘッダーも
+    # 正本照合も無いまま配信されるため、出力側から外す（2026-12-06 部品展開で
+    # svc-mirapoi／svc-tokueru の孤児搭載を確認。ミラポイは pages-src へ
+    # 生成元を作ってから再掲載する）
+    for _orphan in sorted(ROOT.glob('svc-*.html')):
+        if _orphan.name not in _src_names or _orphan.name in PAGES_OVERLAY_EXCLUDE:
+            _orphan.unlink()
     for p in sorted(src_dir.glob('*.html.txt')):
         name = p.name[:-len('.txt')]
         if name in PAGES_OVERLAY_EXCLUDE:
@@ -3288,10 +3481,23 @@ def normalize_hero_layout(text, slug, hero_html):
  return text
 
 
+_ACC_BIND_RE = re.compile(
+ r"document\.querySelectorAll\('\.acc>button'\)\.forEach\(function\(b\)\{"
+ r"(?:b\.addEventListener\('click',function\(\)\{var acc=b\.parentElement,"
+ r"open=acc\.classList\.toggle\('open'\);b\.querySelector\('\.pm'\)\.textContent="
+ r"open\?'－':'＋';\}\);\}\);"
+ r"|\s*b\.addEventListener\('click',function\(\)\{\s*var acc=b\.parentElement,"
+ r"open=acc\.classList\.toggle\('open'\);\s*b\.querySelector\('\.pm'\)\.textContent="
+ r"open\?'－':'＋';\s*\}\);\s*\}\);)")
+
+
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
                          middle_band='', bottom_band=''):
  # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
  text = resolve_campaign_tokens(text, strict=True)
+ # FAQ開閉（.acc）のバインドは共通部品 PARTS_JS へ一本化する。静的ページ側の
+ # 同等スクリプトは広告タグの後ろにあり読み込み遅延で開閉が死ぬため外す
+ text = _ACC_BIND_RE.sub('', text)
  # 共通ヘッダー（案5・SPEC §7）：旧 .header を共通部品へ付け替える
  text, _mhn = re.subn(r'<header class="header">.*?</header>',
                       lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
@@ -3547,7 +3753,13 @@ def tabify_step_lists(text):
   if any(r is None for r in rows):
    return m.group(0)
   converted.append(1)
-  return (m.group(1) + '<div class="tscroll"><table class="steptable">'
+  pairs = []
+  for it in items:
+   plain = re.sub(r'<[^>]+>', '', it).strip()
+   step, _, reward = plain.rpartition('＝')
+   pairs.append((step.strip(), reward.strip()))
+  return (m.group(1) + stack_bar_html(pairs)
+          + '<div class="tscroll"><table class="steptable">'
           '<tr><th>達成条件</th><th class="pt">ポイント</th></tr>'
           + ''.join(rows) + '</table></div>')
 
@@ -3573,6 +3785,50 @@ def accordionize_faq_blks(text):
   return (f'<div class="acc"><button>{q}<span class="pm">＋</span></button>'
           f'<div class="acc-body">{rest}</div></div>')
  return _BLK_QA_RE.sub(_sub, text)
+
+
+_STEPTABLE_RE = re.compile(
+ r'<div class="tscroll"><table class="steptable">(.*?)</table></div>', re.S)
+_STEP_ROW_RE = re.compile(r'<tr><td>(.*?)</td><td class="pt">(.*?)</td></tr>', re.S)
+
+
+def stackbar_for_steptables(text):
+ """静的条件ページに既にある steptable へ、条件積み上げバーを表の直前に
+ 付ける（tabify_step_lists 変換分は付与済みのため二重に付けない）。
+ 報酬セルが全行同一単位で解釈できる表だけ対象（stack_bar_html が判定）。"""
+ out = []
+ pos = 0
+ for m in _STEPTABLE_RE.finditer(text):
+  pairs = [(_plain_text(s), _plain_text(r))
+           for s, r in _STEP_ROW_RE.findall(m.group(1))]
+  bar = stack_bar_html(pairs)
+  before = text[max(0, m.start() - 400):m.start()]
+  out.append(text[pos:m.start()])
+  if bar and 'class="stackbar"' not in before:
+   out.append(bar)
+  out.append(m.group(0))
+  pos = m.end()
+ out.append(text[pos:])
+ return ''.join(out)
+
+
+_FAQ_TABLE_RE = re.compile(
+ r'<div class="tscroll"><table><tr><th>疑問</th><th>回答</th></tr>(.*?)</table></div>', re.S)
+_FAQ_ROW_RE = re.compile(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>', re.S)
+
+
+def faq_table_to_acc(text):
+ """FAQハブで「疑問｜回答」の表のまま残っているQ&Aを、開閉式
+ （.pq-acc。CSS・開閉JSは共通部品 PARTS 側）へ変換する。
+ 全行が2セルで解釈できる表だけ変換し、文面・数値は変更しない。"""
+ def _sub(m):
+  rows = _FAQ_ROW_RE.findall(m.group(1))
+  if not rows or _FAQ_ROW_RE.sub('', m.group(1)).strip():
+   return m.group(0)
+  return ''.join(
+   f'<div class="pq-acc"><button type="button">{q}<span class="pm">＋</span></button>'
+   f'<div class="pq-acc-body">{a}</div></div>' for q, a in rows)
+ return _FAQ_TABLE_RE.sub(_sub, text)
 
 
 _ROWS_BLOCK_RE = re.compile(r'<div class="rows">(.*?)</div>\s*(?=</section>)', re.S)
@@ -3728,9 +3984,9 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
   out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html,
                              middle_band=mid_band, bottom_band=bot_band)
   if name == 'conditions.html':
-   out = tabify_step_lists(out)
+   out = stackbar_for_steptables(tabify_step_lists(out))
   if name == 'faq.html':
-   out = accordionize_faq_blks(out)
+   out = faq_table_to_acc(accordionize_faq_blks(out))
   _ltv = _LISTTABLE_PAGES.get((slug, name))
   if _ltv:
    out = tabify_index_rows(out, _ltv)
