@@ -755,11 +755,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/101341/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
-    "publication_status": "下書き",
+    "last_checked_at": "2026-12-07",
+    "publication_status": "公開",
     "slug": "color-rush",
-    "wiki_summary": "ハピタスでAndroid掲載（10,453円分）が確認されている案件。対象アプリはRayole Gamesの『Color Rush』（com.rayole.games.color.rush）と特定できた（確度・高。ハピタスの説明文とストア説明の一致による）。ジャンルはカジュアル／反射アーケード。ステップ内訳・期限は遷移先で確認できます。条件の中心はレベル到達ではなくゲーム内オファー『Mega Offer』の消化である可能性が高い。",
-    "info_rank": "C"
+    "wiki_summary": "レーンを切り替えて同色ボールを集め、異色を避ける反射アーケード（Rayole Games）。ハピタス公式ではAndroid掲載・合計10,453ptの掲載中を2026年12月7日に確認した。ステップ内訳・達成期限は公式詳細ページに記載がなく、遷移先表示が適用される。条件の中心はMega Offerの消化である可能性が高い。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g045",
