@@ -367,11 +367,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/104249/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "viking-rise",
-    "wiki_summary": "北欧神話の世界「ミッドガルド」でヴァイキングの部族を率いるリアルタイムストラテジー。首領本部を育てて領地を広げ、海戦や同盟戦を進める。ハピタスではOSによって総額・内訳が異なる掲載（iOS合計16,784円分・全20ステップ／Android合計16,139円分・全21ステップ）が公式ページで確認されている。",
-    "info_rank": "C"
+    "wiki_summary": "北欧神話の世界「ミッドガルド」でヴァイキングの部族を率いるリアルタイムストラテジー（IGG.COM）。首領本部を育てて領地を広げ、海戦や同盟戦を進める。ハピタスのiOS掲載（合計16,784円分・全20ステップ）とAndroid掲載（合計16,139円分・全21ステップ）は2026年12月6日に公式ページで掲載終了を確認し、現在掲載中の案件はない。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g021",
