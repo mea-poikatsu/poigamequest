@@ -556,8 +556,8 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">Angry Smash - Physics Puzzle</a> &gt; 大砲の狙い方</nav>
 <div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>大砲の狙い方（支柱を崩して連鎖させる）</h1>
 <div class="gmeta">Angry Smash - Physics Puzzle（TRIPLEDOT STUDIOS LIMITED）／iOS/Android</div>
-<div class="gmax">ポイ活案件 31,560円分（ワラウ経由GF Rewards・増量中）</div></div></div>
-<div class="dates"><span>更新日：<b>2026年11月27日</b></span></div>
+<div class="gmax">ポイ活案件 28,698円分（ワラウ経由GF Rewards）</div></div></div>
+<div class="dates"><span>更新日：<b>2026年12月7日</b></span></div>
 
 
 
@@ -571,7 +571,7 @@ html[data-theme="dark"] .cmp .cl{color:#9a9186}
   <p class="copy">© POIGAMEQUEST（ポイゲームクエスト）（ポイ活ゲーム攻略Wiki）</p>
 </footer>
 </div>
-<div class="sticky-cta" id="stickyCta"><a class="sticky-cta-bar" id="stickyCtaBar" href="https://ow-gf-rewards.com/gfr778733121/campaigns/gfr52514184531" target="_blank" rel="noopener"><span class="sticky-cta-bubble">＼ 今すぐ『<span class="sticky-svc">ワラウ</span>』経由で ／</span><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span><span class="sticky-cta-text"><span class="sticky-amt">31,560円分</span> GET</span><span class="sticky-cta-arrow">›</span></a></div>
+<div class="sticky-cta" id="stickyCta"><a class="sticky-cta-bar" id="stickyCtaBar" href="https://ow-gf-rewards.com/gfr778733121/campaigns/gfr52514184531" target="_blank" rel="noopener"><span class="sticky-cta-bubble">＼ 今すぐ『<span class="sticky-svc">ワラウ</span>』経由で ／</span><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span><span class="sticky-cta-text"><span class="sticky-amt">28,698円分</span> GET</span><span class="sticky-cta-arrow">›</span></a></div>
 <script>
 document.querySelectorAll('.acc>button').forEach(function(b){
   b.addEventListener('click',function(){
