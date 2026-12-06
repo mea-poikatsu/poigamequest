@@ -1149,9 +1149,9 @@ FLOW_STICKY_MENU_CSS = """<style>
 .sticky-menu.on{transform:translateY(0)}
 .sticky-menu .sm-bar{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 10px;background:rgba(255,255,255,.97);border-bottom:1px solid #d7e1ec;box-shadow:0 2px 8px rgba(23,43,73,.12)}
 .sticky-menu .sm-bar img{width:min(26px,6.6vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px}
-.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none}
+.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none}
 .sticky-menu .sm-name{font-size:13px;font-weight:800;color:#172B49;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sticky-menu .sm-btn{margin-left:auto;padding:7px 14px;border:1px solid #3977b8;border-radius:999px;background:#3977b8;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
+.sticky-menu .sm-btn{flex:none;margin-left:auto;padding:7px 14px;border:1px solid #3977b8;border-radius:999px;background:#3977b8;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
 .sticky-menu .sm-panel{display:none;background:#fff;border-bottom:1px solid #d7e1ec;box-shadow:0 12px 20px rgba(23,43,73,.18);padding:4px 0 12px}
 .sticky-menu.open .sm-panel{display:block}
 .sticky-menu .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px}
@@ -3824,7 +3824,8 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
              '.header .logo{display:inline-flex;align-items:center;text-decoration:none;flex:0 1 auto;min-width:0}'
              '.header img.logo-full{height:clamp(28px,8.6vw,34px)!important;width:auto!important;max-width:min(62vw,100%);display:block}'
              '.header-icons a.hicon{color:inherit;text-decoration:none;display:block}'
-             '.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;text-decoration:none}'
+             '.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none}'
+             '.sticky-menu .sm-btn{flex:none}'
              '</style>\n')
  # ヒーロー統一のCSS補正（2026-12-05）：メメントモリ配下ページのソースには
  # トップの .keyart img 比率指定とクレジット行の指定が無いため、トップと
