@@ -3998,5 +3998,37 @@
     "condition_differences": "終了した掲載はAndroid専用・60日期限・全9ステップ。再掲載時は条件が変わる場合がある",
     "page_file": "castle.html",
     "menu_label": "別荘レベルの上げ方"
+  },
+  {
+    "knowledge_id": "k124",
+    "game_id": "g018",
+    "topic": "ランプ循環と掲載終了の確認",
+    "topic_slug": "castle",
+    "conclusion": "ハピタス両掲載は2026年12月6日に掲載終了を確認。プレイヤーレベルはランプ循環で上がり、無課金レベル110を21日という実践報告がある一方、レベル115・120は未確認",
+    "answer_scope": "キノコ伝説のプレイヤーレベル到達型案件全般。所要日数は実践報告の目安",
+    "steps": [
+      {
+        "heading": "ランプ循環を回す",
+        "text": "ランプを磨き、装備を売却し、コインでランプレベルを上げる"
+      },
+      {
+        "heading": "試練・菌族・デイリーを毎日消化する",
+        "text": "1日上限分を取りこぼさない"
+      },
+      {
+        "heading": "序盤の宝石はコイン交換へ回す",
+        "text": "ガチャはチケット配布分で足りる"
+      }
+    ],
+    "cautions": "ステップ内訳は遷移先表示が正。ランプ入手先の1日上限は休日に取り返せない",
+    "source_type": "第三者",
+    "source_id": "s110",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s110〜s114とハピタス公式掲載終了表示を2026-12-06に照合。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "終了した掲載はiOS・Android各19,140pt。再掲載時は条件が変わる場合がある",
+    "page_file": "castle.html",
+    "menu_label": "ランプ循環とレベル上げ"
   }
 ]
