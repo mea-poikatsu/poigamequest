@@ -9,7 +9,7 @@ python3 scripts/audit_site.py
 
 rm -rf dist
 mkdir -p dist
-cp index.html sitemap.xml robots.txt 404.html dist/
+cp index.html sitemap.xml sitemap-index.xml robots.txt 404.html dist/
 cp -r games about editorial-policy how-to-read privacy assets dist/
 # 承認済みページ（サービス詳細・お問い合わせ）とトップ専用画像（pages-assets の .b64 を復号）
 for f in svc-*.html contact.html; do
