@@ -26,6 +26,85 @@ ADMAX_CSS = ('.ad-slot{margin:20px auto;text-align:center}'
              '@media(min-width:768px){.ad-sp{display:none}.ad-pc{display:block}}')
 
 
+# 自動フィット必須ルール（2026-12-06 strict・全サイト共通）。生成済みHTMLの直接編集ではなく、
+# seo_finalize が全生成ページの head 末尾へ注入する（site.css を読まない経路・static-perfect・
+# pages-src 経路も含む）。色味・機能・JS は変えない。カード型 grid は指定式
+# repeat(auto-fit,minmax(min(280px,100%),1fr))、アイコン/メニュー等の小タイル grid は
+# 列数を保ったまま minmax(0,1fr)＋子 min-width:0 で潰れ・横はみ出しを防ぐ。
+# レール/タブ等の横スクロール仕様は overflow-x:auto のまま（ページ自体は横スクロールさせない）。
+AUTOFIT_STRICT_CSS = (
+ '*,*::before,*::after{box-sizing:border-box}'
+ 'img,video,iframe{max-width:100%}'
+ 'table{max-width:100%}'
+ '.tscroll,.autofit-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}'
+ 'pre{max-width:100%;overflow-x:auto}'
+ 'input,select,textarea{max-width:100%}'
+ '.svc-cards,.card-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
+ '.bgrid,.bannergrid{grid-template-columns:repeat(2,minmax(0,1fr))}'
+ ':where(.popgrid,.allgrid,.feats,.gtiles,.camp-grid,.tilegrid,.menu,.tm-menu,.bgrid,.bannergrid,.svc-cards,.card-grid)>*{min-width:0}'
+ ':where(.chips,.badges,.genre,.footlinks,.foot-games,.fnav,.sns,.rmeta,.gr-meta,.mh-drow,.quicklinks-a,.sm-toc){flex-wrap:wrap}'
+ ':where(.row,.rank-row,.ghead,.head,.cmp-svc,.svc-head,.stats,.flow,.meyasu)>*{min-width:0}'
+ '.spd-main h1{font-size:clamp(20px,5.9vw,23px)}'
+ '.spd-main h2{font-size:clamp(15px,4.3vw,17px);margin:clamp(16px,5.6vw,22px) 0 8px}'
+ '.sec-head h2{font-size:clamp(14.5px,4.1vw,16px)}'
+ '.ghead h1{font-size:clamp(17px,4.8vw,19px)}'
+ '.blk h3,.panel h2,.xmedia-cards h2{font-size:clamp(13.5px,3.8vw,15px)}'
+ '.sec{margin-top:clamp(16px,5.6vw,22px)}'
+)
+
+
+def wrap_tables_autofit(text):
+ """未ラップの <table> を .autofit-table-wrap（overflow-x:auto）で包む。
+ 既に .tscroll 等の横スクロール枠内にある表・表の中の表は包まない（冪等）。
+ script/style 内の文字列は HTMLParser がタグとして読まないため対象外。"""
+ from html.parser import HTMLParser
+ line_starts = [0]
+ for m in re.finditer(r'\n', text):
+  line_starts.append(m.end())
+ inserts = []  # (offset, html)
+ void = {'meta', 'link', 'img', 'br', 'hr', 'input', 'source', 'col', 'wbr'}
+
+ class _P(HTMLParser):
+  def __init__(self):
+   super().__init__(convert_charrefs=False)
+   self.stack = []  # (tag, class, wrapped_by_us)
+
+  def _offset(self):
+   line, col = self.getpos()
+   return line_starts[line - 1] + col
+
+  def handle_starttag(self, tag, attrs):
+   cls = dict(attrs).get('class') or ''
+   wrapped = False
+   if tag == 'table':
+    anc_cls = ' '.join(c for _t, c, _w in self.stack)
+    anc_table = any(t == 'table' for t, _c, _w in self.stack)
+    if not anc_table and not re.search(r'(?:tscroll|autofit-table-wrap|table-wrap|tbl-wrap)', anc_cls):
+     inserts.append((self._offset(), '<div class="autofit-table-wrap">'))
+     wrapped = True
+   if tag not in void:
+    self.stack.append((tag, cls, wrapped))
+
+  def handle_startendtag(self, tag, attrs):
+   pass
+
+  def handle_endtag(self, tag):
+   for i in range(len(self.stack) - 1, -1, -1):
+    if self.stack[i][0] == tag:
+     popped = self.stack[i:]
+     del self.stack[i:]
+     if tag == 'table' and popped and popped[0][2]:
+      end = text.find('>', self._offset())
+      if end >= 0:
+       inserts.append((end + 1, '</div>'))
+     break
+
+ _P().feed(text)
+ for offset, html_text in sorted(inserts, reverse=True):
+  text = text[:offset] + html_text + text[offset:]
+ return text
+
+
 def admax_slot():
  # 忍者AdMax 1枠（SP/PC出し分け）。構造は S03 POILINKA の adSlot（ad-slot／ad-label／ad-sp／ad-pc）を正とする。
  return ('<div class="ad-slot" aria-label="広告">'
@@ -452,6 +531,8 @@ MH_CSS = ('<style>'
 'html[data-theme="dark"] .mh-sheet-head{color:#e8eef4}'
 'html[data-theme="dark"] .mh-sheet-head button{color:#e8eef4}'
 'html[data-theme="dark"] .mh-results a{color:#e8eef4}'
+# 自動フィット strict: 375px で .mh-cta が右へ2.5pxはみ出すため、狭幅だけ帯を詰める
+'@media(max-width:385px){.mh-band{gap:4px;padding:7px 8px 6px}.mh-cta{font-size:11.5px;padding:0 9px}.mh-ibtn{padding:2px 3px}.mh-logo img{height:clamp(20px,6vw,23px)}}'
 '</style>')
 
 MH_JS = ('(function(){'
@@ -1073,7 +1154,7 @@ FLOW_STICKY_MENU_CSS = """<style>
 .sticky-menu .sm-btn{margin-left:auto;padding:7px 14px;border:1px solid #3977b8;border-radius:999px;background:#3977b8;color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit}
 .sticky-menu .sm-panel{display:none;background:#fff;border-bottom:1px solid #d7e1ec;box-shadow:0 12px 20px rgba(23,43,73,.18);padding:4px 0 12px}
 .sticky-menu.open .sm-panel{display:block}
-.sticky-menu .menu{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 12px}
+.sticky-menu .menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 12px}
 .sticky-menu .menu a{border:1.5px solid #c9def5;border-radius:10px;background:#F4FAFF;text-align:center;padding:10px 2px 8px;font-size:12px;font-weight:700;color:#172B49;box-shadow:0 1px 2px rgba(23,43,73,.06)}
 .sticky-menu .menu a .mi{display:block;font-size:19px;margin-bottom:3px}
 .sticky-menu .menu a.hot{border-color:#e08a7d;background:#fdf0ec;color:#9c2418}
@@ -1575,7 +1656,11 @@ def max_reward(gid, campaigns_by_game):
 
 
 TOP_CSS = """
-*{margin:0;padding:0;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+img,video,iframe{max-width:100%}
+table{max-width:100%}
+.tscroll,.autofit-table-wrap{overflow-x:auto;max-width:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#333;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%;background:#fff}
 a{color:#3977B8}
 .page{margin:0 auto;background:#fff;min-height:100vh}
@@ -1589,18 +1674,18 @@ a{color:#3977B8}
 .gnav{display:flex;border-top:1px solid #f0f0f0;overflow-x:auto;white-space:nowrap}
 .gnav a{flex:1;text-align:center;padding:8px 4px;font-size:12.5px;font-weight:700;color:#333;text-decoration:none;border-bottom:3px solid transparent}
 .hero{padding:14px 12px 4px}
-.hero h1{font-size:21px;font-weight:900;line-height:1.35}
+.hero h1{font-size:clamp(19px,5.4vw,21px);font-weight:900;line-height:1.35}
 .hero .lead{margin-top:6px;font-size:13px;color:#444}
 .search{padding:10px 12px 2px}
 .search form{display:flex;gap:6px}
 .search input{flex:1;padding:9px 10px;border:1px solid #cfd8e3;border-radius:8px;font-size:14px;min-width:0}
 .search button{padding:9px 14px;border:0;border-radius:8px;background:#172B49;color:#fff;font-weight:700}
 .search .small{font-size:11.5px;color:#888;margin-top:5px}
-.sec{padding:14px 0 4px}
+.sec{padding:clamp(10px,3.6vw,14px) 0 4px}
 .sec-head{display:flex;align-items:center;justify-content:space-between;background:#EAF2FC;border-left:5px solid #FF6900;padding:7px 10px 7px 9px;margin:0 0 10px}
-.sec-head h2{font-size:16px;font-weight:800}
+.sec-head h2{font-size:clamp(14.5px,4.1vw,16px);font-weight:800}
 .sec-head a{font-size:12px;font-weight:700;text-decoration:none}
-.pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 6px;padding:0 12px}
+.pop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;padding:0 12px}
 .pop-tile{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#333;text-align:center}
 .pop-icon{width:min(56px,100%);height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px;border:1px solid #e5e5e5}
 .pop-initial{display:flex;align-items:center;justify-content:center;width:min(56px,100%);height:auto;aspect-ratio:1;border-radius:14px;background:#EAF2FC;color:#172B49;font-size:22px;font-weight:900}
@@ -1615,7 +1700,7 @@ a{color:#3977B8}
 .rank-amt{font-weight:900;color:#e05e00;font-size:13px;white-space:nowrap}
 .updates{list-style:none;padding:0 12px}
 .updates li{padding:6px 0;border-bottom:1px dotted #ddd;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr;gap:10px;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:10px;padding:0 12px}
 .card{border:1px solid #e5e5e5;border-radius:10px;padding:12px;background:#fff;overflow:hidden}
 .imgcredit{font-size:10.5px;line-height:1.55;color:#667;margin:4px 0 0;text-align:left}
 .figc .imgcredit{text-align:center}
@@ -1628,7 +1713,7 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 .badge-ok{background:#E9F5EF;color:#1d7a4c}.badge-end{background:#f0f0f0;color:#777}
 .game-icon{width:min(44px,11.2vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;float:left;margin:2px 10px 6px 0}
 .game-art{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;margin:0 0 8px}
-.guide-links{display:grid;grid-template-columns:1fr;gap:8px;padding:0 12px}
+.guide-links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0 12px}
 .guide-links a{display:block;border:1.5px solid #c9def5;background:#EAF2FC;color:#172B49;border-radius:10px;padding:11px 12px;font-weight:800;text-decoration:none}
 .guide-links a span{float:right;color:#1B5FC1}
 .footer{margin-top:30px;background:#f7f7f7;border-top:1px solid #e5e5e5;padding:16px 12px 28px}
@@ -3415,6 +3500,13 @@ def seo_finalize():
    if '.ad-slot{' not in text and '</head>' in text:
     text = text.replace('</head>', '<style>' + ADMAX_CSS + '</style>\n</head>', 1)
    text = text.replace('</body>', admax_slot() + '\n</body>', 1)
+  # 自動フィット必須ルール（strict）：未ラップ表を横スクロール枠で包み、
+  # 共通CSSを head 末尾へ注入する。静的ページは生成元＝出力のため、
+  # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
+  text = wrap_tables_autofit(text)
+  text = re.sub(r'<!-- autofit-strict -->.*?<!-- /autofit-strict -->\n?', '', text, flags=re.S)
+  if '</head>' in text:
+   text = text.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
   dates = []
   for m in re.finditer(r'(?:更新日|最終更新|確認日)[^0-9]{0,8}(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})', text):
    try:
