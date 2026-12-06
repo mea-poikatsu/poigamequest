@@ -138,10 +138,10 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://freecash.com/",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "monopoly-go",
-    "wiki_summary": "モノポリーを題材にしたボードゲームアプリ。Freecashの看板オファーの1つで、ボードレベルの到達ごとに段階報酬が付く形式。金額・期限は国やアカウントで変わるため、開始前に自分のオファーページで確認が必要。",
+    "wiki_summary": "モノポリーを題材にしたScopelyのボードゲームアプリ。Freecashでは新規インストール後、期限内に指定ボードレベルへ到達すると段階ごとに報酬が付く多段階形式で掲載されている。金額・到達先・期限は国、端末、アカウントで変わるため、開始前に自分のオファーページ表示を確認する必要がある（2026年12月6日再確認）。",
     "info_rank": "C",
     "search_alias": "モノポリーGO",
     "quick_links": [
@@ -160,7 +160,8 @@
         "icon": "",
         "label": "ボード到達の進め方（モントリオール）"
       }
-    ]
+    ],
+    "page_mode": "static"
   },
   {
     "game_id": "g008",
