@@ -659,11 +659,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://pc.moppy.jp/",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-07",
     "publication_status": "公開",
     "slug": "rock-n-cash-casino",
-    "wiki_summary": "ロックンロールをテーマにしたソーシャルカジノスロット（PLAYLINKS Corp.）。レベルはベット総量に応じた経験値で上がる仕組み。モッピーではSKYFLAG経由のiOS掲載（増量中146,639円分・通常123,280円分・全14ステップ）が確認されている。条件はレベル到達（最大Lv1000）と累計購入で、Lv1000到達が全体の約65%を占める。",
-    "info_rank": "C"
+    "wiki_summary": "ロックンロールをテーマにしたソーシャルカジノスロット（PLAYLINKS Corp.）。レベルはベット総量に応じた経験値で上がる仕組み。モッピー公式では新規インストール後レベル100到達2,850Pの掲載を2026年12月7日に確認した（成果受付期限は広告クリックから60日以内）。旧SKYFLAG多段階（2026年11月25日確認・合計146,639円分）の現在継続は公開公式ページでは未確認のため分離している。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g039",
