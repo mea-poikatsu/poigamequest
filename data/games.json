@@ -300,11 +300,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://hapitas.jp/item/detail/itemid/102814/apn/navigation_category",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "puzzles-and-chaos",
-    "wiki_summary": "氷に封印されたファンタジー世界を舞台にした、マッチ3パズルと策略を組み合わせたRPG。37GAMESの作品で、『パズル＆サバイバル』『パズル＆コンクエスト』と同じ系譜にあたる。ハピタスではiOS・Android両OS同額の掲載（合計21,670円分）が公式ページで確認されている。ステップごとの内訳は遷移先で確認できます。",
-    "info_rank": "C"
+    "wiki_summary": "氷に封印されたファンタジー世界を舞台にした、マッチ3パズルと策略を組み合わせたRPG。37GAMESの作品で、『パズル＆サバイバル』『パズル＆コンクエスト』と同じ系譜にあたる。ワラウ経由GF Rewards掲載は合計45,410円分・全23ステップ、ハピタスはiOS・Android両OS同額の掲載（合計21,670円分）が公式ページで確認されている（2026年12月6日確認）。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g017",
