@@ -12,7 +12,7 @@ body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic
 a{color:var(--skydeep)}
 .spd-head{background:linear-gradient(90deg,var(--skydeep),var(--sky));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
 .spd-head .logo{font-weight:900;font-size:16px;color:#fff;text-decoration:none}
-.spd-head .logo-full{height:30px;width:auto;display:block;border-radius:6px}
+.spd-head .logo-full{height:clamp(25px,7.6vw,30px);width:auto;max-width:min(62vw,100%);display:block;border-radius:6px}
 .spd-head .back{color:#fff;font-size:12.5px;text-decoration:none;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px}
 .spd-main{max-width:680px;margin:0 auto;padding:14px 14px 30px}
 .spd-hero{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 3px 12px rgba(23,43,73,.18)}
@@ -29,7 +29,7 @@ a{color:var(--skydeep)}
 .spd-feat li:before{content:"✓";position:absolute;left:10px;color:var(--skydeep);font-weight:900}
 .spd-steps{margin:0;padding:0;list-style:none;counter-reset:st}
 .spd-steps li{counter-increment:st;padding:9px 10px 9px 44px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;font-size:14px}
-.spd-steps li:before{content:counter(st);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--sky);color:#fff;font-weight:900;text-align:center;line-height:24px;font-size:13px}
+.spd-steps li:before{content:counter(st);position:absolute;left:10px;top:8px;width:min(24px,6.1vw);height:auto;aspect-ratio:1;border-radius:50%;background:var(--sky);color:#fff;font-weight:900;text-align:center;line-height:24px;font-size:13px}
 .spd-code{background:#fff;border:2px dashed var(--sky);border-radius:14px;text-align:center;padding:14px;margin:0 0 8px}
 .spd-code .cl{display:block;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.08em}
 .spd-code .cv{display:block;font-size:30px;font-weight:900;letter-spacing:.06em;color:var(--navy);line-height:1.3}
