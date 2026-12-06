@@ -5,6 +5,9 @@
 台帳は games / campaigns / knowledge / sources / campaign_history の5つ。
 情報ランクは調査ポリシーのA〜Eに統一する（指示書のS〜D表記は使わない）。
 攻略本文は knowledge 台帳に一本化し、games.guide_sections は廃止した。
+page_file 未登録（static_page=true のもの）と出典の同一URL重複は WARN（警告）として
+出すだけで FAIL にはしない（2026-11-28 足跡調査 G1。同一URLの「正当な共有」と
+重複登録の切り分け基準が未確定のため、機械判定で落とさず担当の判断へ渡す）。
 """
 import csv, json, re, sys
 from pathlib import Path
@@ -54,7 +57,7 @@ def knowledge_body_len(k):
    if isinstance(s,dict): total+=len(str(s.get('heading') or ''))+len(str(s.get('text') or ''))
  return total
 def main():
- errors=[]; records={}
+ errors=[]; warnings=[]; records={}
  for name,(schema_file,id_field) in TABLES.items():
   try:
    schema=load_schema(schema_file); data=load_data(name)
@@ -149,8 +152,26 @@ def main():
    ks=knowledge_by_game.get(g.get('game_id'),[])
    if not ks: errors.append(f'games[{n}]: 公開状態なのにknowledge台帳に攻略情報なし')
    elif sum(knowledge_body_len(k) for k in ks)<100: errors.append(f'games[{n}]: 攻略本文が短すぎます（knowledge合計100文字以上必要）')
+ # --- WARN（FAILにはしない）: page_file 未登録／出典の同一URL重複（2026-11-28 G1） ---
+ pf_missing=[k.get('knowledge_id') for k in records.get('knowledge',[]) if isinstance(k,dict) and k.get('static_page') is True and not k.get('page_file')]
+ if pf_missing: warnings.append(f"knowledge: static_page=true なのに page_file 未登録が {len(pf_missing)} 件あります（{', '.join(str(x) for x in pf_missing)}）")
+ games_of_source={}
+ for name in ('campaigns','knowledge'):
+  for item in records.get(name,[]):
+   if isinstance(item,dict) and item.get('source_id') and item.get('game_id'): games_of_source.setdefault(item['source_id'],set()).add(item['game_id'])
+ url_groups={}
+ for s in records.get('sources',[]):
+  if isinstance(s,dict) and s.get('url'): url_groups.setdefault(str(s['url']).strip(),[]).append(s.get('source_id'))
+ for url,ids in sorted(url_groups.items()):
+  if len(ids)>1:
+   games=sorted({g for i in ids for g in games_of_source.get(i,set())})
+   warnings.append(f"sources: 同一URLの登録が {len(ids)} 件あります（{', '.join(str(x) for x in ids)}／参照ゲーム: {', '.join(games) if games else 'なし'}）: {url}")
  if errors:
-  print('\n'.join('FAIL: '+e for e in errors)); return 1
+  print('\n'.join('FAIL: '+e for e in errors))
+  for w in warnings: print('WARN: '+w)
+  return 1
  counts=', '.join(f'{k}={len(records.get(k,[]))}' for k in TABLES)
- print(f'PASS: {counts}。必須項目・一意ID・外部キー・出典整合性・URL・情報ランク・履歴・公開品質ゲートを検査。'); return 0
+ print(f'PASS: {counts}。必須項目・一意ID・外部キー・出典整合性・URL・情報ランク・履歴・公開品質ゲートを検査。')
+ for w in warnings: print('WARN: '+w)
+ return 0
 if __name__=='__main__': sys.exit(main())

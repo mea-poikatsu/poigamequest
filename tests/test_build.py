@@ -8,7 +8,7 @@ original={n:(D/f'{n}.json').read_text(encoding='utf-8') for n in names}
 original_sitemap=(r/'sitemap.xml').read_text(encoding='utf-8'); original_robots=(r/'robots.txt').read_text(encoding='utf-8')
 original_top=(r/'index.html').read_text(encoding='utf-8'); original_static={rel:(r/rel).read_text(encoding='utf-8') for rel in ('about/index.html','editorial-policy/index.html','how-to-read/index.html')}
 env=os.environ.copy(); env.pop('S07_SITE_BASE_URL',None); env.pop('S07_SITE_BASE_PATH',None)
-HOST={'S07_SITE_BASE_URL':'https://mea-poikatsu.github.io/mea-game-poikatsu'}
+HOST={'S07_SITE_BASE_URL':'https://mea-poikatsu.github.io/poigamequest'}
 def run(script, extra_env=None, check=True):
  e=env.copy(); e.update(extra_env or {})
  return subprocess.run([sys.executable,str(r/'scripts'/script)],env=e,check=check,capture_output=True,text=True)
@@ -41,7 +41,7 @@ try:
  for page in (detail,topic,cond,listing,top):
   assert 'href="/mea-game-poikatsu/games/"' in page
   assert 'G-8BB8V3DRW8' in page and 'site.js' in page  # GA4＋計測スクリプト
- assert 'ポイゲークエスト' in top and 'class="gnav"' in top and 'id="popular"' in top and 'id="ranking"' in top  # 新トップ（ポータル型）
+ assert 'POIGAMEQUEST（ポイゲームクエスト）' in top and 'class="gnav"' in top and 'id="popular"' in top and 'id="ranking"' in top  # 新トップ（ポータル型）
  assert '検証用サンプルゲーム' in detail and '検証テーマ' in detail
  assert '検証用の結論です' in topic and 'STEP 1' in topic and '/games/sample-game/test-topic/' in detail
  assert '<link rel="canonical"' not in detail  # ホスト未確定ではcanonicalを出さない
@@ -63,10 +63,10 @@ try:
  run('build_site.py',HOST)
  detail=(r/'games'/'sample-game'/'index.html').read_text(encoding='utf-8')
  sitemap=(r/'sitemap.xml').read_text(encoding='utf-8'); robots=(r/'robots.txt').read_text(encoding='utf-8')
- assert '<link rel="canonical" href="https://mea-poikatsu.github.io/mea-game-poikatsu/games/sample-game/">' in detail
- assert 'https://mea-poikatsu.github.io/mea-game-poikatsu/games/sample-game/test-topic/' in sitemap
+ assert '<link rel="canonical" href="https://mea-poikatsu.github.io/poigamequest/games/sample-game/">' in detail
+ assert 'https://mea-poikatsu.github.io/poigamequest/games/sample-game/test-topic/' in sitemap
  assert 'conditions/' not in sitemap  # noindexの条件ページはsitemapに入らない
- assert 'Sitemap: https://mea-poikatsu.github.io/mea-game-poikatsu/sitemap.xml' in robots
+ assert 'Sitemap: https://mea-poikatsu.github.io/poigamequest/sitemap.xml' in robots
  assert 'BreadcrumbList' in detail  # 表示パンくずと一致する構造化データ
  audit=run('audit_site.py',HOST)
  assert audit.returncode==0 and 'ERROR 0' in audit.stdout,audit.stdout

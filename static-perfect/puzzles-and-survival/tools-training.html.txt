@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>パズサバ 訓練コスト計算機｜ポイゲークエスト</title><style>
+<title>パズサバ 訓練コスト計算機｜POIGAMEQUEST（ポイゲームクエスト）</title><style>
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:#fff;scroll-behavior:smooth}
@@ -426,7 +426,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 </head><body><div class="page">
 <header class="header">
   <div class="header-top">
-    <div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>
+    <div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>
     <div class="header-icons"><div><span class="ic">🔍</span>検索</div><div><span class="ic">☰</span>メニュー</div></div>
   </div>
   <div class="searchbar"><div class="box"><span>🔍</span><input id="q" type="search" placeholder="ゲーム名で検索"></div></div>
@@ -467,7 +467,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <footer class="footer">
   <div class="flinks"><a href="#">ゲーム一覧</a><a href="#">ポイントが高い順</a><a href="#">案件条件の見方</a><a href="#">編集方針</a><a href="#">このサイトについて</a></div>
   <p class="disc">当サイトは、ポイントサイト各社の紹介プログラムに参加しています。記事内のリンクを経由してサービスに登録・利用された場合、当サイトに紹介料が支払われることがあります。掲載しているポイント数・条件・期限は、各サービスの公式ページで確認した時点の情報です。参加前に必ず公式ページで最新の条件をご確認ください。</p>
-  <p class="copy">© ポイゲークエスト（ポイ活ゲーム攻略Wiki）</p>
+  <p class="copy">© POIGAMEQUEST（ポイゲームクエスト）（ポイ活ゲーム攻略Wiki）</p>
 </footer>
 </div>
 

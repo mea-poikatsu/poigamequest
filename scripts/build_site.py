@@ -442,7 +442,7 @@ MH_CSS = ('<style>'
 '.mh-results p{margin:6px;font-size:12.5px;color:#5a6a7d}'
 'body.mh-locked{overflow:hidden}'
 'body.mh-layer-open .mh,body.mh-layer-open .sticky-menu,body.mh-layer-open .mh-tabbar,body.mh-layer-open .mh-pill,body.mh-layer-open .mh-totop,body.mh-layer-open .mh-subnav{visibility:hidden}'
-'.sticky-menu{top:var(--mh-h)}'
+'body .sticky-menu{top:var(--mh-h)}'
 'html[data-theme="dark"] .mh{background:#1d2733}'
 'html[data-theme="dark"] .mh-nav{background:#1d2733}'
 'html[data-theme="dark"] .mh-nav a{background:#243447;color:#bcd7f5}'
@@ -1177,6 +1177,45 @@ def _campaign_value(c):
  """案件の金額値（campaign_total と同一の統一定義。最高額の案件の
  選定用で、表示には使わない）。"""
  return campaign_total(c)
+
+
+_CAMPAIGN_TOKEN_RE = re.compile(r'@@CAMPAIGN\|([A-Za-z0-9_-]+)\|total@@')
+_campaigns_by_id_cache = None
+
+
+def _campaigns_by_id():
+ global _campaigns_by_id_cache
+ if _campaigns_by_id_cache is None:
+  path = DATA / 'campaigns.json'
+  data = json.loads(path.read_text(encoding='utf-8'))
+  _campaigns_by_id_cache = {
+   str(c.get('campaign_id')): c for c in data if isinstance(c, dict)
+  }
+ return _campaigns_by_id_cache
+
+
+def resolve_campaign_tokens(text, strict=True):
+ """原稿中の @@CAMPAIGN|<campaign_id>|total@@ を campaigns.json の
+ 合計（campaign_total の統一定義）へ置換する。金額を原稿へ直書きせず、
+ 正本だけを直せば全表面へ伝播させるための生成部品。
+
+ strict=True では未知の campaign_id でビルドを止める。トップ原稿は
+ テスト用フィクスチャで台帳を差し替える経路があるため strict=False で
+ 呼び、未解決トークンの残存は旧値関門側で検出する。"""
+ if '@@CAMPAIGN|' not in text:
+  return text
+ campaigns = _campaigns_by_id()
+
+ def rep(m):
+  campaign_id = m.group(1)
+  campaign = campaigns.get(campaign_id)
+  if campaign is None:
+   if strict:
+    raise SystemExit(f'ERROR: campaigns.json に案件が無い {campaign_id}')
+   return m.group(0)
+  return f'{campaign_total(campaign):,}'
+
+ return _CAMPAIGN_TOKEN_RE.sub(rep, text)
 
 
 def top_active_campaign(cs):
@@ -2037,7 +2076,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
 # ---------- 静的ページの後処理（canonical・計測・ベースパス） ----------
 def process_static(rel, canonical_path):
  p = ROOT / rel
- text = p.read_text(encoding='utf-8')
+ text = resolve_campaign_tokens(p.read_text(encoding='utf-8'), strict=True)
  text = re.sub(r'<!-- build:head -->.*?<!-- /build:head -->', '', text, flags=re.S)
  text = re.sub(r'<!-- build:admax -->.*?<!-- /build:admax -->\n?', '', text, flags=re.S)
  text = re.sub(r'<!-- build:mh -->.*?<!-- /build:mh -->\n?', '', text, flags=re.S)
@@ -2292,6 +2331,7 @@ def inject_canon_values(text, name=''):
     """pages-src の値トークンを正本写しの値へ置換する。トークンが無い
     ページはそのまま返す。写しが無い／値が無い場合はビルドを止める。"""
     global _services_canon_cache
+    text = resolve_campaign_tokens(text, strict=False)
     if '@@VALUE|' not in text:
         return text
     if _services_canon_cache is None:
@@ -2937,6 +2977,8 @@ def normalize_hero_layout(text, slug, hero_html):
 
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
                          middle_band='', bottom_band=''):
+ # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
+ text = resolve_campaign_tokens(text, strict=True)
  # 共通ヘッダー（案5・SPEC §7）：旧 .header を共通部品へ付け替える
  text, _mhn = re.subn(r'<header class="header">.*?</header>',
                       lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
