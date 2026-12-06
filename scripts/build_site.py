@@ -3827,6 +3827,13 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
              '.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none}'
              '.sticky-menu .sm-btn{flex:none}'
              '</style>\n')
+ # 追尾バーのはみ出し修正（2026-12-07）：ヘッダーは上で mh へ置換済みのため
+ # 上の注入条件では入らない。sticky-menu があるページへ直接注入する。
+ if 'sticky-menu' in text:
+  inject += ('<style>'
+             '.sticky-menu .sm-id{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;text-decoration:none}'
+             '.sticky-menu .sm-btn{flex:none}'
+             '</style>\n')
  # ヒーロー統一のCSS補正（2026-12-05）：メメントモリ配下ページのソースには
  # トップの .keyart img 比率指定とクレジット行の指定が無いため、トップと
  # 同じ表示になるよう補う（トップ側に既にある場合は二重に入れない）。
