@@ -200,9 +200,9 @@
     "source_type": "公式",
     "publisher": "ワラウ",
     "title": "ラストアサイラム：プレイグ（StepUp）案件詳細ページ（iOS版）｜ワラウ",
-    "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=209373",
-    "checked_at": "2026-11-25",
-    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES GLOBAL）。2026-11-25に実ページで確認（ログインなしで閲覧できた）。iOS版は13ステップ・最大10,930pt",
+    "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=210005",
+    "checked_at": "2026-12-06",
+    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES GLOBAL）。2026-12-06に実ページで確認。旧iOS掲載（point_id 209373）は掲載終了表示で、新しいiOS掲載は15ステップ・最大16,570pt",
     "limitations": "掲載期限の具体的な日付はページに記載なし（予告なく変更・終了する場合がある旨の注記のみ）。条件・ポイント数は変更される場合があるが、インストール時の条件が適用される旨が明記されている"
   },
   {
@@ -211,8 +211,8 @@
     "publisher": "ワラウ",
     "title": "ラストアサイラム：プレイグ（StepUp）案件詳細ページ（Android版）｜ワラウ",
     "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=209374",
-    "checked_at": "2026-11-25",
-    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES GLOBAL）。2026-11-25に実ページで確認。Android版は15ステップ・最大14,500ptで、iOS版にはない教会Lv.21到達とプレミアム月パス購入のステップを含む",
+    "checked_at": "2026-12-06",
+    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES GLOBAL）。2026-12-06に実ページで確認。Android版は15ステップ・最大14,500pt",
     "limitations": "掲載期限の具体的な日付はページに記載なし。条件・ポイント数は変更される場合があるが、インストール時の条件が適用される旨が明記されている"
   },
   {
