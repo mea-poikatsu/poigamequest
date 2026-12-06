@@ -3838,5 +3838,37 @@
     "condition_differences": "",
     "page_file": "castle.html",
     "menu_label": "センターキャッスルの上げ方"
+  },
+  {
+    "knowledge_id": "k119",
+    "game_id": "g009",
+    "topic": "ティア・ウェーブ到達の進め方と到達ライン",
+    "topic_slug": "tier-wave",
+    "conclusion": "防御特化の編成を骨格に、肉は毎回使い切り、コインはワークショップの永続強化へ回し、実験室では速度系を優先、カード枠はダイヤで拡張するのが土台。現行30日条件でティア50到達を裏付ける報告はなく、部分到達を狙う案件として扱う",
+    "answer_scope": "Wild Survivalのティア・ウェーブ到達と到達目安",
+    "steps": [
+      {
+        "heading": "肉は毎回使い切る",
+        "text": "そのプレイ中だけ有効な強化資源"
+      },
+      {
+        "heading": "コインは永続強化へ",
+        "text": "新規パラメータの解放を先に行う"
+      },
+      {
+        "heading": "実験室で速度優先",
+        "text": "ゲーム速度・研究速度を優先研究"
+      }
+    ],
+    "cautions": "到達目安は実プレイ報告ベース。1回の挑戦が長時間になりやすい",
+    "source_type": "第三者",
+    "source_id": "s196",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s187〜s198・s203・s206を再確認し、ワラウ通常掲載は2026-12-06に公式ページで一致確認。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "GF掲載はティア×ウェーブ、ワラウ通常掲載は難易度レベル×最高ラウンド表記",
+    "page_file": "castle.html",
+    "menu_label": "ティア・ウェーブ到達の進め方"
   }
 ]
