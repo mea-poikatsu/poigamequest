@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
+# 集約済み（2026-11-28）：正本は ~/workspace/automation-library/INDEX.md
 """Validate S07 ledgers, foreign keys, evidence links and publication gates.
 
 スキーマCSVは site/schema/ に同梱する（配置先に依存しない）。
 台帳は games / campaigns / knowledge / sources / campaign_history の5つ。
 情報ランクは調査ポリシーのA〜Eに統一する（指示書のS〜D表記は使わない）。
 攻略本文は knowledge 台帳に一本化し、games.guide_sections は廃止した。
-page_file 未登録（static_page=true のもの）と出典の同一URL重複は WARN（警告）として
-出すだけで FAIL にはしない（2026-11-28 足跡調査 G1。同一URLの「正当な共有」と
-重複登録の切り分け基準が未確定のため、機械判定で落とさず担当の判断へ渡す）。
+page_file 未登録（static_page=true のもの）は、紐づくゲームが公開状態の場合は
+FAIL、未公開の場合は WARN とする（2026-11-29 基準確定・案A-1採用。
+~/workspace/coordination/LEDGER-WARN-FAIL-CRITERIA-DRAFT-2026-11-29.md）。
+未公開分でも同一 knowledge_id の WARN が7日連続で残れば対処作業として
+「やる事項目」へ起票する（起票は本スクリプトの範囲外・運用ルールとして記録）。
+出典の同一URL重複（WARN-B）は FAIL 化しない（2026-11-29 基準確定。
+正当な共有と機械的に区別できないため）。新規発生グループだけ morning-checks
+側でその回に1回報告し、30日滞留で整理作業として起票する（運用ルール）。
 """
 import csv, json, re, sys
 from pathlib import Path
@@ -152,9 +158,14 @@ def main():
    ks=knowledge_by_game.get(g.get('game_id'),[])
    if not ks: errors.append(f'games[{n}]: 公開状態なのにknowledge台帳に攻略情報なし')
    elif sum(knowledge_body_len(k) for k in ks)<100: errors.append(f'games[{n}]: 攻略本文が短すぎます（knowledge合計100文字以上必要）')
- # --- WARN（FAILにはしない）: page_file 未登録／出典の同一URL重複（2026-11-28 G1） ---
- pf_missing=[k.get('knowledge_id') for k in records.get('knowledge',[]) if isinstance(k,dict) and k.get('static_page') is True and not k.get('page_file')]
- if pf_missing: warnings.append(f"knowledge: static_page=true なのに page_file 未登録が {len(pf_missing)} 件あります（{', '.join(str(x) for x in pf_missing)}）")
+ # --- page_file 未登録（WARN-A）: 公開ゲーム分は FAIL／未公開分は WARN（2026-11-29 基準確定・案A-1） ---
+ game_publication={g.get('game_id'):g.get('publication_status') for g in records.get('games',[]) if isinstance(g,dict) and g.get('game_id')}
+ pf_missing=[k for k in records.get('knowledge',[]) if isinstance(k,dict) and k.get('static_page') is True and not k.get('page_file')]
+ pf_fail=[k.get('knowledge_id') for k in pf_missing if game_publication.get(k.get('game_id')) in PUBLISHED]
+ pf_warn=[k.get('knowledge_id') for k in pf_missing if game_publication.get(k.get('game_id')) not in PUBLISHED]
+ if pf_fail: errors.append(f"knowledge: 公開状態のゲームで static_page=true なのに page_file 未登録が {len(pf_fail)} 件あります（{', '.join(str(x) for x in pf_fail)}）")
+ if pf_warn: warnings.append(f"knowledge: static_page=true なのに page_file 未登録が {len(pf_warn)} 件あります（未公開ゲーム分／{', '.join(str(x) for x in pf_warn)}）")
+ # --- WARN-B（FAILにはしない）: 出典の同一URL重複（2026-11-29 基準確定） ---
  games_of_source={}
  for name in ('campaigns','knowledge'):
   for item in records.get(name,[]):
