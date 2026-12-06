@@ -104,12 +104,12 @@
     "official_game_url": "https://apps.apple.com/bj/iphone/story/id6808674832",
     "game_version": "1.0.106（2026-11-21時点・ストア情報）",
     "eligibility_status": "確認済み",
-    "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=209373",
+    "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=210005",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "last-asylum-plague",
-    "wiki_summary": "疫病に覆われた町で病院と避難所を育てるストラテジー。ワラウではStepUp案件が掲載され、教会レベル到達とUR英雄の星上げが主な条件。ステップと合計はOSで異なり、iOS版は13ステップで10,930円分（2026年12月5日に掲載終了を確認）、Android版は15ステップで14,500円分（掲載中。いずれも公式案件ページで確認）。",
+    "wiki_summary": "疫病に覆われた町で病院と避難所を育てるストラテジー。ワラウではStepUp案件が掲載され、教会レベル到達とUR英雄の星上げが主な条件。iOS版は15ステップで16,570円分、Android版は15ステップで14,500円分（いずれも2026年12月6日に公式案件ページで確認）。",
     "info_rank": "C",
     "quick_links": [
       {
@@ -127,7 +127,8 @@
         "icon": "",
         "label": "教会レベルの上げ方と到達目安"
       }
-    ]
+    ],
+    "page_mode": "static"
   },
   {
     "game_id": "g007",
