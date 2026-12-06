@@ -831,5 +831,27 @@
     "new_value": "掲載中・合計22,340円分・全12ステップ（Android掲載・内訳合計も22,340pt）",
     "source_id": "s051",
     "note": "2026-12-06にハピタス公式詳細ページを実読し、掲載中とステップ内訳の更新を確認。"
+  },
+  {
+    "history_id": "h078",
+    "campaign_id": "c056",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計13,216円分・全16ステップ（iOS掲載）",
+    "new_value": "掲載終了・合計13,216円分・全16ステップ（iOS掲載）",
+    "source_id": "s128",
+    "note": "2026-12-06にハピタス公式詳細ページを実読し、「この広告は終了しています」表示を確認。"
+  },
+  {
+    "history_id": "h079",
+    "campaign_id": "c057",
+    "changed_at": "2026-12-06",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計13,216円分・全16ステップ（Android掲載）",
+    "new_value": "掲載終了・合計13,216円分・全16ステップ（Android掲載）",
+    "source_id": "s129",
+    "note": "2026-12-06にハピタス公式詳細ページを実読し、「この広告は終了しています」表示を確認。"
   }
 ]
