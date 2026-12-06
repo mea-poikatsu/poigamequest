@@ -1375,9 +1375,9 @@
     "publisher": "ワラウ",
     "title": "商人放浪記：あきんどの成り上がり道（Android版）（StepUp）案件詳細ページ｜ワラウ",
     "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=201877",
-    "checked_at": "2026-11-25",
-    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES ENTERTAINMENT）。2026-11-25にログインなしで実ページを確認。Android版は11ステップ・最大15,350pt（iOS版と同条件）",
-    "limitations": "掲載期限の具体的な日付はページに記載なし（予告なく変更・終了する場合がある旨の注記のみ）。条件・ポイント数は変更される場合がある"
+    "checked_at": "2026-12-06",
+    "conditions": "ワラウ公式の案件詳細ページを2026-12-06に実読し、掲載中を確認。Android掲載・全11ステップ合計15,350pt（ステップ内訳の合計も一致）。達成期限はインストール日から30日以内",
+    "limitations": "掲載終了の具体的な日付は記載なし"
   },
   {
     "source_id": "s136",
@@ -1385,9 +1385,9 @@
     "publisher": "ワラウ",
     "title": "商人放浪記：あきんどの成り上がり道（iOS版）（StepUp）案件詳細ページ｜ワラウ",
     "url": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=202518",
-    "checked_at": "2026-11-25",
-    "conditions": "ワラウ公式の案件詳細ページ（広告主：37GAMES ENTERTAINMENT）。2026-11-25にログインなしで実ページを確認。iOS版は11ステップ・最大15,350pt（Android版と同条件）",
-    "limitations": "掲載期限の具体的な日付はページに記載なし（予告なく変更・終了する場合がある旨の注記のみ）。条件・ポイント数は変更される場合がある"
+    "checked_at": "2026-12-06",
+    "conditions": "ワラウ公式の案件詳細ページを2026-12-06に実読し、掲載中を確認。iOS掲載・全11ステップ合計15,350pt（ステップ内訳の合計も一致）。達成期限はインストール日から30日以内",
+    "limitations": "掲載終了の具体的な日付は記載なし"
   },
   {
     "source_id": "s137",
