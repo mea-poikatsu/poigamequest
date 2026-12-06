@@ -4798,5 +4798,61 @@
     "condition_differences": "申込時点の表示が正",
     "page_file": "conditions.html",
     "menu_label": "案件条件の詳細"
+  },
+  {
+    "knowledge_id": "k149",
+    "game_id": "g040",
+    "topic": "現在の公式掲載",
+    "topic_slug": "conditions",
+    "conclusion": "2026年12月7日にPCログイン済みスマホ表示でモッピー／SKYFLAGを実読し、iOS 71,390P・全13ステップとAndroid 77,852P・全16ステップ（遷移先表示、モッピー表示77,362Pとの差490P注記）、いずれも60日以内の掲載を確認した。",
+    "answer_scope": "ベガス クレイズ カジノの現在の掲載全般。申込時点の表示が正",
+    "steps": [
+      {
+        "heading": "着手前に公式表示で最終条件を確認する",
+        "text": "金額・ステップ内訳・期限は申込時点の公式／遷移先表示が適用される"
+      },
+      {
+        "heading": "計測条件を守る",
+        "text": "広告クリックから1時間以内に初回起動し、同一ブラウザ・同一通信環境で遷移する"
+      }
+    ],
+    "cautions": "同一アプリ1人1回限り。過去インストール・引き継ぎは対象外になりやすい",
+    "source_type": "公式",
+    "source_id": "s147",
+    "checked_at": "2026-12-07",
+    "confidence_note": "PCログイン済みスマホ表示での2026-12-07実読。既存静的ページの公開化に伴う確認記録",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "申込時点の表示が正",
+    "page_file": "conditions.html",
+    "menu_label": "案件条件の詳細"
+  },
+  {
+    "knowledge_id": "k150",
+    "game_id": "g041",
+    "topic": "現在の公式掲載",
+    "topic_slug": "conditions",
+    "conclusion": "2026年12月7日にPCログイン済みスマホ表示でワラウGF Rewardsを実読し、合計28,698pt・全22ステップ、期限は最短24時間以内・最長35日以内の掲載を確認した。",
+    "answer_scope": "Angry Smash - Physics Puzzleの現在の掲載全般。申込時点の表示が正",
+    "steps": [
+      {
+        "heading": "着手前に公式表示で最終条件を確認する",
+        "text": "金額・ステップ内訳・期限は申込時点の公式／遷移先表示が適用される"
+      },
+      {
+        "heading": "計測条件を守る",
+        "text": "広告クリックから1時間以内に初回起動し、同一ブラウザ・同一通信環境で遷移する"
+      }
+    ],
+    "cautions": "同一アプリ1人1回限り。過去インストール・引き継ぎは対象外になりやすい",
+    "source_type": "公式",
+    "source_id": "s454",
+    "checked_at": "2026-12-07",
+    "confidence_note": "PCログイン済みスマホ表示での2026-12-07実読。既存静的ページの公開化に伴う確認記録",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "申込時点の表示が正",
+    "page_file": "conditions.html",
+    "menu_label": "案件条件の詳細"
   }
 ]
