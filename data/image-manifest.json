@@ -1,0 +1,44 @@
+{
+  "images": [
+    {
+      "amount_bearing": true,
+      "declared_values": [
+        {
+          "campaign_id": "c086",
+          "value": 150790
+        }
+      ],
+      "note": "生成1枚絵候補を目視照合し、キングショット／Freecash／iOS版／150,790円を確認して差し替え",
+      "path": "static-perfect/kingshot/img/inf-campaign.webp.b64",
+      "visual_checked_at": "2026-12-06"
+    },
+    {
+      "amount_bearing": false,
+      "declared_values": [],
+      "note": "2026-12-06目視。案件金額の表示なし。",
+      "path": "pages-assets/og-bingo-blitz.webp.b64",
+      "visual_checked_at": "2026-12-06"
+    },
+    {
+      "amount_bearing": false,
+      "declared_values": [],
+      "note": "2026-12-06目視。案件金額の表示なし。",
+      "path": "pages-assets/og-kingshot.webp.b64",
+      "visual_checked_at": "2026-12-06"
+    },
+    {
+      "amount_bearing": false,
+      "declared_values": [],
+      "note": "2026-12-06目視。案件金額の表示なし。",
+      "path": "pages-assets/art-bingo-blitz.webp.b64",
+      "visual_checked_at": "2026-12-06"
+    },
+    {
+      "amount_bearing": false,
+      "declared_values": [],
+      "note": "2026-12-06目視。案件金額の表示なし。",
+      "path": "pages-assets/art-kingshot.webp.b64",
+      "visual_checked_at": "2026-12-06"
+    }
+  ]
+}

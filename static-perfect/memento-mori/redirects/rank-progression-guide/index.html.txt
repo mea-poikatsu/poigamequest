@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>メメントモリ ランク上げの効率へ移動しました｜ポイゲークエスト</title>
+<title>メメントモリ ランク上げの効率へ移動しました｜POIGAMEQUEST（ポイゲームクエスト）</title>
 <meta name="description" content="メメントモリのランク到達ガイドは「ランク上げの効率」のページへ移動しました。自動で転送されます。">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://mea-poikatsu.github.io/poigamequest/games/memento-mori/rank.html">

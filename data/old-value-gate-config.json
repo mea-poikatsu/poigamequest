@@ -1,0 +1,85 @@
+{
+  "allowlist": [
+    {
+      "line_regex": "2026-11-(25|30)にFreecash",
+      "path": "data/sources.json",
+      "reason": "日付つき出典履歴。現在の表示値ではない"
+    },
+    {
+      "path_glob": "backups/**",
+      "reason": "履歴バックアップ。公開表面ではない"
+    },
+    {
+      "line_regex": "2026-11-(25|30)にFreecash",
+      "path_glob": "games/*/conditions/index.html",
+      "reason": "条件ページへ生成される日付つき出典履歴。現在の表示値ではない"
+    },
+    {
+      "line_regex": "2026-11-(25|30)にFreecash",
+      "path_glob": "dist/games/*/conditions/index.html",
+      "reason": "条件ページへ生成される日付つき出典履歴。現在の表示値ではない"
+    },
+    {
+      "path": "data/old-value-gate-config.json",
+      "reason": "旧値関門の定義ファイル。禁止値そのものを保持する"
+    },
+    {
+      "line_regex": "2026-11-(25|30)にFreecash",
+      "path_glob": "_site/games/*/conditions/index.html",
+      "reason": "条件ページへ生成される日付つき出典履歴。現在の表示値ではない"
+    }
+  ],
+  "campaigns": {
+    "c085": {
+      "label": "キングショット Android",
+      "value": 144754
+    },
+    "c086": {
+      "label": "キングショット iOS",
+      "value": 150790
+    },
+    "c087": {
+      "label": "Bingo Blitz Android",
+      "value": 237695
+    },
+    "c088": {
+      "label": "Bingo Blitz iOS",
+      "value": 334388
+    }
+  },
+  "new_values": [
+    {
+      "label": "Bingo Blitz iOS 新合計",
+      "value": 334388
+    },
+    {
+      "label": "Bingo Blitz Android 新合計",
+      "value": 237695
+    },
+    {
+      "label": "キングショット iOS 新合計",
+      "value": 150790
+    },
+    {
+      "label": "キングショット Android 新合計",
+      "value": 144754
+    }
+  ],
+  "old_values": [
+    {
+      "label": "Bingo Blitz 旧合計",
+      "old": true,
+      "value": 331828
+    },
+    {
+      "label": "キングショット 旧合計",
+      "old": true,
+      "value": 202463
+    },
+    {
+      "label": "キングショット 画像内さらに旧い合計",
+      "old": true,
+      "value": 215469
+    }
+  ]
+}
