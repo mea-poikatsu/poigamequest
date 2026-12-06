@@ -44,8 +44,8 @@ h1{font-size:clamp(1.3rem,5vw,1.7rem);line-height:1.35;font-weight:900;color:var
 .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 6px}
 .brand{font-size:20px;font-weight:900;color:var(--ink);white-space:nowrap;text-decoration:none}
 .brand .lg-mark{display:inline-block;background:var(--accent);color:#fff;border-radius:5px;padding:0 6px;margin-right:5px;font-size:18px}
-.brand .lg-logo{display:inline-block;width:30px;height:30px;vertical-align:-8px;margin-right:6px;border-radius:6px}
-.brand .lg-logo-full{display:block;height:32px;width:auto;max-width:72vw}
+.brand .lg-logo{display:inline-block;width:min(30px,7.6vw);height:auto;aspect-ratio:1;vertical-align:-8px;margin-right:6px;border-radius:6px}
+.brand .lg-logo-full{display:block;height:clamp(26px,8.1vw,32px);width:auto;max-width:min(72vw,100%)}
 .brand .lg-sub{font-size:9px;font-weight:700;color:var(--accent);vertical-align:super;margin-left:3px}
 .headersearch{flex:0 1 340px}
 .headersearch .box{display:flex;align-items:center;background:#f2f2f2;border-radius:16px;padding:0 12px}
@@ -82,8 +82,8 @@ ul.clean li{margin-bottom:4px}
 /* ---------- ゲームタイル／レール／グリッド ---------- */
 .rail{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
-.rail .tile{flex:0 0 76px;scroll-snap-align:start;text-align:center}
-.tile img,.tile .fallback-icon{width:76px;height:76px;border-radius:22%;object-fit:cover;margin:0 auto}
+.rail .tile{flex:0 0 min(76px,21vw);scroll-snap-align:start;text-align:center}
+.tile img,.tile .fallback-icon{width:min(76px,100%);height:auto;aspect-ratio:1;border-radius:22%;object-fit:cover;margin:0 auto}
 .fallback-icon{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;border-radius:22%}
 .rail .fallback-icon{font-size:34px}
 .tile .tname{font-size:11px;line-height:1.35;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
@@ -92,12 +92,12 @@ ul.clean li{margin-bottom:4px}
 .rail-hint{font-size:10.5px;color:#bbb;text-align:right}
 .tilegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:14px 10px;padding:4px 0}
 .tilegrid .tile{text-align:center}
-.tilegrid .tile img,.tilegrid .tile .fallback-icon{width:84px;height:84px}
+.tilegrid .tile img,.tilegrid .tile .fallback-icon{width:min(84px,100%);height:auto;aspect-ratio:1}
 .tilegrid .fallback-icon{font-size:38px}
 
 /* ---------- 記事リスト行 ---------- */
 .row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start}
-.row img,.row .fallback-icon{width:64px;height:64px;border-radius:14%;flex:none;object-fit:cover;font-size:28px}
+.row img,.row .fallback-icon{width:min(64px,16.3vw);height:auto;aspect-ratio:1;border-radius:14%;flex:none;object-fit:cover;font-size:28px}
 .row .rtitle{font-size:13.5px;font-weight:700;line-height:1.45}
 .row .rdesc{font-size:12px;color:#666;margin-top:2px;line-height:1.5}
 .row .rmeta{margin-top:4px;font-size:11px;color:#999;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -110,9 +110,9 @@ ul.clean li{margin-bottom:4px}
 
 /* ---------- ランキング ---------- */
 .rank-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line-soft)}
-.rno{width:24px;height:24px;flex:none;border-radius:50%;background:#bbb;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.rno{width:min(24px,6.1vw);height:auto;aspect-ratio:1;flex:none;border-radius:50%;background:#bbb;color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .rno.r1{background:var(--gold)}.rno.r2{background:var(--silver)}.rno.r3{background:var(--bronze)}
-.rank-row img,.rank-row .fallback-icon{width:46px;height:46px;border-radius:20%;object-fit:cover;font-size:20px}
+.rank-row img,.rank-row .fallback-icon{width:min(46px,11.7vw);height:auto;aspect-ratio:1;border-radius:20%;object-fit:cover;font-size:20px}
 .rank-row .rname{font-size:13.5px;font-weight:700;line-height:1.4}
 .rank-row .rpt{font-size:12px;color:var(--accent);font-weight:800}
 .rank-row .rsv{font-size:11px;color:#999}
@@ -128,7 +128,7 @@ table.sortable th .arr{font-size:9px;color:var(--accent);margin-left:2px}
 td.pt,th.pt{text-align:right}
 td.pt{font-weight:800;color:var(--accent-dark);white-space:nowrap}
 td .cellgame{display:flex;align-items:center;gap:8px;font-weight:700}
-td .cellgame img,td .cellgame .fallback-icon{width:34px;height:34px;border-radius:20%;object-fit:cover;font-size:15px;flex:none}
+td .cellgame img,td .cellgame .fallback-icon{width:min(34px,8.7vw);height:auto;aspect-ratio:1;border-radius:20%;object-fit:cover;font-size:15px;flex:none}
 .sort-note{font-size:11px;color:#999;padding:2px 0 0}
 .kv-table td:first-child{width:9.5em;background:var(--th);font-weight:700;white-space:nowrap}
 .hist-table td:first-child{white-space:nowrap}
@@ -148,7 +148,7 @@ td .cellgame img,td .cellgame .fallback-icon{width:34px;height:34px;border-radiu
 
 /* ---------- ゲームページ ---------- */
 .ghead{display:flex;gap:12px;padding:12px 0 4px;align-items:center}
-.ghead img,.ghead .fallback-icon{width:76px;height:76px;border-radius:20%;object-fit:cover;font-size:34px;flex:none}
+.ghead img,.ghead .fallback-icon{width:min(76px,19.3vw);height:auto;aspect-ratio:1;border-radius:20%;object-fit:cover;font-size:34px;flex:none}
 .ghead h1{font-size:19px}
 .ghead .gmeta{font-size:11.5px;color:var(--muted);margin-top:3px}
 .ghead .gmax{margin-top:5px;font-size:13px;font-weight:900;color:var(--accent)}
@@ -209,7 +209,7 @@ ol.steps p{margin:4px 0}
 footer{margin-top:30px;background:#f7f7f7;border-top:1px solid var(--line);padding:16px 0 28px}
 .footlinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#555;margin-bottom:10px}
 .foot-games{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
-.foot-games a img,.foot-games a .fallback-icon{width:40px;height:40px;border-radius:20%;object-fit:cover;font-size:17px}
+.foot-games a img,.foot-games a .fallback-icon{width:min(40px,10.2vw);height:auto;aspect-ratio:1;border-radius:20%;object-fit:cover;font-size:17px}
 footer .disc{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:8px}
 footer .copy{font-size:11px;color:#aaa;text-align:center}
 
@@ -217,7 +217,7 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 @media(min-width:768px){
   .menu{grid-template-columns:repeat(4,minmax(0,1fr))}
   .rail .tile{flex-basis:92px}
-  .rail .tile img,.rail .tile .fallback-icon{width:92px;height:92px}
+  .rail .tile img,.rail .tile .fallback-icon{width:min(92px,100%);height:auto;aspect-ratio:1}
   .tilegrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
 }
 @media(max-width:767px){
@@ -236,7 +236,7 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 :where(p,li,td,th,a,dd,dt){overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-.game-icon{width:44px;height:44px;border-radius:10px;float:left;margin:2px 10px 6px 0}
+.game-icon{width:min(44px,11.2vw);height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;float:left;margin:2px 10px 6px 0}
 .game-art{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:10px;margin:0 0 8px}
 .game-card{overflow:hidden}
 
@@ -246,11 +246,11 @@ footer .copy{font-size:11px;color:#aaa;text-align:center}
 .nc-panel{margin:12px 0;background:linear-gradient(180deg,#1d3a5f,#172B49);border:1.5px solid #3977B8;border-radius:16px;padding:0 14px 8px;overflow:hidden}
 .nc-phead{background:linear-gradient(180deg,#ecd27c,#d3af47);color:#4a3805;font-weight:900;font-size:14.5px;line-height:1.5;margin:0 -14px 6px;padding:10px 14px;text-align:center}
 .nc-row{display:flex;gap:11px;padding:10px 2px;border-top:1px solid rgba(255,255,255,.14)}
-.nc-ic{flex:0 0 42px;height:42px;border-radius:50%;background:linear-gradient(180deg,#ecd27c,#d3af47);display:flex;align-items:center;justify-content:center;font-size:20px}
+.nc-ic{flex:0 0 min(42px,10.7vw);height:auto;aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#ecd27c,#d3af47);display:flex;align-items:center;justify-content:center;font-size:20px}
 .nc-tx h4{margin:1px 0 4px;font-size:14.5px;color:#FFD94D}
 .nc-tx p{margin:0;font-size:13px;line-height:1.75;color:#dbe7f5}
 .nc-tx a{color:#8fc3ff;font-weight:700;text-decoration:underline}
-.nc-rail .tile{flex:0 0 112px}
+.nc-rail .tile{flex:0 0 min(112px,30vw)}
 .nc-rail .tpt{font-size:10.5px;letter-spacing:-.02em}
 
 /* ---------- 攻略ページ上部メニュー（案A・標準部品） ---------- */
