@@ -4254,5 +4254,37 @@
     "condition_differences": "Android・iOSとも合計15,350pt・全11ステップで同一内訳。申込時点の表示が正",
     "page_file": "castle.html",
     "menu_label": "レベル進行の仕組み"
+  },
+  {
+    "knowledge_id": "k132",
+    "game_id": "g036",
+    "topic": "部分取りの現実ラインと掲載中確認",
+    "topic_slug": "castle",
+    "conclusion": "ワラウ両掲載は2026年11月27日に掲載中を確認（Android7,620円分・iOS5,540円分、各14ステップ）。Lv24までは約10〜18日の報告があり、Lv35は推定33日、Lv45・Lv54は到達報告がない。経験値は注文ボード、メインミッション、商人の船が中心で、障害物除去では入らない",
+    "answer_scope": "ウエスタン農場のワラウStepUp案件全般。所要は実践報告と推定の目安",
+    "steps": [
+      {
+        "heading": "注文ボードを最優先で回す",
+        "text": "作物・畜産物・料理の納品でコインと経験値を得る本線。生産は常時稼働させる"
+      },
+      {
+        "heading": "乳製品工場を最優先で建てる",
+        "text": "建つ前は注文ボードが乳製品要求だらけになって停滞する"
+      },
+      {
+        "heading": "商人の船も回す",
+        "text": "Lv11から解放。注文ボードの合間に回す"
+      }
+    ],
+    "cautions": "Lv45・Lv54は到達報告がなく満額前提にしない。購入3件は実支出5,580円に対して1,270pt",
+    "source_type": "第三者",
+    "source_id": "s311",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s310〜s318・s361・s362とワラウ公式掲載記録を照合。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "Android合計7,620pt・iOS合計5,540ptで配点が異なる。申込時点の表示が正",
+    "page_file": "castle.html",
+    "menu_label": "レベル進行の仕組み"
   }
 ]
