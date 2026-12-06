@@ -203,12 +203,13 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=209213",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "puzzles-and-conquest",
-    "wiki_summary": "マッチ3パズルと拠点育成を組み合わせたストラテジーRPG。ポイ活案件では城（基地）レベルの到達やアイテム購入が条件になる。ワラウではStepUp（iOS24,460円分／Android21,310円分・各15ステップ）、ハピタスではiOS専用掲載（合計31,929円分・12ステップ）が公式ページで確認されている。",
+    "wiki_summary": "マッチ3パズルと拠点育成を組み合わせたストラテジーRPG。ポイ活案件では城レベルの到達やアイテム購入が条件になる。ハピタスではiOS掲載（合計26,404円分・12ステップ）、ワラウではStepUp（iOS24,460円分／Android21,310円分・各15ステップ）が公式ページで確認されている（2026年12月6日確認）。",
     "info_rank": "C",
-    "search_alias": "パズコン"
+    "search_alias": "パズコン",
+    "page_mode": "static"
   },
   {
     "game_id": "g011",
