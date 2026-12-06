@@ -575,11 +575,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=201877",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-25",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "shonin-horoki",
-    "wiki_summary": "水墨画風の古代の都を舞台に、両替屋・旅籠屋・養生所などを経営して大商人を目指す経営シミュレーション（37GAMES）。ワラウではiOS・Android両OS同条件のStepUp掲載（15,350円分・全11ステップ）が公式ページで確認されている。レベル到達のほか、特権や元宝の購入ステップが含まれる。",
-    "info_rank": "C"
+    "wiki_summary": "水墨画風の古代の都を舞台に店舗を経営して大商人を目指す経営シミュレーション（37GAMES ENTERTAINMENT）。ワラウのAndroid掲載・iOS掲載とも合計15,350円分・全11ステップで、2026年12月6日に公式ページで掲載中を確認した。レベル37は旧サーバー開始とレベル7以上の商会加入が前提で、購入4件は赤字評価のため無課金でレベル分を狙う判断が基本線。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g034",
