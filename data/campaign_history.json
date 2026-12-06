@@ -743,5 +743,16 @@
     "new_value": "全12ステップ・内訳合計10,366pt",
     "source_id": "s131",
     "note": "2026-12-06にハピタス公式公開詳細ページを実読し、ステップ内訳を現行表示へ訂正。見出し総額10,366ptは不変。"
+  },
+  {
+    "history_id": "h070",
+    "campaign_id": "c006",
+    "changed_at": "2026-12-06",
+    "change_type": "再掲載・報酬変更",
+    "field": "campaign_status/reward_amount/reward_stages/campaign_url",
+    "old_value": "掲載終了・合計10,930円分・全13ステップ（point_id 209373）",
+    "new_value": "掲載中・合計16,570円分・全15ステップ（point_id 210005）",
+    "source_id": "s019",
+    "note": "2026-12-06にワラウ公式公開詳細ページを実読し、旧iOS掲載の終了表示と新しいiOS掲載を確認。Android掲載14,500円分・全15ステップも同日に確認。"
   }
 ]
