@@ -3934,5 +3934,37 @@
     "condition_differences": "",
     "page_file": "castle.html",
     "menu_label": "ボード到達の進め方"
+  },
+  {
+    "knowledge_id": "k122",
+    "game_id": "g006",
+    "topic": "教会レベルとUR英雄8星の到達ライン",
+    "topic_slug": "castle",
+    "conclusion": "教会Lv.18までは安定圏、Lv.21は挑戦圏、Lv.24は加速不足が重なる高難度、Lv.28は45日以内でも非常に厳しい。UR英雄8星は教会Lv.24より狙いやすいという実践報告が複数ある",
+    "answer_scope": "ラストアサイラム：プレイグのワラウStepUp案件全般。所要日数は実践報告ベースの目安",
+    "steps": [
+      {
+        "heading": "前提施設を並行して育てる",
+        "text": "教会の建築中も研究室など前提施設を止めない"
+      },
+      {
+        "heading": "活発なギルドへ入る",
+        "text": "ギルド援助・イベント・ショップの加速を確保する"
+      },
+      {
+        "heading": "UR英雄を1体へ集中する",
+        "text": "欠片を分散せず、最も高い星で判定されるUR英雄を育てる"
+      }
+    ],
+    "cautions": "星上げはUR英雄が対象で、SSRでは条件を満たさない場合がある。購入ステップの価格は案件ページに表示されないため、アプリ内価格を確認する",
+    "source_type": "第三者",
+    "source_id": "s064",
+    "checked_at": "2026-12-06",
+    "confidence_note": "既存出典s005・s064・s065とワラウ公式現行掲載を2026-12-06に照合。作り直しで新設した静的ページに対応",
+    "info_rank": "C",
+    "static_page": true,
+    "condition_differences": "iOS版とAndroid版でステップ報酬が異なる。最終条件はいずれも45日以内に教会Lv.28到達",
+    "page_file": "castle.html",
+    "menu_label": "教会レベルの上げ方"
   }
 ]
