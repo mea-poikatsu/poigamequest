@@ -5140,5 +5140,93 @@
     "checked_at": "2026-12-06",
     "conditions": "建設スキル優先、進軍枠、クランヘルプ、属性相性、AP回復、採集速度、開始7日限定イベントを確認",
     "limitations": "二次情報。数値は提供情報として扱い、仕様変更時はゲーム内表示が優先。案件金額・条件はハピタス／ワラウ公式掲載（台帳c015・c016・c024）が正"
+  },
+  {
+    "source_id": "s501",
+    "source_type": "公式",
+    "publisher": "Freecash",
+    "title": "Coin Master - コインマスター Freecash案件ページ（iOS）",
+    "url": "https://freecash.com/ja/offer/coin-master-algw5z",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "表示合計¥129,509・8倍。通常額目安は推定約¥16,189。バーニングボーナス報酬4ステップ小計¥781、バーニング報酬24ステップ小計¥128,124、メイン報酬19ステップ小計¥581。読み取れたステップ合計¥129,486との差分¥23は、表示丸め等によるものとみられます（推定）。",
+    "limitations": "ログイン実読時点の表示。倍率はアカウント専用の予想倍率で変動し得る。申込時点の表示が正"
+  },
+  {
+    "source_id": "s502",
+    "source_type": "公式",
+    "publisher": "Moon Active",
+    "title": "Coin Master - コインマスター 公式ストアページ",
+    "url": "https://apps.apple.com/jp/app/coin-master-%E3%82%B3%E3%82%A4%E3%83%B3%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC/id406889139",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "スピンでコイン・シールド・攻撃・レイドを得て村を建設するカジュアルゲーム",
+    "limitations": "ゲーム内容の確認用。案件金額・条件はFreecash案件ページが正"
+  },
+  {
+    "source_id": "s503",
+    "source_type": "公式",
+    "publisher": "Freecash",
+    "title": "Coin Master Board Adventure Freecash案件ページ（iOS）",
+    "url": "https://freecash.com/ja/offer/coin-master-board-adventure-i6fng9",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "表示合計¥289,228・8倍。通常額目安は推定約¥36,154。ボーナス報酬1ステップ小計¥128、バーニング報酬26ステップ小計¥286,135、メイン報酬17ステップ小計¥699。読み取れたステップ合計¥286,962との差分¥2,266は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。",
+    "limitations": "ログイン実読時点の表示。倍率はアカウント専用の予想倍率で変動し得る。申込時点の表示が正"
+  },
+  {
+    "source_id": "s504",
+    "source_type": "公式",
+    "publisher": "Moon Active",
+    "title": "Coin Master Board Adventure 公式ストアページ",
+    "url": "https://play.google.com/store/apps/details?id=com.moonactive.cmboard&hl=en",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "サイコロを振ってボードを進み、コイン・シールド・レイド・攻撃マスで村を発展させるボードゲーム",
+    "limitations": "ゲーム内容の確認用。案件金額・条件はFreecash案件ページが正"
+  },
+  {
+    "source_id": "s505",
+    "source_type": "公式",
+    "publisher": "Freecash",
+    "title": "ファミリーアイランド - ファーム冒険ゲーム Freecash案件ページ（iOS）",
+    "url": "https://freecash.com/ja/offer/family-island-afs2nq",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "表示合計¥102,055・5倍。通常額目安は推定約¥20,411。ボーナス報酬1ステップ小計¥157、バーニング報酬16ステップ小計¥99,320、メイン報酬8ステップ小計¥380。読み取れたステップ合計¥99,857との差分¥2,198は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。",
+    "limitations": "ログイン実読時点の表示。倍率はアカウント専用の予想倍率で変動し得る。申込時点の表示が正"
+  },
+  {
+    "source_id": "s506",
+    "source_type": "公式",
+    "publisher": "Melsoft Games",
+    "title": "ファミリーアイランド - ファーム冒険ゲーム 公式ストアページ",
+    "url": "https://play.google.com/store/apps/details?id=com.MelsoftGames.FamilyIslandFarm&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "島を開拓し、資源収集・生産・クエストで家族の暮らしを発展させる農場冒険ゲーム",
+    "limitations": "ゲーム内容の確認用。案件金額・条件はFreecash案件ページが正"
+  },
+  {
+    "source_id": "s507",
+    "source_type": "公式",
+    "publisher": "Freecash",
+    "title": "トゥーンブラスト Freecash案件ページ（Android）",
+    "url": "https://freecash.com/ja/offer/toon-blast-hootqk",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "表示合計¥164,924・5倍。通常額目安は推定約¥32,985。ボーナス報酬1ステップ小計¥98、バーニング報酬14ステップ小計¥159,679、デイリー報酬7ステップ小計¥1,078、メイン報酬16ステップ小計¥1,208。読み取れたステップ合計¥162,063との差分¥2,861は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。",
+    "limitations": "ログイン実読時点の表示。倍率はアカウント専用の予想倍率で変動し得る。申込時点の表示が正"
+  },
+  {
+    "source_id": "s508",
+    "source_type": "公式",
+    "publisher": "Peak Games",
+    "title": "トゥーンブラスト 公式ストアページ",
+    "url": "https://play.google.com/store/apps/details?id=net.peakgames.toonblast&gl=JP",
+    "published_at": "",
+    "checked_at": "2026-12-07",
+    "conditions": "同色キューブを2個以上つないで消し、特殊キューブで盤面を崩すパズルゲーム",
+    "limitations": "ゲーム内容の確認用。案件金額・条件はFreecash案件ページが正"
   }
 ]
