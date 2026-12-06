@@ -623,11 +623,12 @@
     "eligibility_status": "確認済み",
     "eligibility_evidence": "https://www.warau.jp/contents/point/pointEntrance.php?point_id=208998",
     "first_checked_at": "2026-11-25",
-    "last_checked_at": "2026-11-27",
+    "last_checked_at": "2026-12-06",
     "publication_status": "公開",
     "slug": "western-farm-klondike",
-    "wiki_summary": "ゴールドラッシュ時代のクロンダイクを舞台に、農場経営と未開地の探索を進める農場シミュレーション（VIZOR APPS LTD）。ワラウのステップアップ案件は、旧案件（Android14,000円分・iOS12,500円分）が掲載を終了し、新しい案件（Android7,620円分・iOS5,540円分、各14ステップ）が掲載中です。",
-    "info_rank": "C"
+    "wiki_summary": "ゴールドラッシュ時代のクロンダイクを舞台に農場経営と未開地の探索を進める農場シミュレーション（VIZOR APPS LTD）。ワラウのAndroid掲載は合計7,620円分・全14ステップ、iOS掲載は合計5,540円分・全14ステップで、2026年11月27日に公式ページで掲載中を確認した。Lv24までが見込み高く、Lv45・Lv54は到達報告がないため部分取りが現実ライン。",
+    "info_rank": "C",
+    "page_mode": "static"
   },
   {
     "game_id": "g037",
