@@ -1194,5 +1194,49 @@
     "new_value": "終了・現在掲載なし（2026-12-07確認）",
     "source_id": "s453",
     "note": "PCログイン済みスマホ表示で一覧・検索とも0件を確認。"
+  },
+  {
+    "history_id": "h111",
+    "campaign_id": "c085",
+    "changed_at": "2026-12-07",
+    "change_type": "報酬変更",
+    "field": "reward_amount",
+    "old_value": "合計¥144,754（画面表示／Freecash・円表示。2026-12-06確認）",
+    "new_value": "合計¥127,329（画面表示／Freecash・円表示・8倍）",
+    "source_id": "s493",
+    "note": "2026-12-07朝確認でFreecashログイン済みEarnページ表示合計を再確認し変更を検知。画面表示の合計を正として記録。"
+  },
+  {
+    "history_id": "h112",
+    "campaign_id": "c086",
+    "changed_at": "2026-12-07",
+    "change_type": "報酬変更",
+    "field": "reward_amount",
+    "old_value": "合計¥150,790（画面表示／Freecash・円表示。2026-12-06確認）",
+    "new_value": "合計¥136,916（画面表示／Freecash・円表示・6倍）",
+    "source_id": "s493",
+    "note": "2026-12-07朝確認でFreecashログイン済みEarnページ表示合計を再確認し変更を検知。画面表示の合計を正として記録。"
+  },
+  {
+    "history_id": "h113",
+    "campaign_id": "c087",
+    "changed_at": "2026-12-07",
+    "change_type": "報酬変更",
+    "field": "reward_amount",
+    "old_value": "合計¥237,695（画面表示／Freecash・円表示。2026-12-06確認）",
+    "new_value": "合計¥250,078（画面表示／Freecash・円表示・8倍）",
+    "source_id": "s372",
+    "note": "2026-12-07朝確認でFreecashログイン済みEarnページ表示合計を再確認し変更を検知。画面表示の合計を正として記録。"
+  },
+  {
+    "history_id": "h114",
+    "campaign_id": "c088",
+    "changed_at": "2026-12-07",
+    "change_type": "報酬変更",
+    "field": "reward_amount",
+    "old_value": "合計¥334,388（画面表示／Freecash・円表示。2026-12-06確認）",
+    "new_value": "合計¥317,618（画面表示／Freecash・円表示・6倍）",
+    "source_id": "s493",
+    "note": "2026-12-07朝確認でFreecashログイン済みEarnページ表示合計を再確認し変更を検知。画面表示の合計を正として記録。"
   }
 ]
