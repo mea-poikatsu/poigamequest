@@ -478,9 +478,11 @@ def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, 
 MH_GAMES = []  # main() が検索候補（表示中ゲーム）で埋める
 
 MH_CSS = ('<style>'
-'img{height:auto}'
+'img{height:auto;object-fit:contain!important;box-sizing:border-box}'
 '.card img{height:auto!important}'
 '.game-art{aspect-ratio:auto!important;height:auto!important}'
+'.svc-logo img{width:100%!important;height:100%!important;object-fit:contain!important}'
+'.keyart img,.fig.hero-art img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}'
 ':root{--mh-h:93px;--pq-navy:#172B49;--pq-sky:#2EA3F2;--pq-blue:#3977B8;--pq-deep:#1B5FC1;--pq-gold:#F5B800;--pq-cta:#FF6900;--pq-tint:#EAF2FC}'
 '.mh{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 1px 5px rgba(23,43,73,.16)}'
 '.mh-band{display:flex;align-items:center;gap:6px;padding:7px 10px 6px;background:linear-gradient(90deg,#172B49,#3977B8);color:#fff}'
