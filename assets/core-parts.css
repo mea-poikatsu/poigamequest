@@ -1,0 +1,82 @@
+/* 部品カタログ60形・基幹34形 共通部品（2026-12-07展開）
+   A04/B02/B03/A05/D11/C01/C02/A06/A07/A08/C04/C05/C06/B04/E05/B05/B06/B07/B13/E09/D09/C07/C08/C10/D01/D02/D03/D04/D14/D07/D08/E04/E06/E08
+   共用するのは情報順序・操作・状態・余白の骨格。色・質感・角丸・影はブランド変数で差し替える。
+   :where() で特異度を下げ、各サイトの適応層が常に優先される。同じ形をそのまま貼らない。 */
+:root{--brand-bg:#f2f2f2;--brand-surface:#ffffff;--brand-surface-2:#fff1de;--brand-text:#333333;--brand-muted:#888888;--brand-line:#e5e5e5;--brand-primary:#ff6900;--brand-on-primary:#fff;--brand-accent:#33608c;--brand-money:#e05e00;--brand-ok:#16794c;--brand-warn:#b45309;--brand-danger:#b42318;--brand-radius:12px;--brand-radius-sm:6px;--brand-shadow:0 2px 10px rgb(0 0 0/.08);--brand-font:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;--brand-texture:none;--brand-border-width:1px}
+:where(.cp){font-family:var(--brand-font);color:var(--brand-text);background:var(--brand-bg);background-image:var(--brand-texture);line-height:1.6}
+:where(.cp) *{box-sizing:border-box}
+:where(.cp) :focus-visible{outline:3px solid var(--brand-accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){:where(.cp) *{transition:none!important;animation:none!important}}
+/* A04 パンくず / B02 ページヘッダー / B03 セクション見出し */
+:where(.cp-breadcrumb){display:flex;flex-wrap:wrap;gap:.4em;font-size:.85rem;color:var(--brand-muted)}
+:where(.cp-breadcrumb) a{color:var(--brand-accent)}
+:where(.cp-page-head),:where(.cp-section-head){margin:0 0 1rem}
+:where(.cp-page-head) h1{font-size:1.6rem;line-height:1.3;margin:.3rem 0}
+:where(.cp-section-head) h2{font-size:1.25rem;margin:.2rem 0}
+:where(.cp-lead){color:var(--brand-muted);margin:.3rem 0}
+/* A05 検索 / D11 フォーム */
+:where(.cp-search){display:flex;gap:.5rem}:where(.cp-search) input,:where(.cp-field) input,:where(.cp-field) select,:where(.cp-field) textarea{font:inherit;font-size:16px;min-height:48px;padding:.6rem .8rem;border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius-sm);background:var(--brand-surface);color:var(--brand-text);width:100%}
+:where(.cp-field) label{font-weight:700;display:block;margin-bottom:.3rem}
+:where(.cp-field) :where(.cp-help){font-size:.85rem;color:var(--brand-muted)}
+:where(.cp-field) :where(.cp-error){font-size:.9rem;color:var(--brand-danger);font-weight:700}
+/* C01/C02 CTA（主は1区画1つ・48px以上） */
+:where(.cp-cta){display:inline-flex;align-items:center;justify-content:center;gap:.4em;min-height:48px;padding:.7rem 1.2rem;border-radius:var(--brand-radius);background:var(--brand-primary);color:var(--brand-on-primary);font-weight:800;text-decoration:none;border:0;cursor:pointer;box-shadow:var(--brand-shadow)}
+:where(.cp-cta--sub){background:var(--brand-surface);color:var(--brand-accent);border:var(--brand-border-width) solid var(--brand-accent);box-shadow:none}
+:where(.cp-link){color:var(--brand-accent);text-underline-offset:.2em}
+/* A06/C04 操作チップ・A07 セグメント・A08 タブ（役割を混ぜない） */
+:where(.cp-chip-row){display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.3rem;scrollbar-width:thin}
+:where(.cp-chip){min-height:44px;padding:.5rem .9rem;border-radius:999px;border:var(--brand-border-width) solid var(--brand-line);background:var(--brand-surface);color:var(--brand-text);font:inherit;cursor:pointer;white-space:nowrap}
+:where(.cp-chip)[aria-pressed="true"]{background:var(--brand-accent);color:#fff;border-color:var(--brand-accent);font-weight:800}
+:where(.cp-segment){display:inline-flex;border:var(--brand-border-width) solid var(--brand-line);border-radius:999px;overflow:hidden;background:var(--brand-surface)}
+:where(.cp-segment) button{min-height:44px;padding:.5rem 1rem;border:0;background:transparent;font:inherit;cursor:pointer;color:var(--brand-text)}
+:where(.cp-segment) button[aria-pressed="true"]{background:var(--brand-primary);color:var(--brand-on-primary);font-weight:800}
+:where(.cp-tabs){display:flex;gap:.25rem;border-bottom:2px solid var(--brand-line);overflow-x:auto}
+:where(.cp-tabs) [role="tab"]{min-height:48px;padding:.6rem 1rem;border:0;background:transparent;font:inherit;cursor:pointer;color:var(--brand-muted);white-space:nowrap}
+:where(.cp-tabs) [role="tab"][aria-selected="true"]{color:var(--brand-text);font-weight:800;box-shadow:inset 0 -3px var(--brand-primary)}
+/* C05 分類タグ / C06 バッジ・状態（色だけに頼らない） */
+:where(.cp-tag){display:inline-block;padding:.15rem .55rem;border-radius:var(--brand-radius-sm);background:var(--brand-surface-2);color:var(--brand-text);font-size:.8rem;font-weight:700}
+:where(.cp-badge){display:inline-block;padding:.15rem .55rem;border-radius:999px;background:var(--brand-accent);color:#fff;font-size:.8rem;font-weight:800}
+:where(.cp-status){display:inline-block;padding:.15rem .55rem;border-radius:999px;border:var(--brand-border-width) solid currentColor;font-size:.8rem;font-weight:800}
+:where(.cp-status--ok){color:var(--brand-ok)}:where(.cp-status--warn){color:var(--brand-warn)}:where(.cp-status--ended){color:var(--brand-muted)}
+/* B04 バナー / E05 インライン通知（主通知は1画面1つ） */
+:where(.cp-banner),:where(.cp-notice){padding:.9rem 1rem;border-radius:var(--brand-radius);border:var(--brand-border-width) solid var(--brand-line);background:var(--brand-surface-2)}
+:where(.cp-notice--error){border-color:var(--brand-danger);color:var(--brand-danger)}
+/* B05 画像カード / B06 行カード / B07 タイル / B13 空状態 / E09 結果 */
+:where(.cp-card){background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius);box-shadow:var(--brand-shadow);overflow:hidden}
+:where(.cp-card)__body{padding:1rem}:where(.cp-card) h3{margin:.4rem 0}
+:where(.cp-row){display:flex;gap:.8rem;align-items:center;padding:.8rem;background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius)}
+:where(.cp-tile){display:block;padding:1rem;text-align:center;background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius);color:var(--brand-text);text-decoration:none;font-weight:700;min-height:48px}
+:where(.cp-empty),:where(.cp-result){padding:1.5rem 1rem;text-align:center;background:var(--brand-surface);border:var(--brand-border-width) dashed var(--brand-line);border-radius:var(--brand-radius)}
+/* D09 画像枠／ロゴ枠（引き伸ばし禁止・配置安定） */
+:where(.cp-media){aspect-ratio:16/9;background:var(--brand-surface-2);display:grid;place-items:center;overflow:hidden}
+:where(.cp-media) img{width:100%;height:100%;object-fit:contain}
+:where(.cp-logo-frame){display:inline-grid;place-items:center;padding:.5rem;background:var(--brand-surface);border-radius:var(--brand-radius-sm)}
+:where(.cp-logo-frame) img{max-width:100%;height:auto;object-fit:contain}
+/* C07 期限 / C08 コード / C10 信頼ストリップ */
+:where(.cp-deadline){display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-weight:700}
+:where(.cp-deadline) time{color:var(--brand-danger)}
+:where(.cp-code){display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;padding:1rem;background:var(--brand-surface);border:2px dashed var(--brand-primary);border-radius:var(--brand-radius)}
+:where(.cp-code) code{font-size:1.5rem;font-weight:900;letter-spacing:.06em;word-break:break-all}
+:where(.cp-trust){display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;font-size:.88rem;color:var(--brand-muted)}
+:where(.cp-money){color:var(--brand-money);font-weight:900}
+/* D01/D02 表・比較表（スマホは横スクロール＋対象名固定の土台） */
+:where(.cp-table-wrap){overflow-x:auto;background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius)}
+:where(.cp-table){border-collapse:collapse;width:100%;min-width:560px}
+:where(.cp-table) th,:where(.cp-table) td{padding:.65rem .8rem;border-bottom:1px solid var(--brand-line);text-align:left;vertical-align:top}
+:where(.cp-table) thead th{background:var(--brand-surface-2)}
+:where(.cp-table) tbody th{position:sticky;left:0;background:var(--brand-surface)}
+/* D03 要約リスト / D04 ランキング / D05 更新 / D14 出典 */
+:where(.cp-summary){display:grid;grid-template-columns:minmax(7em,auto) 1fr;gap:.4rem 1rem}
+:where(.cp-summary) dt{font-weight:700;color:var(--brand-muted)}:where(.cp-summary) dd{margin:0}
+:where(.cp-rank){display:flex;gap:.8rem;align-items:center;padding:.8rem;background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius)}
+:where(.cp-rank)__no{font-size:1.4rem;font-weight:900;color:var(--brand-primary);min-width:2ch;text-align:center}
+:where(.cp-source){font-size:.82rem;color:var(--brand-muted)}
+/* D07 FAQ / D08 詳細開閉（必須条件を隠さない） */
+:where(.cp-faq),:where(.cp-details){background:var(--brand-surface);border:var(--brand-border-width) solid var(--brand-line);border-radius:var(--brand-radius);padding:.4rem 1rem}
+:where(.cp-faq) summary,:where(.cp-details) summary{min-height:48px;display:flex;align-items:center;font-weight:800;cursor:pointer}
+/* E04 トースト / E06 進捗 / E08 スピナー */
+:where(.cp-toast){position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:var(--brand-accent);color:#fff;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;z-index:50}
+:where(.cp-progress){height:.65rem;background:var(--brand-surface-2);border-radius:999px;overflow:hidden}
+:where(.cp-progress)>i{display:block;height:100%;background:var(--brand-primary)}
+:where(.cp-spinner){width:1.2em;height:1.2em;border:.2em solid var(--brand-line);border-top-color:var(--brand-primary);border-radius:50%;display:inline-block;animation:cp-spin .8s linear infinite;vertical-align:-.25em}
+@keyframes cp-spin{to{transform:rotate(360deg)}}
