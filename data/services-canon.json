@@ -1,5 +1,5 @@
 {
-  "_note": "生成台帳 services-data.json の写し（S02ビルドの値差し込み用）。直接編集せず、正本を直して sync-s02-services-canon.py で再生成する。",
+  "_note": "生成台帳 services-data.json の写し（S02ビルドの値差し込み用）。サイト掲載18サービスのみ（surfaces.site=true）。全排除の SMBC Olive・Muse とサイト非掲載のげっとま・ポイントインカムは含めない（2026-12-07）。再生成時は sync-s02-services-canon.py の出力から site:false の4件を除くこと。build_site.py 側でも除外slugを読み込み時に落とす。",
   "services": [
     {
       "slug": "freecash",
@@ -90,17 +90,6 @@
       "verified": "2026-11-28"
     },
     {
-      "slug": "olive",
-      "name": "SMBC Olive（三井住友銀行）",
-      "code": "FF89103-3439377",
-      "friendCode": null,
-      "registrationId": null,
-      "url": "https://www.smbc.co.jp/kojin/redirect/referral04/index.html",
-      "benefit": "1,000円分",
-      "deadline": null,
-      "verified": "2026-12-03"
-    },
-    {
       "slug": "airwallet",
       "name": "エアウォレット",
       "code": "6nzih9k",
@@ -143,17 +132,6 @@
       "benefit": "初回チャージ90%OFF＋初回課金で500コイン＋LINE友だち追加で300コイン",
       "deadline": null,
       "verified": "2026-11-23"
-    },
-    {
-      "slug": "muse",
-      "name": "Muse",
-      "code": "WYKA9Y",
-      "friendCode": null,
-      "registrationId": null,
-      "url": "https://muse.ai/join",
-      "benefit": "10億Museトークン",
-      "deadline": null,
-      "verified": "2026-11-24"
     },
     {
       "slug": "sampo",
@@ -200,17 +178,6 @@
       "verified": "2026-11-29"
     },
     {
-      "slug": "gettoma",
-      "name": "げっとま GetMoney!",
-      "code": null,
-      "friendCode": null,
-      "registrationId": null,
-      "url": "https://dietnavi.com/pc/special/startup/?id=3570157",
-      "benefit": "固定特典なし（紹介特典は紹介者側のみ）",
-      "deadline": null,
-      "verified": "2026-11-29"
-    },
-    {
       "slug": "pointtown",
       "name": "ポイントタウン",
       "code": "jYVXibYALfx2P",
@@ -231,17 +198,6 @@
       "benefit": "入会で1,000円分＋ミッションクリアで5,000円分",
       "deadline": null,
       "verified": "2026-11-29"
-    },
-    {
-      "slug": "pointi",
-      "name": "ポイントインカム",
-      "code": null,
-      "friendCode": null,
-      "registrationId": null,
-      "url": null,
-      "benefit": "最大2,000pt",
-      "deadline": null,
-      "verified": "2026-11-30"
     }
   ]
 }

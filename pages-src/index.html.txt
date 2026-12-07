@@ -355,7 +355,7 @@ section[id]{scroll-margin-top:58px}
 <div class="topbar" id="topBar"><a class="tb-logo" href="https://mea-poikatsu.github.io/poigamequest/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ"><img src="__BP__/img/logo-horizontal-a-20261206.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1200" height="241"></a><nav class="tb-nav"><a href="#popular">人気</a><a href="#ranking">ランキング</a><a href="#updates">新着・更新</a><a href="#cmp">金額比較</a><a href="https://mea-poikatsu.github.io/poigamequest/games/">全ゲーム一覧</a></nav></div>
 <main>
 <div class="kv">
-  <img src="__BP__/img/hero-main-d-20261206.webp" fetchpriority="high" alt="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル。滝の流れる浮島群と飛行船の空に金貨の雨が降り、Qの旗とマスコットの青いちびドラゴンゲーマー">
+  <picture><source type="image/avif" srcset="__BP__/img/hero-main-d-20261206.avif"><img src="__BP__/img/hero-main-d-20261206.webp" fetchpriority="high" alt="POIGAMEQUEST（ポイゲームクエスト）のキービジュアル。滝の流れる浮島群と飛行船の空に金貨の雨が降り、Qの旗とマスコットの青いちびドラゴンゲーマー"></picture>
 </div>
 <section class="blk" style="margin-top:6px">
   <h1>ポイ活ゲーム攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」</h1>

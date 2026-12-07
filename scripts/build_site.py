@@ -2609,6 +2609,9 @@ TOP_THEME_TOGGLE = """<script>(function(){var host=document.querySelector('.hact
 # （生成台帳 services-data.json の写し）の値へ置換する。値を変える時は正本を
 # 直し、写しを再生成して差し替える（value-propagation-20261205 参照）。
 SERVICES_CANON_PATH = DATA / 'services-canon.json'
+# サイト非掲載（全排除含む）。写しに再混入してもビルド出力へ出さない
+# （SMBC Olive・Muse は全排除 2026-12-05/07、げっとま・ポイントインカムは site:false）
+EXCLUDED_SERVICE_SLUGS = {'olive', 'muse', 'gettoma', 'pointi'}
 _VALUE_TOKEN_RE = re.compile(r'@@VALUE\|([a-z0-9-]+)\|([a-zA-Z]+)@@')
 _services_canon_cache = None
 
@@ -2625,7 +2628,8 @@ def inject_canon_values(text, name=''):
             raise SystemExit(f'ERROR: {SERVICES_CANON_PATH} がありません'
                              '（正本サービスの写しが必要です）')
         data = json.loads(SERVICES_CANON_PATH.read_text(encoding='utf-8'))
-        _services_canon_cache = {s['slug']: s for s in data['services']}
+        _services_canon_cache = {s['slug']: s for s in data['services']
+                                 if s['slug'] not in EXCLUDED_SERVICE_SLUGS}
     idx = _services_canon_cache
 
     def rep(m):
@@ -2657,7 +2661,8 @@ def _services_canon():
  if _SERVICES_CANON is None:
   try:
    raw = json.loads((DATA / 'services-canon.json').read_text(encoding='utf-8'))
-   _SERVICES_CANON = {s['slug']: s for s in raw['services']}
+   _SERVICES_CANON = {s['slug']: s for s in raw['services']
+                     if s['slug'] not in EXCLUDED_SERVICE_SLUGS}
   except Exception:
    _SERVICES_CANON = {}
  return _SERVICES_CANON
@@ -3243,6 +3248,29 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
 PAGES_OVERLAY_EXCLUDE = {'svc-muse.html', 'svc-tokueru.html', 'svc-olive.html'}
 
 
+def externalize_data_images(text, page_name):
+    """インライン base64 画像を pages-assets の .b64 へ切り出し、img/ 参照へ替える。
+
+    画像最適化 実施6（base64→バイナリ直置き移行、2026-12-07実装）。
+    配信側は ci_build.sh が pages-assets/*.b64 を dist/img/ のバイナリへ
+    復号するため、HTML内インライン（+33%・キャッシュ共有不可）を避けられる。
+    ファイル名はページ名＋内容ハッシュで決定的にし、再実行で増殖しない。
+    """
+    pa_dir = ROOT / 'pages-assets'
+    stem = re.sub(r'[^A-Za-z0-9_-]+', '-', page_name.replace('.html', '')).strip('-')
+
+    def _sub(m):
+        ext, payload = m.group(1), m.group(2)
+        digest = hashlib.sha256(base64.b64decode(payload)).hexdigest()[:12]
+        fname = f'{stem}-inline-{digest}.{ext}'
+        pa_dir.mkdir(exist_ok=True)
+        (pa_dir / (fname + '.b64')).write_text(payload, encoding='ascii')
+        return f'src="{BP}/img/{fname}"'
+
+    return re.sub(r'src="data:image/(webp|png|jpeg);base64,([A-Za-z0-9+/=]+)"',
+                  _sub, text)
+
+
 def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_game=None, icons=None, history=None):
     """pages-src/ の承認済みページ（新トップ／サービス詳細／お問い合わせ）を
     __BASE__/__BP__ を実値へ置換して ROOT へ配置し、sitemap 対象へ追加する。
@@ -3345,6 +3373,8 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
         if name in TOP_THEME_PAGES:
             text = text.replace('</body>', TOP_THEME_TOGGLE + '\n</body>', 1)
         text = add_img_dims(text, overlay_resolver)
+        # 実施6：寸法付与の後にインライン画像を直置き参照へ切り替える
+        text = externalize_data_images(text, name)
         if name == 'index.html' and top_featured:
             # メイントップの底上げ（2026-12-06）：最高額案件の招待
             # ボックスを、導入節の直後（検索節の直前＝ヒーロー直下の

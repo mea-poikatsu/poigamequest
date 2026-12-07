@@ -1,7 +1,7 @@
 {
  "/": {
-  "hash": "58874114a08285cc4785b6658d194f639c7ace9b19cc83f027d8ceb0495ec4c9",
-  "lastmod": "2026-12-06"
+  "hash": "9f8cabdc9467178c14d2799398df9cdf731cdc041532dfa1820e569c3f3202f0",
+  "lastmod": "2026-12-07"
  },
  "/about/": {
   "hash": "8d213d7aca1ffcaa7f1f087084639b5cf134b3673a6a188e333fe4ecf8965dc9",
@@ -31,8 +31,16 @@
   "hash": "d1cf2189862892111e73e3f8c9495ff540af4520e01ed9a1b328dc4f1afcf4e2",
   "lastmod": "2026-12-07"
  },
+ "/games/angry-smash/board.html": {
+  "hash": "6086aef4035462d664df6b96521b2d1be3c39f9895c68c87d26503733ad2b253",
+  "lastmod": "2026-12-07"
+ },
  "/games/angry-smash/conditions.html": {
   "hash": "8df7d09634c259c07e4eafbd3c76664708ec4147ca574d70995f9071bb1d608c",
+  "lastmod": "2026-12-07"
+ },
+ "/games/angry-smash/conditions/": {
+  "hash": "8e4e98b54b170b40c56b5807cfc99ce63d7b6b09eb76bc33843d425b288c54f8",
   "lastmod": "2026-12-07"
  },
  "/games/angry-smash/contribute.html": {
@@ -59,9 +67,17 @@
   "hash": "cded4472d63bdfee6b96c838eed46c1ff4622a55729245a54a893d81cf4239fb",
   "lastmod": "2026-11-27"
  },
+ "/games/arrow-odyssey-escape-puzzle/board.html": {
+  "hash": "3c9c234d75be065f662bb0f53c7a0e40daf06f9e6fd3171fbbf0123a81b103d0",
+  "lastmod": "2026-12-07"
+ },
  "/games/arrow-odyssey-escape-puzzle/conditions.html": {
   "hash": "bdf140691c985b33f297c46a50aca1aebac1aa4f828c854fbfcd2160afd1102b",
   "lastmod": "2026-11-27"
+ },
+ "/games/arrow-odyssey-escape-puzzle/conditions/": {
+  "hash": "e13bd316b0ec1cef6b48951866376dfbf45320ad874cc8c7c601b7715a1e93cb",
+  "lastmod": "2026-12-07"
  },
  "/games/arrow-odyssey-escape-puzzle/contribute.html": {
   "hash": "47477bff864573acb8e817254220f734183d98778d2052796a01421ced4655f2",
@@ -92,8 +108,12 @@
   "lastmod": "2026-12-06"
  },
  "/games/bingo-blitz/": {
-  "hash": "45297740623045dc35cd959241a3466165a16f106fe35f3d39ecfb52dda091c8",
-  "lastmod": "2026-12-05"
+  "hash": "b4a8b39190083c7faede2c0d6d7cebce05c60f9282ce4eebef3bae22372c644f",
+  "lastmod": "2026-12-07"
+ },
+ "/games/bingo-blitz/board.html": {
+  "hash": "a7ff6c7be79fe7df876c1b562783f27d5c2cb198910a76572a6e6edb6c828a8e",
+  "lastmod": "2026-12-07"
  },
  "/games/bingo-blitz/chef.html": {
   "hash": "d05553e637b08d4c2b5ce3e966049ff8b74c3b9df93bcdd4b4ab605672137c79",
@@ -108,8 +128,12 @@
   "lastmod": "2026-12-05"
  },
  "/games/bingo-blitz/conditions.html": {
-  "hash": "94dc059740b66669f9ad912a2a4102b57fb2ce2b24acecc27d3edb4f62ae290f",
-  "lastmod": "2026-12-05"
+  "hash": "3d0666281cee97268df949bd11dbc1572603775b81bea91582a4db8f93610713",
+  "lastmod": "2026-12-07"
+ },
+ "/games/bingo-blitz/conditions/": {
+  "hash": "7ee21beb070509640b6690d79440c5ec48606d16a52a003acdf87921a28c9d02",
+  "lastmod": "2026-12-07"
  },
  "/games/bingo-blitz/contribute.html": {
   "hash": "be12987f93730aef8a7bc3bfef43364395f47531ba532f2a5383eab8dc01891f",
@@ -159,6 +183,10 @@
   "hash": "97090f7585c2733696fdb821717852d1a5bfddfd32844710c5a625b3aa0d92c0",
   "lastmod": "2026-12-06"
  },
+ "/games/blade-war-three-kingdoms/board.html": {
+  "hash": "f673e942c1c34be8b3ad7270324d823a0db562cb49a2b75035d004a09c007dc5",
+  "lastmod": "2026-12-07"
+ },
  "/games/blade-war-three-kingdoms/castle.html": {
   "hash": "80c59c468a238ac9eb1881e70f376ac97713c793a48df038053e981f6bebfca1",
   "lastmod": "2026-12-06"
@@ -166,6 +194,10 @@
  "/games/blade-war-three-kingdoms/conditions.html": {
   "hash": "8ee846ec4aeffdc4bf81fd1484b69fe40d71964f9e3321e9f570c5eb65e78a93",
   "lastmod": "2026-12-06"
+ },
+ "/games/blade-war-three-kingdoms/conditions/": {
+  "hash": "281755617eafb074c9236cae3473e929b259cdc66ef098a5ad4aa981c08525b8",
+  "lastmod": "2026-12-07"
  },
  "/games/blade-war-three-kingdoms/contribute.html": {
   "hash": "76d13ac98fcbe4d1deca8fffa9d1bb30afc040373b0664dfdd998c033ca77f60",
@@ -199,12 +231,20 @@
   "hash": "122a0fa4eef99234bf39575e075c906131f792027ee6e7e97cdf9b704065a1d1",
   "lastmod": "2026-12-07"
  },
+ "/games/coin-master-board-adventure/board.html": {
+  "hash": "12f3a33e833f9046156887cb6be5dfb266ed88084e0dc48224cc1ff8a33683b2",
+  "lastmod": "2026-12-07"
+ },
  "/games/coin-master-board-adventure/castle.html": {
   "hash": "b097e6bd1fc26084db3beda40ace78a9275031a0acb2378d9d4693ab9048a86e",
   "lastmod": "2026-12-07"
  },
  "/games/coin-master-board-adventure/conditions.html": {
   "hash": "1271e98f36b1fc79018c59e835d09ce5107aca6336ab343b4ffde96b36a9c5cc",
+  "lastmod": "2026-12-07"
+ },
+ "/games/coin-master-board-adventure/conditions/": {
+  "hash": "4fdb066d5678d1a2ad012c0633fccf6beec257f9b675018f4517886665ca7afb",
   "lastmod": "2026-12-07"
  },
  "/games/coin-master-board-adventure/contribute.html": {
@@ -235,12 +275,20 @@
   "hash": "d7013dd9d9950e7fb2b0b9c2aa4889894e3edf97b3cfd3ce02be2e63e6bf5b4a",
   "lastmod": "2026-12-07"
  },
+ "/games/coin-master/board.html": {
+  "hash": "1a1fb4f9c4ec35407a0e090bf0d56a821756be9fd3449f639c1d65a6c8b1a102",
+  "lastmod": "2026-12-07"
+ },
  "/games/coin-master/castle.html": {
   "hash": "4bf3a735439a8b2bea70f0e8b9b4748557c022cecd389302fcc0bc82f0daab46",
   "lastmod": "2026-12-07"
  },
  "/games/coin-master/conditions.html": {
   "hash": "3ac4b91bef917a24a9113b0f02f5d9ac308e33424ab182019e4b18b43fb112d0",
+  "lastmod": "2026-12-07"
+ },
+ "/games/coin-master/conditions/": {
+  "hash": "52aafbc6dc5fd4ebec404a2726bd440dc54b534bb336d05e5f5fbaea29b42f80",
   "lastmod": "2026-12-07"
  },
  "/games/coin-master/contribute.html": {
@@ -271,6 +319,10 @@
   "hash": "084b6b9aa52a8bd5f7e66d7b379178b1f8a8cc405fbc857da0b86f37d173cf5e",
   "lastmod": "2026-12-07"
  },
+ "/games/color-link/board.html": {
+  "hash": "8fd63612dd3a65ac7ef1f40d42a5e90e6540c05e7ca016a12937aa7ea61fdb4e",
+  "lastmod": "2026-12-07"
+ },
  "/games/color-link/castle.html": {
   "hash": "0cd3b489d880f3c7aa53759c8f456c08bfd52d19539d17a565d61ed40e7cc18e",
   "lastmod": "2026-12-07"
@@ -281,6 +333,10 @@
  },
  "/games/color-link/conditions.html": {
   "hash": "eecec1dc5dd44b1072bf3c95cdc568cbaa7de188828a59bc6450004f26de8419",
+  "lastmod": "2026-12-07"
+ },
+ "/games/color-link/conditions/": {
+  "hash": "79fe43bc04c4152ba5ee926f808d808248f5fd3497dc14c301d58e0afdd44f09",
   "lastmod": "2026-12-07"
  },
  "/games/color-link/contribute.html": {
@@ -311,12 +367,24 @@
   "hash": "1c09f1f7ee6c9e1b48961a450d5683704adb8be9da13d2afe06ee22d7b205131",
   "lastmod": "2026-12-07"
  },
+ "/games/color-rush/board.html": {
+  "hash": "6c6d06c34a415e53b1e764062b1a52aa4b7eb9443d17b1a1a5a3f09ceb76d713",
+  "lastmod": "2026-12-07"
+ },
  "/games/color-rush/castle.html": {
   "hash": "987108d751ed47ab821ba454ddb2767ab4c62423544413dcef1d1d9e7ae49958",
   "lastmod": "2026-12-07"
  },
+ "/games/color-rush/color-rush-mega-offer-guide/": {
+  "hash": "9325c32f8f9b62cfd296ae875863bf2a9db41f67ad3a00d340737bfee3888ea0",
+  "lastmod": "2026-12-07"
+ },
  "/games/color-rush/conditions.html": {
   "hash": "e0f1434c63b405bcb12f3714067261d5effa05aab7e6ec179b3dde0bd6c48f38",
+  "lastmod": "2026-12-07"
+ },
+ "/games/color-rush/conditions/": {
+  "hash": "fde1ff27c1b0f3780a1cfa75d66cb4081c95a85b99e3b4ff19c46f27a31eebc1",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/contribute.html": {
@@ -347,6 +415,10 @@
   "hash": "96db0640238cb6cc059c507fdee025ce1ebfba27bd38da3036c19cc111437c8f",
   "lastmod": "2026-12-06"
  },
+ "/games/disney-solitaire/board.html": {
+  "hash": "906049859d4c84dc04cf0a2363263b1e837f10e5c823f8223e91a85945d4b30c",
+  "lastmod": "2026-12-07"
+ },
  "/games/disney-solitaire/castle.html": {
   "hash": "076c3b0746c4ca2921dba12d410e43edf9c89bececb05f186e5e99f993baba3b",
   "lastmod": "2026-12-06"
@@ -354,6 +426,10 @@
  "/games/disney-solitaire/conditions.html": {
   "hash": "164ea1dec15f5eeec35a19bf6f5ac43ecbfc28636b18169b94ca61a47b6f4b56",
   "lastmod": "2026-12-06"
+ },
+ "/games/disney-solitaire/conditions/": {
+  "hash": "4feebab69180d41e03c7aa4acbef4085ac955c17ef1bcd0eb95e3e76c44bdd83",
+  "lastmod": "2026-12-07"
  },
  "/games/disney-solitaire/contribute.html": {
   "hash": "119af0ae671a3e01f9e62f466bb9d92ca65de5d1b2632bc2d4cabdadbe8b868e",
@@ -387,6 +463,10 @@
   "hash": "d4af953b6a668b8005d9f5c28c0d2f02356ddfbe276a8f4662ed8a1ecb3c6785",
   "lastmod": "2026-12-06"
  },
+ "/games/doomsday-last-survivors/board.html": {
+  "hash": "71056c76f9defb72b5fa51aaa96a2566d166d1bbbed73b6d6a61efbd020df55f",
+  "lastmod": "2026-12-07"
+ },
  "/games/doomsday-last-survivors/castle.html": {
   "hash": "3a42054d4d94f5d0aad6ca55fe45cadddd382eaca1ba536a251cbc709a2e6a37",
   "lastmod": "2026-12-06"
@@ -394,6 +474,10 @@
  "/games/doomsday-last-survivors/conditions.html": {
   "hash": "73497b6554f00d0222f1602fda723550a76f7cd5de1f25e2500072620d1661ff",
   "lastmod": "2026-12-06"
+ },
+ "/games/doomsday-last-survivors/conditions/": {
+  "hash": "3a80f277ad8cdd2042bbd90151af5d66ab4b64bdc40a33a1f7fea8c242bf2c51",
+  "lastmod": "2026-12-07"
  },
  "/games/doomsday-last-survivors/contribute.html": {
   "hash": "55916ff5556b620e9832233d537e85b5c00d495b639ba2c6a7736fa4f4bf3445",
@@ -427,12 +511,20 @@
   "hash": "339bf8f5d371046b476e2d26d85edd84dad5fa0ec7c5c13f4834b436f7339c0f",
   "lastmod": "2026-12-07"
  },
+ "/games/family-island/board.html": {
+  "hash": "28d3292f5c697224cc9fde55a41bd8fb85670331a6f434d6eed0c2fd0d78d0ab",
+  "lastmod": "2026-12-07"
+ },
  "/games/family-island/castle.html": {
   "hash": "6261459ce5671a84684a6221d22c01e95ac039b41c3ba7af149b2d87fdd02d54",
   "lastmod": "2026-12-07"
  },
  "/games/family-island/conditions.html": {
   "hash": "58dba12d709f405fec63ab8877c9d627bdc0e60aa8ea154a3878f9889811e617",
+  "lastmod": "2026-12-07"
+ },
+ "/games/family-island/conditions/": {
+  "hash": "b16f179d9b0e3b50909d009107582af480a53d02b274a4c68e035f9aa525e475",
   "lastmod": "2026-12-07"
  },
  "/games/family-island/contribute.html": {
@@ -463,9 +555,17 @@
   "hash": "ead0bbef99bd97315019c3a9b869b3b6c0b4321ea2e5552b81faf14e22fdbfa3",
   "lastmod": "2026-12-06"
  },
+ "/games/fortivale-defenders/board.html": {
+  "hash": "161e5cd23db596697b358ab1f54c4db8da710af517e5d1ed264649bd0de802d8",
+  "lastmod": "2026-12-07"
+ },
  "/games/fortivale-defenders/conditions.html": {
   "hash": "04505a0bcf8c8d60cab9d43a0878132a9ab52f87a3c0f280a09ab64917993861",
   "lastmod": "2026-12-06"
+ },
+ "/games/fortivale-defenders/conditions/": {
+  "hash": "6ca485f5347971b4afa97037410748ce6fcb381779b9a7f9d56d3897c53949ca",
+  "lastmod": "2026-12-07"
  },
  "/games/fortivale-defenders/contribute.html": {
   "hash": "fc788cf05071d7f70a0256e12e1f7eff28a243e4cd1997e33e076d9906dd657c",
@@ -499,9 +599,17 @@
   "hash": "bf900adad2dafd66bacd8d898c0ab43d8fc3a4ed2151fe78b79888961ef7044e",
   "lastmod": "2026-12-06"
  },
+ "/games/gourmet-journey/board.html": {
+  "hash": "3dba525e319824589eb24ae109e7b10f4d3312f4be7941a362dfef211808a42d",
+  "lastmod": "2026-12-07"
+ },
  "/games/gourmet-journey/conditions.html": {
   "hash": "0e9cd0ef230e873a4627a1cc9fe35e796dc5fca158fcc634c6cc5a45ca3f3002",
   "lastmod": "2026-12-06"
+ },
+ "/games/gourmet-journey/conditions/": {
+  "hash": "9063b82ad0356377e3cd9120c75c78afa125b4746a424587245d2a4160b64035",
+  "lastmod": "2026-12-07"
  },
  "/games/gourmet-journey/contribute.html": {
   "hash": "f11b41fd54163d27a4b63b33dc7bfb401c647bc24be279c1da2d46813000b607",
@@ -539,12 +647,20 @@
   "hash": "fdf7bca4e738da8bdfc5b5b498dcca0964fc44c517e1580172c518201ecae1ef",
   "lastmod": "2026-12-07"
  },
+ "/games/hero-wars-alliance/board.html": {
+  "hash": "d63ead59648acbfd1a79e8d14e0ed430cbb04be0f13566c365b965d5958c5aef",
+  "lastmod": "2026-12-07"
+ },
  "/games/hero-wars-alliance/castle.html": {
   "hash": "7b43cc00e4f973704a7ada437917968bd35aec178c782680bd1f9cf76e808937",
   "lastmod": "2026-12-07"
  },
  "/games/hero-wars-alliance/conditions.html": {
   "hash": "b441b9ed4a30cb1db4cf82e3941056440ec4a4b332e0418ac25ebdc7d2e63351",
+  "lastmod": "2026-12-07"
+ },
+ "/games/hero-wars-alliance/conditions/": {
+  "hash": "59e861c513b2ff55624240c3adbe86faaf368fa0fd723453bea6773c4a2b3dbe",
   "lastmod": "2026-12-07"
  },
  "/games/hero-wars-alliance/contribute.html": {
@@ -579,8 +695,16 @@
   "hash": "2d44a8236b6c291c9ed386b8bf84b852fa47f0aacf31b6ccd4123934e84fd3d4",
   "lastmod": "2026-12-07"
  },
+ "/games/highroller-vegas/board.html": {
+  "hash": "9331a1254cce80850fff5259f7e8e992ab473370cdb0eb1a908d58fd0198ee44",
+  "lastmod": "2026-12-07"
+ },
  "/games/highroller-vegas/conditions.html": {
   "hash": "a86b58a7d853abeffcf13becc3618f48e433faa152d906d72009c5cdb5d6126f",
+  "lastmod": "2026-12-07"
+ },
+ "/games/highroller-vegas/conditions/": {
+  "hash": "ff5d91c10985839dbbc988d6c489c29425d5e73073227b4988e48f9b58fba9a1",
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/contribute.html": {
@@ -623,9 +747,17 @@
   "hash": "e05a53d50653867fc1fb67b51622483c29e587f3628f60e3e4a1b0ff877c8654",
   "lastmod": "2026-11-26"
  },
+ "/games/kingshot/board.html": {
+  "hash": "356307c8637c321aa1ced796dfd986e50b8a06a92a96539b314edebe2bb6e728",
+  "lastmod": "2026-12-07"
+ },
  "/games/kingshot/conditions.html": {
   "hash": "aa5bea35b36ee390cf4f66aaee24320da34c74b92cd91f419d293c166913bb82",
   "lastmod": "2026-11-26"
+ },
+ "/games/kingshot/conditions/": {
+  "hash": "070c5d06913a9dd4221ebc267b0d15482456457432a1890ced7669db8f780d8e",
+  "lastmod": "2026-12-07"
  },
  "/games/kingshot/contribute.html": {
   "hash": "3030eff1ec1c29a569319652d7afac608aa9a0917b6e099b69382e326f874f8f",
@@ -903,6 +1035,10 @@
   "hash": "a02c3020500244f2a03b6c58d795c3b08e4cdaa1a8d0898efe14e02fa4c53573",
   "lastmod": "2026-12-06"
  },
+ "/games/kinoko-densetsu/board.html": {
+  "hash": "5e8b2283b884acb81db0454eb3371221eebc927d96a8e94bfd8297be1a2b5b41",
+  "lastmod": "2026-12-07"
+ },
  "/games/kinoko-densetsu/castle.html": {
   "hash": "c11ea354a4779919b592eabf36761818a777affa1018e29d1387b23297b6545f",
   "lastmod": "2026-12-06"
@@ -910,6 +1046,10 @@
  "/games/kinoko-densetsu/conditions.html": {
   "hash": "9d28d6ac1b8c265b00220ffbcba510973afd228653e3a2cd5b8f4f2f481ce105",
   "lastmod": "2026-12-06"
+ },
+ "/games/kinoko-densetsu/conditions/": {
+  "hash": "d6f00133e7e3bd64d643dc88b83cfc3109f963881b1f7d12ff468d1c8f7883ee",
+  "lastmod": "2026-12-07"
  },
  "/games/kinoko-densetsu/contribute.html": {
   "hash": "9c0114d9d73b81b237b3b8979b886766883159c85274b4259bdc2a775b0ba5e5",
@@ -942,6 +1082,10 @@
  "/games/last-asylum-plague/": {
   "hash": "65d2d6bffd6bdf6e8015b109acd308ff3c5c3f2e0f4da782eb79580461b59c5e",
   "lastmod": "2026-12-06"
+ },
+ "/games/last-asylum-plague/board.html": {
+  "hash": "285cc21c949193e5c74058c60ae18e10b5f505ad184a099323ab27a96aec63eb",
+  "lastmod": "2026-12-07"
  },
  "/games/last-asylum-plague/castle.html": {
   "hash": "bb9a068c1de9657e6ec29062261659b008916973b79d7161e989d53dbc0e86a9",
@@ -991,6 +1135,10 @@
   "hash": "cb75ec57e54b6bbd93355412057ee9a27279ef143c50c8b6c500baa2c76ea0ca",
   "lastmod": "2026-12-06"
  },
+ "/games/mafia-city/board.html": {
+  "hash": "24a398960574129ce71b5eb007a79a6958ce13ee1f2d2898a6d0ab3dcd090705",
+  "lastmod": "2026-12-07"
+ },
  "/games/mafia-city/castle.html": {
   "hash": "5db36495e294fa8a6fe8badd1907fc4a3aee23332f7e4c5c5762d873cf572edc",
   "lastmod": "2026-12-06"
@@ -998,6 +1146,10 @@
  "/games/mafia-city/conditions.html": {
   "hash": "14b7a5e8e4b97a3470eb9131d168632e87f100d38cccb5a9342bc11d28a2f0ed",
   "lastmod": "2026-12-06"
+ },
+ "/games/mafia-city/conditions/": {
+  "hash": "fd77379e472b851844d3c511bd7fc27f8b8792c0a61766e8d01e185e36f1d0c0",
+  "lastmod": "2026-12-07"
  },
  "/games/mafia-city/contribute.html": {
   "hash": "51f333a703fbdd945ff6d4a081e616a2208d9d1b00b3ba35a762772e37ac0c94",
@@ -1030,6 +1182,10 @@
  "/games/memento-mori/": {
   "hash": "560675108f1fe8b00daf3aadfd4371510f0683efba460d2b56c46aff0d721da9",
   "lastmod": "2026-12-03"
+ },
+ "/games/memento-mori/board.html": {
+  "hash": "749ec0379254239648d9ea811ad9a06ebbb7864fe4a742da0619dec9de1540fc",
+  "lastmod": "2026-12-07"
  },
  "/games/memento-mori/char-aa-sky.html": {
   "hash": "3a523264ea159d3459056c7651f59dd4fea79c1283466717c948b1718bbe7f47",
@@ -1639,6 +1795,10 @@
   "hash": "5d317ebd46d22fd6f8dda07d35a8d1d177158c7a1ed7f0e3f555dcce994ff800",
   "lastmod": "2026-12-03"
  },
+ "/games/memento-mori/conditions/": {
+  "hash": "ca08d21cebe55bd23ea5406e3c12ac95d7ef2a1ab92b31c6222bf551bc93e232",
+  "lastmod": "2026-12-07"
+ },
  "/games/memento-mori/contribute.html": {
   "hash": "e5840f1d974dba828f8fbd19309534f4ae16e39a6493030d73a29a2f151049ec",
   "lastmod": "2026-11-27"
@@ -1706,6 +1866,10 @@
  "/games/memento-mori/pc.html": {
   "hash": "49a986a421f051a1b9a94c59f4de02faf6dfa7b5e964d1aaabf838ae8c2caf1b",
   "lastmod": "2026-11-27"
+ },
+ "/games/memento-mori/rank-progression-guide/": {
+  "hash": "00ec9b718ba068bd9d1780a570a42696b5c8fbe3615db7dfe378811b102ee3bd",
+  "lastmod": "2026-12-07"
  },
  "/games/memento-mori/rank.html": {
   "hash": "40b0cd58815c08b4518d3418a0d727253c51c2e37bd2daeb4a979dfc3aecc328",
@@ -2387,12 +2551,20 @@
   "hash": "2f07a320b4b9fb3ebf7349a43b9c454addaf34dae909f7bf3174a13a52b69f80",
   "lastmod": "2026-12-07"
  },
+ "/games/merge-cooking/board.html": {
+  "hash": "4d25bc77f6e6f5f76bdb3723893288c9c97b0c571c6b7c17a2d91d2488715710",
+  "lastmod": "2026-12-07"
+ },
  "/games/merge-cooking/castle.html": {
   "hash": "a0204df13f072d6966cf57ae59e13a33e313b6583e6eba03df07de2b689ade3c",
   "lastmod": "2026-12-07"
  },
  "/games/merge-cooking/conditions.html": {
   "hash": "3d9001605c427e923102645ed987518fa00f10583574ea1d9eb67f17a9a2fb38",
+  "lastmod": "2026-12-07"
+ },
+ "/games/merge-cooking/conditions/": {
+  "hash": "a05319f969fa1a7cf50cf3aca23bfdbc75261ad3508f1ca6edf6193d4cd31e0a",
   "lastmod": "2026-12-07"
  },
  "/games/merge-cooking/contribute.html": {
@@ -2427,8 +2599,16 @@
   "hash": "30bb8a8c204acfa0b112896899f0cbd0c9439e1fa26ace1e00c83a10f5701b63",
   "lastmod": "2026-12-07"
  },
+ "/games/mistplay/board.html": {
+  "hash": "1880c0a41008eb553f21f362b41419a626fc738ea5c8fa7f104306ed9fe98066",
+  "lastmod": "2026-12-07"
+ },
  "/games/mistplay/conditions.html": {
   "hash": "d06e7498169c1612f8abc092bfdf592234a570a610dde2c65aab6319e70ecabc",
+  "lastmod": "2026-12-07"
+ },
+ "/games/mistplay/conditions/": {
+  "hash": "13bf40de388ac51905f275cbd6f461ec19bd70bb443084db355b20b477c17e3a",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/contribute.html": {
@@ -2448,7 +2628,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/hapitas-offer-progression/": {
-  "hash": "87bd54d18fbc8f4ed980d04be07e3eb7dbae05de1f210edc0d1186d9cb621b90",
+  "hash": "39ad40ad135b2a03f2660e8560d85dc08cc21abac183ef67d9212e6fff703075",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/how-units-and-checkpoints-work/": {
@@ -2467,12 +2647,20 @@
   "hash": "4d3ac23b9031667631fe26cf0b358925c64e9d6988d6f41a56d34ed094132a5a",
   "lastmod": "2026-12-07"
  },
+ "/games/moman-time/board.html": {
+  "hash": "a67d27204d72a76d50b7c54fbc70ebcb2fa5d7c83c8eb6ca4e3d2884c274a173",
+  "lastmod": "2026-12-07"
+ },
  "/games/moman-time/codes.html": {
   "hash": "d81ef9ca288e641393f60f0647ecb668c82e85fca747d8286c4a7069edf3485a",
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/conditions.html": {
   "hash": "dc3010a9dfa1c74991f30b32fb7e7749340cf7159702786bf0c901fc1c2532f4",
+  "lastmod": "2026-12-07"
+ },
+ "/games/moman-time/conditions/": {
+  "hash": "32677175d653a90ffab77d5e0930aae6e0150e40e883aa6c2fa5dbc7f31f2e46",
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/contribute.html": {
@@ -2515,6 +2703,10 @@
   "hash": "a7ed90f2bd3ec363b8900efb31f1f7db55ac2a4b62f428b382eaac7cea8b58ea",
   "lastmod": "2026-11-25"
  },
+ "/games/monopoly-go/board.html": {
+  "hash": "06ea0e45d94bf31a78fbccd93de052d5b585ba5251c873fe7002c02b98619751",
+  "lastmod": "2026-12-07"
+ },
  "/games/monopoly-go/castle.html": {
   "hash": "3cdeb4405f8cb2e20cce1d30a955ea187c032f0d25c8ec3cddbdedba8041088b",
   "lastmod": "2026-12-06"
@@ -2522,6 +2714,10 @@
  "/games/monopoly-go/conditions.html": {
   "hash": "69e5f75723c1bde257e94980b61c6219256b54306224a4fe1de6ec5dc2c3df8e",
   "lastmod": "2026-12-06"
+ },
+ "/games/monopoly-go/conditions/": {
+  "hash": "f2d4f6cc37d41ee0f09994d99b4f632067afef8ef2b0adb2e9cfebdb4c068e20",
+  "lastmod": "2026-12-07"
  },
  "/games/monopoly-go/contribute.html": {
   "hash": "5ce0dadfa09f169577968fe32038d24f1c8991e224eedc9d231a1b383d8241a1",
@@ -2551,6 +2747,14 @@
   "hash": "d2f6b8c58779806c8bab3c0e7f58f0dbf4d9c5052a61a45e287b75811344326e",
   "lastmod": "2026-12-05"
  },
+ "/games/nekketsu-daisakusen/board.html": {
+  "hash": "9c717db75a74645176cce6eb933defa8ffa5576b4f6a9c5bd57fd0dc91ad818c",
+  "lastmod": "2026-12-07"
+ },
+ "/games/nekketsu-daisakusen/chapter-clear-guide/": {
+  "hash": "b62bc5c6892a332a3108d1b2c8fcea90d77c36082795edf36324d322940c7d27",
+  "lastmod": "2026-12-07"
+ },
  "/games/nekketsu-daisakusen/chapters-early.html": {
   "hash": "552fd5a91789eb6870478853c9939d7e7c1c44f3ceffaf30b70f0858d29dccf7",
   "lastmod": "2026-12-05"
@@ -2570,6 +2774,10 @@
  "/games/nekketsu-daisakusen/conditions.html": {
   "hash": "1a07dd55437bf4eebf8061fa24547bee1147429f18186c70d876d35fec61c0bc",
   "lastmod": "2026-12-05"
+ },
+ "/games/nekketsu-daisakusen/conditions/": {
+  "hash": "66b735cce96c1c4a98a916e08b15dd1b5e2c2ba3432ec898a1460bb7cd6f0ff8",
+  "lastmod": "2026-12-07"
  },
  "/games/nekketsu-daisakusen/contribute.html": {
   "hash": "7fd0f904bdeca7cab3bcbea07f53bcca40efcea60935561ade64d39f63c82323",
@@ -2619,6 +2827,10 @@
   "hash": "ad4c7a58cbd293598dbe91ecba841709a5d6ebc29ca83f957a3d1dc0b61d0ead",
   "lastmod": "2026-12-06"
  },
+ "/games/puzzles-and-chaos/board.html": {
+  "hash": "36777bbe2952112a3c5c0a279ae490919f58a40cb2ff0fc40abaa9103e6ff353",
+  "lastmod": "2026-12-07"
+ },
  "/games/puzzles-and-chaos/castle.html": {
   "hash": "093f8f098ed836c61c68d11e2bab0400611fa024b0226564d330ebb1b61c0cad",
   "lastmod": "2026-12-06"
@@ -2630,6 +2842,10 @@
  "/games/puzzles-and-chaos/conditions.html": {
   "hash": "68813d1b3d587c95b431e351b3dc9430fc8a7a913d77c3c58dc720b3ae81410a",
   "lastmod": "2026-12-06"
+ },
+ "/games/puzzles-and-chaos/conditions/": {
+  "hash": "7fad0ac9a771d87400e428aec4bc6f276e69f288325042fa30a035ca3fecb1af",
+  "lastmod": "2026-12-07"
  },
  "/games/puzzles-and-chaos/contribute.html": {
   "hash": "fb7e5b8312a4b91793c87e77b147595255f47d700d3988acb74216bed6e97a43",
@@ -2659,6 +2875,10 @@
   "hash": "9a5bb64b51e53388452bfee7638888efdc2c215d681d838ab5222b724fd20716",
   "lastmod": "2026-12-06"
  },
+ "/games/puzzles-and-conquest/board.html": {
+  "hash": "d89efb8ef6eb50a834e652a266be54d64c02ea364a5ceb1e0f8c9728b8209b6b",
+  "lastmod": "2026-12-07"
+ },
  "/games/puzzles-and-conquest/castle-level-guide/": {
   "hash": "4bedee79eb753b70e5bd4b94cd5053d72fd912814a3f2c0bffb00c30d71c0a3f",
   "lastmod": "2026-11-25"
@@ -2670,6 +2890,10 @@
  "/games/puzzles-and-conquest/conditions.html": {
   "hash": "62a6ab7b6c6894e890b539c8de09b28a789c4948f4bdf4156f0c01de78e9ea77",
   "lastmod": "2026-12-06"
+ },
+ "/games/puzzles-and-conquest/conditions/": {
+  "hash": "10e0c80a627fdf9e7cfefe41df77dc281d39780a8e88bc87352b1c28b7c666c1",
+  "lastmod": "2026-12-07"
  },
  "/games/puzzles-and-conquest/contribute.html": {
   "hash": "053d1546cd215c1dec8c9f00911ebcdcce36577df3597a9b6d919d569d688742",
@@ -2702,6 +2926,14 @@
  "/games/puzzles-and-survival/all-pages.html": {
   "hash": "1b5a08b268b41b82d3941be06da4d8cb35b2e17cb511f97bfac1aae7f52ec118",
   "lastmod": "2026-11-26"
+ },
+ "/games/puzzles-and-survival/board.html": {
+  "hash": "0c042bd60e4206a0f5491fb6c53d14563c0d43ccf19161c83d4f3af25c369063",
+  "lastmod": "2026-12-07"
+ },
+ "/games/puzzles-and-survival/conditions/": {
+  "hash": "42ff3335fc26a7b0230b3e7f53b7439e167fe13f9dc4f6d2df20185c15a348f2",
+  "lastmod": "2026-12-07"
  },
  "/games/puzzles-and-survival/contribute.html": {
   "hash": "9cead1c30528cfa72a707517e5f7b45345dfcabdaf9816819ccb3280cd238aaf",
@@ -3271,12 +3503,20 @@
   "hash": "fa0909a517d7e7d8a94c5608e844b927191766e91f3d9bce01451e907f3605fe",
   "lastmod": "2026-12-07"
  },
+ "/games/rock-n-cash-casino/board.html": {
+  "hash": "ccae247770f6c3f3c8c441a2a9c9ce0e521cce296efcbfad08c783dd508a1ef5",
+  "lastmod": "2026-12-07"
+ },
  "/games/rock-n-cash-casino/castle.html": {
   "hash": "527a3f0ee9286b11ef29493712e0a0dc0e5b4215d0a324f94435134a70c9dc01",
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/conditions.html": {
   "hash": "5382d1a58dce9b97dc3f2020a9b9986e2fcfbe1417365cd70e3bf9530bfeb298",
+  "lastmod": "2026-12-07"
+ },
+ "/games/rock-n-cash-casino/conditions/": {
+  "hash": "b991ac666865d113aafef704db1f9579a656809a8902e292d6e5e5b8a7691fda",
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/contribute.html": {
@@ -3311,9 +3551,17 @@
   "hash": "04b72ac71e5881882ed49abf67a589ce84aa59813ea78c5ea794b40096c948c5",
   "lastmod": "2026-12-06"
  },
+ "/games/royal-kingdom/board.html": {
+  "hash": "7c8e181f5bafee5ce76d9ffc6d26aa26a824899834146f15deb7054207da82aa",
+  "lastmod": "2026-12-07"
+ },
  "/games/royal-kingdom/conditions.html": {
   "hash": "cf3b59628158ed0d35cd54c2da80efb17b24eebfe1d24aa6a52c9b01677fd25f",
   "lastmod": "2026-12-06"
+ },
+ "/games/royal-kingdom/conditions/": {
+  "hash": "e3b2607aeb0908472b01b84dca1e78c1083ebb237c0fd16f1f83eea0c5e92bbb",
+  "lastmod": "2026-12-07"
  },
  "/games/royal-kingdom/contribute.html": {
   "hash": "9dd8ce25a779b222699f8af6a35093d4740136c74cdd4cc875faa8fad7364b14",
@@ -3351,6 +3599,10 @@
   "hash": "8c379a772dcfb82272282b21fe125fb87f493e35e7906e7d6dbb50b1ab1fa351",
   "lastmod": "2026-12-06"
  },
+ "/games/royal-match/area-stage-conversion/": {
+  "hash": "b2120431259e3a0c4b7f0ae0b9306be16487e9a93f19bc03c625388a19821c29",
+  "lastmod": "2026-12-07"
+ },
  "/games/royal-match/areas.html": {
   "hash": "e243a592e969c36f466576326e36da72832d1f57002695221a38f6b4f84a746c",
   "lastmod": "2026-12-06"
@@ -3371,6 +3623,10 @@
   "hash": "d5fde7e6989a7e657f134b087483127ddcb67b18ddcb5ef7bed2e15e9762f95c",
   "lastmod": "2026-12-06"
  },
+ "/games/royal-match/conditions/": {
+  "hash": "09455c4905c708d4fbeb8dae9ebcc94375f4039f2402037140f7b7eaa3d060fc",
+  "lastmod": "2026-12-07"
+ },
  "/games/royal-match/events.html": {
   "hash": "bcaf570c3941ed85c15b96187962b78f65000bae68b972010cc280ec8ccc5a55",
   "lastmod": "2026-12-06"
@@ -3382,6 +3638,10 @@
  "/games/royal-match/free-coins-and-boosters.html": {
   "hash": "b2bf311c089bbf820cc340bee6fe2f95a4db6d1c88b9cd983a081e38b3c6b20f",
   "lastmod": "2026-12-06"
+ },
+ "/games/royal-match/free-coins-and-boosters/": {
+  "hash": "d538e1461be2275290768f589d15810cbe9a31969f562672f3e3fa4ad43390eb",
+  "lastmod": "2026-12-07"
  },
  "/games/royal-match/obstacles.html": {
   "hash": "a33a9cfeb2b784fceb169bf940c24ed28dc1ada8e764bed8d804f68e2eb12b7a",
@@ -3403,9 +3663,17 @@
   "hash": "f5025e20f26ef46b3d37f9e109c2894d35fc35e6f6c3c2de1908e2a6fbac249c",
   "lastmod": "2026-12-05"
  },
+ "/games/sengoku-fubu/board.html": {
+  "hash": "15afe51035f2c4b7f4ecbcebf2ae206f55e92ddd8cfde1b6921df934a904953b",
+  "lastmod": "2026-12-07"
+ },
  "/games/sengoku-fubu/conditions.html": {
   "hash": "d174e690e40c06acce192a5fbe6e3fa6b941d57ffa7c302e1864325f52552a2e",
   "lastmod": "2026-12-05"
+ },
+ "/games/sengoku-fubu/conditions/": {
+  "hash": "ee81e6463dc85814250f29967d5f1696209f7d1e91be6cefaaa61a0e8fdffbc6",
+  "lastmod": "2026-12-07"
  },
  "/games/sengoku-fubu/contribute.html": {
   "hash": "37568879aeffc729b40c094459cf11212c11b1682e49bf7a7d2529c18f08498e",
@@ -3679,6 +3947,10 @@
   "hash": "85e175b4826d0b2c7f1caf4212a02e35f76c4b665490859afb9fba8f068b2610",
   "lastmod": "2026-12-06"
  },
+ "/games/shonin-horoki/board.html": {
+  "hash": "d9003f2652904e2163e5f98d3cf49cd7964d666454b5f4f24778ec4f317093f0",
+  "lastmod": "2026-12-07"
+ },
  "/games/shonin-horoki/castle.html": {
   "hash": "f1daab7aa17ad6f6b6c771d2f5f778e5822761cb9dcf6f5637cafafb649b2242",
   "lastmod": "2026-12-06"
@@ -3686,6 +3958,10 @@
  "/games/shonin-horoki/conditions.html": {
   "hash": "66397dc915862490e5081fa2068e517e5cf1be5a7087290f423f8db0ea5184ee",
   "lastmod": "2026-12-06"
+ },
+ "/games/shonin-horoki/conditions/": {
+  "hash": "c9f6143a15cb3661419b2abc449f67f7b0f2b765fc6a83ce2dd93123a28c6f00",
+  "lastmod": "2026-12-07"
  },
  "/games/shonin-horoki/contribute.html": {
   "hash": "d85d96c5cad951677fad326f298ffb91f8c354bb31f1a48b75eb59726dbd152a",
@@ -3719,6 +3995,10 @@
   "hash": "9b885a17e89ebe5b38fdfa22deeb2577e4a74f713318bd58ccc9f41738ff6ba9",
   "lastmod": "2026-12-06"
  },
+ "/games/shukka-buta/board.html": {
+  "hash": "63d91d97329079a8751c9ed7417056deb81d47d86e2caf524abe579f58a26356",
+  "lastmod": "2026-12-07"
+ },
  "/games/shukka-buta/castle.html": {
   "hash": "6df154d2aa715d1b7a41aebb42b4f5fa698aee6fb76149269798cc09715cc2f1",
   "lastmod": "2026-12-06"
@@ -3726,6 +4006,10 @@
  "/games/shukka-buta/conditions.html": {
   "hash": "f89492fcb7106bc69c8349346a1556b56309d337ef9552922593f3344ede0913",
   "lastmod": "2026-12-06"
+ },
+ "/games/shukka-buta/conditions/": {
+  "hash": "ef79f35b550b016d7ffa44b53fda08cd9e433168dcd77ee6435b71823f68ac6e",
+  "lastmod": "2026-12-07"
  },
  "/games/shukka-buta/contribute.html": {
   "hash": "5afb4b1abc72b115347f391a944d81e6e37e033dcb4ae829e4a615d3031aa75f",
@@ -3759,6 +4043,10 @@
   "hash": "3d28f3b4b2f9f86ba73184562887a6c429444ce42cba8a81bd40a189fd7dcdec",
   "lastmod": "2026-12-06"
  },
+ "/games/slot-mate/board.html": {
+  "hash": "f6b23d3086b6e5a9c3910bc24904e87f8a0e57a6979af240ecac577df47ce136",
+  "lastmod": "2026-12-07"
+ },
  "/games/slot-mate/castle.html": {
   "hash": "fe15d41146f6de81b27521047f7bc2b52edcc8227e3da2e5156b165de67fd1ad",
   "lastmod": "2026-12-06"
@@ -3766,6 +4054,10 @@
  "/games/slot-mate/conditions.html": {
   "hash": "7b2d731c51df5f3486dc1df99c6ae82b1aa5babacb17ee3eba261a4ec98833b2",
   "lastmod": "2026-12-06"
+ },
+ "/games/slot-mate/conditions/": {
+  "hash": "6b47d58acde2c6a5382e525f514b46c1507a5d36b6cbad713b79e474736564f1",
+  "lastmod": "2026-12-07"
  },
  "/games/slot-mate/contribute.html": {
   "hash": "c4123b5893546d3f774fb295864f3c6201aa610a500f69aca8795bed16a9ef33",
@@ -3799,6 +4091,10 @@
   "hash": "67f6bbaf08c9547091de6853b7c8775a3d0140513f16b9d32259180019b91c45",
   "lastmod": "2026-12-05"
  },
+ "/games/tenchi-eiyuden/board.html": {
+  "hash": "799df14906edc7f77054b7f9e8245474c4f6af6c2748518bbcf82e5c00466ef3",
+  "lastmod": "2026-12-07"
+ },
  "/games/tenchi-eiyuden/bosses.html": {
   "hash": "5fac72a8ee6d523918053042f7c5b6878757d63091f92b94abda978b7f9e7084",
   "lastmod": "2026-12-05"
@@ -3827,6 +4123,10 @@
   "hash": "bc1d15efcc9fbcae8ef56a7ababe6198ac177f2891ffdc057afa798606969f1e",
   "lastmod": "2026-12-05"
  },
+ "/games/tenchi-eiyuden/chapter-progression-guide/": {
+  "hash": "1307ee12783b023193a062d37c5639215793b894e88ad67482c23ef8c623478a",
+  "lastmod": "2026-12-07"
+ },
  "/games/tenchi-eiyuden/chapters.html": {
   "hash": "9ca80644adbd41a2902def2586f93c5568fb25bd1715b94162003d6a0fc8b6da",
   "lastmod": "2026-12-05"
@@ -3834,6 +4134,10 @@
  "/games/tenchi-eiyuden/conditions.html": {
   "hash": "61356c53f01ad528df60dbfd8917a7006979dd5d46edc2e85d1beb58b5411cc4",
   "lastmod": "2026-12-05"
+ },
+ "/games/tenchi-eiyuden/conditions/": {
+  "hash": "8c00b5d6593bbd3a29b5ba647ab26053a74a2586563a0e1af0df72678c7062d9",
+  "lastmod": "2026-12-07"
  },
  "/games/tenchi-eiyuden/contribute.html": {
   "hash": "ba17055eaf4bedb92619449099d19515fad2ceb74938be9dcd8fcf7e02ceee78",
@@ -3955,6 +4259,10 @@
   "hash": "bd33de5a5eff6bac3735551d7f4d038b0c0ba28a0ded0d6f19334162ed19da86",
   "lastmod": "2026-12-06"
  },
+ "/games/the-ants/board.html": {
+  "hash": "5801404994f416810021f98258b44e248b29e9defba1d2d7c6cdc2c178e4b0cc",
+  "lastmod": "2026-12-07"
+ },
  "/games/the-ants/castle.html": {
   "hash": "c1ccf1a463fdc5aa0d933184c85a22a0ca44b5ceecbdc51ed4fb546f84c093aa",
   "lastmod": "2026-12-06"
@@ -3962,6 +4270,10 @@
  "/games/the-ants/conditions.html": {
   "hash": "35294e1b0ecc570cc1962a802253c706a3f4bb1c4e98c08e1047dbde7b26d88b",
   "lastmod": "2026-12-06"
+ },
+ "/games/the-ants/conditions/": {
+  "hash": "3cd644a38891b60f0b73455718091c46a30e4d69ec02b641a6028dffae869d07",
+  "lastmod": "2026-12-07"
  },
  "/games/the-ants/contribute.html": {
   "hash": "93a227c746fb42958658947646e2d256e337236ea582019771788fd991919870",
@@ -3995,9 +4307,17 @@
   "hash": "83481b931903e949fcbf2a645b2e1fb83268998d221759c7020ddc5233017ee0",
   "lastmod": "2026-11-27"
  },
+ "/games/the-grand-mafia/board.html": {
+  "hash": "376c101393f0480fa73ab2c2a2e5fd50ae9ea0683b49bf609f57ef7a9cbe4f06",
+  "lastmod": "2026-12-07"
+ },
  "/games/the-grand-mafia/conditions.html": {
   "hash": "f511ece036007dd70e29178cadefb2eb5e878967883402cdb188035486e471af",
   "lastmod": "2026-11-27"
+ },
+ "/games/the-grand-mafia/conditions/": {
+  "hash": "71f758b168f53b29a37940c10bf220899dbe0daa9b8f6444e2988475621fcf66",
+  "lastmod": "2026-12-07"
  },
  "/games/the-grand-mafia/contribute.html": {
   "hash": "17a32bc2675143dd115dcc1225ae9af56a41be490173ddfbb18c9e0ed13d5144",
@@ -4295,12 +4615,20 @@
   "hash": "4075825385f9177c0b8daf951c557c964c55b505d3e3e61a95c5da654832dee6",
   "lastmod": "2026-12-07"
  },
+ "/games/tiles-mystery-stacked-match/board.html": {
+  "hash": "29db3892fee26533d4ec5446fc99d06de8c14433205af7073584d53ab13816cd",
+  "lastmod": "2026-12-07"
+ },
  "/games/tiles-mystery-stacked-match/codes.html": {
   "hash": "45637c44eb99467801be75fb2ab202149606461585c4d1cb917ad4a0c0bdb9e5",
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/conditions.html": {
   "hash": "2f2a332e1cf490bb8c0bbd7221354a0cb01be9025a490a80c386572ec37047fa",
+  "lastmod": "2026-12-07"
+ },
+ "/games/tiles-mystery-stacked-match/conditions/": {
+  "hash": "8f355105d867d8ff0b8a805f5bd9cb711dbd415c857212368842b0059435dad3",
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/contribute.html": {
@@ -4335,12 +4663,20 @@
   "hash": "9acacfc9026ce4f5632f4791b3538f58baaf99bf3fc433ecd3383bad209bc430",
   "lastmod": "2026-12-07"
  },
+ "/games/toon-blast/board.html": {
+  "hash": "97d9fd2b0f6c6d494a256509958b33e61a1c4d9865c8de73c825d71316de7019",
+  "lastmod": "2026-12-07"
+ },
  "/games/toon-blast/castle.html": {
   "hash": "6c1c4e56a3a73e5ca5a79d385cfe6ea6e51d2b38d54468c7cae779108ce7b5cc",
   "lastmod": "2026-12-07"
  },
  "/games/toon-blast/conditions.html": {
   "hash": "b59ef89dafd6c28d3facdb9bfa2d1dde4b461bd01435862ee632abab15513e13",
+  "lastmod": "2026-12-07"
+ },
+ "/games/toon-blast/conditions/": {
+  "hash": "ea7dd6aad2695cee267cc4fdd339ddd44117ba28331e6da63f49882897b0351a",
   "lastmod": "2026-12-07"
  },
  "/games/toon-blast/contribute.html": {
@@ -4371,12 +4707,20 @@
   "hash": "7a266eeb3d97e1087103aabbe7e1c63053d91629b8400d939c048427b48c2fd4",
   "lastmod": "2026-12-07"
  },
+ "/games/top-war/board.html": {
+  "hash": "9a7a0e3dcd6dbcbdbb0cf7ea591819b6ca137decf288877fa175c47ae967a412",
+  "lastmod": "2026-12-07"
+ },
  "/games/top-war/castle.html": {
   "hash": "7fb130ec77394f37f9ca6717be3000f00874f54a62a5acb0871f2e03b70eeba0",
   "lastmod": "2026-12-07"
  },
  "/games/top-war/conditions.html": {
   "hash": "4537918a37eba9aa2fa6fb9bcb0180dec27dbb6c0a45de672ffb2c7d3114b7ec",
+  "lastmod": "2026-12-07"
+ },
+ "/games/top-war/conditions/": {
+  "hash": "967154491dbe512dc299dc7ea470edd1631e18475f7b96479502cef047d88de0",
   "lastmod": "2026-12-07"
  },
  "/games/top-war/contribute.html": {
@@ -4411,6 +4755,10 @@
   "hash": "470d0c3a0103b85c375fb077c0a21112ab7fe0a04f364d4d9b26451939c16252",
   "lastmod": "2026-12-05"
  },
+ "/games/township/board.html": {
+  "hash": "3833965170a9d33c54515d4c3df1e73ee904d170673e856aea02abaf676a2759",
+  "lastmod": "2026-12-07"
+ },
  "/games/township/community.html": {
   "hash": "784444c3fa6bb842dd36b37e955944c1772adedea11e2140784d2fe997028e85",
   "lastmod": "2026-12-05"
@@ -4418,6 +4766,10 @@
  "/games/township/conditions.html": {
   "hash": "0a527879b7a935bb9fa7a800fc2e39f773425ae5be2df3cbf8b69663699a3fd1",
   "lastmod": "2026-12-05"
+ },
+ "/games/township/conditions/": {
+  "hash": "b62ec29ec8ffec693f4b09e540c4a67dc91471c7e36dd843c6c39155f481e605",
+  "lastmod": "2026-12-07"
  },
  "/games/township/contribute.html": {
   "hash": "3c0576047f31f4bff5b7a9c0ecb11dbaac0e5ad0c17bb1ea3726631e4723f24e",
@@ -4751,6 +5103,10 @@
   "hash": "b48721f01ae739027c9c5a476351305c16382adbaf1054e3c0cd489bcae5f205",
   "lastmod": "2026-12-05"
  },
+ "/games/township/player-level-progression/": {
+  "hash": "f7b33dcf458406dad840534db02bfb328c893a3597e446a5f9e5ac47141cc35d",
+  "lastmod": "2026-12-07"
+ },
  "/games/township/tool-level-simulator.html": {
   "hash": "fb0a7f0197e7791458e0168bc211a179f0b1c3f4f61e752630a31a9295abfa66",
   "lastmod": "2026-12-05"
@@ -4807,9 +5163,17 @@
   "hash": "b6f2385aaec47e7ea3c1a546960d8d66ff8687b1b94b8abb0691cf41c6024bd4",
   "lastmod": "2026-12-05"
  },
+ "/games/tub-match-3d/board.html": {
+  "hash": "fa5d71ea4bb40bd4b2ab0ae2be6b08b7dcd8c165ff17d08449add9085b8bd20a",
+  "lastmod": "2026-12-07"
+ },
  "/games/tub-match-3d/conditions.html": {
   "hash": "bb576ab24404dd40a9614166665d6361436f00b2ddacd2ae68b6c5fb4829195d",
   "lastmod": "2026-12-05"
+ },
+ "/games/tub-match-3d/conditions/": {
+  "hash": "14805bff2c2b6dcf81037dcadd3300baa32f4e63648540be2307fd213fca7d6c",
+  "lastmod": "2026-12-07"
  },
  "/games/tub-match-3d/contribute.html": {
   "hash": "1d7651ccacc62bf46ac7238a151c6059f83344c377f97a5b94189de97f7fa6a4",
@@ -4855,12 +5219,24 @@
   "hash": "5b82ad3004045d90852c5046356bcc70d98157ac152b10736f9073f80a8d5a5c",
   "lastmod": "2026-12-05"
  },
+ "/games/tub-match-3d/tub-match-level-pace-guide/": {
+  "hash": "56ada34d22bf78fa310426c575b40df14f22d84874681a13ad47c05f016939dc",
+  "lastmod": "2026-12-07"
+ },
  "/games/vegas-craze-casino/": {
   "hash": "6c710783165480e30187b29a5da198dc920ce0f406a8b37af72dc5928cd6d223",
   "lastmod": "2026-12-07"
  },
+ "/games/vegas-craze-casino/board.html": {
+  "hash": "b0ff93d13eebe1a2e44fb812e1b454886c1087408720254c3e6f62246ffddbcd",
+  "lastmod": "2026-12-07"
+ },
  "/games/vegas-craze-casino/conditions.html": {
   "hash": "9eab6bc871157ac5d538eace8045080b6a5225b676aa1bb81404c1158b2d4293",
+  "lastmod": "2026-12-07"
+ },
+ "/games/vegas-craze-casino/conditions/": {
+  "hash": "3376edda1cb0ad0fab16dcc57b01aaf221ed1f4d8cb822b04e54452c31801ae2",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/contribute.html": {
@@ -4879,6 +5255,10 @@
   "hash": "82a4fa43062333f55825f4751d56133a95a390f5c130d4577f5695f38cee0b09",
   "lastmod": "2026-12-07"
  },
+ "/games/vegas-craze-casino/level-progression-guide/": {
+  "hash": "0c5325fde958143e3de2e4901c12f9418efe4f0db709991f28336c50a75a8dbd",
+  "lastmod": "2026-12-07"
+ },
  "/games/vegas-craze-casino/level.html": {
   "hash": "8154149efdbf66ad5fe704c5f109cc650e7fb8cec475bc02dfb434631d77c5f5",
   "lastmod": "2026-12-07"
@@ -4891,6 +5271,10 @@
   "hash": "35448970f0501c14b1732b7fde67a6d1359e74c2c7f05eab8487beda82de98c9",
   "lastmod": "2026-12-06"
  },
+ "/games/viking-rise/board.html": {
+  "hash": "46ab7f3224ae172912a9f0e678c3bf2bf5702b8a9010de9d5d5280ad6ed44401",
+  "lastmod": "2026-12-07"
+ },
  "/games/viking-rise/castle.html": {
   "hash": "aeeb001bd5019727a001b8cec75d2f25deff181842670e5e84a70aac4cf8f375",
   "lastmod": "2026-12-06"
@@ -4902,6 +5286,10 @@
  "/games/viking-rise/conditions.html": {
   "hash": "c51c3137126a14d30121c8e40ec405fc866be4086915fc8ce9f095a227209627",
   "lastmod": "2026-12-06"
+ },
+ "/games/viking-rise/conditions/": {
+  "hash": "5bb06fa296376af32703c3391b98b740efd2d72bd0655259805bf7dc1dc89867",
+  "lastmod": "2026-12-07"
  },
  "/games/viking-rise/contribute.html": {
   "hash": "d46addb1670143a63d19337d0b4caad8eddc5e6768a94d8582fbe1928b056fbd",
@@ -4931,12 +5319,20 @@
   "hash": "66b144d33b3b1b38912857c7013304d857db28ba358a80e4d71fd2abdf176ed1",
   "lastmod": "2026-12-07"
  },
+ "/games/war-of-towers/board.html": {
+  "hash": "272b83067e46b48969f75ca88c302714f087ff0e40b3bfb64605bb91148ea47a",
+  "lastmod": "2026-12-07"
+ },
  "/games/war-of-towers/castle.html": {
   "hash": "d68b8c021de530743e0d5b9a477fcd57b050319e9b1476d842676e655c18d8fc",
   "lastmod": "2026-12-07"
  },
  "/games/war-of-towers/conditions.html": {
   "hash": "8ea4cd5651bd150e3d2d068ae88997e6b637e7afd8406e93ac67374cc8b6cfe9",
+  "lastmod": "2026-12-07"
+ },
+ "/games/war-of-towers/conditions/": {
+  "hash": "197d2422af277c8c6bb875ba30ba878bf4ceba37c0266e8bfe71605167217dff",
   "lastmod": "2026-12-07"
  },
  "/games/war-of-towers/contribute.html": {
@@ -4971,6 +5367,10 @@
   "hash": "e028caca5c0d22be824085d6b7a0260a1a3f3340d6dfef09dc837f8cc432ac6e",
   "lastmod": "2026-12-06"
  },
+ "/games/western-farm-klondike/board.html": {
+  "hash": "4db6824e9bc2046c7c1c4bf3495820d5d1b082a6cd80b7dc5aaf674484dc5813",
+  "lastmod": "2026-12-07"
+ },
  "/games/western-farm-klondike/castle.html": {
   "hash": "8c3ed3e52ffefef5a8398cc817723f7053ed70ce248542eeae27f793680fad99",
   "lastmod": "2026-12-06"
@@ -4978,6 +5378,10 @@
  "/games/western-farm-klondike/conditions.html": {
   "hash": "56898697b3abb12080abb129341e7f47c304b9c1e18a6799507c2d5bed1ce49a",
   "lastmod": "2026-12-06"
+ },
+ "/games/western-farm-klondike/conditions/": {
+  "hash": "bd6dc0a8dd1d70b3c97e22064d0acd5a186fe515d378beb1fcb761e1ab4fae43",
+  "lastmod": "2026-12-07"
  },
  "/games/western-farm-klondike/contribute.html": {
   "hash": "7c9c5a891d536d7395a99ca3608161a6aaca82c2d643a26578fba3a20b8fe5e9",
@@ -5026,6 +5430,10 @@
  "/games/whiteout-survival/conditions.html": {
   "hash": "90ae477cdf9007dce39002e6449f6bb7ed34badc509a8d02abbf2e878d15192d",
   "lastmod": "2026-12-05"
+ },
+ "/games/whiteout-survival/conditions/": {
+  "hash": "8370bd9ed001ebccd2edc96ef47f2f202e95e7e066f4104478c793212da1d292",
+  "lastmod": "2026-12-07"
  },
  "/games/whiteout-survival/events.html": {
   "hash": "9b2ac44c5d4b3cbfbb3b4e319227fc3bda62e0c45d8020b61296122dfca31396",
@@ -5355,9 +5763,17 @@
   "hash": "ddf3a62b447030d10081edf04c37f951ae1149eff6a811c0e4b2b227aa61baae",
   "lastmod": "2026-12-05"
  },
+ "/games/whiteout-survival/whiteout-furnace-progression-guide/": {
+  "hash": "bb02e41b8701db9849e7df81aa6bb62f674d9ad7f842540a7fa688662da30960",
+  "lastmod": "2026-12-07"
+ },
  "/games/wild-survival/": {
   "hash": "35da08bd16060c8c790617f63211059245df517e1d25d1293dc5bd598223a6b4",
   "lastmod": "2026-12-06"
+ },
+ "/games/wild-survival/board.html": {
+  "hash": "bf953dbbd83ecc5d72c6d555b09fe74b982d72efeab03521ececf46e34c3c95c",
+  "lastmod": "2026-12-07"
  },
  "/games/wild-survival/castle.html": {
   "hash": "fb0796dd5694beaa33d63348d093c01552838fe0f2c07bf4720c78b12e85954d",
@@ -5366,6 +5782,10 @@
  "/games/wild-survival/conditions.html": {
   "hash": "e5bcdfd49cf248aee41910d891931be11162fd3f2fed7da053a2bddc4360fb2b",
   "lastmod": "2026-12-06"
+ },
+ "/games/wild-survival/conditions/": {
+  "hash": "4eff740e907ee3e920e808f3c1f676886ef4f022843ea4387c97718e2ec38e65",
+  "lastmod": "2026-12-07"
  },
  "/games/wild-survival/contribute.html": {
   "hash": "a9ac8ae8388470711b5e851e33f8d56b1e1775db58fda270d95681a05661b8a2",
@@ -5399,6 +5819,10 @@
   "hash": "15982936f28625eb92ec9d1c47c046b83be53982c0170c041c54a4e30febb16e",
   "lastmod": "2026-12-06"
  },
+ "/games/zombie-panic/board.html": {
+  "hash": "a89f83cde93b0b0746400a7a3e459fbb621699b51bbaec29bc25f8e4f7b5a007",
+  "lastmod": "2026-12-07"
+ },
  "/games/zombie-panic/castle.html": {
   "hash": "f89993a5bb0d849bf9bdddd9e32b8234a63f506acd26ac6f5da9f66fe6741bb2",
   "lastmod": "2026-12-06"
@@ -5406,6 +5830,10 @@
  "/games/zombie-panic/conditions.html": {
   "hash": "d573047238ebcf722b578486b1fe6b3771814cdac179bdf45d19eff08b1f6df2",
   "lastmod": "2026-12-06"
+ },
+ "/games/zombie-panic/conditions/": {
+  "hash": "5a7694a9e28c0a03f09f72fa1d527c0315a53b56a5d4dbda4e7ff50b4ecfb6e9",
+  "lastmod": "2026-12-07"
  },
  "/games/zombie-panic/contribute.html": {
   "hash": "3c232902e9de5a5be2923db39f6b2332a0ab3b763fe0c050aaf4dc0f93d3cc8b",
@@ -5444,63 +5872,63 @@
   "lastmod": "2026-12-06"
  },
  "/svc-airwallet.html": {
-  "hash": "41b4f0fddf303c29da2b0af94f8e67129fcd68985cbc098d6aa4a518372dba57",
-  "lastmod": "2026-12-06"
+  "hash": "838013d0e5bd7fe9d0c2d88501479fb7d14dcd13b993e2b2d710274b81d5ae89",
+  "lastmod": "2026-12-07"
  },
  "/svc-butamaru.html": {
-  "hash": "5a57d942cc31442cebeb38a9065aeca0b9570a4ffa89687549b2a8969cb39da3",
-  "lastmod": "2026-12-06"
+  "hash": "7e4ee2c05f8140ecf32afdedda3fdb0aad9d73cbfb59f30629268b3d9175392b",
+  "lastmod": "2026-12-07"
  },
  "/svc-dips.html": {
-  "hash": "6f3b1de3e7d5ef426f08e4f20b4afdfa1a5aee59cb2dfccb5ec9a14b7a05763c",
-  "lastmod": "2026-12-06"
+  "hash": "6f81c2e3f164a3276f9fd7590289f7c59de3318b0db6c1f31a5090210e81b74f",
+  "lastmod": "2026-12-07"
  },
  "/svc-freecash.html": {
-  "hash": "7df431f3735682b8ff36590ea0158fb6cefb6a04c4cc4ceb04b7f15ee90b9c8e",
-  "lastmod": "2026-12-06"
+  "hash": "3dee064d3c47ff4c2942a69600f4e92b05f320b4355ed15eccad313326dd6708",
+  "lastmod": "2026-12-07"
  },
  "/svc-hapitas.html": {
-  "hash": "f64fd7adeb49b85b4e2a60897ca753fd84151548940d3e27ed79756da1a8032e",
-  "lastmod": "2026-12-06"
+  "hash": "f6c136064bd101294d95a525ce88af17a24131aebf441429a59037308d7aee0d",
+  "lastmod": "2026-12-07"
  },
  "/svc-mercari.html": {
-  "hash": "8f486cf77575030b5a78a0a5dae62f4a5ab6844ceda3c8aa4913d737c5431e77",
-  "lastmod": "2026-12-06"
+  "hash": "29b2ebd8edd0737b8da567234c3f0a31f6105a669c199b10c73cfc791741e1ea",
+  "lastmod": "2026-12-07"
  },
  "/svc-moppy.html": {
-  "hash": "901d69a9f5cdd64cba69b23ae644fb869e0342edef4669a27ef94eeb4a525767",
-  "lastmod": "2026-12-06"
+  "hash": "8b34c605088068cbe1cc03b1c759c8eecee99ed880b5beca10776244e92027a0",
+  "lastmod": "2026-12-07"
  },
  "/svc-orikuji.html": {
-  "hash": "c0b689645c2023a97b771e946cbe64f58c15346e8abe43b460fa5f810b638ead",
-  "lastmod": "2026-12-06"
+  "hash": "b1c3cfc4aea4ee5960521b19e7352f96179a4e65a4797a54751ad6990a0709c1",
+  "lastmod": "2026-12-07"
  },
  "/svc-paypay.html": {
-  "hash": "ebce119f2d55109465cab9d378391f799163528e56df3e54030f2a36b5829636",
-  "lastmod": "2026-12-06"
+  "hash": "0313a0d6576434167591567a667af039e0cd6f4e75774255c5b59fbc02dc81bb",
+  "lastmod": "2026-12-07"
  },
  "/svc-pokekatsu.html": {
-  "hash": "c7950c36903ef6508703d9b9e26f729056ddd62c6e157399c3ec6f75dfe5276f",
-  "lastmod": "2026-12-06"
+  "hash": "b90271d2cd4282f74270b5ea965fbfdaa8306cdc17cf04a51b38892e3d249e15",
+  "lastmod": "2026-12-07"
  },
  "/svc-rakuten-mobile.html": {
-  "hash": "1248a84cae393e9d72d0c5787bc98c61590704301a7371ad2b93a730cf54b5ac",
-  "lastmod": "2026-12-06"
+  "hash": "0a8d070eb31c62c0564421f8cc35add5f9316ee699e123754c26a0917df57b1e",
+  "lastmod": "2026-12-07"
  },
  "/svc-sampo.html": {
-  "hash": "80dc212e5fa43584e6c1cec7f89e8912d42b949bb973be725d19dfcf20bc679c",
-  "lastmod": "2026-12-06"
+  "hash": "994a24c5fe0204ae88ac28a194768bfbfeb0992b25711c9aca76b6a8ccd08972",
+  "lastmod": "2026-12-07"
  },
  "/svc-tiktok-lite.html": {
-  "hash": "b0037ac78efb3bbf832fe81ec86bdd85b970100f7e2b080ba5bcf1142fc3462b",
-  "lastmod": "2026-12-06"
+  "hash": "e2e797de2d4c51aa521f89113fe84247dbddc0b02bf67c0faf9adcfb6d3dbeed",
+  "lastmod": "2026-12-07"
  },
  "/svc-tiktok.html": {
-  "hash": "256b0a08e62834104ebcb26e1bc8ddf211727d9fb2f35dcd371fab88a3ae4f26",
-  "lastmod": "2026-12-06"
+  "hash": "2b4bca6185aeb63a19e909e6792ac88700537d25395bc6c907b7fcffe0204096",
+  "lastmod": "2026-12-07"
  },
  "/svc-warau.html": {
-  "hash": "0af667e2229190b5e76fd35640d5cc5294346bf51063dfe148a7c24206855f51",
-  "lastmod": "2026-12-06"
+  "hash": "3117c709efa6706da574145cfdb6b6ea984149d0971879829cf0c2f926e3b8ee",
+  "lastmod": "2026-12-07"
  }
 }
