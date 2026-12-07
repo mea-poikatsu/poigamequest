@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポイントタウンの招待・特典まとめ｜POIGAMEQUEST（ポイゲームクエスト）</title>
+<meta name="description" content="ミッション達成で特典がもらえる、GMOメディア運営のポイントサイト 特典は@@VALUE|pointtown|benefit@@。招待コードと受け取り方をまとめました。">
+<style>
+:root{--navy:#123528;--sky:#159A6C;--skydeep:#0B7350;--lblue:#E6F6EF;--line:#C9E8D8;--mut:#547065;--green:#E7F6EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--navy);background:#F2FBF6;line-height:1.7}
+a{color:var(--skydeep)}
+.spd-head{background:linear-gradient(90deg,var(--skydeep),var(--sky));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between}
+.spd-head .logo{font-weight:900;font-size:16px;color:#fff;text-decoration:none}
+.spd-head .logo-full{height:clamp(25px,7.6vw,30px);width:auto;max-width:min(62vw,100%);display:block;border-radius:6px}
+.spd-head .back{color:#fff;font-size:12.5px;text-decoration:none;background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px}
+.spd-main{max-width:680px;margin:0 auto;padding:14px 14px 30px}
+.spd-hero{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 3px 12px rgba(23,43,73,.18)}
+.spd-hero-alt{width:100%;border-radius:14px;box-shadow:0 3px 12px rgba(23,43,73,.18);background:linear-gradient(135deg,var(--skydeep),var(--sky));color:#fff;text-align:center;padding:34px 16px 30px}
+.spd-hero-alt .hn{display:block;font-size:34px;font-weight:900;line-height:1.25;letter-spacing:.02em;overflow-wrap:anywhere}
+.spd-hero-alt .hb{display:block;font-size:15px;font-weight:700;margin-top:8px;line-height:1.5}
+.spd-main h1{font-size:23px;margin:16px 0 4px;line-height:1.35}
+.spd-tag{margin:0 0 14px;color:#33475e;font-size:14px}
+.spd-benefit{background:linear-gradient(135deg,#FFF6D8,#FFE9A8);border:1.5px solid #E8C84A;border-radius:14px;padding:16px;text-align:center;margin:0 0 18px}
+.spd-benefit .bl{font-size:12px;font-weight:700;color:#8a6d1a;letter-spacing:.06em}
+.spd-benefit .bb{font-size:25px;font-weight:900;line-height:1.35;margin:4px 0 2px;overflow-wrap:anywhere}
+.spd-benefit .bs{font-size:13px;color:#6b5510}
+.spd-benefit ul{text-align:left;margin:10px auto 0;max-width:420px;font-size:13.5px;padding-left:20px}
+.spd-main h2{font-size:17px;margin:22px 0 8px;padding:7px 12px;background:linear-gradient(90deg,#D3F0E0,#EAF8F1);border-left:5px solid #E8C84A;border-radius:6px}
+.spd-feat{list-style:none;margin:0;padding:0}
+.spd-feat li{padding:7px 10px 7px 30px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;font-size:14px}
+.spd-feat li:before{content:"✓";position:absolute;left:10px;color:var(--skydeep);font-weight:900}
+.spd-steps{margin:0;padding:0;list-style:none;counter-reset:st}
+.spd-steps li{counter-increment:st;padding:9px 10px 9px 44px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;font-size:14px}
+.spd-steps li:before{content:counter(st);position:absolute;left:10px;top:8px;width:min(24px,6.1vw);height:auto;aspect-ratio:1;border-radius:50%;background:var(--sky);color:#fff;font-weight:900;text-align:center;line-height:24px;font-size:13px}
+.spd-code{background:#fff;border:2px dashed var(--sky);border-radius:14px;text-align:center;padding:14px;margin:0 0 8px}
+.spd-code .cl{display:block;font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.08em}
+.spd-code .cv{display:block;font-size:30px;font-weight:900;letter-spacing:.06em;color:var(--navy);line-height:1.3;overflow-wrap:anywhere}
+button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.spd-copy-ui{display:block;font-size:11.5px;color:var(--skydeep);font-weight:700;margin-top:3px}
+.spd-code.done{border-color:#3B9E63;background:var(--green)}
+.spd-codenote{font-size:12.5px;color:#33475e;text-align:center;margin:0 0 16px}
+.spd-cta{display:block;text-align:center;background:linear-gradient(180deg,#FFD94D,#F5B81D);color:#4a3200;font-weight:900;font-size:16.5px;text-decoration:none;border-radius:999px;padding:15px 12px;box-shadow:0 3px 10px rgba(214,164,32,.45);margin:14px 0 6px;line-height:1.45}
+.spd-notes{font-size:12px;color:var(--mut);margin:14px 0 0;padding-left:18px}
+.spd-checked{font-size:12px;color:var(--mut);text-align:right;margin:10px 0 0}
+.spd-foot{max-width:680px;margin:0 auto;padding:0 14px 26px;font-size:11.5px;color:var(--mut)}
+.spd-foot .back{display:inline-block;margin-bottom:10px;font-size:13px;font-weight:700}
+</style>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="__BASE__/svc-pointtown.html">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8BB8V3DRW8"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-8BB8V3DRW8');</script>
+<script src="__BP__/assets/site.js" defer></script>
+</head>
+<body>
+<header class="spd-head"><a class="logo" href="__BP__/" aria-label="POIGAMEQUEST（ポイゲームクエスト） トップページ"><img class="logo-full" src="__BP__/img/logo-horizontal-a-w-20261206.webp" alt="POIGAMEQUEST（ポイゲームクエスト）" width="1200" height="241"></a><a class="back" href="__BP__/">‹ トップへ戻る</a></header>
+<main class="spd-main">
+<div class="spd-hero-alt" role="img" aria-label="ポイントタウン 招待特典 @@VALUE|pointtown|benefit@@"><span class="hn">ポイントタウン</span><span class="hb">招待特典 @@VALUE|pointtown|benefit@@</span></div>
+<h1>ポイントタウン</h1>
+<p class="spd-tag">ミッション達成で特典がもらえる、GMOメディア運営のポイントサイト</p>
+<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|pointtown|benefit@@</div><div class="bs">ミッション達成で友達に2,000pt</div></div>
+<button type="button" class="spd-code spd-copy" data-copy="@@VALUE|pointtown|code@@"><span class="cl">アプリ用コード</span><span class="cv">@@VALUE|pointtown|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
+<p class="spd-codenote">このコードはアプリ用です。Webではこのページのボタンから登録ページを開いてください</p>
+<a class="spd-cta" href="@@VALUE|pointtown|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ポイントタウン" data-ref-placement="svc_detail">ポイントタウンに無料登録する</a>
+<h2>ポイントタウンの特徴</h2>
+<ul class="spd-feat"><li>運営はGMOメディアです</li><li>1pt＝1円で分かりやすく、多くの交換先で100ptから交換できます</li><li>ミッションを達成すると、友達側に特典がもらえます</li></ul>
+<h2>特典の受け取り方</h2>
+<ol class="spd-steps"><li>下のボタンからポイントタウンの登録ページを開く</li><li>無料で会員登録する</li><li>ミッションを進めて、特典を受け取る</li></ol>
+<a class="spd-cta" href="@@VALUE|pointtown|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ポイントタウン" data-ref-placement="svc_detail">ポイントタウンに無料登録する</a>
+<ul class="spd-notes"><li>ミッション特典は、入会月の翌々月末までに、承認済みの対象案件で5,000pt以上を獲得すると対象になります。</li><li>ポイントのレートは1pt＝1円です。有効期限は最後の獲得から12ヶ月です。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
+<p class="spd-checked">特典・条件は2026年11月29日確認値（紹介台帳・services-canon.json）</p>
+<p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
+</main>
+<footer class="spd-foot"><a class="back" href="__BP__/">‹ POIGAMEQUEST（ポイゲームクエスト） トップへ戻る</a><br>このページには紹介リンクが含まれています。特典・条件は変更されることがあります。最新の内容は公式サイトでご確認ください。</footer>
+<script>
+document.querySelectorAll('.spd-copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var code = b.getAttribute('data-copy');
+    var ui = b.querySelector('.spd-copy-ui');
+    function done(){
+      if(!ui) return;
+      ui.textContent = 'コピーしました ✓';
+      b.classList.add('done');
+      setTimeout(function(){ ui.textContent = 'タップでコピー'; b.classList.remove('done'); }, 1800);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
