@@ -241,7 +241,7 @@ html[data-theme="dark"] .fee-note{color:#93A9C2}
 <a href="__BP__/contact.html">お問い合わせ・情報提供</a>
 </div>
 <div class="sns">
-<a href="https://x.com/pppppuririn">X（@pppppuririn）</a>
+<a href="https://x.com/Boukansaizin000">X（@Boukansaizin000）</a>
 <a href="https://www.instagram.com/mea.poikatsu/">Instagram（@mea.poikatsu）</a>
 <a href="https://note.com/k_n702">note</a>
 </div>
