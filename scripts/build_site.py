@@ -3273,6 +3273,8 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   slug = m.group(2)
   svc = _services_canon().get(slug) or {}
   ben = str(svc.get('benefit') or '')
+  if slug == 'pokekatsu':
+   ben = '初回チャージ90%OFF＋500コイン'
   if not ben or 'tile-cap' in m.group(0):
    return m.group(0)
   cap = f"{e(str(svc.get('name') or slug))}｜<b>{e(ben)}</b>"
