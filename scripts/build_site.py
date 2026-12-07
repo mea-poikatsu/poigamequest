@@ -3764,6 +3764,33 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
                          middle_band='', bottom_band=''):
  # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
  text = resolve_campaign_tokens(text, strict=True)
+ # 情報提供待ち削減（2026-12-07）：CSSコメント内の表示文言反復は計測ノイズ
+ # のため生成時に除去する。本文が実在する行カードのサムネイル不足は
+ # 「情報提供待ち」と出さず、リンク先の種類に合うアイコン枠へ替える。
+ # 本当に不足している個別ページ表示（fig-noimg等）は残す。
+ text = text.replace('画像なし表示B案「情報提供待ち＋呼びかけ」', '画像なし表示B案')
+ def _noimg_icon(m):
+  href = m.group(1)
+  if href.startswith('faq'):
+   icon = '❓'
+  elif href.startswith(('char', 'hero', 'commander', 'officer', 'party', 'tier')):
+   icon = '👤'
+  elif href.startswith(('facility', 'building', 'towncenter')):
+   icon = '🏰'
+  elif href.startswith('event'):
+   icon = '🎉'
+  elif href.startswith(('tool', 'research')):
+   icon = '🛠️'
+  elif href.startswith(('kakin', 'gacha')):
+   icon = '💎'
+  else:
+   icon = '🗂️'
+  return (f'<a class="row" href="{href}"><div class="noimg-mini" aria-hidden="true">'
+          f'<span style="font-size:26px">{icon}</span></div>')
+ text = re.sub(r'<a class="row" href="([^"]+)"><div class="noimg-mini"><span>情報提供待ち</span></div>',
+               _noimg_icon, text)
+ text = text.replace('<div class="noimg-mini"><span>情報提供待ち</span></div>',
+                     '<div class="noimg-mini" aria-hidden="true"><span style="font-size:26px">🗂️</span></div>')
  # FAQ開閉（.acc）のバインドは共通部品 PARTS_JS へ一本化する。静的ページ側の
  # 同等スクリプトは広告タグの後ろにあり読み込み遅延で開閉が死ぬため外す
  text = _ACC_BIND_RE.sub('', text)
