@@ -211,14 +211,14 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ロイヤルマッチ</a> &gt; 案件条件の詳細</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>案件条件の詳細（モッピー・Freecash）</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 11,493円分（モッピー・iOS）／Android 9,578P</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>案件条件の詳細（モッピー・Freecash）</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 9,578円分（モッピー・Android）</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
 <p class="lead">ロイヤルマッチのポイ活案件2件（モッピー／Freecash）の条件と注意点です。数値は2026年11月25日に各サービスの掲載内容で確認した当サイトの台帳に基づきます。</p>
 <div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid2"><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="obstacles.html"><span class="mi">🧱</span>障害物図鑑</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a></div><button type="button" class="menu-toggle" data-menu="menuGrid2" aria-expanded="false">もっと見る ▼</button>
 <div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#moppy">モッピー（ステップアップ）<span class="arr">›</span></a><a href="#freecash">Freecash（レベル到達）<span class="arr">›</span></a><a href="#plan">案件の進め方<span class="arr">›</span></a><a href="#faq2">案件の注意点<span class="arr">›</span></a></nav></div>
 <section class="sec" id="moppy"><div class="sec-head"><h2>モッピー（ステップアップ）</h2></div>
 <div class="tscroll"><table class="spec">
 <tr><th>掲載サービス</th><td>モッピー</td></tr>
-<tr><th>最大ポイント</th><td><b>iOS 11,493P／Android 9,578P</b>（1P＝1円相当）</td></tr>
+<tr><th>最大ポイント</th><td><b>Android 9,578P</b>（iOS版は掲載期間終了）（1P＝1円相当）</td></tr>
 <tr><th>形式</th><td>ステップアップ（段階ごとに条件とポイントが設定される形式）</td></tr>
 <tr><th>計測条件</th><td>広告クリックから<b>1時間以内</b>にアプリを初回起動</td></tr>
 <tr><th>確定反映</th><td>条件達成後30分程度</td></tr>
@@ -226,7 +226,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <tr><th>掲載確認日</th><td>2026年11月25日（モッピーの掲載内容）</td></tr>
 </table></div>
 <div class="blk" style="margin-top:10px"><p><b>注意点</b></p><ul><li>新規インストール限定です。過去にインストールしたことがある端末では対象外になる場合があります</li><li>広告クリックから1時間以内にアプリを初回起動することが計測条件です</li><li>成果の確定反映は条件達成後30分程度です</li><li>ステップごとの内訳（どのエリア・レベルで何ポイントか）は、案件ページで最新条件を確認してください。当サイトの台帳では内訳未確認のため、推測の内訳表は掲載していません</li><li>通常の成果調査依頼は不可です。条件を満たしても未反映の場合は、モッピー公式の案内する特別対応ルートでの問い合わせになります</li><li>モッピーは1P＝1円相当です</li></ul></div>
-<div class="cta"><div class="cta-bonus">＼ モッピー掲載中・11,493円分（iOS）／9,578P（Android）／</div><a class="cta-btn" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123">モッピー経由でロイヤルマッチを始める ›</a><p class="note">案件ページを経由してインストールし、クリックから1時間以内に初回起動することが計測条件です。条件の詳細は<a href="conditions.html" style="color:#7c3aed;font-weight:700">案件条件の詳細</a>で確認してください。</p></div></section>
+<div class="cta"><div class="cta-bonus">＼ モッピー掲載中・9,578円分（Android）／</div><a class="cta-btn" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123">モッピー経由でロイヤルマッチを始める ›</a><p class="note">案件ページを経由してインストールし、クリックから1時間以内に初回起動することが計測条件です。条件の詳細は<a href="conditions.html" style="color:#7c3aed;font-weight:700">案件条件の詳細</a>で確認してください。</p></div></section>
 <section class="sec" id="freecash"><div class="sec-head"><h2>Freecash（レベル到達）</h2></div>
 <div class="tscroll"><table class="spec">
 <tr><th>掲載サービス</th><td>Freecash</td></tr>
@@ -247,7 +247,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <a class="row" href="tool-area-calc.html"><div><div class="rtitle">エリア到達計算機</div><div class="rsum">目標エリアまでの残りステージと推定時間を計算</div></div><span class="arr">›</span></a>
 </div></section>
 <section class="sec" id="faq2"><div class="sec-head"><h2>案件の注意点</h2></div>
-<div class="acc open"><button type="button" class="acc-btn">ステップの内訳表がないのはなぜですか？<span>▼</span></button><div class="acc-body"><p>モッピー案件のステップ内訳（どの到達で何ポイントか）は、当サイトの台帳では未確認です。未確認の内訳を推測で作って載せることはしないため、内訳は案件ページで確認してください。合計金額（iOS 11,493P／Android 9,578P）は2026年11月25日に掲載内容で確認済みです。</p></div></div>
+<div class="acc open"><button type="button" class="acc-btn">ステップの内訳表がないのはなぜですか？<span>▼</span></button><div class="acc-body"><p>モッピー案件のステップ内訳（どの到達で何ポイントか）は、当サイトの台帳では未確認です。未確認の内訳を推測で作って載せることはしないため、内訳は案件ページで確認してください。合計金額（Android 9,578P）は2026年12月6日に公式公開詳細ページで確認済みです。iOS版は掲載期間終了表示でした。</p></div></div>
 <div class="acc"><button type="button" class="acc-btn">クリックから1時間以内の初回起動とは？<span>▼</span></button><div class="acc-body"><p>案件ページの広告をクリックしてから1時間以内に、インストールしたアプリを初めて起動することが計測の条件です。インストールだけして放置すると計測されない場合があります。</p></div></div>
 <div class="acc"><button type="button" class="acc-btn">条件を満たしたのに反映されません<span>▼</span></button><div class="acc-body"><p>モッピーは確定反映まで30分程度かかります。通常の成果調査依頼は不可の案件のため、時間を置いても反映されない場合は、モッピー公式が案内する特別対応ルートで問い合わせてください。</p></div></div>
 </section>
@@ -266,7 +266,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <div class="sticky-cta">
   <div class="sticky-menu"><div class="sm-panel" id="smPanel"><div class="sm-name">ロイヤルマッチ 攻略メニュー</div><a href="index.html#campaign">🎁 ポイ活案件</a><a href="conditions.html">📋 案件条件の詳細</a><a href="beginner.html">🌱 初心者ガイド</a><a href="powerups.html">💥 パワーアップ</a><a href="combos.html">🔀 組み合わせ</a><a href="boosters.html">🧰 ブースター</a><a href="obstacles.html">🧱 障害物図鑑</a><a href="free-coins-and-boosters.html">🪙 コインの集め方</a><a href="areas.html">🏰 エリアと星</a><a href="area-stage-conversion.html">🔢 エリア到達の換算</a><a href="events.html">🎪 イベント一覧</a><a href="tools.html">🛠️ 便利ツール</a><a href="faq.html">❓ FAQ</a></div>
   <div class="sm-bar"><button type="button" class="sm-btn" id="smBtn">☰ 攻略メニュー</button><a class="sm-btn" style="text-align:center" href="index.html">🏠 攻略トップ</a><a class="sm-btn" style="text-align:center" href="conditions.html">📋 案件条件</a></div></div>
-  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123"><span class="sticky-cta-bubble">＼ 今すぐ『 モッピー 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 11,493円分 GET</span><span class="sticky-cta-arrow">›</span></a>
+  <a class="sticky-cta-bar" id="stickyCtaBar" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123"><span class="sticky-cta-bubble">＼ 今すぐ『 モッピー 』経由で ／</span><span class="sticky-cta-text">✦ ✦ ✦ ✦ 9,578円分 GET</span><span class="sticky-cta-arrow">›</span></a>
 </div>
 <script>(function(){var b=document.getElementById('smBtn'),p=document.getElementById('smPanel');if(b&&p){b.addEventListener('click',function(){p.classList.toggle('open');});}})();</script>
 </div>
