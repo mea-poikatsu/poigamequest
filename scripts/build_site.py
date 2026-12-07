@@ -9,7 +9,7 @@
 - 全ページに GA4（G-8BB8V3DRW8）と referral_click 計測（site.js）を組み込む。広告は忍者AdMax（SP/PC各1枠）を全ページに組み込む（創設者指示 2026-12-05）。
 - JSONデータは必ずエスケープしてから挿入し、原文HTMLは無加工で挿入しない。
 """
-import base64, json, html, os, re, shutil, struct, subprocess, sys
+import base64, hashlib, json, html, os, re, shutil, struct, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -3408,8 +3408,8 @@ def build_404():
 def seo_finalize():
  """検索最大化の最終処理（2026-12-06）：全生成ページへ一括適用する。
  description補完（70字未満）・title/description重複解消・JSON-LD補完・
- 空alt補完・広告欠け補完を行い、sitemap用lastmod（ページ内の更新日／
- 確認日の最新、無ければファイル更新日）を返す。noindexページは
+ 空alt補完・広告欠け補完を行い、sitemap用lastmod（本文ハッシュが変わったページだけ当日へ進める。
+ data/sitemap-lastmod.json が前回値）を返す。noindexページは
  JSON-LD・広告を入れない（転送スタブ等）。"""
  import datetime
  files = []
@@ -3433,6 +3433,12 @@ def seo_finalize():
  title_dup = {k for k, v in Counter(i['title'] for i in infos if i['title']).items() if v > 1}
  desc_dup = {k for k, v in Counter(i['desc'] for i in infos if i['desc']).items() if v > 1}
  lastmods = {}
+ _lm_path = DATA / 'sitemap-lastmod.json'
+ try:
+  _lm_manifest = json.loads(_lm_path.read_text(encoding='utf-8'))
+ except Exception:
+  _lm_manifest = {}
+ _lm_dirty = [False]
  for i in infos:
   text, title, desc = i['text'], i['title'], i['desc']
   short = title.split('｜')[0].strip()
@@ -3507,18 +3513,43 @@ def seo_finalize():
   text = re.sub(r'<!-- autofit-strict -->.*?<!-- /autofit-strict -->\n?', '', text, flags=re.S)
   if '</head>' in text:
    text = text.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
-  dates = []
-  for m in re.finditer(r'(?:更新日|最終更新|確認日)[^0-9]{0,8}(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})', text):
-   try:
-    dates.append(datetime.date(int(m.group(1)), int(m.group(2)), int(m.group(3))))
-   except ValueError:
-    pass
-  if dates:
-   lastmods[i['cpath']] = max(dates).isoformat()
+  # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
+  # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
+  # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
+  # ページは前回値を保持する（ファイル更新日＝ビルド日での一律進行はしない）。
+  # manifest の変更はコミットに含めること。
+  _m = re.search(r'<main\b[^>]*>(.*?)</main>', text, re.S | re.I)
+  _body = _m.group(1) if _m else text
+  _body = re.sub(r'<script\b[^>]*>.*?</script>', '', _body, flags=re.S | re.I)
+  _body = re.sub(r'<style\b[^>]*>.*?</style>', '', _body, flags=re.S | re.I)
+  _body = re.sub(r'<!--.*?-->', '', _body, flags=re.S)
+  _hash = hashlib.sha256(re.sub(r'\s+', ' ', _body).strip().encode('utf-8')).hexdigest()
+  _prev = _lm_manifest.get(i['cpath'])
+  if _prev and _prev.get('hash') == _hash:
+   if _prev.get('lastmod'):
+    lastmods[i['cpath']] = _prev['lastmod']
+  elif _prev is None and not _lm_manifest:
+   # 初回シード：ページ内の更新日／確認日を初期値にし、全ページ一律に進めない
+   _dates = []
+   for _dm in re.finditer(r'(?:更新日|最終更新|確認日)[^0-9]{0,8}(20\d{2})[-/年](\d{1,2})[-/月](\d{1,2})', text):
+    try:
+     _dates.append(datetime.date(int(_dm.group(1)), int(_dm.group(2)), int(_dm.group(3))))
+    except ValueError:
+     pass
+   _seed = max(_dates).isoformat() if _dates else None
+   _lm_manifest[i['cpath']] = {'hash': _hash, 'lastmod': _seed}
+   _lm_dirty[0] = True
+   if _seed:
+    lastmods[i['cpath']] = _seed
   else:
-   lastmods[i['cpath']] = datetime.date.fromtimestamp(i['f'].stat().st_mtime).isoformat()
+   _today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date().isoformat()
+   _lm_manifest[i['cpath']] = {'hash': _hash, 'lastmod': _today}
+   _lm_dirty[0] = True
+   lastmods[i['cpath']] = _today
   if text != i['text']:
    i['f'].write_text(text, encoding='utf-8')
+ if _lm_dirty[0]:
+  _lm_path.write_text(json.dumps(_lm_manifest, ensure_ascii=False, indent=1, sort_keys=True) + '\n', encoding='utf-8')
  return lastmods
 
 
