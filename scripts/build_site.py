@@ -33,8 +33,9 @@ ADMAX_CSS = ('.ad-slot{margin:20px auto;text-align:center}'
 # 列数を保ったまま minmax(0,1fr)＋子 min-width:0 で潰れ・横はみ出しを防ぐ。
 # レール/タブ等の横スクロール仕様は overflow-x:auto のまま（ページ自体は横スクロールさせない）。
 AUTOFIT_STRICT_CSS = (
- '*,*::before,*::after{box-sizing:border-box}'
- 'img,video,iframe{max-width:100%}'
+ '*,*::before,*::after {box-sizing:border-box}'
+ 'body {margin:0; overflow-x:hidden}'
+ 'img,video,iframe {max-width:100%; height:auto; display:block}'
  'table{max-width:100%}'
  '.tscroll,.autofit-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}'
  'pre{max-width:100%;overflow-x:auto}'
@@ -451,7 +452,7 @@ def jpdate(d):
 
 def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, og_image_size=None, og_type='article'):
  parts = ['<!doctype html>', '<html lang="ja"><head>', '<meta charset="utf-8">',
-          '<meta name="viewport" content="width=device-width, initial-scale=1">',
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
           f'<title>{e(title)}</title>',
           f'<meta name="description" content="{e(desc)}">',
           f'<meta name="robots" content="{robots}">']
@@ -1758,7 +1759,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  desc = 'ポイ活ゲームをゲーム名で探し、案件条件・何日で終わるかの目安・攻略・ポイントサイト別金額と紹介コードを比べられるWiki。ランキング、期限が近い案件、招待特典まで確認できます。'
  robots = 'index,follow' if games else 'noindex,follow'
  head = ['<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">',
-         '<meta name="viewport" content="width=device-width, initial-scale=1">',
+         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
          f'<title>{e(title)}</title>',
          f'<meta name="description" content="{e(desc)}">',
          f'<meta name="robots" content="{robots}">']
