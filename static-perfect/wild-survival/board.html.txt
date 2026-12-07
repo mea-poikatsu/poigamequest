@@ -782,7 +782,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 // モデレーション： 管理者がダッシュボードで status を 'hidden' に変更（S09 と同じ方法）。
 var SUPABASE_URL = 'https://uqqehsrqjeioeawcrorz.supabase.co';
 var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxcWVoc3JxamVpb2Vhd2Nyb3J6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMjE4ODEsImV4cCI6MjExMDc5Nzg4MX0.avWISRhnKhpo-XdYuqP54JWOpNcn-suSISKFNe9CLA8';
-var GAME = 'royal-kingdom';
+var GAME = 'wild-survival';
 var KIND_LABELS = { question: '質問', chat: '雑談', guild: '同盟募集' };
 var KIND_BADGE = { question: 'bd-info', chat: 'bd-gray', guild: 'bd-buy' };
 var PAGE_SIZE = 20;
