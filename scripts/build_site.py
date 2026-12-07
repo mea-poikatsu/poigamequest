@@ -3106,7 +3106,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    out = out.replace(f'"amt": "{m.group(3)}円"', f'"amt": "{v:,}円"')
   num = _benefit_num(name_to_slug.get(m.group(1), ''))
   if num:
-   out = re.sub(r'(最大<span class=\\"cta-bonus\\">)[\d,]+(円</span>)',
+   out = re.sub(r'(?:最大)?(<span class=\\"cta-bonus\\">)[\d,]+(円</span>)',
                 lambda mm: f'{mm.group(1)}{num}{mm.group(2)}', out)
   return out
  text = re.sub(r'"([^"]+)": \{"catch": .*?"game": "([^"]+)", "amt": "([\d,]+)円"\}', _svccta_sub, text)
@@ -3122,14 +3122,14 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   num = _benefit_num(name_to_slug.get(bm.group(1), ''))
   if not num:
    return chunk
-  return re.sub(r'(<p class="svc-benefit">.*?)最大[\d,]+円',
-                lambda mm: f'{mm.group(1)}最大{num}円', chunk, count=1, flags=re.S)
+  return re.sub(r'(<p class="svc-benefit">.*?<b>)(?:最大)?[\d,]+円(</b>)',
+                lambda mm: f'{mm.group(1)}{num}円{mm.group(2)}', chunk, count=1, flags=re.S)
  text = re.sub(r'<article class="svc-card">.*?</article>', _card_benefit, text, flags=re.S)
  def _tab_sub(m):
   num = _benefit_num(name_to_slug.get(m.group(1), ''))
   if not num:
    return m.group(0)
-  return re.sub(r'最大[\d,]+円', f'最大{num}円', m.group(0))
+  return re.sub(r'最大[\d,]+円', f'{num}円', m.group(0))
  text = re.sub(r'<button[^>]*data-svc="([^"]+)"[^>]*>.*?</button>', _tab_sub, text, flags=re.S)
  _default_num = _benefit_num(name_to_slug.get('ハピタス', ''))
  if _default_num:
@@ -3140,7 +3140,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   if not num:
    return m.group(0)
   return f'{m.group(1)}{num}円分'
- text = re.sub(r'(<a class="camp-tile[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html" aria-label="[^"]*?最大)[\d,]+円分',
+ text = re.sub(r'(<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html" aria-label="[^"]*?)(?:最大)?[\d,]+円分',
                _tile_sub, text)
 
  # 9) 増量中カード（アンカー外のバッジ）の金額
@@ -3244,6 +3244,21 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   text = re.sub(r'<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-'
                 + re.escape(slug) + r'\.html"[^>]*>.*?</a>',
                 _tile_date, text, flags=re.S)
+ # 15) タイル金額の連動化（2026-12-07）：画像焼き込みに頼らず、特典文を
+ # services-canon の benefit からHTMLテキストでタイル下へ出す。dipsは
+ # インフルエンサーコード MEAPOI を前段（タイル内テキスト）へ併記する。
+ def _tile_cap(m):
+  slug = m.group(2)
+  svc = _services_canon().get(slug) or {}
+  ben = str(svc.get('benefit') or '')
+  if not ben or 'tile-cap' in m.group(0):
+   return m.group(0)
+  cap = f"{e(str(svc.get('name') or slug))}｜<b>{e(ben)}</b>"
+  if slug == 'dips':
+   cap = f"dipsファーム｜インフルエンサーコード <b>MEAPOI</b>／{e(ben)}"
+  return m.group(1) + f'<span class="tile-cap">{cap}</span></a>'
+ text = re.sub(r'(<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html"[^>]*><img[^>]*>)</a>',
+               _tile_cap, text)
  return text
 
 
