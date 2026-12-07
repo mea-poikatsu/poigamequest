@@ -1249,12 +1249,16 @@ def flow_short_amount(reward_amount):
   return max(totals)[1]
  best = None
  for m in re.finditer(r'(最大|合計)?\s*¥\s*([\d,]+)', reward_amount or ''):
+  if _is_historical_amount(reward_amount or '', m.start(), m.end()):
+   continue
   v = int(m.group(2).replace(',', ''))
   if best is None or v > best[0]:
    best = (v, m.group(0).replace(' ', ''))
  if best:
   return best[1]
  for m in re.finditer(r'(最大|合計)?\s*([\d,]+)\s*(?:円分|pt|P|ポイント)', reward_amount or ''):
+  if _is_historical_amount(reward_amount or '', m.start(), m.end()):
+   continue
   v = int(m.group(2).replace(',', ''))
   if best is None or v > best[0]:
    best = (v, m.group(0).replace(' ', ''))
@@ -1390,17 +1394,31 @@ _TOTAL_PATTERNS = (
 _HEAD_TOTAL_RE = re.compile(r'^\s*(?:最大\s*)?([\d,]+)\s*(?:円分|円)')
 
 
+def _is_historical_amount(text, start, end):
+ """旧額・掲載終了・確認時記録として書かれた金額かどうか。
+ 同じ文の中で金額より前に「旧」「掲載期間終了」がある場合と、
+ 金額の直後に「確認時の記録」がある場合は現行額ではない
+ （例：ロイヤルマッチ c002 の旧iOS合計11,493円分）。"""
+ sentence_start = max(text.rfind('。', 0, start), text.rfind('／', 0, start)) + 1
+ before = text[sentence_start:start]
+ after = text[end:end + 24]
+ return ('旧' in before or '掲載期間終了' in before
+         or '確認時の記録' in after)
+
+
 def _declared_totals(text):
  """reward_amount の「合計」宣言（画面表示の正の総額）を (値, 一致文)
  の組で集める。OS別に複数ある場合は全て返す。検算合計（可視内訳の
- 検算値で、画面表示の合計とは別物）は除く。先頭の金額＋直後の括弧
- 内に「合計」がある形（「113,308円分（全20ステップ合計…）」）も
- 合計宣言として拾う。"""
+ 検算値で、画面表示の合計とは別物）と、旧額・掲載終了・確認時記録
+ の合計は除く。先頭の金額＋直後の括弧内に「合計」がある形
+ （「113,308円分（全20ステップ合計…）」）も合計宣言として拾う。"""
  out = []
  t = text or ''
  for pat in _TOTAL_PATTERNS:
   for m in pat.finditer(t):
    if m.start() >= 2 and t[m.start() - 2:m.start()] == '検算':
+    continue
+   if _is_historical_amount(t, m.start(), m.end()):
     continue
    out.append((int(m.group(1).replace(',', '')), m.group(0).replace(' ', '')))
  hm = _HEAD_TOTAL_RE.match(t)
@@ -1436,7 +1454,10 @@ def campaign_total(c):
  if ssum:
   return ssum
  best = 0
- for m in re.finditer(r'¥\s*([\d,]+)|([\d,]+)\s*(?:円分|円|pt|P|ポイント)', c.get('reward_amount') or ''):
+ reward_amount = c.get('reward_amount') or ''
+ for m in re.finditer(r'¥\s*([\d,]+)|([\d,]+)\s*(?:円分|円|pt|P|ポイント)', reward_amount):
+  if _is_historical_amount(reward_amount, m.start(), m.end()):
+   continue
   v = m.group(1) or m.group(2)
   if v:
    best = max(best, int(v.replace(',', '')))
