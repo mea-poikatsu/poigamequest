@@ -155,3 +155,8 @@
 :where(.cp-header.site-header),:where(.cp-header.mh){display:block;padding:0}
 :where(.cp-sheet.mh-sheet){bottom:auto}
 :where(dialog.cp-modal:not([open])){display:none}
+
+/* ダークテーマ（2026-12-08修正）：ブランド変数を暗色へ切り替える。
+   これが無いと cp-card 等が白背景のまま残り、ダーク用の薄い文字色と重なって読めなくなる。 */
+html[data-theme="dark"]{--brand-bg:#0A1524;--brand-surface:#132539;--brand-surface-2:#1B3552;--brand-text:#E8EFF7;--brand-muted:#A9BDD2;--brand-line:#2A435F;--brand-accent:#82B4E8;--brand-money:#FFB066;--brand-ok:#8FD7A4;--brand-warn:#F2CF8F;--brand-danger:#F0A294;--brand-shadow:0 2px 10px rgb(0 0 0/.45)}
+:where(.blk.cp-card){padding-inline:clamp(10px,3vw,16px)}
