@@ -59,12 +59,12 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">新規登録で@@VALUE|tiktok-lite|benefit@@</div><div class="bs">報酬獲得チャンス（条件達成で獲得）</div></div>
 <button type="button" class="spd-code spd-copy" data-copy="@@VALUE|tiktok-lite|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|tiktok-lite|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">登録のときにコードを聞かれたら、このコードを入力してください</p>
-<a class="spd-cta" href="https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok Lite" data-ref-placement="svc_detail">TikTok Liteを始める</a>
+<a class="spd-cta" href="https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok Lite" data-ref-placement="svc_detail">TikTok Liteを始める</a>
 <h2>TikTok Liteの特徴</h2>
 <ul class="spd-feat"><li>本体のTikTokより軽く、サクサク動く軽量版</li><li>新規登録で、@@VALUE|tiktok-lite|benefit@@の報酬獲得チャンス</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンから招待ページを開く</li><li>TikTok Liteをインストールして、新規登録する</li><li>アプリ内の条件を達成する</li></ol>
-<a class="spd-cta" href="https://lite.tiktok.com/t/ZS9f73unLbRXS-wsJMe/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok Lite" data-ref-placement="svc_detail">TikTok Liteを始める</a>
+<a class="spd-cta" href="https://lite.tiktok.com/t/ZS95eCoMwcGnP-vqbvO/" target="_blank" rel="noopener sponsored" data-ref-service="TikTok Lite" data-ref-placement="svc_detail">TikTok Liteを始める</a>
 <ul class="spd-notes"><li>招待ページは、Wi-FiをOFFにしてモバイル通信で直接開くのがコツです。</li><li>報酬は、条件を達成すると獲得できるチャンス形式です。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月24日に公式確認</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
