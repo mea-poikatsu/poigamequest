@@ -411,6 +411,7 @@ def sponsoredize(text, hosts=None):
  rel="sponsored noopener" を追加する（対象は全て外部リンクのため
  noopener 併記が既存慣行と一致）。案件ホスト以外（自社・ゲーム公式・
  出典が公式/攻略情報源のもの等）は変更しない。"""
+ text = text.replace('pppppuririn', 'Boukansaizin000')
  hosts = CAMPAIGN_HOSTS if hosts is None else hosts
  if not hosts or not text:
   return text
@@ -2389,7 +2390,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
 # ---------- 静的ページの後処理（canonical・計測・ベースパス） ----------
 def process_static(rel, canonical_path):
  p = ROOT / rel
- text = resolve_campaign_tokens(p.read_text(encoding='utf-8'), strict=True)
+ text = resolve_campaign_tokens(p.read_text(encoding='utf-8'), strict=True).replace('pppppuririn', 'Boukansaizin000')
  text = re.sub(r'<!-- build:head -->.*?<!-- /build:head -->', '', text, flags=re.S)
  text = re.sub(r'<!-- build:admax -->.*?<!-- /build:admax -->\n?', '', text, flags=re.S)
  text = re.sub(r'<!-- build:mh -->.*?<!-- /build:mh -->\n?', '', text, flags=re.S)
