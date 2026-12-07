@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>天地英雄伝 画像・情報の提供｜ポイゲークエスト</title>
+<title>天地英雄伝 画像・情報の提供｜POIGAMEQUEST</title>
 <!-- Google tag (gtag.js) -->
 <style>
 
@@ -608,7 +608,7 @@ html[data-theme="dark"] .thumb button{background:#2a2019;color:#e8e2dc;border-co
 <body><div class="page">
 <header class="header">
   <div class="header-top">
-    <div class="logo"><span class="lg-mark">ポ</span>ポイゲークエスト<span class="lg-sub">POIKATSU GAME WIKI</span></div>
+    <div class="logo"><span class="lg-mark">ポ</span>POIGAMEQUEST（ポイゲームクエスト）<span class="lg-sub">POIKATSU GAME WIKI</span></div>
     <div class="header-icons"><div><span class="ic">🔍</span>検索</div><div><span class="ic">☰</span>メニュー</div></div>
   </div>
   <nav class="gnav"><a href="https://mea-poikatsu.github.io/poigamequest/">人気ゲーム</a><a href="https://mea-poikatsu.github.io/poigamequest/">新着・更新</a><a href="https://mea-poikatsu.github.io/poigamequest/">ランキング</a><a href="https://mea-poikatsu.github.io/poigamequest/">ゲーム一覧</a><a href="https://mea-poikatsu.github.io/poigamequest/">攻略メニュー</a></nav>
@@ -723,7 +723,7 @@ html[data-theme="dark"] .thumb button{background:#2a2019;color:#e8e2dc;border-co
   </div>
 </div>
   <p class="disc">当サイトは、ポイントサイト各社の紹介プログラムに参加しています。記事内のリンクを経由してサービスに登録・利用された場合、当サイトに紹介料が支払われることがあります。掲載しているポイント数・条件・期限は、各サービスの公式ページで確認した時点の情報です。参加前に必ず公式ページで最新の条件をご確認ください。</p>
-  <p class="copy">© ポイゲークエスト（ポイ活ゲーム攻略Wiki）</p>
+  <p class="copy">© POIGAMEQUEST（ポイ活ゲーム攻略Wiki）</p>
 </footer>
 </div>
 <div class="sticky-cta" id="stickyCta"><a class="sticky-cta-bar" id="stickyCtaBar" href="https://pc.moppy.jp/" target="_blank" rel="noopener"><span class="sticky-cta-bubble">＼ 今すぐ『<span class="sticky-svc">モッピー</span>』経由で ／</span><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✦</span><span class="sparkle s4">✦</span><span class="sticky-cta-text"><span class="sticky-amt">合計380,497円分</span> GET</span><span class="sticky-cta-arrow">›</span></a></div>
@@ -813,7 +813,7 @@ document.querySelectorAll('.codebox').forEach(function(b){
 })();
 </script>
 <script>
-// ===== 画像・情報の提供（ポイ活ひろば S09 と同じ Supabase プロジェクト・同じ方式） =====
+// ===== 画像・情報の提供（POILINKA S09 と同じ Supabase プロジェクト・同じ方式） =====
 // 投稿データは contributions テーブルに保存し、添付画像は Storage バケット
 // contribution-images へ上げる。どちらも非公開（読み取りは管理者だけ）で、
 // 運営が内容を確認してからサイトへ反映する。
