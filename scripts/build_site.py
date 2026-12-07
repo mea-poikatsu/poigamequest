@@ -3569,6 +3569,36 @@ def seo_finalize():
   text = re.sub(r'<!-- core-parts -->.*?<!-- /core-parts -->\n?', '', text, flags=re.S)
   if '</head>' in text:
    text = text.replace('</head>', f'<!-- core-parts --><link rel="stylesheet" href="{BP}/assets/core-parts.css"><!-- /core-parts -->\n</head>', 1)
+  # 独自クラス→cp- 段階移行（2026-12-07 部品60形残り）：独自クラスは残し
+  # cp- を併記する（:where特異度0で既存適応層が優先）。冪等。
+  _CP_MAP = {'mh':('cp-header',),'mh-nav':('cp-subnav',),'mh-drawer':('cp-drawer',),
+   'mh-sheet':('cp-sheet',),'mh-scrim':('cp-scrim',),'bottomnav':('cp-tabbar',),
+   'footer':('cp-footer',),'breadcrumb':('cp-breadcrumb',),'crumbs':('cp-breadcrumb',),
+   'sec-head':('cp-section-head',),'panel':('cp-card',),'blk':('cp-card',),'card':('cp-card',),
+   'hero-card':('cp-card',),'invite-box':('cp-card',),'fc-box':('cp-card',),'game-hero':('cp-hero',),
+   'icongrid':('cp-grid',),'hgrid':('cp-grid',),'cards':('cp-grid',),'topmenu-a':('cp-tile',),
+   'ig-item':('cp-tile',),'chip':('cp-chip',),'chips':('cp-chip-row',),'svc-badge':('cp-badge',),
+   'badge':('cp-badge',),'bd':('cp-tag',),'cta':('cp-cta',),'cta-btn':('cp-cta',),
+   'ib-cta':('cp-cta',),'guide-btn':('cp-cta',),'submit-btn':('cp-cta',),
+   'sm-btn':('cp-cta','cp-cta--sub'),'more-btn':('cp-cta','cp-cta--sub'),
+   'more-link':('cp-cta','cp-cta--sub'),'copy':('cp-cta','cp-cta--sub'),
+   'sticky-cta-bar':('cp-cta-bar',),'ad-slot':('cp-ad',),'tscroll':('cp-table-wrap',),
+   'autofit-table-wrap':('cp-table-wrap',),'acc':('cp-details',),'steps':('cp-steps',),
+   'step-guide':('cp-steps',),'field':('cp-field',),'form-error':('cp-notice','cp-notice--error'),
+   'lead':('cp-lead',),'source':('cp-source',),'imgcredit':('cp-source',),'spec':('cp-summary',),
+   'st-dl':('cp-summary',),'kv':('cp-summary',),'row':('cp-row',),'verdict':('cp-metric-card',),
+   'stat':('cp-metric-card',),'rel':('cp-news-list',),'toclist':('cp-news-list',),
+   'xmedia-list':('cp-gallery',),'keyart':('cp-media',),'hero-art':('cp-media',),'fig':('cp-media',),
+   'camp-band':('cp-banner',),'disc':('cp-notice',),'note':('cp-notice',),'read-note':('cp-notice',),
+   'sticky-menu':('cp-subnav',),'sb-track':('cp-progress',)}
+  def _cp_tag(m):
+   tag = m.group(0)
+   def _cp_cls(cm):
+    cls = cm.group(1).split()
+    add = [cp for c in cls for cp in _CP_MAP.get(c, ()) if cp not in cls]
+    return 'class="' + ' '.join(cls + list(dict.fromkeys(add))) + '"' if add else cm.group(0)
+   return re.sub(r'class="([^"]+)"', _cp_cls, tag, count=1)
+  text = re.sub(r'<[a-zA-Z][^>]*>', _cp_tag, text)
   # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
   # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
   # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
@@ -3579,6 +3609,7 @@ def seo_finalize():
   _body = re.sub(r'<script\b[^>]*>.*?</script>', '', _body, flags=re.S | re.I)
   _body = re.sub(r'<style\b[^>]*>.*?</style>', '', _body, flags=re.S | re.I)
   _body = re.sub(r'<!--.*?-->', '', _body, flags=re.S)
+  _body = re.sub(r'\bcp-[a-z0-9-]+', '', _body)
   _hash = hashlib.sha256(re.sub(r'\s+', ' ', _body).strip().encode('utf-8')).hexdigest()
   _prev = _lm_manifest.get(i['cpath'])
   if _prev and _prev.get('hash') == _hash:
