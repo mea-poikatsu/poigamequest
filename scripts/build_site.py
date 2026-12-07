@@ -3496,7 +3496,7 @@ def seo_finalize():
    if bc:
     inject += '\n' + jsonld(bc)
    text = text.replace('</head>', inject + '\n</head>', 1)
-  if not i['noindex'] and 'adm.shinobi.jp' not in text and '</body>' in text:
+  if 'adm.shinobi.jp' not in text and '</body>' in text:  # 2026-12-07 全体改善18: noindex転送ページ含め広告枠なしを残さない
    if '.ad-slot{' not in text and '</head>' in text:
     text = text.replace('</head>', '<style>' + ADMAX_CSS + '</style>\n</head>', 1)
    text = text.replace('</body>', admax_slot() + '\n</body>', 1)
