@@ -292,12 +292,12 @@ footer.site .sns{font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;margin-to
 .camp-strip{background:linear-gradient(90deg,#FFF6DE,#FFF1DE);border:1.5px solid #f2cf8f;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.7}
 .camp-strip .star{color:#E8A90C}
 .camp-strip .svc-badge{margin:0 2px}
-.camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.camp-tile{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;line-height:1.45;text-decoration:none;box-shadow:0 1px 3px rgba(23,43,73,.10);cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
+.camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.camp-tile{display:flex;flex-direction:column;height:100%;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;line-height:1.45;text-decoration:none;box-shadow:0 1px 3px rgba(23,43,73,.10);cursor:pointer;-webkit-tap-highlight-color:transparent;min-width:0}
 .camp-tile:active{transform:translateY(1px);box-shadow:0 0 1px rgba(23,43,73,.14)}
-.camp-tile-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;height:auto;background:#eef4fb}
+.camp-tile-img{flex:0 0 auto;width:100%;aspect-ratio:16/9;object-fit:cover;display:block;height:auto;background:#eef4fb}
 .camp-tile.is-camp{border-color:#E8A90C;box-shadow:0 2px 8px rgba(232,169,12,.35)}
-.tile-cap{display:block;padding:8px 10px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;line-height:1.5;text-align:left}
+.tile-cap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;height:54px;overflow:hidden;padding:8px 10px;background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;line-height:1.5;text-align:left}
 .tile-cap b{color:var(--skydeep)}
 .camp-card{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column}
 .camp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;min-height:28px}
@@ -317,8 +317,8 @@ footer.site .sns{font-size:12.5px;display:flex;gap:14px;flex-wrap:wrap;margin-to
 .svc-car-code b{font-size:14px;letter-spacing:.03em}
 .svc-car-card .cta{margin-top:auto;padding:9px 8px;font-size:12.5px;line-height:1.4}
 .svc-car-note{margin:auto 0 0;font-size:11.5px;color:var(--mut);background:var(--lblue);border-radius:8px;padding:8px 10px;line-height:1.55}
-.svc-car-imgcard{flex:0 0 min(248px,86vw);scroll-snap-align:start;border-radius:12px;overflow:hidden;display:block;background:#fff;align-self:flex-start;box-shadow:0 2px 8px rgba(23,43,73,.18)}
-.svc-car-imgcard img{display:block;width:100%;height:auto}
+.svc-car-imgcard{flex:0 0 min(248px,86vw);scroll-snap-align:start;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff;align-self:stretch;box-shadow:0 2px 8px rgba(23,43,73,.18)}
+.svc-car-imgcard img{flex:0 0 auto;display:block;width:100%;aspect-ratio:16/9;object-fit:cover;height:auto}
 .topbar{position:fixed;top:0;left:0;right:0;z-index:80;min-height:46px;display:flex;align-items:center;gap:8px;padding:0 10px;background:rgba(255,255,255,.97);box-shadow:0 1px 6px rgba(23,43,73,.18);transform:translateY(-110%);transition:transform .25s ease}
 .topbar.on{transform:translateY(0)}
 .tb-logo{font-weight:900;font-size:12.5px;color:var(--navy);white-space:nowrap}
