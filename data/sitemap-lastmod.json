@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "7d6ae33f020110f05f4bcd970fae011b985e9832bac595b8216975a46154af26",
+  "hash": "d1d35363fa2b850efd1af69cb469c7e773d93dbd3e02bc90e671e56127cbf2a7",
   "lastmod": "2026-12-07"
  },
  "/about/": {
@@ -1316,7 +1316,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/memento-mori/": {
-  "hash": "df9e0eddfc3609d420404b785bfa6c559bbbb4e973b6bd076c87e00e03eddae1",
+  "hash": "8a48fa48041671b8cd332e09b7ab5d744c6d30ddfd77c950464177ae2903f9f9",
   "lastmod": "2026-12-07"
  },
  "/games/memento-mori/board.html": {
@@ -3800,7 +3800,7 @@
   "lastmod": "2026-12-06"
  },
  "/games/royal-match/": {
-  "hash": "f82548a156a245cc6b3532930c617fb976fbd817132508da1c22163bddba2af1",
+  "hash": "90669114cfb67d411284416f52e49683c025d6fe654d9f7d4e2e795b28901e89",
   "lastmod": "2026-12-07"
  },
  "/games/royal-match/area-stage-conversion.html": {
@@ -3819,6 +3819,10 @@
   "hash": "9b2f20dc2226ff726ce2f575cbcfcea2bcf585357a44f3ff1e61cfa240f2bb6f",
   "lastmod": "2026-12-06"
  },
+ "/games/royal-match/board.html": {
+  "hash": "f3a7feee377dd58d6a20174cb31bd07a82688db543c188b21856f1d91a9caf5a",
+  "lastmod": "2026-12-07"
+ },
  "/games/royal-match/boosters.html": {
   "hash": "34ce20b5b282e8d7324e80f194a169bcc07439d1e7fbe341951ad9162a84a6d6",
   "lastmod": "2026-12-06"
@@ -3836,7 +3840,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/royal-match/daily-route/": {
-  "hash": "5e49b790b97cb5f2658c5428fb61de9f866d5935a1193ce35024f2f6d8b0a286",
+  "hash": "53cb1ef4b3fe69b833abce3cc4db0cd5fec3e3bce3bd93ba9dca64977934280f",
   "lastmod": "2026-12-07"
  },
  "/games/royal-match/events.html": {
@@ -3860,7 +3864,7 @@
   "lastmod": "2026-12-06"
  },
  "/games/royal-match/pace-and-risk/": {
-  "hash": "3646efaf2d9f6a8ffea348da7a491f26ddf03928125b2458e35bb7df8521b2d2",
+  "hash": "8d085f1847cc6b5e99bc836e9f51a84a26fc23d35f00ce83f75daa000d88c8f5",
   "lastmod": "2026-12-07"
  },
  "/games/royal-match/powerups.html": {
@@ -5756,8 +5760,8 @@
   "lastmod": "2026-12-06"
  },
  "/games/whiteout-survival/": {
-  "hash": "fa821b392ca7dd3517130e23d56a31dfa1cefa1edf00942ba8942a90c02ee2c9",
-  "lastmod": "2026-12-05"
+  "hash": "b2f95b57b796b0b5ebe865404c26b4767571ff033d50c9edc5dd2e6621f830af",
+  "lastmod": "2026-12-07"
  },
  "/games/whiteout-survival/bear-hunt.html": {
   "hash": "7545888d0d97ba31e66948db724832f361675e17672581c867bbb7204a09a0a0",
@@ -5766,6 +5770,10 @@
  "/games/whiteout-survival/beginner.html": {
   "hash": "28220377fd54c3d223146f82060dba7d21f629ade9c0472b31d275fed3b8c9ec",
   "lastmod": "2026-12-05"
+ },
+ "/games/whiteout-survival/board.html": {
+  "hash": "1a4754f52aed37a1400a4726b749c32a2d33098a6a88997dd1bfa8716eb69100",
+  "lastmod": "2026-12-07"
  },
  "/games/whiteout-survival/buildings.html": {
   "hash": "6ea9c0459b21006a1095f7c3b5f38982e1b480846a65ee407460db907a49a99c",
@@ -6284,7 +6292,7 @@
   "lastmod": "2026-12-07"
  },
  "/svc-rakuten-mobile.html": {
-  "hash": "0a8d070eb31c62c0564421f8cc35add5f9316ee699e123754c26a0917df57b1e",
+  "hash": "aa0167e3e68dac121c2d5c1b949435901f0f79d2fe64d021416aacf93a6d1da7",
   "lastmod": "2026-12-07"
  },
  "/svc-sampo.html": {
