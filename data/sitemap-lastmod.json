@@ -356,7 +356,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/color-link/": {
-  "hash": "084b6b9aa52a8bd5f7e66d7b379178b1f8a8cc405fbc857da0b86f37d173cf5e",
+  "hash": "7bf81f9fccf8615475deccb98d72a0d081ebb960f0f9d09601e2d3d7e56bf472",
   "lastmod": "2026-12-07"
  },
  "/games/color-link/board.html": {
@@ -368,19 +368,23 @@
   "lastmod": "2026-12-07"
  },
  "/games/color-link/color-link-mega-offer-guide/": {
-  "hash": "0e81225df17b2f6154229de3c2d7cf739e2f143ef516bba012b4cf88742e0eec",
-  "lastmod": "2026-11-25"
+  "hash": "3f2c28c9dbe78513a3674baf76fd4d952c9ce362ba7faada5f4f3614a9d5bd6d",
+  "lastmod": "2026-12-07"
  },
  "/games/color-link/conditions.html": {
   "hash": "eecec1dc5dd44b1072bf3c95cdc568cbaa7de188828a59bc6450004f26de8419",
   "lastmod": "2026-12-07"
  },
  "/games/color-link/conditions/": {
-  "hash": "79fe43bc04c4152ba5ee926f808d808248f5fd3497dc14c301d58e0afdd44f09",
+  "hash": "af3765b74b1f195b7998c2b777205bb158fda8901e39cdec12ad099d4c943f93",
   "lastmod": "2026-12-07"
  },
  "/games/color-link/contribute.html": {
   "hash": "aeab8b30e5c0ceb5a70f1fee1381041eb4294e36b0e64a9f434ea9aa90880446",
+  "lastmod": "2026-12-07"
+ },
+ "/games/color-link/daily-route/": {
+  "hash": "67caeac042f71769ae2fcb1b1d357f3a493e490ef3266beffa845b3758f54d1e",
   "lastmod": "2026-12-07"
  },
  "/games/color-link/faq.html": {
@@ -399,12 +403,16 @@
   "hash": "c31c42f6f829e1c5081d305bed73087a456f6ea9111a4fdc4b31ac4ca50c352a",
   "lastmod": "2026-12-07"
  },
+ "/games/color-link/pace-and-risk/": {
+  "hash": "96b8ce14c6271ce4bac9730818aa68137bc6c9b3acfb37433ccc842ed03f9e67",
+  "lastmod": "2026-12-07"
+ },
  "/games/color-link/resources.html": {
   "hash": "e7cb41754e9fb9eb13b16ae59e5c79caf7b84852879293e0f0f9b606c949b855",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/": {
-  "hash": "1c09f1f7ee6c9e1b48961a450d5683704adb8be9da13d2afe06ee22d7b205131",
+  "hash": "51d8c9e2644606df9a6c264aeeea4a57fe784a3d9e0ea1250201abf88a3a4167",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/board.html": {
@@ -416,7 +424,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/color-rush-mega-offer-guide/": {
-  "hash": "9325c32f8f9b62cfd296ae875863bf2a9db41f67ad3a00d340737bfee3888ea0",
+  "hash": "28fa9dfd9c633795d7804642f46d4ecbdb3bc9143594fbd8f8250d8284e24adc",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/conditions.html": {
@@ -424,11 +432,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/conditions/": {
-  "hash": "fde1ff27c1b0f3780a1cfa75d66cb4081c95a85b99e3b4ff19c46f27a31eebc1",
+  "hash": "4ffe3815e87fe67df981b5d079250c01541a83c0ae1ac76b5a73ee7eb5a65d60",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/contribute.html": {
   "hash": "71edd33632322fafbc4556428cec841d879d3c434eaa7d70cf9a84d599c9be1c",
+  "lastmod": "2026-12-07"
+ },
+ "/games/color-rush/daily-route/": {
+  "hash": "f589ddbe475bf5af8c24fdaa23a2f6b3273886e114595ad34a1a9504f7cc89b7",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/faq.html": {
@@ -445,6 +457,10 @@
  },
  "/games/color-rush/kakin.html": {
   "hash": "4ef7a3dff4cdb3c37874f9347aa26631847840bffc31b2a2571299cb1ed783c7",
+  "lastmod": "2026-12-07"
+ },
+ "/games/color-rush/pace-and-risk/": {
+  "hash": "ddbfcca41a59ed34f80c6c101a0cab56468944ed4389dc1dc1ce00f346b787d1",
   "lastmod": "2026-12-07"
  },
  "/games/color-rush/resources.html": {
@@ -608,8 +624,8 @@
   "lastmod": "2026-12-07"
  },
  "/games/fortivale-defenders/": {
-  "hash": "ead0bbef99bd97315019c3a9b869b3b6c0b4321ea2e5552b81faf14e22fdbfa3",
-  "lastmod": "2026-12-06"
+  "hash": "7dc8ee12dc395e6d8158b413f6d8214d8d9c2fed4a34f22c61f90482e2758d6a",
+  "lastmod": "2026-12-07"
  },
  "/games/fortivale-defenders/board.html": {
   "hash": "161e5cd23db596697b358ab1f54c4db8da710af517e5d1ed264649bd0de802d8",
@@ -620,12 +636,16 @@
   "lastmod": "2026-12-06"
  },
  "/games/fortivale-defenders/conditions/": {
-  "hash": "6ca485f5347971b4afa97037410748ce6fcb381779b9a7f9d56d3897c53949ca",
+  "hash": "c37cd85eff47fe7bd884052a0212573aee78bb3a3ffffe6653cbc46fc78a927d",
   "lastmod": "2026-12-07"
  },
  "/games/fortivale-defenders/contribute.html": {
   "hash": "fc788cf05071d7f70a0256e12e1f7eff28a243e4cd1997e33e076d9906dd657c",
   "lastmod": "2026-12-06"
+ },
+ "/games/fortivale-defenders/daily-route/": {
+  "hash": "32e2a18fb79b234098f9262813c019135b8eff78c66ee3b9fa12d63bf6a858fd",
+  "lastmod": "2026-12-07"
  },
  "/games/fortivale-defenders/equipment.html": {
   "hash": "63ec53f343135fc69bcb371995e383d3a7bd77834f86ba607c9548f19e4daed4",
@@ -643,6 +663,10 @@
   "hash": "d37d5a259b4c2ab33e38ce923c7ce92706094f345ff13b116d88b5c56f675f28",
   "lastmod": "2026-12-06"
  },
+ "/games/fortivale-defenders/pace-and-risk/": {
+  "hash": "196a50bef176b66b16f035fa8b3886387ee53966cc168aecc8b4edcaa000dc97",
+  "lastmod": "2026-12-07"
+ },
  "/games/fortivale-defenders/pace.html": {
   "hash": "c4a1a29e89afc4fd2f2ff6c4c5f43a6f901d7caf24d1473beee67687cccfad64",
   "lastmod": "2026-12-06"
@@ -652,8 +676,8 @@
   "lastmod": "2026-12-06"
  },
  "/games/gourmet-journey/": {
-  "hash": "bf900adad2dafd66bacd8d898c0ab43d8fc3a4ed2151fe78b79888961ef7044e",
-  "lastmod": "2026-12-06"
+  "hash": "b20f22ec3c9c35eb7f73a651911ec2249d2e98e893e5843a589a1a50012a8895",
+  "lastmod": "2026-12-07"
  },
  "/games/gourmet-journey/board.html": {
   "hash": "3dba525e319824589eb24ae109e7b10f4d3312f4be7941a362dfef211808a42d",
@@ -664,12 +688,16 @@
   "lastmod": "2026-12-06"
  },
  "/games/gourmet-journey/conditions/": {
-  "hash": "9063b82ad0356377e3cd9120c75c78afa125b4746a424587245d2a4160b64035",
+  "hash": "c7db064db80016a2194f7c32204297db9a19ba01db5ed4af9fca7a41d34289c5",
   "lastmod": "2026-12-07"
  },
  "/games/gourmet-journey/contribute.html": {
   "hash": "f11b41fd54163d27a4b63b33dc7bfb401c647bc24be279c1da2d46813000b607",
   "lastmod": "2026-12-06"
+ },
+ "/games/gourmet-journey/daily-route/": {
+  "hash": "aa462d377e0b4fbf320ec0d3e4c7cdd5cef6e60a0a4b5732c69650824aafffc2",
+  "lastmod": "2026-12-07"
  },
  "/games/gourmet-journey/energy.html": {
   "hash": "f495a9f0f517612d5625c8bd3d1fa48771154f3471a207547395c0f911bf3ba8",
@@ -695,9 +723,13 @@
   "hash": "5bf77d81c7baf0031a59909d074f40ccbd99e2bcab89ee7894320066a5fddc4d",
   "lastmod": "2026-12-06"
  },
+ "/games/gourmet-journey/pace-and-risk/": {
+  "hash": "ae6b5b271e03de0fe3ac8f0a25381506c29a0ec6e0547831d7efa5895ce4c090",
+  "lastmod": "2026-12-07"
+ },
  "/games/gourmet-journey/tasty-travels-level-guide/": {
-  "hash": "309e398cf04a2820e9443649dedfbcbe330e30c4c51a4cccb4fd7a1e98f36910",
-  "lastmod": "2026-11-25"
+  "hash": "f573c0e1a63ead146c2e4b8009405171779729e0623a17060b12d44890559055",
+  "lastmod": "2026-12-07"
  },
  "/games/hero-wars-alliance/": {
   "hash": "d404a8da9f02e2a6b8937da193fcdf5c5ea19320333289566dd3b0cf4e193de2",
@@ -756,7 +788,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/": {
-  "hash": "2d44a8236b6c291c9ed386b8bf84b852fa47f0aacf31b6ccd4123934e84fd3d4",
+  "hash": "0ec13b07c5d537a4b2db17f982130b4fd51c67f8a7fe31c257b6bc166b934406",
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/board.html": {
@@ -768,11 +800,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/conditions/": {
-  "hash": "ff5d91c10985839dbbc988d6c489c29425d5e73073227b4988e48f9b58fba9a1",
+  "hash": "a010d44eec3ce02490d4cd8d661211898fa0e8a999077095907569a613578e79",
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/contribute.html": {
   "hash": "c84d8d97129341e2a434f4f38db763f79b8d4edfd4fc2a96c7fa8115ff3e726b",
+  "lastmod": "2026-12-07"
+ },
+ "/games/highroller-vegas/daily-route/": {
+  "hash": "ef922202016f2d781467f121ce998f3685330a41d676fff2483b97a0e3789180",
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/faq.html": {
@@ -780,8 +816,8 @@
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/free-coins-and-leveling/": {
-  "hash": "4e4673e573a808fed3a834c2a34a28f79d2eff6022af55d378fc34bcbd01bb82",
-  "lastmod": "2026-11-28"
+  "hash": "b968626e00d1f92ef983661b07b16c5573205a379320d889be55c6a7a80c96e0",
+  "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/joban.html": {
   "hash": "8a588d314964c7610c79d7c288c0e89d9a5a5d3a084f6a49c58d8d687aceb8be",
@@ -792,7 +828,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/level-stepup-guide/": {
-  "hash": "9a618f54cd3615a6b13f103c6838d7164666e66772d6a517f6d3c2a5a5e1d926",
+  "hash": "ffa6d86b7a563d893958ecbc112d08de2d45933b2db1a4a5d4cd13691e11b986",
   "lastmod": "2026-12-07"
  },
  "/games/highroller-vegas/level.html": {
@@ -801,6 +837,10 @@
  },
  "/games/highroller-vegas/machines.html": {
   "hash": "a8c28554b90c9f59ff9b29bc8fd9c475adfd501ddadeec5f60a5fb3a88348deb",
+  "lastmod": "2026-12-07"
+ },
+ "/games/highroller-vegas/pace-and-risk/": {
+  "hash": "322743f3f38a56a6c114fa9da3bdaaae76327a9321657acf252b70c311fc8661",
   "lastmod": "2026-12-07"
  },
  "/games/kingshot/": {
@@ -2684,7 +2724,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/": {
-  "hash": "30bb8a8c204acfa0b112896899f0cbd0c9439e1fa26ace1e00c83a10f5701b63",
+  "hash": "4918d534c44fff3a9649f5fd3923947ce79650defd5664bb64cccd73438f5c86",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/board.html": {
@@ -2696,11 +2736,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/conditions/": {
-  "hash": "13bf40de388ac51905f275cbd6f461ec19bd70bb443084db355b20b477c17e3a",
+  "hash": "e54190326d95a220c82ab1987a40e68e629498025084a75c8049445eff7849f9",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/contribute.html": {
   "hash": "efc9b51705ff7956d8a864eabe558c946870fd42a30c97afb417be44067c8732",
+  "lastmod": "2026-12-07"
+ },
+ "/games/mistplay/daily-route/": {
+  "hash": "dfbc832b44f2cec5b49f83f717fbb3b2043e9cb0f18a007f4b40309b7c569c44",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/faq.html": {
@@ -2716,15 +2760,19 @@
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/hapitas-offer-progression/": {
-  "hash": "39ad40ad135b2a03f2660e8560d85dc08cc21abac183ef67d9212e6fff703075",
+  "hash": "e21cd1ff9d193933ccb3ab673a63889643da21de9aeda5fc7ad7b841ddf557f3",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/how-units-and-checkpoints-work/": {
-  "hash": "3c2a2013229dde200f360ade191a8d2bbfdabe61c040fdb8ed6e1c29b777c8c7",
-  "lastmod": "2026-11-28"
+  "hash": "fcd5f6edb30fc1131ced9381c0bf471c76ac853fd033a3a875c90ab9a8dde7ab",
+  "lastmod": "2026-12-07"
  },
  "/games/mistplay/kakin.html": {
   "hash": "f375eb1a59d0b8baca6f0f7cc15310740c026e9e2ab8f380df17da8f55f79d31",
+  "lastmod": "2026-12-07"
+ },
+ "/games/mistplay/pace-and-risk/": {
+  "hash": "23ed976a3ec945aa83522c6e7a5b2c983009f584b6490754b35dbe3d6c5b5eb8",
   "lastmod": "2026-12-07"
  },
  "/games/mistplay/system.html": {
@@ -2732,7 +2780,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/": {
-  "hash": "4d3ac23b9031667631fe26cf0b358925c64e9d6988d6f41a56d34ed094132a5a",
+  "hash": "4ca2d73f0b22a23c915e29b17cbb43fbe5c3ada7799e3460e47ff3390df535b1",
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/board.html": {
@@ -2748,11 +2796,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/conditions/": {
-  "hash": "32677175d653a90ffab77d5e0930aae6e0150e40e883aa6c2fa5dbc7f31f2e46",
+  "hash": "49ba51f862198d79c64a9a72a30b2fcfd2ac4bfd445a47d86e23c48738bc7044",
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/contribute.html": {
   "hash": "d3779236a447067751dbfbb77db2e5b135adc7c6112f78e28fd655416d4c1e5d",
+  "lastmod": "2026-12-07"
+ },
+ "/games/moman-time/daily-route/": {
+  "hash": "8f821a645cf633d36e6ddb2d5ec7746db2ccc0bb2e5d661110e1f946e940d3e4",
   "lastmod": "2026-12-07"
  },
  "/games/moman-time/faq.html": {
@@ -2771,13 +2823,17 @@
   "hash": "20ea9baaeda55cd6893228316ce9676d1505ab46d8e16ee07a7b1ca59f29ca2e",
   "lastmod": "2026-12-07"
  },
+ "/games/moman-time/pace-and-risk/": {
+  "hash": "783e6b3cd04bbc8cbe453cd144208012a1d95e41d7db40ff1622e039588b263c",
+  "lastmod": "2026-12-07"
+ },
  "/games/moman-time/player-level-progression/": {
-  "hash": "8500f4d01eb5febbd6eddc785c33136599b6952de0975f949b4814afaf6b9708",
-  "lastmod": "2026-11-28"
+  "hash": "bdecb72e79cf17c3bb393028a84b0fe3dc0a6bb34fcac60faffe6a5983c27555",
+  "lastmod": "2026-12-07"
  },
  "/games/moman-time/warau-stepup-pace-and-target/": {
-  "hash": "d4c169951e4135479599f5d3ba0e60ae1dac7a20263abee7001949cb1fb82086",
-  "lastmod": "2026-11-28"
+  "hash": "7642fb73fc3df224b16b289dbdbeb478e6a727957ddaf847a3c6fbf1a148268a",
+  "lastmod": "2026-12-07"
  },
  "/games/monopoly-go/": {
   "hash": "604c5a4352f7b55bf90040ca4314063d59d7aa0ba7c87b81ab87f95718f92f59",
@@ -3604,7 +3660,7 @@
   "lastmod": "2026-11-26"
  },
  "/games/rock-n-cash-casino/": {
-  "hash": "fa0909a517d7e7d8a94c5608e844b927191766e91f3d9bce01451e907f3605fe",
+  "hash": "2168628d930b15eb62fce2623c22daafab2e6bc994300999696e19debedb305b",
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/board.html": {
@@ -3620,11 +3676,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/conditions/": {
-  "hash": "b991ac666865d113aafef704db1f9579a656809a8902e292d6e5e5b8a7691fda",
+  "hash": "b41765464b4187f6c7ae1e2781487b241d74c347359f0cb0046342e8d5f03315",
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/contribute.html": {
   "hash": "474c35ffd7a0bab364d884ecf5d95cd5789527d39201421d140482e0749aa32c",
+  "lastmod": "2026-12-07"
+ },
+ "/games/rock-n-cash-casino/daily-route/": {
+  "hash": "f93c21d26bbaf6039f35c55891d3ee64701cb5c6004c625cca2bce9dec5a5de8",
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/faq.html": {
@@ -3644,8 +3704,12 @@
   "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/level-progression-guide/": {
-  "hash": "42f7bdbf73b604efb6781bd77b5e27dbfdd5d399e1a0042daa601cb691c31814",
-  "lastmod": "2026-11-25"
+  "hash": "1ec1348d4272d6531a5fdcd4e5275a6759ee250a5e45f7758787f4691c1ce25d",
+  "lastmod": "2026-12-07"
+ },
+ "/games/rock-n-cash-casino/pace-and-risk/": {
+  "hash": "603733346005e058dc0b75443810556bb9cd0e35c20f603ec6954d647800ca02",
+  "lastmod": "2026-12-07"
  },
  "/games/rock-n-cash-casino/resources.html": {
   "hash": "30f615be6d8186a7f61559d773b697b9be2b4c9445f307bb83561d42aba076da",
@@ -4748,7 +4812,7 @@
   "lastmod": "2026-12-05"
  },
  "/games/tiles-mystery-stacked-match/": {
-  "hash": "4075825385f9177c0b8daf951c557c964c55b505d3e3e61a95c5da654832dee6",
+  "hash": "2aed09046750dde1c196fc9512749eb4d6089c22c64f2dd2a9d147e03cdc29fa",
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/board.html": {
@@ -4764,11 +4828,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/conditions/": {
-  "hash": "8f355105d867d8ff0b8a805f5bd9cb711dbd415c857212368842b0059435dad3",
+  "hash": "60369cb2e8d7c86817ae785449dd3fbceeee04c53755d347c73138424d26bf94",
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/contribute.html": {
   "hash": "fad5a77ae5eeef8136073e049ba277f82209d8f6528586bd5a44e0b594b9d7bd",
+  "lastmod": "2026-12-07"
+ },
+ "/games/tiles-mystery-stacked-match/daily-route/": {
+  "hash": "45844249cb93b834a039ecc4d0029b0a590540d4ce8c9edc21e4db5e2284eb85",
   "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/faq.html": {
@@ -4787,12 +4855,16 @@
   "hash": "2959c77dc7a1595cd2ecad68a7d75a4ddca541a45024fa5852fdff03ae064b55",
   "lastmod": "2026-12-07"
  },
+ "/games/tiles-mystery-stacked-match/pace-and-risk/": {
+  "hash": "4fbe064baa75de2c64b4402987e39e2b753207f1e0bbd4d6d91f8a3efc00394d",
+  "lastmod": "2026-12-07"
+ },
  "/games/tiles-mystery-stacked-match/tiles-mystery-basic-tile-clearing/": {
-  "hash": "a160351da9d84209a98ef2b313db68fc227cf771ef58b0cf326a3b25a21f4285",
-  "lastmod": "2026-11-28"
+  "hash": "6a6f4e88284209e206cfd691fa420930a0715cfae641013192ab44a4c4042c6a",
+  "lastmod": "2026-12-07"
  },
  "/games/tiles-mystery-stacked-match/tiles-mystery-level-pace-guide/": {
-  "hash": "ea7c3d6cc6b749e41fe3fcf9e4d6f7ff01980624889ba2cc5695beba3c2101e4",
+  "hash": "9f2991e0d5f25ffeea729595c67c915f6e6ab9f59d7b6f4ba48916c777b554ca",
   "lastmod": "2026-12-07"
  },
  "/games/toon-blast/": {
@@ -5312,8 +5384,8 @@
   "lastmod": "2026-12-05"
  },
  "/games/tub-match-3d/": {
-  "hash": "b6f2385aaec47e7ea3c1a546960d8d66ff8687b1b94b8abb0691cf41c6024bd4",
-  "lastmod": "2026-12-05"
+  "hash": "697d6ce4efde5cca3285b3a5efa3ae7920a09b2c5c72618480c082a2e9e5a414",
+  "lastmod": "2026-12-07"
  },
  "/games/tub-match-3d/board.html": {
   "hash": "fa5d71ea4bb40bd4b2ab0ae2be6b08b7dcd8c165ff17d08449add9085b8bd20a",
@@ -5324,12 +5396,16 @@
   "lastmod": "2026-12-05"
  },
  "/games/tub-match-3d/conditions/": {
-  "hash": "14805bff2c2b6dcf81037dcadd3300baa32f4e63648540be2307fd213fca7d6c",
+  "hash": "ab3db97bf7e653eeb237a7e83e31595e69ed4d4e8e2adc1ca6945fbf14fceaa0",
   "lastmod": "2026-12-07"
  },
  "/games/tub-match-3d/contribute.html": {
   "hash": "1d7651ccacc62bf46ac7238a151c6059f83344c377f97a5b94189de97f7fa6a4",
   "lastmod": "2026-12-05"
+ },
+ "/games/tub-match-3d/daily-route/": {
+  "hash": "26dcea27afdbcd462c780c0c8fe47b20583d58ff5d4ef09c2bc1cd2d3bbdb2ec",
+  "lastmod": "2026-12-07"
  },
  "/games/tub-match-3d/faq.html": {
   "hash": "cc0a60953c5646500b930e16ccfbe7a44f942717ba88537c6b26b9d452db4c23",
@@ -5359,6 +5435,10 @@
   "hash": "450c895c7ba03e48005c9ae794d5a5341f73629c5a2ff0f85c4bc4c04ef8a3cd",
   "lastmod": "2026-12-05"
  },
+ "/games/tub-match-3d/pace-and-risk/": {
+  "hash": "7dca5ab2bda66aee86bbe41a64746b13d68e84282c88cf818ad9c7e371480ec9",
+  "lastmod": "2026-12-07"
+ },
  "/games/tub-match-3d/tool-pace-calc.html": {
   "hash": "ef32c1676ac72f9392eb2a3545b609580727ba1a0710e35445e35bcf8f1efc2f",
   "lastmod": "2026-12-05"
@@ -5372,11 +5452,11 @@
   "lastmod": "2026-12-05"
  },
  "/games/tub-match-3d/tub-match-level-pace-guide/": {
-  "hash": "56ada34d22bf78fa310426c575b40df14f22d84874681a13ad47c05f016939dc",
+  "hash": "ceffda989fdc6e115a24a7c3e0af7f0672e185d65f921f1d43e3d58083f5b613",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/": {
-  "hash": "6c710783165480e30187b29a5da198dc920ce0f406a8b37af72dc5928cd6d223",
+  "hash": "cb690810a17d67c89056e2ec82c901735faea142b363fa13ce93d184e370e3ac",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/board.html": {
@@ -5388,11 +5468,15 @@
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/conditions/": {
-  "hash": "3376edda1cb0ad0fab16dcc57b01aaf221ed1f4d8cb822b04e54452c31801ae2",
+  "hash": "4bb7545e579861e3d2d48bc76e896a41521256bca31f33222c8cb1b33f539873",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/contribute.html": {
   "hash": "f9a10c8dfd05eb3bfd9462ff86b394092e89dfb83c81cd03fc285163b62a7a9b",
+  "lastmod": "2026-12-07"
+ },
+ "/games/vegas-craze-casino/daily-route/": {
+  "hash": "6a6951ae07eb4d5da5fd1923b4aa9af16b1cafe0cf60cdbfaddd3ba04edd8c1d",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/faq.html": {
@@ -5408,7 +5492,7 @@
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/level-progression-guide/": {
-  "hash": "0c5325fde958143e3de2e4901c12f9418efe4f0db709991f28336c50a75a8dbd",
+  "hash": "a88eb2325d20e37f90a97968943cf41798733305be31eac4b02657390decf2b0",
   "lastmod": "2026-12-07"
  },
  "/games/vegas-craze-casino/level.html": {
@@ -5417,6 +5501,10 @@
  },
  "/games/vegas-craze-casino/machines.html": {
   "hash": "31465212058d5b9357fc66255fd9de392f2e368a59751aeb37565df472006020",
+  "lastmod": "2026-12-07"
+ },
+ "/games/vegas-craze-casino/pace-and-risk/": {
+  "hash": "4b4e075635408a1b5a9ffb49a0529064127f7d936abce748368a7fcca2e175e1",
   "lastmod": "2026-12-07"
  },
  "/games/viking-rise/": {
