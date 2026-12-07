@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>パズル＆サバイバル（パズサバ）のポイ活攻略｜POIGAMEQUEST（ポイゲームクエスト）</title><style>
+<title>パズル＆サバイバル（パズサバ）ポイ活攻略｜条件・何日で終わるか【POIGAMEQUEST】</title><style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:#fff;scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:#333;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -397,7 +397,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div class="gmeta">37GAMES｜iOS/Android</div>
 <div class="gmax">ポイ活案件 最大42,530円（掲載2件）</div></div></div>
 <p class="dates"><span>公開日：<b>2026年11月25日</b></span><span>更新日：<b>2026年12月3日</b></span></p>
-<p class="lead">マッチ3パズルと拠点育成を組み合わせたゾンビサバイバルストラテジー。ポイ活案件の条件は、拠点の中心施設「コントロールセンター」のレベル到達が中心で、ステップアップ型の案件がモッピー（合計27,037円）とハピタス（合計42,530円）で確認されています。</p>
+<p class="lead">結論から言うと、期限はインストール後30日以内。コントロールセンターLv22到達までは課金目安17日・無課金目安25日で、最終Lv30は到達困難です。案件はハピタス合計42,530円分（iOS掲載）とモッピー合計27,037円分で、条件はコントロールセンター到達と購入系ステップです。</p>
 <figure class="fig hero-art"><img src="img/keyart-main.jpg" alt="パズル＆サバイバルのキーアート（英雄たちとロゴの公式キービジュアル）" loading="lazy"><figcaption class="fcap">キーアート：英雄たちを描いた公式キービジュアル</figcaption></figure>
 <div class="menu-label">▼ 攻略メニュー ▼</div>
 <div class="menu folded" id="menuGrid"><a href="daily-route/"><span class="mi">🗓️</span>日ごとの達成ルート</a><a href="pace-and-risk/"><span class="mi">⏱️</span>ペースと失敗リスク</a><a href="#campaign" class="hot"><span class="mi">📋</span>ポイ活案件</a><a href="joban.html" class=""><span class="mi">⚔️</span>序盤の進め方</a><a href="eiyu.html" class=""><span class="mi">🦸</span>英雄</a><a href="kensetsu.html" class=""><span class="mi">🏰</span>施設・建設</a><a href="kenkyu.html" class=""><span class="mi">🔬</span>研究</a><a href="heishi.html" class=""><span class="mi">🛡️</span>兵士・部隊</a><a href="resource.html" class=""><span class="mi">💎</span>資源・ダイヤ</a><a href="doumei.html" class=""><span class="mi">🤝</span>同盟・ギルド</a><a href="event.html" class=""><span class="mi">🎪</span>イベント</a><a href="pets.html" class=""><span class="mi">🐾</span>ペット・異常生物</a><a href="tools.html" class=""><span class="mi">🧰</span>便利ツール</a><a href="board.html" class=""><span class="mi">💬</span>掲示板</a></div><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false">もっと見る ▼</button><script>(function(){var tg=document.getElementById('menuToggle'),mg=document.getElementById('menuGrid');tg.addEventListener('click',function(){var f=mg.classList.toggle('folded');tg.textContent=f?'もっと見る ▼':'閉じる ▲';tg.setAttribute('aria-expanded',String(!f));});})();</script>
