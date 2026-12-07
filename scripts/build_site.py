@@ -2057,7 +2057,7 @@ def static_menu_items(g):
  for href, attrs, icon, label in re.findall(r'<a href="([^"]+)"([^>]*)><span class="mi">([^<]*)</span>([^<]*)</a>', m.group(1)):
   if href.startswith('#'):
    href = f"{BP}/games/{g['slug']}/{href}"
-  elif href.endswith('.html') or '.html#' in href:
+  elif not href.startswith(('/', 'http://', 'https://', 'mailto:', 'tel:')):
    href = f"{BP}/games/{g['slug']}/{href}"
   items.append((href, icon, label, 'hot' in attrs))
  return items or None
