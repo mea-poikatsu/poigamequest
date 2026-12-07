@@ -30,7 +30,7 @@
     ],
     "deadline": "インストール後30日以内に各成果地点へ到達（連携先の表示で確認）",
     "freshness_note": "Android版の否認条件はPC表示で本文が出ず未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c002",
@@ -50,7 +50,7 @@
     "tracking_conditions": "クリックから1時間以内に初回起動すること。同アプリの複数キャンペーンがある場合は初回インストール分が適用される",
     "point_grant_timing": "確定反映は30分程度（案件ページ記載）。期限・付与時期の別記なし",
     "freshness_note": "ステップごとの内訳は未確認／ステップ内訳は2026-11-25に連携サイト3媒体（SkyFlag／アプリドライブ／アプリファーム）を確認したが掲載がなく読み取れず未確認。Android 9,578PはiOS表示環境のため連携先の検索に出ず未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c003",
@@ -98,7 +98,7 @@
     "deadline": "成果受付期限：全ステップ30日以内（インストール日起算）。掲載期限の具体的な日付は記載なし",
     "tracking_conditions": "ハピタス経由でインストールすること（経由外インストールは対象外）",
     "point_grant_timing": "通帳記載1時間以内・ポイント判定1時間以内",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c005",
@@ -135,7 +135,7 @@
     "exclusion_conditions": "履歴の『挑戦中』に表示されない場合（問い合わせも不可）／インストールから46日以上経過後の到達／本ページ経由以外のインストール／過去にダウンロードしたことがある場合／過去に成果地点まで到達したことがある場合／成果調査依頼時にアンインストールしている場合／同一ブラウザ内で遷移されていない場合／案件クリックから1時間以内に初回成果地点まで完了しなかった場合（対象外となることがある）／海外IPからの利用などは対象外",
     "point_grant_timing": "通帳記載1時間以内・ポイント判定1時間以内",
     "freshness_note": "2026-12-05の監視で抽出がランク型15件・合計16,662ptへ更新され、公式公開ページの実読（ランク型15件・45日以内・STEP10のみ3日以内・合計16,662pt）と一致。2026-11-29の食い違い（ログイン側抽出のメインストーリー型7ステップとの不一致）は解消。",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c006",
@@ -172,7 +172,7 @@
     "checked_at": "2026-12-06",
     "info_rank": "A",
     "point_grant_timing": "条件達成後、ポイント付与までに最大24時間。各Step達成ごとにポイント通帳へ追加される（通帳記載は起動後最短30分、判定期間は条件達成後24時間以内。表示バッジ：あんしん保証・即日付与）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c007",
@@ -205,7 +205,7 @@
     "eligible_os": "iOS/Android（報酬・ステップは両OS同一。Android版の案件ページはpoint_id=206610）",
     "tracking_conditions": "「ポイントを貯める」をタップした後、1時間以内にアプリを起動すること。起動するまで他のアプリの起動やサイトの閲覧、通信環境の変更（モバイル回線やWi-Fiの切り替えを含む）をしないこと。ポイント通帳の判定状態に「判定中」の記載がない場合は対象外。あんしん保証（判定期間保証）の申請期限はインストール日から40日以内",
     "point_grant_timing": "条件達成後、ポイント付与までに最大24時間。各Step達成ごとにポイント通帳へ追加される（通帳記載は起動後最短30分、判定期間は条件達成後24時間以内。表示バッジ：あんしん保証・即日付与）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c008",
@@ -274,7 +274,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "service_name": "ハピタス",
@@ -307,7 +307,7 @@
       "35日以内：役場レベル30到達＝5,133pt"
     ],
     "completion_condition": "新規インストール後、各成果地点（役場レベル到達・一括課金）を各期限内に達成するステップアップ型（全12ステップ。成果受付はインストール後35日以内）。iOS版は itemid 103147、Android版は c089（itemid 103148）。2026-12-06の公式公開ページ実読で見出し合計23,626ptとステップ内訳（全12件）の合計が一致",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "service_name": "ハピタス",
@@ -340,7 +340,7 @@
       "広告クリックから30日以内：役場レベル28到達後に5,000円以上の一括課金＝4,455pt"
     ],
     "completion_condition": "新規インストール後、規定レベル到達と課金条件を達成するステップアップ型（全12ステップ）。対象は2026/09/10以降にインストールした方。同一アプリの利用はOSが異なっても1人1回まで。2026-11-26の公開ページ（iOS表記）で内訳を確認。2026-12-06にiOS版（itemid 103082）の掲載継続とAndroid版（itemid 103083）の終了表示を公式詳細ページで確認",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c013",
@@ -372,7 +372,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c014",
@@ -410,7 +410,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c015",
@@ -447,7 +447,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c016",
@@ -484,7 +484,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c017",
@@ -521,7 +521,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-26",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c018",
@@ -558,7 +558,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-26",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c019",
@@ -593,7 +593,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c020",
@@ -628,7 +628,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c021",
@@ -663,7 +663,7 @@
       "Tier4隊員アンロック（30日間）＝50,820pt（通常46,200pt）",
       "Tier4隊員アンロック（60日間）＝25,410pt（通常23,100pt）"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c022",
@@ -695,7 +695,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c023",
@@ -716,7 +716,7 @@
     "checked_at": "2026-11-26",
     "info_rank": "A",
     "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c024",
@@ -750,7 +750,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c025",
@@ -786,7 +786,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-05",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c026",
@@ -824,7 +824,7 @@
       "累計$100以上購入＝3,165P（増量対象外）"
     ],
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。2026-11-27にモッピー詳細ページ（https://pc.moppy.jp/ad/detail.php?site_id=161125）を実読し、合計123,946Pの表示と一致を確認。詳細ページには「1.2倍増量中」の表示が無く、増量の有無はこのページからは確認できない。15ステップの内訳は詳細ページに無く遷移先（スマホ側ミッション一覧）にのみあるため再確認は未実施。合計が完全一致しているためステップ記録は現行のまま維持する",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c027",
@@ -859,7 +859,7 @@
       "Tier4隊員アンロック（30日間）＝52,899P（目安30日）",
       "Tier4隊員アンロック（60日間）＝28,749P（目安60日）"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c028",
@@ -894,7 +894,7 @@
       "累計$30（¥4,750）以上購入＝791P（増量対象外）",
       "累計$50（¥7,950）以上購入＝1,187P（増量対象外）"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c029",
@@ -932,7 +932,7 @@
       "モントリオールクリア（90日以内）＝4,545P",
       "アルプスクリア（90日以内）＝6,060P"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c030",
@@ -971,7 +971,7 @@
     "risk_level": "中",
     "risk_points": "最終ステップ「頂天武将1体の同色突破3つ解放」（目安25日）が最大の難所で、期限30日との余裕が小さい。課金ステップ（小判チャージ）は無課金では達成できない。過去のインストール・到達歴があると対象外になる",
     "recommend_note": "総額は大きいが、無課金で届くのは16,899P分まで。期限30日に対し最終ステップの目安が25日で余裕が小さく、毎日進められる人向け",
-    "trust_status": "未確認",
+    "trust_status": "検証中",
     "achievement_reports": ""
   },
   {
@@ -993,7 +993,7 @@
     "checked_at": "2026-12-05",
     "info_rank": "A",
     "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c032",
@@ -1014,7 +1014,7 @@
     "checked_at": "2026-12-05",
     "info_rank": "A",
     "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c033",
@@ -1049,7 +1049,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c034",
@@ -1084,7 +1084,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c035",
@@ -1105,7 +1105,7 @@
     "checked_at": "2026-12-06",
     "info_rank": "A",
     "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c036",
@@ -1126,7 +1126,7 @@
     "checked_at": "2026-12-06",
     "info_rank": "A",
     "freshness_note": "ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c037",
@@ -1162,7 +1162,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c038",
@@ -1198,7 +1198,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c039",
@@ -1240,7 +1240,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c040",
@@ -1283,7 +1283,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c041",
@@ -1320,7 +1320,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c042",
@@ -1351,7 +1351,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-05",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c043",
@@ -1382,7 +1382,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-05",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c044",
@@ -1420,7 +1420,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-27",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c045",
@@ -1459,7 +1459,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。2026-11-27 ワラウ公開案件ページ（point_id=209265）を実読し、最大17,480pt・全16ステップ・60日以内が台帳と完全一致を確認。掲載継続中",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c046",
@@ -1494,7 +1494,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c047",
@@ -1529,7 +1529,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-11-29",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c048",
@@ -1565,7 +1565,7 @@
     "checked_at": "2026-12-06",
     "freshness_note": "2026-12-06 ワラウ詳細ページを実読し、最大16,880pt・全13ステップ・30日期限が台帳と完全一致、掲載継続中を確認。金額変更なし。クチコミ総合評価は2.3（4件）に更新。本日（2026-12-06）インストールの場合の達成期限は2027-01-04",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c049",
@@ -1607,7 +1607,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c050",
@@ -1648,7 +1648,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c051",
@@ -1693,7 +1693,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c052",
@@ -1714,7 +1714,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c053",
@@ -1748,7 +1748,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c054",
@@ -1778,7 +1778,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。本掲載分の重要事項の文面は未確認／個別の計測条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c055",
@@ -1798,7 +1798,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。ステップごとの内訳・具体的条件は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c056",
@@ -1837,7 +1837,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c057",
@@ -1876,7 +1876,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c058",
@@ -1910,7 +1910,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c059",
@@ -1944,7 +1944,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c060",
@@ -1973,7 +1973,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c061",
@@ -2002,7 +2002,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c062",
@@ -2040,7 +2040,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c063",
@@ -2073,7 +2073,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c064",
@@ -2106,7 +2106,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-06",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c065",
@@ -2140,7 +2140,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c066",
@@ -2178,7 +2178,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-27",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c067",
@@ -2211,7 +2211,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認",
+    "trust_status": "検証中",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。"
   },
   {
@@ -2244,7 +2244,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認",
+    "trust_status": "検証中",
     "freshness_note": "2026年12月7日に公式案件ページを再読し、掲載継続と金額の一致を確認。"
   },
   {
@@ -2282,7 +2282,7 @@
     "checked_at": "2026-11-27",
     "info_rank": "A",
     "freshness_note": "12月以降の表示額は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c070",
@@ -2319,7 +2319,7 @@
     "checked_at": "2026-11-27",
     "info_rank": "A",
     "freshness_note": "12月以降の表示額は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c071",
@@ -2354,7 +2354,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c072",
@@ -2397,7 +2397,7 @@
     "checked_at": "2026-11-25",
     "info_rank": "A",
     "freshness_note": "Android版の有無は未確認／反映タイミングは未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c073",
@@ -2433,7 +2433,7 @@
     "campaign_status": "確認不能",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認",
+    "trust_status": "仕様変更の可能性あり",
     "freshness_note": "2026-12-07にモッピー公開公式ページを再読したが表示はレベル100到達2,850Pの単発掲載で、SKYFLAG多段階の現在継続は確認できなかった。ログイン済みスマホ表示での実読が残る"
   },
   {
@@ -2474,7 +2474,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-25",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c075",
@@ -2510,7 +2510,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026-12-07にPCログイン済みスマホ表示でモッピー／SKYFLAGを実読し、iOS掲載・合計71,390P・全13ステップ・60日以内を確認。",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c076",
@@ -2555,7 +2555,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026-12-07にPCログイン済みスマホ表示でワラウGF Rewardsを実読し、合計28,698pt・全22ステップを確認。旧31,560ptは現在表示ではない。",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c077",
@@ -2589,7 +2589,7 @@
     "campaign_status": "終了",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認",
+    "trust_status": "検証中",
     "freshness_note": "2026-12-07にPCログイン済みスマホ表示でワラウGF Rewards一覧（人気／注目／高額報酬）とワラウ通常検索を確認し0件。現在掲載なしのため終了扱い。旧31,396ptは現在掲載として扱わない。"
   },
   {
@@ -2620,7 +2620,7 @@
       "Lv40到達＝1,976pt",
       "3200円以上を一括課金（Lv40到達後に課金で成果）＝3,952pt"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c079",
@@ -2641,7 +2641,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026-12-07にハピタス公式案件ページを再読し、Android掲載・合計10,453ptの掲載中を確認。ステップ内訳・期限は遷移先表示が正",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c080",
@@ -2662,7 +2662,7 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026-12-07にハピタス公式案件ページを再読し、Android掲載・合計10,453ptの掲載中を確認。ステップ内訳・期限は遷移先表示が正",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c081",
@@ -2695,7 +2695,7 @@
       "3200円以上を一括課金（大溶鉱炉Lv23到達後に課金で成果）＝2,988pt"
     ],
     "valid_from_to": "2026年7月14日以降のインストール分に現行条件が適用",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c082",
@@ -2726,7 +2726,7 @@
       "女王アリをLv.25にUP＝2,640pt"
     ],
     "valid_from_to": "2025年8月1日以降のインストール分に現行条件が適用",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c083",
@@ -2753,7 +2753,7 @@
       "1600円以上3200円未満一括課金＝1,350pt",
       "3200円以上一括課金（レベル40到達後に課金で成果）＝2,700pt"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c084",
@@ -2780,7 +2780,7 @@
       "女王アリLv.20＝1,564pt",
       "女王アリLv.20到達後、任意の3200円ギフトパック一括購入＝3,963pt"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c085",
@@ -2950,7 +2950,7 @@
       "35日以内：役場レベル30到達＝5,435pt"
     ],
     "completion_condition": "新規インストール後、各成果地点（役場レベル到達・一括課金）を各期限内に達成するステップアップ型（全11ステップ。成果受付はインストール後35日以内）。Android版は itemid 103148、iOS版は c011（itemid 103147・同一構成）。2026-12-05の公式確認で見出し合計が23,626ptに変更（ステップ内訳は変更なし。内訳の合計は旧額25,008ptのまま。公式ページの表示仕様）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c090",
@@ -2983,7 +2983,7 @@
       "累計10,000円課金（30日以内）＝3,000pt"
     ],
     "deadline": "ステップ別：ランク系の一部と課金系は30日以内、ランク100／110／140は45日以内。掲載期限の具体的な日付は記載なし（予告なく変更・終了の注記のみ）。あんしん保証（判定期間保証）の申請期限はインストール日から80日以内",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c091",
@@ -3025,7 +3025,7 @@
     "checked_at": "2026-11-25",
     "info_rank": "A",
     "freshness_note": "通常時のステップ別内訳は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c092",
@@ -3061,7 +3061,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-27",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c093",
@@ -3097,7 +3097,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-11-27",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c094",
@@ -3127,7 +3127,7 @@
       "レベル40到達後、3,200円以上一括課金＝3,700pt"
     ],
     "deadline": "インストール日から起算して20日以内に各StepUpミッションをクリア（本日インストールの場合の達成期限は2026年12月22日と表示）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c095",
@@ -3157,7 +3157,7 @@
       "レベル40到達後、3,200円以上一括課金＝3,700pt"
     ],
     "deadline": "インストール日から起算して20日以内に各StepUpミッションをクリア（本日インストールの場合の達成期限は2026年12月22日と表示）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c096",
@@ -3190,7 +3190,7 @@
     "exclusion_conditions": "挑戦中（ポイント通帳）に反映されない場合／広告クリックから1時間以内にアプリの初回起動が完了しなかった場合／過去に同一アプリをインストール・条件到達・キャンペーン参加したことがある場合（他ポイントサイトや別OS・別端末を含む）／新規インストールした端末と異なる端末へのデータ引き継ぎ先での到達（PC・エミュレーターへの引き継ぎ含む）／エミュレーターの使用／ゲーム内のサーバー移動／公共Wi-Fiの利用／他端末と同一IPでの利用／広告計測設定が無効・アドブロック利用・プライベートモード使用・VPN等でIPが確認できない場合／日本国外からのアクセス。盟約特権（120円のサブスクリプション）は「3回課金」「累計5,000円課金」「累計10,000円課金」に含まれない。達成パックはクリスタル購入・外部決済経由が対象外",
     "point_grant_timing": "条件達成から報酬反映まで時間を要する場合がある（案件ページ記載）。具体的な反映時間の明記なし",
     "tracking_conditions": "広告クリックから1時間以内にアプリ初回起動をすること。広告クリックから条件達成まで同一の標準ブラウザで遷移し、通信環境を変更しないこと。端末の広告計測設定を有効にすること",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c097",
@@ -3224,7 +3224,7 @@
       "火炉レベル25達成＝2,100pt"
     ],
     "deadline": "インストール日から起算して30日以内に各StepUpミッションをクリア（本日インストールの場合の達成期限は2027年1月1日と表示）",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c098",
@@ -3249,7 +3249,7 @@
       "【メイン報酬】19ステップ小計＝¥581",
       "【差分】読み取れたステップ合計¥129,486との差分¥23は、表示丸め等によるものとみられます（推定）。"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c099",
@@ -3274,7 +3274,7 @@
       "【メイン報酬】17ステップ小計＝¥699",
       "【差分】読み取れたステップ合計¥286,962との差分¥2,266は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c100",
@@ -3299,7 +3299,7 @@
       "【メイン報酬】8ステップ小計＝¥380",
       "【差分】読み取れたステップ合計¥99,857との差分¥2,198は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c101",
@@ -3325,7 +3325,7 @@
       "【メイン報酬】16ステップ小計＝¥1,208",
       "【差分】読み取れたステップ合計¥162,063との差分¥2,861は、ロック中で金額が画面に出ないボーナス段階の合計とみられます（推定）。"
     ],
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c102",
@@ -3356,7 +3356,7 @@
     "campaign_status": "掲載中",
     "checked_at": "2026-12-07",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c103",
@@ -3379,7 +3379,7 @@
     "checked_at": "2026-12-07",
     "source_id": "s510",
     "info_rank": "A",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   },
   {
     "campaign_id": "c104",
@@ -3418,6 +3418,6 @@
     "checked_at": "2026-12-07",
     "info_rank": "A",
     "freshness_note": "2026-12-07にPCログイン済みスマホ表示で実読。モッピー表示77,362P、遷移先SKYFLAG表示77,852P・全16ステップ・60日以内。490P差は遷移先表示を正として注記。",
-    "trust_status": "未確認"
+    "trust_status": "検証中"
   }
 ]
