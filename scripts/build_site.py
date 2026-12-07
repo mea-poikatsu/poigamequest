@@ -3563,6 +3563,12 @@ def seo_finalize():
   text = re.sub(r'<!-- autofit-strict -->.*?<!-- /autofit-strict -->\n?', '', text, flags=re.S)
   if '</head>' in text:
    text = text.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
+  # 部品カタログ60形・基幹34形 共通部品（2026-12-07）：全生成ページへ
+  # assets/core-parts.css を読み込ませる（ブランド変数は同ファイル冒頭）。
+  # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
+  text = re.sub(r'<!-- core-parts -->.*?<!-- /core-parts -->\n?', '', text, flags=re.S)
+  if '</head>' in text:
+   text = text.replace('</head>', f'<!-- core-parts --><link rel="stylesheet" href="{BP}/assets/core-parts.css"><!-- /core-parts -->\n</head>', 1)
   # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
   # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
   # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
