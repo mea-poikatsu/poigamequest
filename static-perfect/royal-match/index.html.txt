@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ロイヤルマッチのポイ活案件・攻略｜POIGAMEQUEST（ポイゲームクエスト）</title>
+<title>ロイヤルマッチ ポイ活攻略｜条件・期限・9,578円分【POIGAMEQUEST】</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:#fff;scroll-behavior:smooth}
@@ -211,19 +211,19 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 </header>
 
 <nav class="breadcrumb" aria-label="パンくず"><a href="https://mea-poikatsu.github.io/poigamequest/">トップ</a> &gt; <a href="index.html">ゲーム攻略</a> &gt; <a href="index.html">ロイヤルマッチ</a> &gt; ロイヤルマッチ</nav>
-<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ロイヤルマッチ 攻略</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 9,578円分（モッピー・Android）</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
-<p class="lead">王様の城を直していくマッチ3パズル「ロイヤルマッチ」のポイ活案件と攻略まとめ。案件条件の中心は「エリア到達」で、エリアとステージ数の換算、パワーアップの組み合わせ、コインとブースターの集め方を、確認済みの情報だけで整理しています。</p>
+<div class="ghead"><img src="img/app-icon.webp" alt=""><div><h1>ロイヤルマッチ ポイ活攻略｜条件・期限と9,578円分</h1><div class="gmeta">ロイヤルマッチ（Dream Games）／iOS・Android</div><div class="gmax">ポイ活案件 9,578円分（モッピー・Android）</div></div></div><div class="dates"><span>更新日：<b>2026年12月6日</b></span></div>
+<p class="lead">結論：モッピーAndroid掲載中（2026年12月6日確認）で合計9,578円分のステップアップ案件です。新規インストール限定、iOS版は掲載期間終了、ステップ内訳と期限の日数は未確認のため開始前に遷移先で確認してください。クリックから1時間以内に初回起動が計測条件です。到達目安はエリア12（200ステージ）が無課金で約3日、エリア19（500ステージ）が約7〜12日、エリア30（1,100ステージ）が約30日前後です。</p>
 <figure class="keyart"><img src="img/keyart.webp" alt="ロイヤルマッチのイメージ"></figure>
 <p class="figcap">※キービジュアルはイメージイラストです（実在のゲーム画面ではありません）。</p>
 <div class="menu-label">攻略メニュー</div><div class="menu folded" id="menuGrid1"><a href="daily-route/"><span class="mi">🗓️</span>日ごとの達成ルート</a><a href="pace-and-risk/"><span class="mi">⏱️</span>ペースと失敗リスク</a><a href="index.html#campaign" class="hot"><span class="mi">🎁</span>ポイ活案件</a><a href="conditions.html"><span class="mi">📋</span>案件条件の詳細</a><a href="beginner.html"><span class="mi">🌱</span>初心者ガイド</a><a href="powerups.html"><span class="mi">💥</span>パワーアップ</a><a href="combos.html"><span class="mi">🔀</span>組み合わせ</a><a href="boosters.html"><span class="mi">🧰</span>ブースター</a><a href="obstacles.html"><span class="mi">🧱</span>障害物図鑑</a><a href="free-coins-and-boosters.html"><span class="mi">🪙</span>コインの集め方</a><a href="areas.html"><span class="mi">🏰</span>エリアと星</a><a href="area-stage-conversion.html"><span class="mi">🔢</span>エリア到達の換算</a><a href="events.html"><span class="mi">🎪</span>イベント一覧</a><a href="tools.html"><span class="mi">🛠️</span>便利ツール</a><a href="faq.html"><span class="mi">❓</span>FAQ</a><a href="board.html"><span class="mi">💬</span>掲示板</a></div><button type="button" class="menu-toggle" data-menu="menuGrid1" aria-expanded="false">もっと見る ▼</button>
 <div class="tocwrap"><button type="button" class="tocbtn" aria-expanded="false">目次を開く<span class="pm">＋</span></button><nav class="toclist toc-closed"><a href="#campaign">ポイ活案件<span class="arr">›</span></a><a href="#about">ゲーム概要<span class="arr">›</span></a><a href="#meyasu">案件の到達目安<span class="arr">›</span></a><a href="#data">攻略データ・ツール<span class="arr">›</span></a><a href="#topics">攻略トピック<span class="arr">›</span></a><a href="#history">確認記録<span class="arr">›</span></a></nav></div>
 <section class="sec" id="campaign"><div class="sec-head"><h2>ポイ活案件</h2></div>
-<div class="blk"><div class="chips"><span class="chip">掲載 2件</span><span class="chip">モッピー（ステップアップ）</span><span class="chip">Freecash（レベル到達）</span><span class="chip bd-warn">計測条件：クリックから1時間以内に初回起動</span></div></div>
+<div class="blk"><div class="chips"><span class="chip">掲載中 1件</span><span class="chip">モッピーAndroid（ステップアップ）</span><span class="chip">Freecashは終了</span><span class="chip bd-warn">計測条件：クリックから1時間以内に初回起動</span></div></div>
 <div class="tscroll" style="margin-top:10px"><table class="spec">
-<tr><th>モッピー（最大）</th><td><b>Android 9,578P</b>（iOS版は掲載期間終了）（ステップアップ形式・1P＝1円相当）</td></tr>
-<tr><th>モッピーの条件</th><td>新規インストール限定。確定反映は条件達成後30分程度。ステップ内訳は案件ページで確認（当サイトでは未確認の内訳を推測で載せていません）</td></tr>
-<tr><th>Freecash</th><td>レベル到達型の多段階案件。段階ごとの金額は自分のオファーページ表示が正（利用状況で異なるため固定表示していません）</td></tr>
-<tr><th>掲載確認日</th><td>2026年11月25日（各サービスの掲載内容を確認）</td></tr>
+<tr><th>モッピー（最大）</th><td><b>Android 9,578円分</b>（iOS版は掲載期間終了）（ステップアップ形式）</td></tr>
+<tr><th>モッピーの条件</th><td>新規インストール限定。確定反映は条件達成後30分程度。ステップ内訳と期限の日数は未確認のため、開始前に案件ページの遷移先で確認してください</td></tr>
+<tr><th>Freecash</th><td>終了（2026年11月25日確認）。現行の掲載中案件はモッピーAndroidのみです</td></tr>
+<tr><th>掲載確認日</th><td>2026年12月6日（モッピーAndroid掲載中・iOS版掲載期間終了を確認）</td></tr>
 </table></div>
 <div class="cta"><div class="cta-bonus">＼ モッピー掲載中・9,578円分（Android）／</div><a class="cta-btn" href="https://pc.moppy.jp/entry/invite.php?invite=7xaGA123">モッピー経由でロイヤルマッチを始める ›</a><p class="note">案件ページを経由してインストールし、クリックから1時間以内に初回起動することが計測条件です。条件の詳細は<a href="conditions.html" style="color:#7c3aed;font-weight:700">案件条件の詳細</a>で確認してください。</p></div></section>
 <section class="sec" id="about"><div class="sec-head"><h2>ゲーム概要</h2></div>
@@ -239,7 +239,7 @@ html[data-theme="dark"] .stepchk.done{background:#251b38}
 <div class="fbox"><div class="fn">エリア30</div><div class="ft">1,100ステージ</div><div class="fs">約30日前後・44時間以上。期限つき案件では計画が必要</div></div>
 </div>
 <div class="blk" style="margin-top:10px"><p>換算と所要時間は、実践記録3件を照合した当サイトの確認記録です。詳しい読み方は<a href="area-stage-conversion.html" style="color:#7c3aed;font-weight:700">エリア到達条件の読み方</a>へ。残りステージ数と推定時間は<a href="tool-area-calc.html" style="color:#7c3aed;font-weight:700">エリア到達計算機</a>で計算できます。</p></div>
-<div class="tscroll"><table class="data"><tr><th>到達ライン</th><th style="text-align:right">累計ステージ</th></tr><tr class="hl"><td>エリア12到達</td><td class="n">200ステージ</td></tr><tr><td>エリア15到達</td><td class="n">300ステージ</td></tr><tr><td>エリア16到達</td><td class="n">350ステージ</td></tr><tr><td>エリア19到達</td><td class="n">500ステージ</td></tr><tr><td>エリア22到達</td><td class="n">650ステージ</td></tr><tr><td>エリア27到達</td><td class="n">900ステージ</td></tr><tr class="hl"><td>エリア30到達</td><td class="n">1,100ステージ</td></tr></table></div></section>
+<div class="tscroll"><table class="data"><tr><th>到達ライン</th><th style="text-align:right">累計ステージ</th></tr><tr class="hl"><td>エリア12到達</td><td class="n">200ステージ</td></tr><tr><td>エリア15到達</td><td class="n">300ステージ</td></tr><tr><td>エリア16到達</td><td class="n">350ステージ</td></tr><tr><td>エリア19到達</td><td class="n">500ステージ</td></tr><tr><td>エリア22到達</td><td class="n">650ステージ</td></tr><tr><td>エリア27到達</td><td class="n">900ステージ</td></tr><tr class="hl"><td>エリア30到達</td><td class="n">1,100ステージ</td></tr><tr><td>判定線と撤退ライン</td><td class="n">エリア12を約3日が判定線</td></tr><tr><td>開始前の確認</td><td class="n">新規限定・1時間以内に初回起動</td></tr></table></div><div class="blk" style="margin-top:10px"><p>判定線と撤退ライン：エリア12（200ステージ）に約3日で届かなければ、エリア19（500ステージ・約7〜12日）やエリア30（1,100ステージ・約30日前後）までを計画に入れず、到達できたステップ分で止める判断をしてください。開始前の確認：モッピーAndroidのみ掲載中でiOS版は掲載期間終了、新規インストール限定、クリックから1時間以内に初回起動が必要です。ステップ内訳と期限の日数は未確認のため、開始前に遷移先の表示を確認してください。</p></div></section>
 <section class="sec" id="data"><div class="sec-head"><h2>攻略データ・ツール</h2></div>
 <div class="rows">
 <a class="row" href="powerups.html"><div><div class="rtitle">パワーアップ4種の作り方と効果</div><div class="rsum">ロケット・プロペラ・TNT・ライトボールの図解</div></div><span class="arr">›</span></a>
