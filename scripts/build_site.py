@@ -849,6 +849,7 @@ def top_chrome(boost_count=0):
         '.mh-totop{position:fixed;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);z-index:58;display:none;width:min(42px,10.7vw);height:auto;aspect-ratio:1;border-radius:50%;border:0;background:#3977B8;color:#fff;font-size:17px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
         '.mh-totop.show{display:block}'
         'html[data-theme="dark"] .mh-subnav{background:#1d2733}'
+        'html[data-theme="dark"] .mh-subnav a{background:#243447;color:#bcd7f5}'
         'html[data-theme="dark"] .mh-tabbar{background:#1d2733;border-top-color:#2c3a49}'
         'html[data-theme="dark"] .mh-tabbar a.mh-tab{color:#e8eef4}'
         '</style>')
