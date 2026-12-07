@@ -1754,8 +1754,8 @@ html[data-theme="dark"] .imgcredit{color:#9a9186}
 
 def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  icons = icons or {}
- title = 'POIGAMEQUEST（ポイゲームクエスト）｜ポイ活ゲームの攻略・案件条件まとめ'
- desc = 'ポイ活ゲームのおすすめ案件を、条件・到達ステップ・攻略情報までゲームごとに整理した攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」。ポイントが高い順のランキングと比較、ゲーム名検索から条件を確認できます。'
+ title = 'ポイ活ゲーム攻略｜条件・何日で終わるか・紹介コード比較【POIGAMEQUEST】'
+ desc = 'ポイ活ゲームをゲーム名で探し、案件条件・何日で終わるかの目安・攻略・ポイントサイト別金額と紹介コードを比べられるWiki。ランキング、期限が近い案件、招待特典まで確認できます。'
  robots = 'index,follow' if games else 'noindex,follow'
  head = ['<!DOCTYPE html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">',
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
