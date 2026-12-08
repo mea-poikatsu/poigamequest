@@ -966,6 +966,18 @@ h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;l
 .pop-card .guide-btn{height:44px;min-height:44px;font-size:13px}
 .car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border-radius:14px}
 body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+/* 実機NG修正5 2026-12-08: 全ゲーム一覧カード余白詰め・高さ統一・サイズ統一 */
+.allgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}
+.ag-cell{height:100%;padding:6px 2px;gap:2px;justify-content:flex-start;box-sizing:border-box}
+.ag-cell img{width:min(56px,100%);aspect-ratio:1;object-fit:contain!important;margin:0 auto 2px;border-radius:12px;display:block}
+.ag-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:35px;min-height:35px;font-size:13px;line-height:1.35;font-weight:700}
+.ag-pt{margin-top:2px;padding-top:0;min-height:16px;font-size:11px;line-height:1.45}
+.popgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}
+.pop-card{height:100%;padding:6px 2px;gap:2px;box-sizing:border-box}
+.pop-card img{width:min(56px,100%);margin:0 auto 2px;border-radius:12px}
+.pop-main{margin-bottom:2px}
+.pop-main>span:first-of-type{min-height:35px;height:35px;overflow:hidden;font-size:13px;line-height:1.35}
+.pop-card .mini-pt{margin-top:2px;min-height:16px;line-height:1.45}
 </style>
 </body>
 </html>
