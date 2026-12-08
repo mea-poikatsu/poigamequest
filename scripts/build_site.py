@@ -2300,8 +2300,8 @@ def normalize_static_menus(text, slug, name, items):
  tiles = _menu_tiles_html(items, slug, name)
  sm = text.find('<div class="sticky-menu"')
  sm_end = _div_close_end(text, sm) if sm >= 0 else -1
- matches = [m for m in re.finditer(r'<div class="menu(?: folded)?"[^>]*>(.*?)</div>', text, re.S)
-            if '<a ' in m.group(1) and '<div' not in m.group(1)]
+ matches = [m for m in re.finditer(r'<div class="menu(?: folded)?"([^>]*)>(.*?)</div>', text, re.S)
+            if '<a ' in m.group(2) and '<div' not in m.group(2)]
  for m in reversed(matches):
   in_sticky = sm >= 0 and sm <= m.start() < sm_end
   if in_sticky:
@@ -2309,10 +2309,14 @@ def normalize_static_menus(text, slug, name, items):
    text = text[:m.start()] + repl + text[m.end():]
    continue
   if len(items) > 6:
-   repl = f'<div class="menu folded" id="menuGrid">{tiles}</div>'
+   # 元のidを保持する。同一ページ複数メニューで menuGrid へ潰すと
+   # id重複で監査ERRORになり配信が止まる（既存トグル配線も壊れる）
+   _idm = re.search(r'id="(menuGrid\d*)"', m.group(1))
+   gid = _idm.group(1) if _idm else 'menuGrid'
+   repl = f'<div class="menu folded" id="{gid}">{tiles}</div>'
    tail = text[m.end():m.end() + 700]
    if 'menu-toggle' not in tail:
-    repl += _MENU_TOGGLE_HTML
+    repl += _MENU_TOGGLE_HTML.replace('menuToggle', 'menuToggle' + gid[len('menuGrid'):]).replace('menuGrid', gid)
   else:
    repl = f'<div class="menu">{tiles}</div>'
    # 6件以下では折りたたみ自体を外す（直後のトグル＋スクリプトも除去）
