@@ -4249,5 +4249,22 @@ document.querySelectorAll('.svc-copy').forEach(function(b){
 });
 </script>
 <script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>
+
+<style id="s02-frame-autofit-20261208">
+/* 枠＋自動フィット: 枠の比率・サイズは従来どおり、画像は枠内で全体収まり（contain） */
+.car-art,.rail-art{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#eef4fb}
+.rail-art2,.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#eef4fb}
+.gr-art{border-radius:11px 11px 0 0}
+.car-art>img,.rail-art>img,.rail-art2>img,.gr-art>img{width:100%;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+.camp-tile-img{width:100%;aspect-ratio:16/9;height:auto!important;object-fit:contain!important;object-position:center;background:#eef4fb;overflow:hidden;display:block}
+.pop-card img,.pop-main img,.rank-row img,.rank-link img,.ag-cell img,.cmp-game img.cmp-art,img.news-ic{aspect-ratio:1;height:auto!important;object-fit:contain!important;object-position:center;background:#eef4fb;overflow:hidden}
+.svc-logo{aspect-ratio:118/56;overflow:hidden}
+.svc-logo img{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center}
+.kv{overflow:hidden}
+.kv img,.kv-link img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+.fig{overflow:hidden;border-radius:10px;background:#eef4fb}
+.fig img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+img{max-width:100%}
+</style>
 </body>
 </html>
