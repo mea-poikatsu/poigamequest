@@ -131,6 +131,16 @@ section[id],.card[id]{scroll-margin-top:76px}
 .grid .item .amt{display:block;width:fit-content;max-width:100%;margin-top:10px;align-self:flex-start;position:relative}
 .empty{border:2px dashed #b9c4d4;border-radius:14px;padding:18px;text-align:center;color:#667085;background:#f8fafc;font-weight:700}
 .grid .item>b{height:64px;min-height:64px}
+
+/* 欠陥修正3 2026-12-08: リボン内側・統計改行・上位バッジ・コード省略防止 */
+.ribbon{top:12px;right:12px;transform:none;border-radius:999px;padding:6px 14px}
+.stat .amt{white-space:nowrap;font-size:clamp(13px,4vw,20px);padding:4px 6px}
+.hotlist li{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;align-content:start}
+.hotlist .no{grid-row:span 2}
+.hotlist b{height:44px;min-height:44px}
+.hotlist .amt{grid-column:2;justify-self:stretch;width:100%;min-height:36px;margin-top:6px;text-align:center;font-size:14px;line-height:1.35;display:flex;align-items:center;justify-content:center}
+.grid .item .code{width:100%;flex-wrap:wrap}
+.grid .item .code code{flex:1 1 auto;white-space:normal;word-break:break-all;overflow:visible;text-overflow:clip;font-size:12px}
 </style></head><body>
 <header><div class="hd"><span class="logo">POIGAMEQUEST</span><span class="tag">ポイ活ゲーム攻略<br>Wiki</span><button class="menu" id="menubtn" aria-expanded="false" aria-controls="drawer">メニュー</button></div><div class="drawer" id="drawer"><nav><a href="#search">ゲーム検索</a><a href="#rank">ランキング</a><a href="#sites">主要ポイントサイト</a><a href="https://mea-poikatsu.github.io/poigamequest/games/">全ゲーム一覧</a></nav></div></header>
 <main class="wrap"><div class="hero"><img src="https://mea-poikatsu.github.io/poigamequest/preview-20261208/s02-hero-brand.jpg" alt="POIGAMEQUESTのキービジュアル"></div>
