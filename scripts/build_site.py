@@ -3338,6 +3338,33 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  if rail2:
   text = re.sub(r'(<h2>ポイントが高いゲーム</h2>\s*<div class="rail">).*?(</div>\s*</section>)',
                 lambda m: m.group(1) + ''.join(rail2) + m.group(2), text, count=1, flags=re.S)
+ # 16b2) 人気のポイ活ゲーム（掲載終了を残さない。既存の人気順で
+ # 掲載中だけ残し、空いた枠は金額順の掲載中ゲームで補って12件に統一）
+ _pop_m = re.search(r'<div class="popgrid">(.*?)</div>\s*<a class="more"', text, flags=re.S)
+ if _pop_m:
+  _seen = []
+  for _slug in re.findall(r'/games/([a-z0-9-]+)/', _pop_m.group(1)):
+   if _slug not in _seen:
+    _seen.append(_slug)
+  _pop_games = [by_slug[_slug] for _slug in _seen
+                if _slug in by_slug and maxes.get(_slug, 0) > 0]
+  for _g in ranked:
+   if len(_pop_games) >= 12:
+    break
+   if _g not in _pop_games:
+    _pop_games.append(_g)
+  _pop_cards = []
+  for _g in _pop_games[:12]:
+   _v = max_reward(_g['game_id'], campaigns_by_game)
+   _url = f"{BASE or BP}/games/{_g['slug']}/"
+   _pop_cards.append(
+    f'<div class="pop-card"><a class="pop-main" href="{e(_url)}">'
+    f'<img width="512" height="512" src="{e(_icon(_g))}" alt="{e(_g["official_title"])}のアイコン" loading="lazy">'
+    f'<span>{e(_g["official_title"])}</span><span class="mini-pt">最大{_v:,}円</span></a>'
+    f'<a class="guide-btn mini cp-cta" href="{e(_url)}">攻略を見る</a></div>')
+  if len(_pop_cards) == 12:
+   text = (text[:_pop_m.start(1)] + ''.join(_pop_cards)
+           + text[_pop_m.end(1):])
  # 16c) 全ゲーム一覧アイコン格子（公開全件・掲載終了は明示）
  cells = []
  for g in games:
@@ -3563,6 +3590,11 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.rail{padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}\n'
    '.rail-next{width:44px;height:44px;right:8px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}\n'
    'html[data-theme=\"dark\"] .rail-next{background:rgba(19,37,57,.88);color:#F2F7FC;border-color:rgba(242,247,252,.25)}\n'
+   '/* 実機NG修正7 2026-12-08: キャンペーンカード高さ・余白統一 */\n'
+   '.camp-grid{grid-auto-rows:1fr;gap:10px;align-items:stretch}\n'
+   '.camp-tile{display:flex;flex-direction:column;height:100%;min-height:0;box-sizing:border-box}\n'
+   '.camp-tile-img{flex:0 0 auto;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover!important;display:block}\n'
+   '.tile-cap{flex:0 0 76px;height:76px;min-height:76px;max-height:76px;display:flex;align-items:center;padding:8px 10px;box-sizing:border-box;overflow:hidden;font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
