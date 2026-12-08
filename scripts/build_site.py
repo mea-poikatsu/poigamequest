@@ -3638,7 +3638,27 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.ag-pt,.pop-card .mini-pt{font-size:13px;line-height:1.5}\n'
    '.pop-card .guide-btn{font-size:15px}\n'
    '.tile-cap{padding:12px!important;font-size:13px;line-height:1.5}\n'
-   "</style>\n<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>\n</body>")
+   '/* 実機NG修正14 2026-12-08: ライト実表示固定・›マスク/浮動被り・テキスト切れ解消 */\n'
+   ':root{color-scheme:only light!important}\n'
+   'html,html[data-theme="dark"]{color-scheme:only light!important;background:#F2F9FF!important;--dbg:#F2F9FF;--dhdr:#fff;--dsurface:#fff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C}\n'
+   'body,html[data-theme="dark"] body{background:#F2F9FF!important;color:#172B49!important}\n'
+   '.mh,.mh-nav,html[data-theme="dark"] .mh,html[data-theme="dark"] .mh-nav,html[data-theme="dark"] .mh-drawer,html[data-theme="dark"] .mh-sheet,html[data-theme="dark"] .mh-subnav,html[data-theme="dark"] .mh-tabbar{background:#fff!important;color:#172B49!important}\n'
+   '.mh-nav a,html[data-theme="dark"] .mh-nav a,html[data-theme="dark"] .mh-subnav a{background:#E3F3FE!important;color:#1473B8!important}\n'
+   'html[data-theme="dark"] .mh-dnav a,html[data-theme="dark"] .mh-sheet-head,html[data-theme="dark"] .mh-results a,html[data-theme="dark"] .mh-tabbar a.mh-tab{color:#172B49!important}\n'
+   '.theme-toggle,[data-mh-theme]{display:none!important;visibility:hidden!important}\n'
+   '.rail-wrap{position:relative!important;padding-right:72px!important;box-sizing:border-box!important;overflow:visible!important}\n'
+   '.rail{overflow-x:auto!important;padding-right:16px!important;scroll-padding-right:16px!important;mask-image:none!important;-webkit-mask-image:none!important}\n'
+   '.rail-next{right:14px!important;width:44px!important;height:44px!important;top:50%!important;transform:translateY(-50%)!important;background:rgba(255,255,255,.96)!important;color:#1473B8!important;border:1px solid #BFE3F7!important;z-index:7!important}\n'
+   'body{padding-bottom:calc(196px + env(safe-area-inset-bottom))!important}\n'
+   '.mh-pill{left:12px!important;right:auto!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 84px)!important;min-height:44px!important;box-sizing:border-box!important;z-index:57!important}\n'
+   '.mh-totop{right:12px!important;bottom:calc(118px + env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;z-index:58!important}\n'
+   '.tile-cap{flex:1 1 auto!important;height:auto!important;min-height:64px!important;max-height:none!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;word-break:normal!important;overflow-wrap:anywhere!important}\n'
+   '.ag-name,.pop-main>span:first-of-type{height:auto!important;min-height:39px!important;overflow:visible!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere!important}\n'
+   '.rail-card .badges,.badges{max-height:none!important;overflow:visible!important}\n'
+   '.rail-name,.rail-name2,.gr-name,.car-name,.rk-name,.rk-sub,.news-title,.cmp-game,.svc-car-name{overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}\n'
+   'h2{flex-wrap:wrap!important;overflow-wrap:anywhere!important}\n'
+   '.guide-btn{white-space:normal!important;overflow-wrap:anywhere!important}\n'
+   "</style>\n<script>/* s02-theme-fixed-light-20261208-fix14 */(function(){var r=document.documentElement;function fix(){if(r.getAttribute('data-theme')!=='light')r.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});try{localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light');}catch(e){}}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:['data-theme']});document.addEventListener('DOMContentLoaded',fix);})();</script>\n<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>\n</body>")
   text = text.replace('</body>', _fix, 1)
  return text
 
