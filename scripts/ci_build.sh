@@ -11,6 +11,7 @@ rm -rf dist
 mkdir -p dist
 cp index.html sitemap.xml sitemap-index.xml robots.txt 404.html dist/
 cp -r games about editorial-policy how-to-read privacy assets dist/
+cp -r preview-20261208 dist/
 # 承認済みページ（サービス詳細・お問い合わせ）とトップ専用画像（pages-assets の .b64 を復号）
 for f in svc-*.html contact.html; do
   if [ -f "$f" ]; then cp "$f" dist/; fi
