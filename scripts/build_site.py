@@ -96,6 +96,17 @@ AUTOFIT_STRICT_CSS = (
  '.sticky-cta-bubble{max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.35}'
  '.sticky-cta-text{min-width:0;overflow-wrap:anywhere}'
  '.header-top{flex-wrap:wrap}.header .logo{white-space:normal;min-width:0}.header-icons{flex-wrap:wrap}'
+ # 消えたパーツ修復2026-12-09: カタログ(core-parts)の開閉・タブ・タイル寸法だけを
+ # 既存部品へ当て、隠れている分へ到達できる形へ戻す。本文列数・金額等は無変更。
+ '.acc>button{min-height:48px;width:100%;text-align:left}'
+ '.acc.open .acc-body{display:block}'
+ '.tabs{display:flex;overflow-x:auto;max-width:100%}'
+ '.tabs button{min-height:48px;flex:1 0 auto}'
+ '.tabpanel.on{display:block}'
+ '.menu-toggle,.tm-toggle{min-height:48px;width:100%}'
+ '.menu a,.tm-menu a{min-height:48px}'
+ 'figure{max-width:100%;margin-inline:0}'
+ '.fig img,.keyart img,.game-hero img{width:100%;height:auto;object-fit:contain}'
 )
 
 
