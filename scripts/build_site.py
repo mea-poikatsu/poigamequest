@@ -51,14 +51,7 @@ AUTOFIT_STRICT_CSS = (
  '.ghead h1{font-size:clamp(17px,4.8vw,19px)}'
  '.blk h3,.panel h2,.xmedia-cards h2{font-size:clamp(13.5px,3.8vw,15px)}'
  '.sec{margin-top:clamp(16px,5.6vw,22px)}'
- # 実機崩れ修正2026-12-09: 早見表は画面幅へ押し込まず横スクロールで読ませる
- '#targets table{min-width:760px;width:760px;table-layout:auto}'
- '#targets th,#targets td{word-break:keep-all;overflow-wrap:normal;line-height:1.55;vertical-align:top}'
- '#targets th:nth-child(1),#targets td:nth-child(1){min-width:96px}'
- '#targets th:nth-child(2),#targets td:nth-child(2){min-width:150px}'
- '#targets th:nth-child(3),#targets td:nth-child(3){min-width:132px}'
- '#targets th:nth-child(4),#targets td:nth-child(4){min-width:300px}'
- '#targets th:nth-child(5),#targets td:nth-child(5){min-width:150px}'
+ # 巻き戻し2026-12-09: #targets min-width注入を除去（表切れの原因）
  '.tscroll{scrollbar-width:thin}'
  # 固定CTAが本文末尾・更新日・結論を覆わないよう下余白とアンカー余白を確保
  'html{scroll-padding-bottom:128px}'
@@ -82,7 +75,6 @@ AUTOFIT_STRICT_CSS = (
  'p,a,li,td,th,h1,h2,h3{overflow-wrap:break-word}'
  # 表: 3列以上は画面幅へ押し込まず横スクロール（カタログ .table-wrap 600px）。
  # 2列のスペック表は画面内に収める。#targets は上の760px指定が優先される。
- '.tscroll table:has(tr>:nth-child(3)),.autofit-table-wrap table:has(tr>:nth-child(3)),.table-wrap table:has(tr>:nth-child(3)),div[style*="overflow-x:auto"]>table:has(tr>:nth-child(3)),div[style*="overflow-x: auto"]>table:has(tr>:nth-child(3)){min-width:600px}'
  '.tscroll,.autofit-table-wrap,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}'
  # grid: 固定列数でも minmax(0,1fr) で潰れ・はみ出しを防ぐ
  '@media(max-width:767px){.menu,.tm-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}'
@@ -3804,38 +3796,10 @@ def seo_finalize():
   # assets/core-parts.css を読み込ませる（ブランド変数は同ファイル冒頭）。
   # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
   text = re.sub(r'<!-- core-parts -->.*?<!-- /core-parts -->\n?', '', text, flags=re.S)
-  if '</head>' in text:
-   text = text.replace('</head>', f'<!-- core-parts --><link rel="stylesheet" href="{BP}/assets/core-parts.css"><!-- /core-parts -->\n</head>', 1)
+  # 巻き戻し2026-12-09: core-parts.css注入を除去（.cards等の既存1列をgrid化し3列化・表切れ）
   # 独自クラス→cp- 段階移行（2026-12-07 部品60形残り）：独自クラスは残し
   # cp- を併記する（:where特異度0で既存適応層が優先）。冪等。
-  _CP_MAP = {'mh':('cp-header',),'mh-nav':('cp-subnav',),'mh-drawer':('cp-drawer',),
-   'mh-sheet':('cp-sheet',),'mh-scrim':('cp-scrim',),'bottomnav':('cp-tabbar',),
-   'footer':('cp-footer',),'breadcrumb':('cp-breadcrumb',),'crumbs':('cp-breadcrumb',),
-   'sec-head':('cp-section-head',),'panel':('cp-card',),'blk':('cp-card',),'card':('cp-card',),
-   'hero-card':('cp-card',),'invite-box':('cp-card',),'fc-box':('cp-card',),'game-hero':('cp-hero',),
-   'icongrid':('cp-grid',),'hgrid':('cp-grid',),'cards':('cp-grid',),'topmenu-a':('cp-tile',),
-   'ig-item':('cp-tile',),'chip':('cp-chip',),'chips':('cp-chip-row',),'svc-badge':('cp-badge',),
-   'badge':('cp-badge',),'bd':('cp-tag',),'cta':('cp-cta',),'cta-btn':('cp-cta',),
-   'ib-cta':('cp-cta',),'guide-btn':('cp-cta',),'submit-btn':('cp-cta',),
-   'sm-btn':('cp-cta','cp-cta--sub'),'more-btn':('cp-cta','cp-cta--sub'),
-   'more-link':('cp-cta','cp-cta--sub'),'copy':('cp-cta','cp-cta--sub'),
-   'sticky-cta-bar':('cp-cta-bar',),'ad-slot':('cp-ad',),'tscroll':('cp-table-wrap',),
-   'autofit-table-wrap':('cp-table-wrap',),'acc':('cp-details',),'steps':('cp-steps',),
-   'step-guide':('cp-steps',),'field':('cp-field',),'form-error':('cp-notice','cp-notice--error'),
-   'lead':('cp-lead',),'source':('cp-source',),'imgcredit':('cp-source',),'spec':('cp-summary',),
-   'st-dl':('cp-summary',),'kv':('cp-summary',),'row':('cp-row',),'verdict':('cp-metric-card',),
-   'stat':('cp-metric-card',),'rel':('cp-news-list',),'toclist':('cp-news-list',),
-   'xmedia-list':('cp-gallery',),'keyart':('cp-media',),'hero-art':('cp-media',),
-   'camp-band':('cp-banner',),'disc':('cp-notice',),'note':('cp-notice',),'read-note':('cp-notice',),
-   'sticky-menu':('cp-subnav',),'sb-track':('cp-progress',)}
-  def _cp_tag(m):
-   tag = m.group(0)
-   def _cp_cls(cm):
-    cls = cm.group(1).split()
-    add = [cp for c in cls for cp in _CP_MAP.get(c, ()) if cp not in cls]
-    return 'class="' + ' '.join(cls + list(dict.fromkeys(add))) + '"' if add else cm.group(0)
-   return re.sub(r'class="([^"]+)"', _cp_cls, tag, count=1)
-  text = re.sub(r'<[a-zA-Z][^>]*>', _cp_tag, text)
+  # 巻き戻し2026-12-09: cp-クラス併記を除去
   # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
   # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
   # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
@@ -4317,16 +4281,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
              '.row img{width:min(86px,21.9vw);height:auto;aspect-ratio:86/64}'
              '.ghead img{width:min(54px,13.7vw);height:auto;aspect-ratio:1}'
              '</style>\n')
- # 個タイトル統一（2026-12-09）：static-perfect のインラインCSSは版が
- # 複数あるため、見出し・節余白・lead・ヒーロー比率だけをビルド時注入で
- # 全個タイトル共通へ寄せる（色は各タイトルのまま、文面・数値は不変）。
- inject += ('<style>'
-            'main .sec{margin:0 0 14px}'
-            'main h2{font-size:16px;line-height:1.4;margin:0 0 10px}'
-            'main .lead{font-size:13.5px;line-height:1.7}'
-            'main img{max-width:100%}'
-            '.keyart img{width:100%;aspect-ratio:2.15/1;object-fit:cover}'
-            '</style>\n')
+ # 巻き戻し2026-12-09: 個タイトル統一の見た目注入を除去
  if slug in ('puzzles-and-survival', 'bingo-blitz'):
   inject += '<style>.fig.hero-art img{aspect-ratio:auto}</style>\n'
  inject += f'<style>{ADMAX_CSS}</style>\n'
