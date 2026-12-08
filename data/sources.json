@@ -6301,5 +6301,16 @@
     "checked_at": "2026-12-08",
     "conditions": "ボードのマス種別（コイン・攻撃・レイド・シールド）、村は5アイテム×5段階の建設、イベント時に村完成を合わせる進め方",
     "limitations": "第三者ガイドで数値は更新で変わり得る。日本のFreecash案件の金額・期限はcampaigns.json c099が正"
+  },
+  {
+    "source_id": "s603",
+    "source_type": "公式",
+    "publisher": "Peak Games",
+    "title": "Events — Toon Blast Help Center",
+    "url": "https://peakgames.helpshift.com/hc/en/4-toon-blast/section/8-events-1656338033/?s=events",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "公式ヘルプのイベント一覧。Crown RushとStar Tournamentはレベル25から、Toon Passはレベル勝利でバッジを集めてコイン・ブースター・ライフを得る形、Team TournamentとSky Piratesはチームでスターを集める形、Gnome Battleは10人超のチーム所属が参加条件。",
+    "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。開催時期と報酬は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   }
 ]
