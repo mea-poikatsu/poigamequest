@@ -3546,6 +3546,18 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.pop-card .guide-btn{height:44px;min-height:44px;font-size:13px}\n'
    '.car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border-radius:14px}\n'
    'body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}\n'
+   '/* 実機NG修正5 2026-12-08: 全ゲーム一覧カード余白詰め・高さ統一・サイズ統一 */\n'
+   '.allgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}\n'
+   '.ag-cell{height:100%;padding:6px 2px;gap:2px;justify-content:flex-start;box-sizing:border-box}\n'
+   '.ag-cell img{width:min(56px,100%);aspect-ratio:1;object-fit:contain!important;margin:0 auto 2px;border-radius:12px;display:block}\n'
+   '.ag-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:35px;min-height:35px;font-size:13px;line-height:1.35;font-weight:700}\n'
+   '.ag-pt{margin-top:2px;padding-top:0;min-height:16px;font-size:11px;line-height:1.45}\n'
+   '.popgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}\n'
+   '.pop-card{height:100%;padding:6px 2px;gap:2px;box-sizing:border-box}\n'
+   '.pop-card img{width:min(56px,100%);margin:0 auto 2px;border-radius:12px}\n'
+   '.pop-main{margin-bottom:2px}\n'
+   '.pop-main>span:first-of-type{min-height:35px;height:35px;overflow:hidden;font-size:13px;line-height:1.35}\n'
+   '.pop-card .mini-pt{margin-top:2px;min-height:16px;line-height:1.45}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
