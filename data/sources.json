@@ -6279,5 +6279,27 @@
     "conditions": "他サイト掲載で都市クリアと課金回数の構成、アトランティック1日・トーキョー5日・ムンバイ10日・ドバイ20日・イエローストーン40日等の個別期限を確認",
     "limitations": "他サイト掲載で全体期限83日・金額はモッピーc029と異なる。個別期限の骨格照合にのみ使用",
     "limitations_internal": ""
+  },
+  {
+    "source_id": "s601",
+    "source_type": "公式",
+    "publisher": "Freecash",
+    "title": "Earn Free Gift Cards Online Now（Monopoly Go!案件表示・海外向け）",
+    "url": "https://freecash.com/academy/en/cashout/free-giftcards",
+    "published_at": "",
+    "checked_at": "2026-12-08",
+    "conditions": "Freecash公式ページのPlay Games欄にMonopoly Go!の案件表示がある。ただし日本向けオファーページは確認できておらず、日本向け掲載・金額・期限は未確認",
+    "limitations": "海外向けページの表示であり、日本向け掲載の証拠にはならない。日本向けは各自のオファーページ表示が正"
+  },
+  {
+    "source_id": "s602",
+    "source_type": "第三者",
+    "publisher": "SwapDeck",
+    "title": "Board Adventures Guide 2026 — Tips, Cards & Energy",
+    "url": "https://swapdeck.meredosiatech.com/guide",
+    "published_at": "",
+    "checked_at": "2026-12-08",
+    "conditions": "ボードのマス種別（コイン・攻撃・レイド・シールド）、村は5アイテム×5段階の建設、イベント時に村完成を合わせる進め方",
+    "limitations": "第三者ガイドで数値は更新で変わり得る。日本のFreecash案件の金額・期限はcampaigns.json c099が正"
   }
 ]
