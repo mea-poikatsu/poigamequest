@@ -70,6 +70,12 @@ AUTOFIT_STRICT_CSS = (
  'main .sec-head h2{margin:0;color:var(--u-navy);font-weight:900}'
  'html[data-theme="dark"] main .sec-head h2{color:var(--u-text)}'
  'main .sec-head a{color:var(--u-blue);font-weight:800;white-space:nowrap}'
+ # トップ(.blk直下h2)も節見出し帯へ統一: 工程ごとに目で分かる変化
+ 'main .blk>h2,main .sec>h2{display:flex;align-items:center;gap:8px;margin:0 0 12px;'
+ 'padding:10px 12px;border:0;border-left:6px solid var(--u-orange);border-radius:var(--u-radius-sm);'
+ 'background:linear-gradient(90deg,var(--u-sky),var(--u-surface2));color:var(--u-navy);font-weight:900}'
+ 'html[data-theme="dark"] main .blk>h2,html[data-theme="dark"] main .sec>h2{color:var(--u-text)}'
+ 'main .blk{scroll-margin-top:118px}'
  'main h3{margin:16px 0 8px;padding-left:10px;border-left:4px solid var(--u-gold);color:var(--u-navy);line-height:1.45}'
  'html[data-theme="dark"] main h3{color:var(--u-text)}'
  'main .lead{margin:0 0 12px;padding:12px 14px;border:1px solid var(--u-line);'
