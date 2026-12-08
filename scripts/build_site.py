@@ -578,7 +578,7 @@ MH_JS = ('(function(){'
 'document.querySelectorAll("[data-mh-font]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-mh-font");applyFont(v);try{localStorage.setItem("mh-font",v);}catch(e){}});});'
 'var input=document.querySelector("[data-mh-input]"),results=document.querySelector("[data-mh-results]");'
 'var INDEX=__MH_INDEX__;'
-'function render(q){if(!results)return;var list=INDEX.filter(function(it){return !q||it.t.indexOf(q)>=0||(it.k&&it.k.indexOf(q)>=0);}).slice(0,12);'
+'function render(q){if(!results)return;q=(q||'').toLowerCase();var list=INDEX.filter(function(it){return !q||it.t.toLowerCase().indexOf(q)>=0||(it.k&&it.k.toLowerCase().indexOf(q)>=0);}).slice(0,12);'
 'if(!list.length){results.innerHTML="<p>該当するゲームが見つかりませんでした。</p>";return;}'
 'results.innerHTML=list.map(function(it){return "<a href=\\""+it.u+"\\">"+it.t+"</a>";}).join("");}'
 'if(input){input.addEventListener("input",function(){render(input.value.trim());});render("");}'
@@ -1092,7 +1092,7 @@ def game_card(g, cs, icons=None):
   _ac = image_credit_html(g, _au)
   if _ac:
    credit += _ac
- return (f'<article class="card game-card js-filter-item" data-name="{e(g["official_title"])} {e(g["slug"])}">'
+ return (f'<article class="card game-card js-filter-item" data-name="{e(g["official_title"])} {e(g.get('search_alias') or '')} {e(g["slug"])}">'
          f'{art}'
          f'{icon}'
          f'<h3><a href="{BP}/games/{e(g["slug"])}/">{e(g["official_title"])}のポイ活攻略</a></h3>'
@@ -3044,6 +3044,33 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
                lambda m: f'{m.group(1)}{len(games)}{m.group(2)}', text)
  text = re.sub(r'(<div class="stat"><div class="n">)[\d,]+(</div><div class="l">掲載中の案件</div>)',
                lambda m: f'{m.group(1)}{n_camp}{m.group(2)}', text)
+
+ # 1b) トップ検索候補を公開ゲーム全件＋search_aliasへ付け替える
+ # 静的リストのままでは新規タイトルと別名追加が検索に効かないため、
+ # 既存の読み仮名だけ残して正本データから毎回生成する。
+ _old_alias = {}
+ _gm = re.search(r'var GAMES = (\[.*?\]);', text, re.S)
+ if _gm:
+  try:
+   for _ent in json.loads(_gm.group(1)):
+    _slug = str(_ent.get('u') or '').rstrip('/').split('/')[-1]
+    if _slug and _ent.get('a'):
+     _old_alias[_slug] = str(_ent['a'])
+  except Exception:
+   _old_alias = {}
+ _search_entries = []
+ for _g in games:
+  _alias_parts = []
+  for _part in (str(_g.get('search_alias') or ''), _old_alias.get(_g['slug'], ''), _g['slug']):
+   if _part and _part not in _alias_parts:
+    _alias_parts.append(_part)
+  _search_entries.append({
+   't': str(_g.get('official_title') or _g['slug']),
+   'a': ' '.join(_alias_parts),
+   'u': f"{BASE}/games/{_g['slug']}/" if BASE else f"{BP}/games/{_g['slug']}/",
+  })
+ _search_js = 'var GAMES = ' + json.dumps(_search_entries, ensure_ascii=False).replace('</', '<\\/') + ';'
+ text = re.sub(r'var GAMES = \[.*?\];', lambda _m: _search_js, text, count=1, flags=re.S)
 
  # 2) ランキング（バー＋ポイント順）を生成へ付け替え＋注記の確認日
  bars, points = _top_ranking_blocks(games, campaigns_by_game, icons)
