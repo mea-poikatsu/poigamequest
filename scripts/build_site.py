@@ -57,8 +57,10 @@ AUTOFIT_STRICT_CSS = (
  'html{scroll-padding-bottom:128px}'
  'body:has(.sticky-cta){padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}'
  'body:has(.sticky-cta) main{padding-bottom:28px}'
- 'html.cta-js .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
- 'html.cta-js.cta-on .sticky-cta{transform:none;visibility:visible}'
+ 'html:not(.cta-on) .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
+ 'html.cta-on .sticky-cta{transform:none;visibility:visible}'
+ # 修復2 2026-12-09: 旧注入(cp-grid等)が残る個別ページでも本文3列化・表切れを起こさない防御。スマホは本文1列が正
+ '@media(max-width:767px){.cards,.cp-grid{display:block!important}.cards>.card,.cp-grid>*{width:auto!important;max-width:100%!important}.card,.blk,.cp-card{overflow:visible!important}table{width:100%;max-width:100%}th,td{white-space:normal!important;overflow-wrap:anywhere}}'
  # 攻略メニューの現在地をインフロー側でも明示
  '.topmenu-a .menu a.now,.topmenu-a .tm-menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
  '.topmenu-a .menu a.now::after,.topmenu-a .tm-menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
