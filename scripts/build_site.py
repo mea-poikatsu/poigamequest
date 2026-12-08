@@ -3411,10 +3411,14 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '@media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}\n'
    '</style>\n'
    '<style id="realdevice-fix-20261208">\n'
-   '.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#172B49}\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#EAF2FC}\n'
    '.car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;object-fit:contain!important;display:block}\n'
    '.rk-name,.rk-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}\n'
-   '.mh-totop,.pq-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}\n'
+   '.mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}\n'
+   '.pq-totop{display:none!important}\n'
+   '.mh-pill{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}\n'
+   '.guide-btn{white-space:nowrap;box-sizing:border-box}\n'
+   '.pop-card .guide-btn{width:100%}\n'
    '.rail-next{top:30%}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
