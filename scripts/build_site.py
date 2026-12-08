@@ -868,7 +868,7 @@ def top_chrome(boost_count=0):
          + f'<a class="mh-tab" href="{BP}/"><span class="ic">⌂</span>トップ</a>'
          + f'<a class="mh-tab" href="{BP}/games/"><span class="ic">🎮</span>ゲーム一覧</a>'
          + f'<a class="mh-tab" href="{BP}/#ranking"><span class="ic">🏆</span>ランキング</a>'
-         + f'<span class="mh-tabcta"><a href="{BP}/#ranking">特典・案件一覧へ</a></span>'
+         + f'<span class="mh-tabcta"><a href="{BP}/#cmp">特典・案件一覧へ</a></span>'
          + '</nav>'
          + pill
          + '<button type="button" class="mh-totop" data-mh-totop aria-label="トップへ戻る">↑</button>'
@@ -3375,6 +3375,49 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    "<script>(function(){document.querySelectorAll('.rail').forEach(function(r){if(r.scrollWidth<=r.clientWidth+4)return;var w=document.createElement('div');w.className='rail-wrap';r.parentNode.insertBefore(w,r);w.appendChild(r);var b=document.createElement('button');b.type='button';b.className='rail-next';b.textContent='›';b.setAttribute('aria-label','横にスクロールして続きを見る');b.addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.8,behavior:'smooth'});});w.appendChild(b);function upd(){b.style.display=(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)?'none':'';}r.addEventListener('scroll',upd);upd();});})();</script>\n"
    '</body>')
   text = text.replace('</body>', _rail_fix, 1)
+ # 17) 実機バグ修正（2026-12-08。部品カタログ: 横レール/リンクカード/
+ # 下部タブバー/追従CTAの当てはめ。公開02のビジュアルは維持）
+ # 17a) 横レール公式ビジュアル: 縦長art（324x576等）が巨大な縦長箱に
+ # なり見切れるため、横長og（1200x630）が在るものはそちらへ替え、
+ # 枠は1200/630固定・画像全体が収まるcontain（引き伸ばし・見切れなし）
+ def _og_swap(m):
+  slug = m.group(2)
+  if (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').exists():
+   return m.group(1) + 'og-' + slug + '.webp' + m.group(3)
+  return m.group(0)
+ text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*src="[^"]*/img/)art-([a-z0-9-]+)\.webp(")',
+               _og_swap, text)
+ # 17b) 人気ゲーム欄の空白（掲載終了なのに金額欄が空）を明示する
+ for g in games:
+  if maxes.get(g['slug'], 0) <= 0:
+   text = re.sub(r'(/games/' + re.escape(g['slug']) + r'/"[^>]*>(?:(?!</a>).)*?<span class="mini-pt">)</span>',
+                 r'\g<1>掲載終了</span>', text, flags=re.S)
+ # 17c) 下部メニューのリンク先重複は生成元（mh-tabcta=#cmp）で解消済み
+ # 17d) 画像比率・ランキング折り返し・トップへ戻るボタンの重なり
+ if 'realdevice-fix-20261208' not in text:
+  _fix = (
+   '<style id="catalog-template-fixes-20261208">\n'
+   '/* 部品カタログ当てはめ: 共通76形土台(自動フィット)・動き10種(アンカー/横レール)・リンク24形(カード/チップ/番号)・S02特有13件。生成元で一本化 */\n'
+   '*,*::before,*::after{box-sizing:border-box}\n'
+   'html,body{overflow-x:clip}\n'
+   'img,video,iframe{max-width:100%}\n'
+   'section[id],[id]{scroll-margin-top:96px}\n'
+   '.rail,.tabs,.tb-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}\n'
+   '.rail>*{flex:0 0 auto}\n'
+   '.pop-card,.rail-card2,.gr-card,.camp-tile,.cmp-row,.rank-row,.news-row{min-width:0}\n'
+   '.rk-name,.rail-name,.ag-name,.cmp-game,.news-title,.gr-name{overflow-wrap:anywhere;min-width:0}\n'
+   '.svc-badge,.bd,.chip,.mini-pt,.ag-pt,.cmp-amt{white-space:nowrap;flex-shrink:0}\n'
+   'a,button{-webkit-tap-highlight-color:transparent}\n'
+   '@media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}\n'
+   '</style>\n'
+   '<style id="realdevice-fix-20261208">\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#172B49}\n'
+   '.car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;object-fit:contain!important;display:block}\n'
+   '.rk-name,.rk-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}\n'
+   '.mh-totop,.pq-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}\n'
+   '.rail-next{top:30%}\n'
+   '</style>\n</body>')
+  text = text.replace('</body>', _fix, 1)
  return text
 
 
