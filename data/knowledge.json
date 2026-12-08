@@ -64,7 +64,9 @@
     "confidence_note": "Freecash公式アカデミーの記載に基づく。ゲーム内の数値や仕様はアップデートで変わる場合がある",
     "info_rank": "B",
     "static_page": true,
-    "page_file": "free-coins-and-boosters/index.html"
+    "page_file": "free-coins-and-boosters/index.html",
+    "cautions": "ゲーム内の数値や仕様はアップデートで変わる場合がある。案件の条件・期限・対象は登録前に案件ページで確認すること。",
+    "menu_label": "コインとブースターを無料で集める方法"
   },
   {
     "knowledge_id": "k003",
@@ -96,7 +98,8 @@
     "source_id": "s010",
     "checked_at": "2026-11-25",
     "confidence_note": "Freecash案件の一般的な運用解説に基づく。個別オファーの条件は本人のオファーページ表示が優先",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ボード到達案件の始め方とトラッキング"
   },
   {
     "knowledge_id": "k004",
@@ -129,7 +132,8 @@
     "source_id": "s005",
     "checked_at": "2026-11-25",
     "confidence_note": "攻略Wikiがワラウの案件ページとワラウ公式記事を照合して整理した内容。達成率の母数（約230件）と時期には限界がある",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "段階の選び方"
   },
   {
     "knowledge_id": "k005",
@@ -205,7 +209,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典は調査まとめ記事（s062）と2023年3月の実践記録（s063）。実践記録は条件が現行と異なる時期のもので、所要日数は目安として扱う。欠片の必要数には320個と330個（勧誘分込み）で小差がある",
     "info_rank": "C",
-    "condition_differences": "Sグレード英雄は1名で約40〜60日、3名で実践記録86日、5名は無課金で60〜90日級。90日期限でも最終ステップに届かず撤退した実践例がある"
+    "condition_differences": "Sグレード英雄は1名で約40〜60日、3名で実践記録86日、5名は無課金で60〜90日級。90日期限でも最終ステップに届かず撤退した実践例がある",
+    "menu_label": "Sグレード英雄ルートの進め方と期限"
   },
   {
     "knowledge_id": "k007",
@@ -246,7 +251,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "実践ブログ2件（s064・s065）の内容を照合した。所要日数・撤退ラインは実践者の目安であり、到達を保証する値ではない。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "info_rank": "C",
-    "condition_differences": "無課金は建築1枠のみで、資源が余っても建築が進まない構造的な詰まりが生じる。第2建築枠の有無で所要時間が大きく変わる。教会Lv21は微課金実践で21日目達成、無課金実践で15〜16日目達成の例もあるが「普通に進めると21日以内でもかなり難しい」という評価がある"
+    "condition_differences": "無課金は建築1枠のみで、資源が余っても建築が進まない構造的な詰まりが生じる。第2建築枠の有無で所要時間が大きく変わる。教会Lv21は微課金実践で21日目達成、無課金実践で15〜16日目達成の例もあるが「普通に進めると21日以内でもかなり難しい」という評価がある",
+    "menu_label": "教会レベルの上げ方と到達目安"
   },
   {
     "knowledge_id": "k008",
@@ -285,7 +291,8 @@
     "info_rank": "C",
     "condition_differences": "到達目安は役場Lv8が1日目、Lv16が3〜4日目、Lv20が4日目（こちゃログ実践）〜10日目（10日期限のStepUp完走実践）と実践者により幅がある",
     "static_page": true,
-    "page_file": "town-hall-progression/index.html"
+    "page_file": "town-hall-progression/index.html",
+    "menu_label": "役場レベルの上げ方と到達目安"
   },
   {
     "knowledge_id": "k009",
@@ -324,7 +331,8 @@
     "info_rank": "C",
     "condition_differences": "レベル81は必要経験値の換算でも60日を超える見込みで、到達実測は全出典でなし。産業学会の解放レベルの表記ゆれ（レベル22／レベル39）は未確認",
     "static_page": true,
-    "page_file": "player-level-progression/index.html"
+    "page_file": "player-level-progression/index.html",
+    "menu_label": "プレイヤーレベルの効率的な上げ方"
   },
   {
     "knowledge_id": "k010",
@@ -359,7 +367,8 @@
     "info_rank": "C",
     "condition_differences": "500ステージ（エリア19到達）は7〜12日・実プレイ20〜40時間と幅がある。約5,000ステージ（最終エリア完了）は200〜300時間以上の規模とされる",
     "static_page": true,
-    "page_file": "area-stage-conversion/index.html"
+    "page_file": "area-stage-conversion/index.html",
+    "menu_label": "エリア到達条件の読み方とステージ数"
   },
   {
     "knowledge_id": "k011",
@@ -396,7 +405,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典8件（s083〜s090）で手順の骨格（欠片採用・ショップ系入手先・VIP6優先・周期イベント）を照合した。40体達成の個人完走報告が未確認のため、到達見込みは案件設計のペース配分とポイントサイトの到達目安（s090）に基づく整理であることを明記する",
     "info_rank": "C",
-    "condition_differences": "ステップ構成はサイト・時期で異なる（7体ステップが追加され全12ステップになる版もある）。課金ステップ（150円／750円／1,500円）は収集ステップと独立して付与される。VIP限定ヒーローは無課金では母数から外れる"
+    "condition_differences": "ステップ構成はサイト・時期で異なる（7体ステップが追加され全12ステップになる版もある）。課金ステップ（150円／750円／1,500円）は収集ステップと独立して付与される。VIP限定ヒーローは無課金では母数から外れる",
+    "menu_label": "ヒーロー収集ステップの進め方と到達"
   },
   {
     "knowledge_id": "k012",
@@ -433,7 +443,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典7件（s091〜s097）。手順の骨格（投資・持ち越し・生産力反映）はs091・s092・s093・s094で相互に裏付けが取れている。所要日数の実測分布はワラウ集計（s092）が唯一の一次集計で、到達者ベースの数字である点に注意",
     "info_rank": "C",
-    "condition_differences": "公開攻略情報では他ポイントサイト案件の期限30日表記が大半で、本案件（ハピタス・45日）の期限は案件ページが正。購入ステップ（サイロ購入、最強のぶたの成長薬購入、虹ハム購入）は周回進行とは独立した成果で、解放後であれば短時間で消化できる性質のものと他サイト掲載では案内されている"
+    "condition_differences": "公開攻略情報では他ポイントサイト案件の期限30日表記が大半で、本案件（ハピタス・45日）の期限は案件ページが正。購入ステップ（サイロ購入、最強のぶたの成長薬購入、虹ハム購入）は周回進行とは独立した成果で、解放後であれば短時間で消化できる性質のものと他サイト掲載では案内されている",
+    "menu_label": "投資ループで回す牧場レベル60周目ま"
   },
   {
     "knowledge_id": "k013",
@@ -470,7 +481,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典7件（s098〜s104）。到達ペースは実践報告（s098〜s102）、施設・建設時間のデータはs103・s104で照合した。Lv24到達報告はs098の1件のみで、海外の未達報告（s102）も併記する",
     "info_rank": "C",
-    "condition_differences": "本案件は設計上、課金回数ステップと上級宝箱購入ステップを含むため、Lv24区分まで狙う場合は課金ステップを踏む前提で計画するのが実践報告と整合する。ハピタス案件のステップにエリート兵士（T3）アンロックが含まれるかは未確認"
+    "condition_differences": "本案件は設計上、課金回数ステップと上級宝箱購入ステップを含むため、Lv24区分まで狙う場合は課金ステップを踏む前提で計画するのが実践報告と整合する。ハピタス案件のステップにエリート兵士（T3）アンロックが含まれるかは未確認",
+    "menu_label": "首領本部レベルの上げ方と到達目安"
   },
   {
     "knowledge_id": "k014",
@@ -507,7 +519,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典5件（s105〜s109）。到達ペースはポイ活実践3件（s105・s106・s107）で照合し、「無課金はLv17までが現実的」はs105とs108でも一致する",
     "info_rank": "C",
-    "condition_differences": "ステップ構成は時期で異なる（Lv11〜18を細かく刻む版、Lv7／10／17／25／30＋購入ステップの版、40日期限の多段階版など）。期限も30日版と40日版が混在するため、開始時に自分のステップ表と期限を必ず確認する。課金装備は収支が合いにくいという報告が複数あり、無課金ステップと課金ステップは分けて判断する"
+    "condition_differences": "ステップ構成は時期で異なる（Lv11〜18を細かく刻む版、Lv7／10／17／25／30＋購入ステップの版、40日期限の多段階版など）。期限も30日版と40日版が混在するため、開始時に自分のステップ表と期限を必ず確認する。課金装備は収支が合いにくいという報告が複数あり、無課金ステップと課金ステップは分けて判断する",
+    "menu_label": "センターキャッスルの上げ方と無課金"
   },
   {
     "knowledge_id": "k015",
@@ -544,7 +557,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典5件（s110〜s114）。無課金Lv110の実践（s110）とLv100の実践（s111）を中心に、序盤方針はs112・s113でも裏付けが取れている",
     "info_rank": "C",
-    "condition_differences": "ステップの期限（30日／40日／45日）とレベル条件（100／110／115／120／125）は版で異なる。開始時に自分の案件ページを保存しておくことが実践報告でも推奨されている。課金ステップはランプ不足を補う用途とステップ回収の差し引きで判断するという考え方が示されている"
+    "condition_differences": "ステップの期限（30日／40日／45日）とレベル条件（100／110／115／120／125）は版で異なる。開始時に自分の案件ページを保存しておくことが実践報告でも推奨されている。課金ステップはランプ不足を補う用途とステップ回収の差し引きで判断するという考え方が示されている",
+    "menu_label": "ランプ循環でプレイヤーレベルを上げる"
   },
   {
     "knowledge_id": "k016",
@@ -581,7 +595,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典4件（s115〜s118）。日次推移と1日EXP試算のあるs115を主根拠とし、ワラウ案件ページの利用者口コミ（約50日でLv90止まり）も方向性が一致する。s116の目安表は実践と食い違うため注記付きで扱った",
     "info_rank": "C",
-    "condition_differences": "累計購入ステップの期限は30日以内で、レベル系（60日以内）より短い。購入ステップに即した購入内容・順序の公開攻略は未確認で、レイド解放に必要な最低課金額も時期・OSで変動するため固定額は確認できていない"
+    "condition_differences": "累計購入ステップの期限は30日以内で、レベル系（60日以内）より短い。購入ステップに即した購入内容・順序の公開攻略は未確認で、レイド解放に必要な最低課金額も時期・OSで変動するため固定額は確認できていない",
+    "menu_label": "チームレベルの上げ方と到達の見込み"
   },
   {
     "knowledge_id": "k017",
@@ -618,7 +633,8 @@
     "checked_at": "2026-11-25",
     "confidence_note": "出典5件（s119〜s123）。達成率・平均期間はワラウ公式集計（s119）、日次推移はs120の実践、失速の数値はs121に基づく。s119のQ&Aの主張と達成率4%の集計には温度差があるため両方を併記した",
     "info_rank": "C",
-    "condition_differences": "ステップ構成と購入対象は時期で入れ替わっており、購入可能期間の表記も掲載時期で異なる場合がある。開始時点の案件ページが正。レベル系ステップは順番に達成する必要があり飛び級はできない。現在有効なギフトコード一覧は時期依存のため未確認"
+    "condition_differences": "ステップ構成と購入対象は時期で入れ替わっており、購入可能期間の表記も掲載時期で異なる場合がある。開始時点の案件ページが正。レベル系ステップは順番に達成する必要があり飛び級はできない。現在有効なギフトコード一覧は時期依存のため未確認",
+    "menu_label": "ユーザーレベルの上げ方と購入ステップ"
   },
   {
     "knowledge_id": "k018",
@@ -661,7 +677,8 @@
     "checked_at": "2026-11-25",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "rank.html"
+    "page_file": "rank.html",
+    "menu_label": "ランク到達の進め方と狙えるライン"
   },
   {
     "knowledge_id": "k019",
@@ -702,7 +719,8 @@
     "confidence_note": "出典はs155〜s161。『城レベル22は30日以内に可能』『城レベル30は不可能』はs156〜s160の複数が一致する複数裏付け。細かい日数は単独報告として扱う。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "ハピタス公式ページで取得できた版（15ステップ）と台帳の現行案件（12ステップ）でステップ構成が異なる",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "城レベル到達の進め方と到達ライン"
   },
   {
     "knowledge_id": "k020",
@@ -741,7 +759,8 @@
     "checked_at": "2026-11-25",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "city-clear-guide/index.html"
+    "page_file": "city-clear-guide/index.html",
+    "menu_label": "都市クリアの進め方と完走の見込み"
   },
   {
     "knowledge_id": "k021",
@@ -782,7 +801,8 @@
     "confidence_note": "出典はs173〜s180。60日版の到達日数はs176の実プレイ（Lv.25＝28日／Lv.30＝55日）が中心。現行案件の60日期限は公式（s173）で確認済み。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "旧30日期限版と現行60日期限版で条件が異なる。攻略情報の多くは旧版前提のため、現行版への読み替えが必要",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "別荘レベル到達の進め方と現行条件"
   },
   {
     "knowledge_id": "k022",
@@ -819,7 +839,8 @@
     "confidence_note": "出典はs181〜s186。所要日数（10〜20日）・無課金達成可否・8時間ギフト回収・キャッシュブースト時の集中消費・倍率管理は複数裏付けあり",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ボード到達の進め方"
   },
   {
     "knowledge_id": "k023",
@@ -856,7 +877,8 @@
     "confidence_note": "出典はs187〜s198（攻略・実プレイ報告）と、条件の実文言の確認（s203・s206）。手順の骨格（防御特化・肉優先・実験室で速度優先・広告報酬回収）は複数出典で概ね一致。現行30日条件の完走（撤退）記録はs196が唯一",
     "condition_differences": "GF版とワラウ通常掲載で条件の表記が異なる（ティア×ウェーブ／難易度レベル×最高ラウンド）。旧版は50日・60日期限の時期があり、ウェーブ上限も時期で異なる",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ティア・ウェーブ到達の進め方と狙える"
   },
   {
     "knowledge_id": "k024",
@@ -899,7 +921,8 @@
     "checked_at": "2026-11-25",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "chapter-progression-guide/index.html"
+    "page_file": "chapter-progression-guide/index.html",
+    "menu_label": "章到達の進め方と狙えるライン"
   },
   {
     "knowledge_id": "k025",
@@ -936,7 +959,8 @@
     "confidence_note": "出典はs225〜s236。手順と目安はs231（Gamerchガイド・Lv200まで）とs232（ワラウ口コミ複数）が中心。Lv300以降の到達報告は調査範囲で未確認",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル上げの進め方と狙えるライン"
   },
   {
     "knowledge_id": "k026",
@@ -973,7 +997,8 @@
     "confidence_note": "出典はs237〜s248。手順はs245（Gamerchガイド）とs244（英語ガイド）が中心で、到達日数のプレイヤー報告はほぼ見つからなかった。難易度評価ベースの情報である点に注意",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル上げの進め方と狙えるライン"
   },
   {
     "knowledge_id": "k027",
@@ -1012,7 +1037,8 @@
     "condition_differences": "",
     "checked_at": "2026-11-25",
     "info_rank": "D",
-    "page_file": "chapter-clear-guide/index.html"
+    "page_file": "chapter-clear-guide/index.html",
+    "menu_label": "章クリアの進め方と狙えるライン"
   },
   {
     "knowledge_id": "k028",
@@ -1049,7 +1075,8 @@
     "confidence_note": "出典はs250〜s256。到達目安はs250単独で一次裏付けがなく、実践報告はs251（無料部分のみ）のベット管理が中心。Lv700到達の実プレイ記録は未確認",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "D"
+    "info_rank": "D",
+    "menu_label": "レベル上げの進め方と狙えるライン"
   },
   {
     "knowledge_id": "k029",
@@ -1086,7 +1113,8 @@
     "confidence_note": "出典はs257〜s264。実プレイ記録はs258（無課金・83日でシーン29）の単独事例だが、s257（Gamerch）の目安表と大枠で同じオーダーで、後半の重さは一致している",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "シーン到達の進め方と現実ライン"
   },
   {
     "knowledge_id": "k030",
@@ -1123,7 +1151,8 @@
     "confidence_note": "出典はs265〜s268。火炉Lv25の到達実績はs266（少額課金16日）とs267（無課金26日）の2件。ステップ構成とpt配分は公式（s265）で確認済み",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "火炉レベル到達の進め方と無課金の上限"
   },
   {
     "knowledge_id": "k031",
@@ -1160,7 +1189,8 @@
     "confidence_note": "出典はs269〜s273。ステージ35までの実績はs269・s270・s271の複数。ステージ60の達成実績は全出典でなし。s272は信頼度が低い出典として扱った",
     "condition_differences": "",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ステージ到達の進め方と現実ライン"
   },
   {
     "knowledge_id": "k032",
@@ -1201,7 +1231,8 @@
     "confidence_note": "出典8件（s279・s280〜s286）。条件はワラウ公式の再読検証で確定。波300までの実践はs283、到達目安表はs281（媒体目安）、海外の60日枠はs286に基づく。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "当初登録されていた『Lvクリア型・Lv250まで・課金ステップなし』という条件表記は、ワラウ公式・他サイト・海外オファーのいずれとも一致しない誤りだったため、2026-11-25に公式再読で全面訂正した（案件c062・履歴h010）",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ステージ・波到達の進め方と狙えるライ"
   },
   {
     "knowledge_id": "k033",
@@ -1238,7 +1269,8 @@
     "confidence_note": "出典7件（s287〜s293）とワラウ公式クチコミ群。レベル30・37の達成日数は実践報告が複数あり、購入ステップの金額評価はs288とs290で一致。英語圏の実践情報は見つからなかった",
     "condition_differences": "2023年頃の旧ステップ構成は最終がレベル30だった。現行はレベル37ステップが追加されており、古い攻略の『レベル30がゴール』という前提は変わっている",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル到達の進め方と狙えるライン"
   },
   {
     "knowledge_id": "k034",
@@ -1279,7 +1311,8 @@
     "confidence_note": "出典8件（s294〜s301）。条件の実在はワラウとげん玉で相互確認。到達の評価はワラウのクチコミ群と海外Q&A（レベル79・83到達者の存在）が根拠で、レベル別必要XPの一覧は未確認。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "アメフリ掲載のAndroid版は別条件（節目が異なり最終はユーザーレベル107到達・60日）で、iOS版の81とは別物。混同しないこと",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ユーザーレベル到達の進め方と狙えるラ"
   },
   {
     "knowledge_id": "k035",
@@ -1316,7 +1349,8 @@
     "confidence_note": "出典8件（s302〜s309）。条件の実在はワラウ・げん玉・アメフリで相互確認したが、本タイトル固有の実践情報がゼロ件のため、達成評価は条件数字とジャンル参考値からの試算のみに基づく（単独裏付け相当としてランクD）。到達目安（推定）のステップは、同ジャンルの分析（s363）等の参考値を加えた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "アメフリには終了済みの旧掲載（15ステップ・最終レベル2000）があり、現行条件とは別物",
     "checked_at": "2026-11-25",
-    "info_rank": "D"
+    "info_rank": "D",
+    "menu_label": "レベルクリアのペース試算と現実ライン"
   },
   {
     "knowledge_id": "k036",
@@ -1357,7 +1391,8 @@
     "confidence_note": "出典9件（s310〜s318）。レベル24までのペースは国内2件＋海外1件で一致。経験値の入手先は公式ヘルプ（s313・s314）でも確認。到達目安（推定）のステップは、海外出典s361・s362もアンカーに加えた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "iOS 12,500pt側のステップ別内訳（Androidと同構成か減額配分か）は未確認。ワラウのAndroid掲載額は2026-11-30までの増量表示（通常12,130pt）",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル到達の進め方と現実ライン"
   },
   {
     "knowledge_id": "k037",
@@ -1398,7 +1433,8 @@
     "confidence_note": "出典7件（s319〜s325）。手順は公式ヘルプで確認できた範囲のみ採用。国内達成報告は0件（s320の集計）で、到達評価は海外オファーの標準設計とストアレビューが根拠。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "ハピタスには別掲載（6,924pt）があったが、2026-12-05に終了を確認。本情報の対象外",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル到達の進め方と現実ライン"
   },
   {
     "knowledge_id": "k038",
@@ -1435,7 +1471,8 @@
     "confidence_note": "出典7件（s336〜s342）。ゲームの特定は複数裏付けがあるが、Mega Offerの構造は同開発元の同型タイトルからの類推を含み、対象案件の内訳・期限・達成報告はいずれも未確認（単独裏付け相当としてランクD）",
     "condition_differences": "ハピタスの掲載額は時期で変動し（11,296pt掲載の記録もある）、金額だけで同一案件と判断しないこと",
     "checked_at": "2026-11-25",
-    "info_rank": "D"
+    "info_rank": "D",
+    "menu_label": "案件の仕組みと判定不能の記録"
   },
   {
     "knowledge_id": "k039",
@@ -1472,7 +1509,8 @@
     "confidence_note": "出典6件（s343〜s348）。ゲームの特定とMega Offer構造は複数裏付けがあるが、ハピタス10,453pt版の内訳・期限・達成報告は未確認で、期限内達成の判定は不能",
     "condition_differences": "ポイカンの集計ではハピタス掲載額は最大3,650円級で、対象の10,453ptとは桁が違う。掲載枠・構成が異なる別案件の可能性が高く、金額だけで同一案件と判断しないこと",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "案件の仕組みと判定不能の記録"
   },
   {
     "knowledge_id": "k040",
@@ -1515,7 +1553,8 @@
     "checked_at": "2026-11-25",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "whiteout-furnace-progression-guide/index.html"
+    "page_file": "whiteout-furnace-progression-guide/index.html",
+    "menu_label": "大溶鉱炉レベル到達の進め方と現実ライ"
   },
   {
     "knowledge_id": "k041",
@@ -1556,7 +1595,8 @@
     "confidence_note": "出典12件（s349〜s360）。到達日数は国内実践3件と海外データ（Lv別コスト表）で裏付けられる。ハピタス掲載額9,839円はこちゃログの同日データとも一致確認済み。到達目安（推定）のステップは、公式ステップと実践報告を突き合わせた予測補完（2026-11-25・第1陣）による推定値で、根拠は同ステップ内に併記した",
     "condition_differences": "ステップ構成は時期・サイトで異なる実例を3パターン確認しており、登録済み案件データと矛盾させない。開発元の正式表記はSeven Cities／StarUnionで情報源により揺れがある",
     "checked_at": "2026-11-25",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "女王アリレベル到達の進め方と現実ライ"
   },
   {
     "knowledge_id": "k042",
@@ -1585,7 +1625,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "index.html"
+    "page_file": "index.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "ゲームトップ"
   },
   {
     "knowledge_id": "k043",
@@ -1610,7 +1652,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "joban.html"
+    "page_file": "joban.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "序盤の進め方"
   },
   {
     "knowledge_id": "k044",
@@ -1631,7 +1675,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "joban-survival.html"
+    "page_file": "joban-survival.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "サバイバルイベント"
   },
   {
     "knowledge_id": "k045",
@@ -1656,7 +1702,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "kensetsu.html"
+    "page_file": "kensetsu.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "施設の上げ方・前提"
   },
   {
     "knowledge_id": "k046",
@@ -1681,7 +1729,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "kensetsu-numbers.html"
+    "page_file": "kensetsu-numbers.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "CC建設コストと建設時間の数値表"
   },
   {
     "knowledge_id": "k047",
@@ -1706,7 +1756,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "kenkyu.html"
+    "page_file": "kenkyu.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "研究の進め方"
   },
   {
     "knowledge_id": "k048",
@@ -1731,7 +1783,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "eiyu.html"
+    "page_file": "eiyu.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "英雄の見方"
   },
   {
     "knowledge_id": "k049",
@@ -1756,7 +1810,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "eiyu-list.html"
+    "page_file": "eiyu-list.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "全英雄一覧"
   },
   {
     "knowledge_id": "k050",
@@ -1781,7 +1837,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "eiyu-ikusei.html"
+    "page_file": "eiyu-ikusei.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "英雄の育成"
   },
   {
     "knowledge_id": "k051",
@@ -1806,7 +1864,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "eiyu-yakuwari.html"
+    "page_file": "eiyu-yakuwari.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "英雄の役割・機能別早見"
   },
   {
     "knowledge_id": "k052",
@@ -1835,7 +1895,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "hero-search.html"
+    "page_file": "hero-search.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "英雄データベース"
   },
   {
     "knowledge_id": "k053",
@@ -1860,7 +1922,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "resource.html"
+    "page_file": "resource.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "資源・ダイヤの集め方"
   },
   {
     "knowledge_id": "k054",
@@ -1885,7 +1949,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "doumei.html"
+    "page_file": "doumei.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "同盟・ギルド"
   },
   {
     "knowledge_id": "k055",
@@ -1906,7 +1972,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "doumei-duel.html"
+    "page_file": "doumei-duel.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "ギルド対決"
   },
   {
     "knowledge_id": "k056",
@@ -1927,7 +1995,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "event.html"
+    "page_file": "event.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "イベント攻略"
   },
   {
     "knowledge_id": "k057",
@@ -1948,7 +2018,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "event-ace.html"
+    "page_file": "event-ace.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "エース指揮官"
   },
   {
     "knowledge_id": "k058",
@@ -1969,7 +2041,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "event-dead.html"
+    "page_file": "event-dead.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "ゾンビ襲来系イベント"
   },
   {
     "knowledge_id": "k059",
@@ -1990,7 +2064,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "event-calendar.html"
+    "page_file": "event-calendar.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "イベントカレンダー"
   },
   {
     "knowledge_id": "k060",
@@ -2015,7 +2091,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "giftcode.html"
+    "page_file": "giftcode.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "ギフトコード"
   },
   {
     "knowledge_id": "k061",
@@ -2040,7 +2118,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "heishi.html"
+    "page_file": "heishi.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "兵士・部隊"
   },
   {
     "knowledge_id": "k062",
@@ -2065,7 +2145,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "routine.html"
+    "page_file": "routine.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "日課・週間ルーティン"
   },
   {
     "knowledge_id": "k063",
@@ -2086,7 +2168,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "tools-cc.html"
+    "page_file": "tools-cc.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "CC必要資源計算機"
   },
   {
     "knowledge_id": "k064",
@@ -2107,7 +2191,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "tools-training.html"
+    "page_file": "tools-training.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "訓練コスト計算機"
   },
   {
     "knowledge_id": "k065",
@@ -2128,7 +2214,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "tools-watersort.html"
+    "page_file": "tools-watersort.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "試験管ソルバー"
   },
   {
     "knowledge_id": "k066",
@@ -2149,7 +2237,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "board.html"
+    "page_file": "board.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "ゲーム別掲示板"
   },
   {
     "knowledge_id": "k067",
@@ -2170,7 +2260,9 @@
     "confidence_note": "完璧版ページの内容を台帳側の正として登録。数値の根拠は出典と調査記録（research-raw）に保持する",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "contribute.html"
+    "page_file": "contribute.html",
+    "cautions": "内容は2026-11-25時点の確認に基づく。仕様・イベント・数値はアップデートで変わる場合があるため、最新の表示とあわせて確認すること。",
+    "menu_label": "画像・情報の提供"
   },
   {
     "knowledge_id": "k068",
@@ -2201,7 +2293,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "joban.html"
+    "page_file": "joban.html",
+    "menu_label": "序盤の進め方とプレイの基本形"
   },
   {
     "knowledge_id": "k069",
@@ -2232,7 +2325,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "credits.html"
+    "page_file": "credits.html",
+    "menu_label": "無料クレジットの回収ルーティン"
   },
   {
     "knowledge_id": "k070",
@@ -2263,7 +2357,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "kakin.html"
+    "page_file": "kakin.html",
+    "menu_label": "課金回数ステップの扱い"
   },
   {
     "knowledge_id": "k071",
@@ -2294,7 +2389,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "faq.html"
+    "page_file": "faq.html",
+    "menu_label": "つまずきポイント"
   },
   {
     "knowledge_id": "k072",
@@ -2325,7 +2421,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "credits.html"
+    "page_file": "credits.html",
+    "menu_label": "コレクションの仕組み"
   },
   {
     "knowledge_id": "k073",
@@ -2356,7 +2453,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "joban.html"
+    "page_file": "joban.html",
+    "menu_label": "パワーアップ9種と使いどころ"
   },
   {
     "knowledge_id": "k074",
@@ -2387,7 +2485,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "kakin.html"
+    "page_file": "kakin.html",
+    "menu_label": "Bingo Blitz Plus "
   },
   {
     "knowledge_id": "k075",
@@ -2418,7 +2517,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "towncenter.html"
+    "page_file": "towncenter.html",
+    "menu_label": "役場要件表と前提ローテーション"
   },
   {
     "knowledge_id": "k076",
@@ -2449,7 +2549,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "A",
     "static_page": true,
-    "page_file": "towncenter.html"
+    "page_file": "towncenter.html",
+    "menu_label": "トゥルーゴールドの解放条件と到達ライ"
   },
   {
     "knowledge_id": "k077",
@@ -2476,7 +2577,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "B",
     "static_page": true,
-    "page_file": "index.html"
+    "page_file": "index.html",
+    "menu_label": "到達目安の材料"
   },
   {
     "knowledge_id": "k078",
@@ -2503,7 +2605,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "index.html"
+    "page_file": "index.html",
+    "menu_label": "到達報告の収集型の実施結果"
   },
   {
     "knowledge_id": "k079",
@@ -2534,7 +2637,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "joban.html"
+    "page_file": "joban.html",
+    "menu_label": "序盤の進め方"
   },
   {
     "knowledge_id": "k080",
@@ -2565,7 +2669,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "heroes.html"
+    "page_file": "heroes.html",
+    "menu_label": "英雄の世代・Tierと育成方針"
   },
   {
     "knowledge_id": "k081",
@@ -2596,7 +2701,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "B",
     "static_page": true,
-    "page_file": "alliance.html"
+    "page_file": "alliance.html",
+    "menu_label": "同盟・巨熊狩猟と資源確保"
   },
   {
     "knowledge_id": "k082",
@@ -2627,7 +2733,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "giftcode.html"
+    "page_file": "giftcode.html",
+    "menu_label": "ギフトコード"
   },
   {
     "knowledge_id": "k083",
@@ -2658,7 +2765,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "B",
     "static_page": true,
-    "page_file": "kakin.html"
+    "page_file": "kakin.html",
+    "menu_label": "課金ステップの順序と現実的課金プラン"
   },
   {
     "knowledge_id": "k084",
@@ -2685,7 +2793,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "alliance.html"
+    "page_file": "alliance.html",
+    "menu_label": "イベント周期の骨格と進捗連動"
   },
   {
     "knowledge_id": "k085",
@@ -2716,7 +2825,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "heroes.html"
+    "page_file": "heroes.html",
+    "menu_label": "英雄のスキル体系と欠片コスト"
   },
   {
     "knowledge_id": "k086",
@@ -2747,7 +2857,8 @@
     "checked_at": "2026-11-26",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "research.html"
+    "page_file": "research.html",
+    "menu_label": "学院の研究ツリー"
   },
   {
     "knowledge_id": "k087",
@@ -2777,7 +2888,8 @@
     "info_rank": "C",
     "static_page": true,
     "page_file": "immigration.html",
-    "cautions": "州年齢とキャラクター年齢の差が大きいと新しい州へ移れない（数値表は単独出典のため未確定）。2026年4月から州区分でチケット数が変動する仕組みが入ったとされるが増減率の適用条件は未確認"
+    "cautions": "州年齢とキャラクター年齢の差が大きいと新しい州へ移れない（数値表は単独出典のため未確定）。2026年4月から州区分でチケット数が変動する仕組みが入ったとされるが増減率の適用条件は未確認",
+    "menu_label": "移民の条件・移民チケット・制限事項"
   },
   {
     "knowledge_id": "k088",
@@ -2807,7 +2919,8 @@
     "info_rank": "C",
     "static_page": true,
     "page_file": "hero-resonance.html",
-    "cautions": "Resonance Matrix の解放条件・効果は未確認のため確定情報として書かない。他ゲーム（State of Survival 等）の共鳴仕様と混同しない。英雄共鳴のポイント表は実測筆者が誤りの可能性を注記している"
+    "cautions": "Resonance Matrix の解放条件・効果は未確認のため確定情報として書かない。他ゲーム（State of Survival 等）の共鳴仕様と混同しない。英雄共鳴のポイント表は実測筆者が誤りの可能性を注記している",
+    "menu_label": "英雄共鳴・カード共鳴・共鳴英雄"
   },
   {
     "knowledge_id": "k089",
@@ -2837,7 +2950,8 @@
     "info_rank": "C",
     "static_page": true,
     "page_file": "pets.html",
-    "cautions": "収容指数は手放しで増えるか減るか出典間で見解が分かれるため両論併記する。異常生物の現行総数は未確定（実装時10種＋追加分）。ペット全27種の個別バフ一覧は未取得"
+    "cautions": "収容指数は手放しで増えるか減るか出典間で見解が分かれるため両論併記する。異常生物の現行総数は未確定（実装時10種＋追加分）。ペット全27種の個別バフ一覧は未取得",
+    "menu_label": "ペット／異常生物の仕組み・収容・ブリ"
   },
   {
     "knowledge_id": "k090",
@@ -2862,7 +2976,9 @@
     "confidence_note": "系統2（AppGamer／Fandom／pns-mit の突合）。AppGamer は2022年更新停止で旧仕様を含むため注記必須。詳細は pazusaba-update-work/c2-facilities-giftcode.md",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "facility-control-center.html"
+    "page_file": "facility-control-center.html",
+    "cautions": "AppGamerは2022年更新停止で旧仕様を含むため、施設数値は最新のゲーム内表示とあわせて確認すること。",
+    "menu_label": "施設の個別ページ群"
   },
   {
     "knowledge_id": "k091",
@@ -2883,7 +2999,9 @@
     "confidence_note": "単価表は検算済みの確定表（記事内計算例2件と一致、C3検証 2026-11-26）。計算ロジックは単価×人数の合算のみ",
     "info_rank": "C",
     "static_page": true,
-    "page_file": "treatment-calculator.html"
+    "page_file": "treatment-calculator.html",
+    "cautions": "計算は単価×人数の合算のみで、実際の必要量は兵士の構成や状況で変わる。最新のゲーム内表示とあわせて確認すること。",
+    "menu_label": "治療コスト計算機"
   },
   {
     "source_type": "公式",
@@ -2914,7 +3032,8 @@
       }
     ],
     "cautions": "掲載側の目安日数（侍大将7日程度／少史14日程度）は実践報告ベースの目安とは別の数字として扱う",
-    "confidence_note": "パイロット（EXPANSION_BASE/pilot/sengoku-fubu）の officers ページで検証済みの内容を台帳へ登録。実践報告2件ベース"
+    "confidence_note": "パイロット（EXPANSION_BASE/pilot/sengoku-fubu）の officers ページで検証済みの内容を台帳へ登録。実践報告2件ベース",
+    "menu_label": "官職の上げ方と到達目安"
   },
   {
     "source_type": "公式",
@@ -2945,7 +3064,8 @@
       }
     ],
     "cautions": "同色突破の数値はゲーム内実機確認か情報提供での裏取りができるまで確定情報として扱わない",
-    "confidence_note": "頂天召喚の仕組みはパイロットの gacha／faq-breakthrough ページで検証済み。同色突破の消費量のみ未確認（探した先：攻略ブログ複数・モッピー／アプリファーム条件文・アメフリ条件文、2026-11-27）"
+    "confidence_note": "頂天召喚の仕組みはパイロットの gacha／faq-breakthrough ページで検証済み。同色突破の消費量のみ未確認（探した先：攻略ブログ複数・モッピー／アプリファーム条件文・アメフリ条件文、2026-11-27）",
+    "menu_label": "頂天武将の獲得と同色突破の仕組み"
   },
   {
     "knowledge_id": "k094",
@@ -3048,7 +3168,8 @@
       }
     ],
     "cautions": "強化の選び方の正解はステージの敵構成で変わる。アイテムの出方で進み具合が変わる運の要素があるというプレイヤーの声もある",
-    "confidence_note": "パイロット（EXPANSION_BASE/pilot/fortivale-defenders）の joban ページで検証済みの内容を台帳へ登録。公式ストア説明ベースで、数値は断定していない。2026-12-06に現行作 Fortivale's Hero 前提へ付け替え、×2→×5の補充フロー・？ボックス・攻撃速度の3節を追加"
+    "confidence_note": "パイロット（EXPANSION_BASE/pilot/fortivale-defenders）の joban ページで検証済みの内容を台帳へ登録。公式ストア説明ベースで、数値は断定していない。2026-12-06に現行作 Fortivale's Hero 前提へ付け替え、×2→×5の補充フロー・？ボックス・攻撃速度の3節を追加",
+    "menu_label": "序盤の進め方"
   },
   {
     "source_type": "第三者",
@@ -3079,7 +3200,8 @@
       }
     ],
     "cautions": "クチコミは個人の体験に基づくもので、すべての人に当てはまるものではない。総所要時間の実測がないため単純な掛け算の見積もりはしていない",
-    "confidence_note": "パイロット（EXPANSION_BASE/pilot/fortivale-defenders）の time ページで検証済みの内容を台帳へ登録。ワラウのクチコミ4件と案件の記録ベース。2026-12-06に総合評価を2.3へ更新"
+    "confidence_note": "パイロット（EXPANSION_BASE/pilot/fortivale-defenders）の time ページで検証済みの内容を台帳へ登録。ワラウのクチコミ4件と案件の記録ベース。2026-12-06に総合評価を2.3へ更新",
+    "menu_label": "時間コストと到達ラインの判断"
   },
   {
     "knowledge_id": "k98",
@@ -3187,7 +3309,8 @@
     "source_id": "s043",
     "checked_at": "2026-11-28",
     "confidence_note": "モッピー案件詳細ページ（s043）で合計123,946円分と開始条件を確認。ステップ内訳・期限は台帳 c026 の連携先（SkyFlag）確認記録（2026-11-25）に基づく。2026-11-27のモッピー詳細ページ再確認では合計額の一致のみで、内訳そのものの再確認は未実施。StepUp構造はアメフリ掲載（s461）でも相互確認した",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベル到達ステップの進め方"
   },
   {
     "knowledge_id": "k101",
@@ -3223,7 +3346,8 @@
     "source_id": "s462",
     "checked_at": "2026-11-28",
     "confidence_note": "無料コイン施策の名称・内容は公式ストア説明（Google Play＝s462／App Store＝s463、2026-11-28確認）に基づく。コイン残高の維持の難しさ・レベル上げの遅さの指摘は第三者レビュー（TokenPedia＝s464）による。経験値の計算式（ベット額と獲得経験値の関係）は公式情報で確認できていない",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "無料コインを切らさずにレベルを上げる"
   },
   {
     "knowledge_id": "k102",
@@ -3259,7 +3383,8 @@
     "source_id": "s466",
     "checked_at": "2026-11-28",
     "confidence_note": "ゲームの骨格（3つ揃えて消す仕分けパズル）はワラウ／アメフリ両案件ページの説明文とワラウのクチコミ複数件で一致。受け皿管理の手順は別タイトル（Tile Match 系）のガイドからのジャンル一般知見であり、本作固有の裏付けはないため。提供情報として扱う。主出典は同ジャンルの攻略ガイド（s466）。ゲームの骨格と案件条件はワラウ案件ページ（s076）、ステップ構成の相互確認はアメフリ掲載（s465）による",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "積み重なったタイルの消し方と受け皿管"
   },
   {
     "knowledge_id": "k103",
@@ -3295,7 +3420,8 @@
     "source_id": "s076",
     "checked_at": "2026-11-28",
     "confidence_note": "ステップ配点・60日期限は campaigns.json（info_rank A・2026-11-27実読）と2026-11-28のワラウ実読、アメフリ掲載の3点で一致。必要ペースは配点と期限からの単純な割り算による試算。到達実績はワラウのクチコミ複数件（Lv.1000到達×複数、30レベル/日でLv.2000未達×1件）に基づくが、投稿者数は少なく、Lv.2000以上の到達可否は未確認のままであることを明記する。ステップ構成の相互確認はアメフリ掲載（s465）でも行った",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベルクリアのペース試算と現実ライン"
   },
   {
     "knowledge_id": "k104",
@@ -3335,7 +3461,8 @@
     "source_id": "s467",
     "checked_at": "2026-11-28",
     "confidence_note": "仕組みの骨格は公式初心者ガイド（s467）で確認。日本での利用可否は公式の広告主向けページ（iOS＝s470／Android＝s471）と日本向けiOS版正式ローンチのプレスリリース転載（s472）、日本で掲載中のハピタス案件で裏付け。「1日2時間上限」「チェックポイント20上限」「ユニット180日失効」は二次出典（Eneba＝s469／Finder＝s474）に基づき、公式文面の直接確認は未実施。PXPでユニットが増える仕組みの解説（SideHustle Nation＝s468）は直接実読できず検索経由で確認した。日本の交換先・目安は4GamerのPR記事（s473）の筆者実測ベース",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "Mistplayの仕組みとユニット"
   },
   {
     "knowledge_id": "k105",
@@ -3371,7 +3498,8 @@
     "source_id": "s125",
     "checked_at": "2026-11-28",
     "confidence_note": "ステップ内訳・金額は台帳 c053（iOS 14,297pt）・c054（Android 7,988pt）の reward_stages と、2026-11-28の検査でハピタス実ページ（主出典 s125／Android掲載 s126）でも全ステップ一致を確認。課金比率（iOS約71%）は台帳内訳からの算出。Androidは内訳合計と見出し合計が一致しない公式ページの表示仕様のため比率は出さない。iOS 15,921pt掲載（c052、出典 s124）はステップ内訳が未確認のため本トピックの対象外とし、重要事項（計測・対象外条件）のみ引用した",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ハピタス案件の到達条件への近づき方"
   },
   {
     "knowledge_id": "k106",
@@ -3419,7 +3547,8 @@
     "source_id": "s475",
     "checked_at": "2026-11-28",
     "confidence_note": "進め方・到達ペースはポイ活実践ブログ（こちゃログ＝s475）の筆者1名の無課金実績が中心で、到達を保証するものではない。レベルの仕組み（人口・領土で上昇、メイン任務優先）はゆるゲ日和（s476）でも一致を確認したが、同記事はジャンル表現が他出典と食い違うため仕組み面の裏付けにのみ使用。世界観・公式説明は Google Play ストアページ（s477）で確認。時代昇格の5条件の完全な内訳とギフトコードの現行有効性は未確認",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "プレイヤーレベルの上げ方"
   },
   {
     "knowledge_id": "k107",
@@ -3459,7 +3588,8 @@
     "source_id": "s475",
     "checked_at": "2026-11-28",
     "confidence_note": "到達日数（Lv79＝9日目／Lv94＝15日目／Lv135＝リタイヤ）はこちゃログ（s475）筆者1名の無課金実績で、挑戦した掲載はワラウとは限らない。到達を保証するものではない。ステップ構成・配点・期限はワラウ掲載ページ（iOS＝s139／Android＝s140）で台帳 c067・c068 と一致を確認。ハピタス掲載（s127）はステップ内訳・期限が未確認のため対象外",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "ワラウStepUpの到達ペースと現実"
   },
   {
     "knowledge_id": "k108",
@@ -3495,7 +3625,8 @@
     "source_id": "s478",
     "checked_at": "2026-11-28",
     "confidence_note": "ゲームの骨格（ドラッグで狙って離して発射／木箱・樽・石を壊す／連鎖反応／少ない発射数）は Google Play と App Store の公式説明で一致。支え・爆発要素の具体的な狙い方は APKCombo の紹介文で補った第三者情報。レベル別攻略が存在しないため、提供情報として扱う。App Store 公式説明（s479）でも同内容を確認。支え・爆発要素の狙い方は APKCombo の紹介（s480）に基づく。TapTap は公式説明の転載のみのため出典に含めていない",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "大砲で構造物を崩す基本の進め方"
   },
   {
     "knowledge_id": "k109",
@@ -3531,7 +3662,8 @@
     "source_id": "s454",
     "checked_at": "2026-11-28",
     "confidence_note": "ステップ配点・期限・除外条件は campaigns.json c076（info_rank A、2026-11-27 実読確定）に基づく。累計額と必要ペースはその配点・期限からの単純な割り算による試算。到達実績の第三者報告（実プレイ日記・クチコミ等）は日英とも確認できなかったため、ペースの実現可能性は未検証であり、Lv50000 の到達可否は未確認のままであることを明記する。広告・弾不足の声は AppBrain（s481）のレビュー転載による。GF Rewards 案件ページは2026-11-28の再読ではエラー画面で直接確認できず、配点・期限は台帳 c076 の実読記録（s454、2026-11-27）に基づく",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベルクリアのペース試算と現実ライン"
   },
   {
     "knowledge_id": "k110",
@@ -3571,7 +3703,8 @@
     "source_id": "s484",
     "checked_at": "2026-11-28",
     "confidence_note": "政庁の前提・コスト・時間の数値は Fandom Wiki（s484）と Pocket Gamer（s485）の表が一致して裏付け（Mobile Games Guide＝s486 等、他ガイドには同表の引用を含むため独立性は限定的）。文明ボーナスは Pocket Gamer（s487）、序盤運用は日本語初心者ガイド（s482）とポイ活実践記録（s483、別案件・政庁20を17日で到達）に基づく。第2建築キューのVIP6解放は英語ガイド（s488）のみで確認。案件の金額・期限・順序条件は台帳 c077（出典 s453）に基づく。公式情報の直接実読、政庁22〜24の指定施設、研究名の日本語表記は未確認",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "政庁レベル25への進め方 ― 前提条"
   },
   {
     "knowledge_id": "k111",
@@ -3611,7 +3744,8 @@
     "source_id": "s489",
     "checked_at": "2026-11-28",
     "confidence_note": "部隊解放の前提・研究の時間とコストは RokHub（s489）を主出典とし、Handbook（s490・s492）と Rise of Kingdoms Guides（s491）、Mobile Games Guide（s486）で相互確認した。数値出典には同表の引用関係があり独立性は限定的。T5・T4とも30日期限内到達の実践記録は確認できていない。研究名は英語出典の表記で、日本語版のゲーム内名称は未確認",
-    "info_rank": "C"
+    "info_rank": "C",
+    "menu_label": "レベルIII〜V部隊のアンロック条件"
   },
   {
     "knowledge_id": "k112",
@@ -3642,7 +3776,8 @@
     "info_rank": "C",
     "static_page": true,
     "page_file": "equipment.html",
-    "condition_differences": ""
+    "condition_differences": "",
+    "menu_label": "装備と強化の仕組み"
   },
   {
     "knowledge_id": "k113",
@@ -3673,7 +3808,8 @@
     "info_rank": "C",
     "static_page": true,
     "page_file": "pace.html",
-    "condition_differences": ""
+    "condition_differences": "",
+    "menu_label": "案件ペース配分"
   },
   {
     "knowledge_id": "k114",
@@ -9955,142 +10091,142 @@
     "menu_label": "矢印・ギミックの順序",
     "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
   },
-{
-  "knowledge_id": "k269",
-  "game_id": "g024",
-  "topic": "合成強化・三軍英雄・基地建設・連盟戦とユーザーレベル進行の重ね順（Lv55現実ラインへの重ね方）",
-  "topic_slug": "merge-troops-alliance-order",
-  "conclusion": "合成素材は主力の建物・スキル・ユニットへ寄せ、陸・海・空の部隊と伝説英雄の噛み合いを整え、基地建設は科学研究と訓練を止めない範囲で進め、連盟戦は日課とユーザーレベル進行を止めない範囲で重ねて、Lv55の現実ラインへ進める順序が基本です。公式説明でも、合成による即時強化、陸・海・空の部隊と英雄、基地建設と軍の訓練、連盟での多様な戦闘モードが示されています。金額・条件・期限は既存案件記録のまま変更していません。",
-  "answer_scope": "トップウォーの公式仕様と、合成強化・三軍英雄・基地建設・連盟戦を既存のユーザーレベル進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
-  "steps": [
-    {
-      "heading": "合成は主力の建物・ユニットへ寄せる",
-      "text": "公式説明では、建物・スキル・ユニットは合成して強化でき、2つを合成すると待ち時間なく即座に強化が完了するとされています。合成素材を薄く広く使わず、研究と部隊の主力へ寄せてください。"
-    },
-    {
-      "heading": "陸・海・空と英雄の噛み合いを見る",
-      "text": "公式説明では、伝説英雄を集めて陸・海・空の部隊を率い、英雄と部隊を固有スキルや装備で強化できるとされています。三軍のどれかだけを伸ばさず、主力英雄と部隊の組み合わせを揃えてください。"
-    },
-    {
-      "heading": "基地建設は研究と訓練を止めない範囲で",
-      "text": "公式説明では、荒れた島に基地を建てて軍を訓練し、戦力を上げて土地を解放するとされています。見た目の建設へ寄せすぎず、科学研究と任務の回転を止めない範囲で進めてください。"
-    },
-    {
-      "heading": "連盟戦とLv55ラインへ重ねる",
-      "text": "公式説明では、サーバー対サーバー戦やダークフォース、ウォーロボット、週次の首都王座争奪戦など多様なモードで連盟とともに戦えるとされています。既存の日ごとの進め方へ重ね、ユーザーレベルLv55を現実ラインとしてください。"
-    }
-  ],
-  "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
-  "source_type": "公式",
-  "source_id": "s630",
-  "checked_at": "2026-12-09",
-  "confidence_note": "Google Play公式説明で、合成による即時強化、伝説英雄と陸・海・空の部隊、英雄・部隊のスキルと装備、基地建設と軍の訓練、連盟での多様な戦闘モードを確認。金額・条件・期限・コード・URLは変更していない。",
-  "info_rank": "A",
-  "menu_label": "合成・三軍・連盟の順序",
-  "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
-},
-{
-  "knowledge_id": "k270",
-  "game_id": "g032",
-  "topic": "タワー配置・ヒーロー武器・資源配分と波進行の重ね順（ステージ1波300現実ラインへの重ね方）",
-  "topic_slug": "tower-hero-weapon-order",
-  "conclusion": "資源は使用中の武器と主力タワーへ寄せ、マップごとにタワーの役割を分け、課題に合うヒーローと専用武器を選び、強くなる敵ウェーブへ計画的に重ねて、ステージ1波300の現実ラインへ進める順序が基本です。公式説明でも、ゴールドと資源配分による武器アップグレード、各種タワー配置、専用武器付きヒーロー、30種類以上の武器が示されています。金額・条件・期限は既存案件記録のまま変更していません。",
-  "answer_scope": "War of Towersの公式仕様と、タワー配置・ヒーロー武器・資源配分を既存の波進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
-  "steps": [
-    {
-      "heading": "資源は主力武器へ寄せる",
-      "text": "公式説明では、戦いでゴールドを稼ぎ、戦略的に資源を配分して武器をアップグレードするとされています。新しい武器を薄く広く増やさず、既に攻撃に参加している主力へ寄せてください。"
-    },
-    {
-      "heading": "タワーはマップごとに役割を分ける",
-      "text": "公式説明では、重機関銃、ロケットランチャー、キャノンタワー、火炎塔を様々なマップに配置できるとされています。同じ配置を固定せず、マップと敵の進路に合わせて役割を分けてください。"
-    },
-    {
-      "heading": "ヒーローと専用武器を課題に合わせる",
-      "text": "公式説明では、農民、消防士、海賊など多様なキャラクターをアンロックでき、それぞれに専用武器が付属し、特定のレベルの課題には適切なヒーローを選ぶとされています。詰まった波では編成の組み合わせを見直してください。"
-    },
-    {
-      "heading": "波300ラインへ計画的に重ねる",
-      "text": "公式説明では、自動エイミングのトップダウン視点で、徐々に強くなる敵ウェーブに対抗するには動きを計画する必要があるとされています。既存の日ごとの進め方へ重ね、ステージ1波300を現実ラインとしてください。"
-    }
-  ],
-  "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
-  "source_type": "公式",
-  "source_id": "s631",
-  "checked_at": "2026-12-09",
-  "confidence_note": "Google Play公式説明で、ゴールドと資源配分による武器アップグレード、各種タワー配置、専用武器付きヒーロー、30種類以上の武器、強くなる敵ウェーブへの計画的対抗を確認。金額・条件・期限・コード・URLは変更していない。",
-  "info_rank": "A",
-  "menu_label": "タワー・ヒーロー・武器の順序",
-  "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
-},
-{
-  "knowledge_id": "k271",
-  "game_id": "g034",
-  "topic": "食材合成・調理設備・注文提供・レストラン改装とユーザーレベル進行の重ね順（レベル26境界ラインへの重ね方）",
-  "topic_slug": "ingredient-equipment-order",
-  "conclusion": "注文に必要な食材だけを合成し、調理設備は注文の生産を止めない範囲で使い、客への提供で経験値を回し、レストラン改装や新レシピ解放はユーザーレベル進行を止めない範囲で重ねて、レベル26の境界ラインへ進める順序が基本です。公式説明でも、食材のマージ、7種類の調理設備、客への提供、レストラン改装とレシピ習得が示されています。金額・条件・期限は既存案件記録のまま変更していません。",
-  "answer_scope": "Merge Cooking®の公式仕様と、食材合成・調理設備・注文提供・レストラン改装を既存のユーザーレベル進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
-  "steps": [
-    {
-      "heading": "注文に必要な食材だけを合成する",
-      "text": "公式説明では、食材をタップ・ドラッグ・マージして料理を作るとされています。盤面を埋める先行合成を増やさず、注文で必要なチェーンだけを合成してください。"
-    },
-    {
-      "heading": "調理設備は生産を止めない範囲で使う",
-      "text": "公式説明では、フライパン、ジュースブレンダー、オーブン、カクテルシェーカーなど7種類の設備で実在の調理を再現するとされています。設備や素材の待ちで盤面を塞がず、注文の回転を優先してください。"
-    },
-    {
-      "heading": "客への提供で経験値を回す",
-      "text": "公式説明では、食材をマージして空腹の客へ提供するとされています。完成品を抱え込まず、注文をこなしてユーザーレベル進行へつなげてください。"
-    },
-    {
-      "heading": "改装・解放とレベル26ラインへ重ねる",
-      "text": "公式説明では、世界各地の料理やレストランのテーマを解放し、レストランを改装して調理スキルとレシピを習得できるとされています。既存の日ごとの進め方へ重ね、ユーザーレベル26を境界ラインとしてください。"
-    }
-  ],
-  "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
-  "source_type": "公式",
-  "source_id": "s632",
-  "checked_at": "2026-12-09",
-  "confidence_note": "Google Play公式説明で、食材のタップ・ドラッグ・マージ、7種類の調理設備、客への提供、レストラン改装、レシピと調理スキルの習得を確認。金額・条件・期限・コード・URLは変更していない。",
-  "info_rank": "A",
-  "menu_label": "食材・設備・注文の順序",
-  "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
-},
-{
-  "knowledge_id": "k272",
-  "game_id": "g035",
-  "topic": "浮遊物の視認・種類分け・ターゲット処理の重ね順（レベル2000現実ラインへの重ね方）",
-  "topic_slug": "visual-float-sort-order",
-  "conclusion": "浮遊物の位置が水の浮力と物理演算で変わるため、まず見えている種類を仕分け、ターゲットに必要なものと3つ揃う見込みのあるものだけを処理し、埋もれた残りを当てにして保持スロットを埋めない順序が基本です。公式説明でも、浮遊物理、多様な3Dモデル、空間認識と視覚的な仕分け速度、ターゲットボックスを埋めることが示されています。金額・条件・期限は既存案件記録のまま変更していません。",
-  "answer_scope": "Tub Match 3D: Float Puzzleの公式仕様と、浮遊物の視認・種類分け・ターゲット処理を既存のレベル到達ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
-  "steps": [
-    {
-      "heading": "見えている種類から仕分ける",
-      "text": "公式説明では、アヒル、星、サイコロなど多様な3Dモデルを仕分け、空間認識と視覚的な仕分け速度が求められるとされています。拾う前に見えている種類を分け、似た形の取り違えを減らしてください。"
-    },
-    {
-      "heading": "浮遊で位置が変わる前提で残りを確認する",
-      "text": "公式説明では、水の浮力と物理演算による相互作用が示されています。残りの位置は固定ではないため、埋もれたものを当てにして保持スロットへ入れず、見えている残りから3つ揃えてください。"
-    },
-    {
-      "heading": "ターゲット処理を優先する",
-      "text": "公式説明では、上部のターゲットボックスを埋めるとレベル完了になります。仕分けの後はターゲットに必要な種類を優先し、関係ない種類で保持スロットを増やさないでください。"
-    },
-    {
-      "heading": "レベル2000ラインへ重ねる",
-      "text": "視認と仕分けの順序は失敗を減らすための回し方です。既存の日ごとの達成ルートへ重ね、レベル2000を現実ラインの下限として判定し、到達見込み自体は既存記録のままにしてください。"
-    }
-  ],
-  "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
-  "source_type": "公式",
-  "source_id": "s633",
-  "checked_at": "2026-12-09",
-  "confidence_note": "Google Play公式説明で、浮かぶ3Dオブジェクトのタップ、3つ揃えて消すこと、ターゲットボックス、保持スロット満杯の注意、水の浮力と物理演算、多様な3Dモデル、空間認識と視覚的な仕分け速度を確認。金額・条件・期限・コード・URLは変更していない。",
-  "info_rank": "A",
-  "menu_label": "浮遊物の視認と種類分け",
-  "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
-},
+  {
+    "knowledge_id": "k269",
+    "game_id": "g024",
+    "topic": "合成強化・三軍英雄・基地建設・連盟戦とユーザーレベル進行の重ね順（Lv55現実ラインへの重ね方）",
+    "topic_slug": "merge-troops-alliance-order",
+    "conclusion": "合成素材は主力の建物・スキル・ユニットへ寄せ、陸・海・空の部隊と伝説英雄の噛み合いを整え、基地建設は科学研究と訓練を止めない範囲で進め、連盟戦は日課とユーザーレベル進行を止めない範囲で重ねて、Lv55の現実ラインへ進める順序が基本です。公式説明でも、合成による即時強化、陸・海・空の部隊と英雄、基地建設と軍の訓練、連盟での多様な戦闘モードが示されています。金額・条件・期限は既存案件記録のまま変更していません。",
+    "answer_scope": "トップウォーの公式仕様と、合成強化・三軍英雄・基地建設・連盟戦を既存のユーザーレベル進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
+    "steps": [
+      {
+        "heading": "合成は主力の建物・ユニットへ寄せる",
+        "text": "公式説明では、建物・スキル・ユニットは合成して強化でき、2つを合成すると待ち時間なく即座に強化が完了するとされています。合成素材を薄く広く使わず、研究と部隊の主力へ寄せてください。"
+      },
+      {
+        "heading": "陸・海・空と英雄の噛み合いを見る",
+        "text": "公式説明では、伝説英雄を集めて陸・海・空の部隊を率い、英雄と部隊を固有スキルや装備で強化できるとされています。三軍のどれかだけを伸ばさず、主力英雄と部隊の組み合わせを揃えてください。"
+      },
+      {
+        "heading": "基地建設は研究と訓練を止めない範囲で",
+        "text": "公式説明では、荒れた島に基地を建てて軍を訓練し、戦力を上げて土地を解放するとされています。見た目の建設へ寄せすぎず、科学研究と任務の回転を止めない範囲で進めてください。"
+      },
+      {
+        "heading": "連盟戦とLv55ラインへ重ねる",
+        "text": "公式説明では、サーバー対サーバー戦やダークフォース、ウォーロボット、週次の首都王座争奪戦など多様なモードで連盟とともに戦えるとされています。既存の日ごとの進め方へ重ね、ユーザーレベルLv55を現実ラインとしてください。"
+      }
+    ],
+    "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
+    "source_type": "公式",
+    "source_id": "s630",
+    "checked_at": "2026-12-09",
+    "confidence_note": "Google Play公式説明で、合成による即時強化、伝説英雄と陸・海・空の部隊、英雄・部隊のスキルと装備、基地建設と軍の訓練、連盟での多様な戦闘モードを確認。金額・条件・期限・コード・URLは変更していない。",
+    "info_rank": "A",
+    "menu_label": "合成・三軍・連盟の順序",
+    "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
+  },
+  {
+    "knowledge_id": "k270",
+    "game_id": "g032",
+    "topic": "タワー配置・ヒーロー武器・資源配分と波進行の重ね順（ステージ1波300現実ラインへの重ね方）",
+    "topic_slug": "tower-hero-weapon-order",
+    "conclusion": "資源は使用中の武器と主力タワーへ寄せ、マップごとにタワーの役割を分け、課題に合うヒーローと専用武器を選び、強くなる敵ウェーブへ計画的に重ねて、ステージ1波300の現実ラインへ進める順序が基本です。公式説明でも、ゴールドと資源配分による武器アップグレード、各種タワー配置、専用武器付きヒーロー、30種類以上の武器が示されています。金額・条件・期限は既存案件記録のまま変更していません。",
+    "answer_scope": "War of Towersの公式仕様と、タワー配置・ヒーロー武器・資源配分を既存の波進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
+    "steps": [
+      {
+        "heading": "資源は主力武器へ寄せる",
+        "text": "公式説明では、戦いでゴールドを稼ぎ、戦略的に資源を配分して武器をアップグレードするとされています。新しい武器を薄く広く増やさず、既に攻撃に参加している主力へ寄せてください。"
+      },
+      {
+        "heading": "タワーはマップごとに役割を分ける",
+        "text": "公式説明では、重機関銃、ロケットランチャー、キャノンタワー、火炎塔を様々なマップに配置できるとされています。同じ配置を固定せず、マップと敵の進路に合わせて役割を分けてください。"
+      },
+      {
+        "heading": "ヒーローと専用武器を課題に合わせる",
+        "text": "公式説明では、農民、消防士、海賊など多様なキャラクターをアンロックでき、それぞれに専用武器が付属し、特定のレベルの課題には適切なヒーローを選ぶとされています。詰まった波では編成の組み合わせを見直してください。"
+      },
+      {
+        "heading": "波300ラインへ計画的に重ねる",
+        "text": "公式説明では、自動エイミングのトップダウン視点で、徐々に強くなる敵ウェーブに対抗するには動きを計画する必要があるとされています。既存の日ごとの進め方へ重ね、ステージ1波300を現実ラインとしてください。"
+      }
+    ],
+    "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
+    "source_type": "公式",
+    "source_id": "s631",
+    "checked_at": "2026-12-09",
+    "confidence_note": "Google Play公式説明で、ゴールドと資源配分による武器アップグレード、各種タワー配置、専用武器付きヒーロー、30種類以上の武器、強くなる敵ウェーブへの計画的対抗を確認。金額・条件・期限・コード・URLは変更していない。",
+    "info_rank": "A",
+    "menu_label": "タワー・ヒーロー・武器の順序",
+    "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
+  },
+  {
+    "knowledge_id": "k271",
+    "game_id": "g034",
+    "topic": "食材合成・調理設備・注文提供・レストラン改装とユーザーレベル進行の重ね順（レベル26境界ラインへの重ね方）",
+    "topic_slug": "ingredient-equipment-order",
+    "conclusion": "注文に必要な食材だけを合成し、調理設備は注文の生産を止めない範囲で使い、客への提供で経験値を回し、レストラン改装や新レシピ解放はユーザーレベル進行を止めない範囲で重ねて、レベル26の境界ラインへ進める順序が基本です。公式説明でも、食材のマージ、7種類の調理設備、客への提供、レストラン改装とレシピ習得が示されています。金額・条件・期限は既存案件記録のまま変更していません。",
+    "answer_scope": "Merge Cooking®の公式仕様と、食材合成・調理設備・注文提供・レストラン改装を既存のユーザーレベル進行ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
+    "steps": [
+      {
+        "heading": "注文に必要な食材だけを合成する",
+        "text": "公式説明では、食材をタップ・ドラッグ・マージして料理を作るとされています。盤面を埋める先行合成を増やさず、注文で必要なチェーンだけを合成してください。"
+      },
+      {
+        "heading": "調理設備は生産を止めない範囲で使う",
+        "text": "公式説明では、フライパン、ジュースブレンダー、オーブン、カクテルシェーカーなど7種類の設備で実在の調理を再現するとされています。設備や素材の待ちで盤面を塞がず、注文の回転を優先してください。"
+      },
+      {
+        "heading": "客への提供で経験値を回す",
+        "text": "公式説明では、食材をマージして空腹の客へ提供するとされています。完成品を抱え込まず、注文をこなしてユーザーレベル進行へつなげてください。"
+      },
+      {
+        "heading": "改装・解放とレベル26ラインへ重ねる",
+        "text": "公式説明では、世界各地の料理やレストランのテーマを解放し、レストランを改装して調理スキルとレシピを習得できるとされています。既存の日ごとの進め方へ重ね、ユーザーレベル26を境界ラインとしてください。"
+      }
+    ],
+    "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
+    "source_type": "公式",
+    "source_id": "s632",
+    "checked_at": "2026-12-09",
+    "confidence_note": "Google Play公式説明で、食材のタップ・ドラッグ・マージ、7種類の調理設備、客への提供、レストラン改装、レシピと調理スキルの習得を確認。金額・条件・期限・コード・URLは変更していない。",
+    "info_rank": "A",
+    "menu_label": "食材・設備・注文の順序",
+    "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
+  },
+  {
+    "knowledge_id": "k272",
+    "game_id": "g035",
+    "topic": "浮遊物の視認・種類分け・ターゲット処理の重ね順（レベル2000現実ラインへの重ね方）",
+    "topic_slug": "visual-float-sort-order",
+    "conclusion": "浮遊物の位置が水の浮力と物理演算で変わるため、まず見えている種類を仕分け、ターゲットに必要なものと3つ揃う見込みのあるものだけを処理し、埋もれた残りを当てにして保持スロットを埋めない順序が基本です。公式説明でも、浮遊物理、多様な3Dモデル、空間認識と視覚的な仕分け速度、ターゲットボックスを埋めることが示されています。金額・条件・期限は既存案件記録のまま変更していません。",
+    "answer_scope": "Tub Match 3D: Float Puzzleの公式仕様と、浮遊物の視認・種類分け・ターゲット処理を既存のレベル到達ルートへ重ねる順序。案件の金額・条件・期限は既存記録のまま",
+    "steps": [
+      {
+        "heading": "見えている種類から仕分ける",
+        "text": "公式説明では、アヒル、星、サイコロなど多様な3Dモデルを仕分け、空間認識と視覚的な仕分け速度が求められるとされています。拾う前に見えている種類を分け、似た形の取り違えを減らしてください。"
+      },
+      {
+        "heading": "浮遊で位置が変わる前提で残りを確認する",
+        "text": "公式説明では、水の浮力と物理演算による相互作用が示されています。残りの位置は固定ではないため、埋もれたものを当てにして保持スロットへ入れず、見えている残りから3つ揃えてください。"
+      },
+      {
+        "heading": "ターゲット処理を優先する",
+        "text": "公式説明では、上部のターゲットボックスを埋めるとレベル完了になります。仕分けの後はターゲットに必要な種類を優先し、関係ない種類で保持スロットを増やさないでください。"
+      },
+      {
+        "heading": "レベル2000ラインへ重ねる",
+        "text": "視認と仕分けの順序は失敗を減らすための回し方です。既存の日ごとの達成ルートへ重ね、レベル2000を現実ラインの下限として判定し、到達見込み自体は既存記録のままにしてください。"
+      }
+    ],
+    "cautions": "公式ストア説明の仕様と既存knowledgeの進め方を重ねた順序であり、案件の金額・条件・期限の正本ではありません。仕様は更新で変わり得ます。",
+    "source_type": "公式",
+    "source_id": "s633",
+    "checked_at": "2026-12-09",
+    "confidence_note": "Google Play公式説明で、浮かぶ3Dオブジェクトのタップ、3つ揃えて消すこと、ターゲットボックス、保持スロット満杯の注意、水の浮力と物理演算、多様な3Dモデル、空間認識と視覚的な仕分け速度を確認。金額・条件・期限・コード・URLは変更していない。",
+    "info_rank": "A",
+    "menu_label": "浮遊物の視認と種類分け",
+    "condition_differences": "案件条件は既存記録のまま。ゲーム仕様は2026-12-09確認時点の公式ストア説明"
+  },
   {
     "knowledge_id": "k273",
     "game_id": "g038",
