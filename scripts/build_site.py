@@ -2867,6 +2867,15 @@ def _news_feed_html(games, campaigns_by_game, history, icons, limit=10):
   seen.add(key)
   rows.append((date, str(h.get('history_id') or ''), h, c, g))
  rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
+ # 同日・同ゲーム・同種別の重複行（OS別案件等の二重表示）は1件へ集約する
+ _deduped, _seen_news = [], set()
+ for _r in rows:
+  _k = (_r[0], _r[4]['game_id'], _r[2].get('change_type'))
+  if _k in _seen_news:
+   continue
+  _seen_news.add(_k)
+  _deduped.append(_r)
+ rows = _deduped
  out = []
  for date, _hid, h, c, g in rows[:limit]:
   svc = str(c.get('service_name') or '')
@@ -3285,7 +3294,89 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   return m.group(1) + f'<span class="tile-cap">{cap}</span></a>'
  text = re.sub(r'(<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html"[^>]*><img[^>]*>)</a>',
                _tile_cap, text)
+
+ # 16) 高額一覧・全ゲーム格子・検索候補を正本から生成へ付け替える
+ # （静的転記のまま金額だけ更新され、並び・顔ぶれが古くなる不具合の修正。
+ #  掲載終了は高額一覧へ入れない。全ゲーム格子は公開50件全件。）
+ ranked = _ranked_games(games, campaigns_by_game)
+ def _art(g):
+  a = (ARTS.get(g['game_id']) if ARTS else '') or icon_url(icons, g['game_id'])
+  return (BP + a) if a.startswith('/img/') else a
+ def _icon(g):
+  a = icon_url(icons, g['game_id'])
+  return (BP + a) if a.startswith('/img/') else a
+ def _boost_badge(g):
+  cs = [c for c in campaigns_by_game.get(g['game_id'], [])
+        if c.get('campaign_status') in ACTIVE_STATUS and '増量' in str(c.get('reward_amount') or '')]
+  return '<span class="bd bd-boost">増量中</span>' if cs else ''
+ # 16a) 注目の高額案件（金額降順・上位5）
+ car = []
+ for g in ranked[:5]:
+  v = max_reward(g['game_id'], campaigns_by_game)
+  url = f"{BASE or BP}/games/{g['slug']}/"
+  badges = ''.join(_svc_badge(sv) for sv, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
+  car.append(f'<article class="car-card"><a class="car-art" href="{e(url)}">'
+             f'<img class="car-art-img" src="{e(_art(g))}" alt="{e(g["official_title"])}の公式ビジュアル" loading="lazy">'
+             f'<span class="car-pt">最大{v:,}円</span><span class="car-name">{e(g["official_title"])}</span></a>'
+             f'<div class="car-body"><p class="car-meta">{e(g.get("publisher") or "")}／{e(g.get("supported_os") or "")}</p>'
+             f'<div class="badges">{badges}{_boost_badge(g)}</div>'
+             f'<a class="guide-btn coin" href="{e(url)}">攻略を見る</a></div></article>')
+ if car:
+  text = re.sub(r'(<h2>注目の高額案件.*?<div class="rail">).*?(</div>\s*</section>)',
+                lambda m: m.group(1) + ''.join(car) + m.group(2), text, count=1, flags=re.S)
+ # 16b) ポイントが高いゲーム（金額降順・上位10）
+ rail2 = []
+ for g in ranked[:10]:
+  v = max_reward(g['game_id'], campaigns_by_game)
+  url = f"{BASE or BP}/games/{g['slug']}/"
+  badges = ' '.join(_svc_badge(sv) for sv, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
+  rail2.append(f'<article class="rail-card2"><a class="rail-art2" href="{e(url)}" aria-label="{e(g["official_title"])}の攻略を見る">'
+               f'<img src="{e(_art(g))}" alt="{e(g["official_title"])}の公式ビジュアル" loading="lazy"></a>'
+               f'<div class="rail-body2"><a class="rail-main2" href="{e(url)}"><span class="rail-name">{e(g["official_title"])}</span>'
+               f'<span class="rail-sub">最大{v:,}円／{badges}</span></a>'
+               f'<a class="guide-btn" href="{e(url)}">攻略を見る</a></div></article>')
+ if rail2:
+  text = re.sub(r'(<h2>ポイントが高いゲーム</h2>\s*<div class="rail">).*?(</div>\s*</section>)',
+                lambda m: m.group(1) + ''.join(rail2) + m.group(2), text, count=1, flags=re.S)
+ # 16c) 全ゲーム一覧アイコン格子（公開全件・掲載終了は明示）
+ cells = []
+ for g in games:
+  v = max_reward(g['game_id'], campaigns_by_game)
+  label = f'最大{v:,}円' if v > 0 else '掲載終了'
+  url = f"{BASE or BP}/games/{g['slug']}/"
+  cells.append(f'<a class="ag-cell" href="{e(url)}"><img src="{e(_icon(g))}" alt="{e(g["official_title"])}のアイコン" loading="lazy">'
+               f'<span class="ag-name">{e(g["official_title"])}</span><span class="ag-pt">{label}</span></a>')
+ if cells:
+  text = re.sub(r'(<div class="allgrid">).*?(</div>\s*<div class="chips")',
+                lambda m: m.group(1) + ''.join(cells) + m.group(2), text, count=1, flags=re.S)
+ # 16d) トップ検索候補（公開全件＋略称。パズサバ等の略称を全入口で一致させる）
+ _alias_extra = {'puzzles-and-survival': 'パズサバ ぱずさば'}
+ search_games = [{'t': str(g['official_title']),
+                  'a': ' '.join(x for x in [str(g.get('search_alias') or ''), _alias_extra.get(g['slug'], '')] if x),
+                  'u': f"{BASE or BP}/games/{g['slug']}/"} for g in games]
+ text = re.sub(r'var GAMES = \[.*?\];',
+               lambda m: 'var GAMES = ' + json.dumps(search_games, ensure_ascii=False) + ';',
+               text, count=1, flags=re.S)
+ # 16e) 最終確認日の混在を最新の確認日へ統一（見出し行・比較表）
+ if sc:
+  text = re.sub(r'掲載情報の最終確認：\d{4}年\d{1,2}月\d{1,2}日',
+                f'掲載情報の最終確認：{jpdate(sc)}', text)
+  text = re.sub(r'最終確認 \d{4}/\d{1,2}/\d{1,2}',
+                '最終確認 ' + sc.replace('-', '/'), text)
+ # 16f) 横レールの右端切れ対策（部品カタログ動き10種：横レールに
+ # スクロール誘導の矢印ボタンと右端フェードを付ける）
+ if 'rail-arrow-fix-20261208' not in text:
+  _rail_fix = (
+   '<style id="rail-arrow-fix-20261208">\n'
+   '.rail{scroll-padding-inline:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}\n'
+   '.rail-wrap{position:relative}\n'
+   '.rail-next{position:absolute;right:2px;top:38%;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d7e1ec);background:rgba(255,255,255,.94);color:var(--blue,#3977B8);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(23,43,73,.18)}\n'
+   '</style>\n'
+   "<script>(function(){document.querySelectorAll('.rail').forEach(function(r){if(r.scrollWidth<=r.clientWidth+4)return;var w=document.createElement('div');w.className='rail-wrap';r.parentNode.insertBefore(w,r);w.appendChild(r);var b=document.createElement('button');b.type='button';b.className='rail-next';b.textContent='›';b.setAttribute('aria-label','横にスクロールして続きを見る');b.addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.8,behavior:'smooth'});});w.appendChild(b);function upd(){b.style.display=(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)?'none':'';}r.addEventListener('scroll',upd);upd();});})();</script>\n"
+   '</body>')
+  text = text.replace('</body>', _rail_fix, 1)
  return text
+
 
 
 # 生成対象から外す pages-src ページ（ROOT へ配置せず sitemap にも入れない）。
