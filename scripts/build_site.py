@@ -545,8 +545,10 @@ MH_CSS = ('<style>'
 MH_JS = ('(function(){'
 'var mh=document.querySelector(".mh");if(!mh)return;'
 'var root=document.documentElement;'
-'function setTheme(){root.setAttribute("data-theme","light");try{localStorage.setItem("poigame-theme","light");localStorage.setItem("pq-theme","light");}catch(e){}}'
-'setTheme();'
+'function setTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("poigame-theme",t);localStorage.setItem("pq-theme",t);}catch(e){}}'
+'var saved=null;try{saved=localStorage.getItem("poigame-theme")||localStorage.getItem("pq-theme");}catch(e){}'
+'if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);'
+'else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)root.setAttribute("data-theme","dark");'
 'function applyFont(v){root.style.fontSize=v;var z=parseFloat(v)/16;root.style.zoom=(z&&isFinite(z))?String(z):"";}'
 'var fs=null;try{fs=localStorage.getItem("mh-font");}catch(e){}'
 'if(fs)applyFont(fs);'
@@ -570,7 +572,7 @@ MH_JS = ('(function(){'
 'document.querySelectorAll("[data-mh-close]").forEach(function(b){b.addEventListener("click",closeLayers);});'
 'document.querySelectorAll(".mh-drawer a").forEach(function(a){a.addEventListener("click",closeLayers);});'
 'document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeLayers();});'
-'document.querySelectorAll("[data-mh-theme]").forEach(function(b){b.remove();});'
+'document.querySelectorAll("[data-mh-theme]").forEach(function(b){b.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");});});'
 'document.querySelectorAll("[data-mh-font]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-mh-font");applyFont(v);try{localStorage.setItem("mh-font",v);}catch(e){}});});'
 'var input=document.querySelector("[data-mh-input]"),results=document.querySelector("[data-mh-results]");'
 'var INDEX=__MH_INDEX__;'
@@ -605,6 +607,7 @@ def common_header(current_label=''):
   + f'<a class="mh-logo" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img src="{BP}/img/logo-horizontal-a-20261206.webp" alt="{SITE_NAME}" width="1200" height="241"></a>'
   + '<div class="mh-bacts">'
   + '<button type="button" class="mh-ibtn" data-mh-search aria-label="ゲーム検索を開く" aria-expanded="false">🔍<span>検索</span></button>'
+  + '<button type="button" class="mh-ibtn" data-mh-theme aria-label="テーマを切り替える">🌙<span>テーマ</span></button>'
   + '</div>'
   + f'<a class="mh-cta" href="{cta}">特典・案件一覧へ</a>'
   + '</div>'
@@ -620,7 +623,7 @@ def common_header(current_label=''):
   + '<div class="mh-dsec">サイトの案内</div>'
   + f'<nav class="mh-dnav">{flinks}</nav>'
   + '<div class="mh-dsec">表示</div>'
-  + '<div class="mh-drow">'
+  + '<div class="mh-drow"><button type="button" data-mh-theme>テーマ切替</button>'
   + '<button type="button" data-mh-font="15px">文字 小</button>'
   + '<button type="button" data-mh-font="16px">文字 標準</button>'
   + '<button type="button" data-mh-font="17.5px">文字 大</button></div>'
@@ -865,7 +868,7 @@ def top_chrome(boost_count=0):
          + f'<a class="mh-tab" href="{BP}/"><span class="ic">⌂</span>トップ</a>'
          + f'<a class="mh-tab" href="{BP}/games/"><span class="ic">🎮</span>ゲーム一覧</a>'
          + f'<a class="mh-tab" href="{BP}/#ranking"><span class="ic">🏆</span>ランキング</a>'
-         + f'<span class="mh-tabcta"><a href="{BP}/#cmp">特典・案件一覧へ</a></span>'
+         + f'<span class="mh-tabcta"><a href="{BP}/#ranking">特典・案件一覧へ</a></span>'
          + '</nav>'
          + pill
          + '<button type="button" class="mh-totop" data-mh-totop aria-label="トップへ戻る">↑</button>'
@@ -2499,18 +2502,20 @@ def build_guide_rail():
     return ''.join(out)
 
 
-# ---------- サイトトップ／お問い合わせのテーマ固定（2026-12-08） ----------
-# ダーク切り替えで崩れないよう、ライトへ固定する。
-#   INIT  : 保存値・端末設定によらず html[data-theme] を light にする
-#   CSS   : color-scheme:light。旧ダークCSSは残るが data-theme=dark にならない
-#   TOGGLE: 切替ボタンは出さず、残っていたら取り除く
+# ---------- サイトトップ／お問い合わせのダークモード ----------
+# ゲームページ側の theme_toggle 部品（EXPANSION_BASE/parts/theme-toggle.html）と
+# 同じ仕組みを、サイトトップ（index.html）とお問い合わせ（contact.html）にも入れる。
+#   INIT  : localStorage 'poigame-theme' → 端末の prefers-color-scheme の順で
+#           html[data-theme] を決める（ゲームページとキーを共有し、選択を引き継ぐ）
+#   CSS   : 暗テーマの上書き。色はトップのカラースロット（案C：深い空→明るい空の
+#           グラデ、金額は金茶 #C98A04）から作った暗テーマ値。背景だけ暗転させず
+#           文字色も必ず暗テーマ側で上書きする（dark-contrast-fix の学び）
+#   TOGGLE: ヘッダー右のアイコン列（.hacts）へ .hact と同じ見た目で追加する
 # pages-src の再生成で消えないよう、オーバーレイ時にビルド側で差し込む。
 TOP_THEME_PAGES = {'index.html', 'contact.html'}
-TOP_THEME_INIT = """<script>/* s02-theme-fixed-light-20261208 */(function(){document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light');}catch(e){}})();</script>"""
+TOP_THEME_INIT = """<script>(function(){try{var t=localStorage.getItem('poigame-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>"""
 TOP_THEME_CSS = """<style>
 /* === top-dark-theme-2026-11-26 === */
-:root{color-scheme:light}
-.theme-toggle,[data-mh-theme]{display:none!important}
 html[data-theme="dark"]{--dbg:#0A1524;--dhdr:#0E1E33;--dsurface:#132539;--dsurface2:#1B3552;--dline:#2A435F;--dline2:#33527A;--dline3:#22384F;--dink:#E8EFF7;--dink2:#EAF2FB;--dmut:#93A9C2;--dlink:#82B4E8;--dsub:#BFD9F2;--dsub2:#B9C9DA}
 .theme-toggle .ic{font-size:19px;line-height:1}
 html[data-theme="dark"]{color-scheme:dark;background:var(--dbg)}
@@ -2624,7 +2629,7 @@ html[data-theme="dark"] .tb-logo{color:var(--dink2)}
 html[data-theme="dark"] .tb-nav a{background:var(--dsurface2);color:var(--dsub)}
 /* === /top-dark-theme === */
 </style>"""
-TOP_THEME_TOGGLE = """<script>/* s02-theme-fixed-light-20261208 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>"""
+TOP_THEME_TOGGLE = """<script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>"""
 
 
 # ---------- 正本サービスの値の差し込み（pages-src） ----------
@@ -2862,15 +2867,6 @@ def _news_feed_html(games, campaigns_by_game, history, icons, limit=10):
   seen.add(key)
   rows.append((date, str(h.get('history_id') or ''), h, c, g))
  rows.sort(key=lambda r: (r[0], r[1]), reverse=True)
- # 同日・同ゲーム・同種別の重複行（OS別案件等の二重表示）は1件へ集約する
- _deduped, _seen_news = [], set()
- for _r in rows:
-  _k = (_r[0], _r[4]['game_id'], _r[2].get('change_type'))
-  if _k in _seen_news:
-   continue
-  _seen_news.add(_k)
-  _deduped.append(_r)
- rows = _deduped
  out = []
  for date, _hid, h, c, g in rows[:limit]:
   svc = str(c.get('service_name') or '')
@@ -3289,288 +3285,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   return m.group(1) + f'<span class="tile-cap">{cap}</span></a>'
  text = re.sub(r'(<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html"[^>]*><img[^>]*>)</a>',
                _tile_cap, text)
-
- # 16) 高額一覧・全ゲーム格子・検索候補を正本から生成へ付け替える
- # （静的転記のまま金額だけ更新され、並び・顔ぶれが古くなる不具合の修正。
- #  掲載終了は高額一覧へ入れない。全ゲーム格子は公開50件全件。）
- ranked = _ranked_games(games, campaigns_by_game)
- def _art(g):
-  a = (ARTS.get(g['game_id']) if ARTS else '') or icon_url(icons, g['game_id'])
-  return (BP + a) if a.startswith('/img/') else a
- def _icon(g):
-  a = icon_url(icons, g['game_id'])
-  return (BP + a) if a.startswith('/img/') else a
- def _boost_badge(g):
-  cs = [c for c in campaigns_by_game.get(g['game_id'], [])
-        if c.get('campaign_status') in ACTIVE_STATUS and '増量' in str(c.get('reward_amount') or '')]
-  return '<span class="bd bd-boost">増量中</span>' if cs else ''
- # 16a) 注目の高額案件（金額降順・上位5）
- car = []
- for g in ranked[:5]:
-  v = max_reward(g['game_id'], campaigns_by_game)
-  url = f"{BASE or BP}/games/{g['slug']}/"
-  badges = ''.join(_svc_badge(sv) for sv, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
-  car.append(f'<article class="car-card"><a class="car-art" href="{e(url)}">'
-             f'<img class="car-art-img" src="{e(_art(g))}" alt="{e(g["official_title"])}の公式ビジュアル" loading="lazy">'
-             f'<span class="car-pt">最大{v:,}円</span><span class="car-name">{e(g["official_title"])}</span></a>'
-             f'<div class="car-body"><p class="car-meta">{e(g.get("publisher") or "")}／{e(g.get("supported_os") or "")}</p>'
-             f'<div class="badges">{badges}{_boost_badge(g)}</div>'
-             f'<a class="guide-btn coin" href="{e(url)}">攻略を見る</a></div></article>')
- if car:
-  text = re.sub(r'(<h2>注目の高額案件.*?<div class="rail">).*?(</div>\s*</section>)',
-                lambda m: m.group(1) + ''.join(car) + m.group(2), text, count=1, flags=re.S)
- # 16b) ポイントが高いゲーム（金額降順・上位10）
- rail2 = []
- for g in ranked[:10]:
-  v = max_reward(g['game_id'], campaigns_by_game)
-  url = f"{BASE or BP}/games/{g['slug']}/"
-  badges = ' '.join(_svc_badge(sv) for sv, _ in _game_service_values(campaigns_by_game.get(g['game_id'], [])))
-  rail2.append(f'<article class="rail-card2"><a class="rail-art2" href="{e(url)}" aria-label="{e(g["official_title"])}の攻略を見る">'
-               f'<img src="{e(_art(g))}" alt="{e(g["official_title"])}の公式ビジュアル" loading="lazy"></a>'
-               f'<div class="rail-body2"><a class="rail-main2" href="{e(url)}"><span class="rail-name">{e(g["official_title"])}</span>'
-               f'<span class="rail-sub">最大{v:,}円／{badges}</span></a>'
-               f'<a class="guide-btn" href="{e(url)}">攻略を見る</a></div></article>')
- if rail2:
-  text = re.sub(r'(<h2>ポイントが高いゲーム</h2>\s*<div class="rail">).*?(</div>\s*</section>)',
-                lambda m: m.group(1) + ''.join(rail2) + m.group(2), text, count=1, flags=re.S)
- # 16b2) 人気のポイ活ゲーム（掲載終了を残さない。既存の人気順で
- # 掲載中だけ残し、空いた枠は金額順の掲載中ゲームで補って12件に統一）
- _pop_m = re.search(r'<div class="popgrid">(.*?)</div>\s*<a class="more"', text, flags=re.S)
- if _pop_m:
-  _seen = []
-  for _slug in re.findall(r'/games/([a-z0-9-]+)/', _pop_m.group(1)):
-   if _slug not in _seen:
-    _seen.append(_slug)
-  _pop_games = [by_slug[_slug] for _slug in _seen
-                if _slug in by_slug and maxes.get(_slug, 0) > 0]
-  for _g in ranked:
-   if len(_pop_games) >= 12:
-    break
-   if _g not in _pop_games:
-    _pop_games.append(_g)
-  _pop_cards = []
-  for _g in _pop_games[:12]:
-   _v = max_reward(_g['game_id'], campaigns_by_game)
-   _url = f"{BASE or BP}/games/{_g['slug']}/"
-   _pop_cards.append(
-    f'<div class="pop-card"><a class="pop-main" href="{e(_url)}">'
-    f'<img width="512" height="512" src="{e(_icon(_g))}" alt="{e(_g["official_title"])}のアイコン" loading="lazy">'
-    f'<span>{e(_g["official_title"])}</span><span class="mini-pt">最大{_v:,}円</span></a>'
-    f'<a class="guide-btn mini cp-cta" href="{e(_url)}">攻略を見る</a></div>')
-  if len(_pop_cards) == 12:
-   text = (text[:_pop_m.start(1)] + ''.join(_pop_cards)
-           + text[_pop_m.end(1):])
- # 16c) 全ゲーム一覧アイコン格子（公開全件・掲載終了は明示）
- cells = []
- for g in games:
-  v = max_reward(g['game_id'], campaigns_by_game)
-  label = f'最大{v:,}円' if v > 0 else '掲載終了'
-  url = f"{BASE or BP}/games/{g['slug']}/"
-  cells.append(f'<a class="ag-cell" href="{e(url)}"><img src="{e(_icon(g))}" alt="{e(g["official_title"])}のアイコン" loading="lazy">'
-               f'<span class="ag-name">{e(g["official_title"])}</span><span class="ag-pt">{label}</span></a>')
- if cells:
-  text = re.sub(r'(<div class="allgrid">).*?(</div>\s*<div class="chips")',
-                lambda m: m.group(1) + ''.join(cells) + m.group(2), text, count=1, flags=re.S)
- # 16d) トップ検索候補（公開全件＋略称。パズサバ等の略称を全入口で一致させる）
- _alias_extra = {'puzzles-and-survival': 'パズサバ ぱずさば'}
- search_games = [{'t': str(g['official_title']),
-                  'a': ' '.join(x for x in [str(g.get('search_alias') or ''), _alias_extra.get(g['slug'], '')] if x),
-                  'u': f"{BASE or BP}/games/{g['slug']}/"} for g in games]
- text = re.sub(r'var GAMES = \[.*?\];',
-               lambda m: 'var GAMES = ' + json.dumps(search_games, ensure_ascii=False) + ';',
-               text, count=1, flags=re.S)
- # 16e) 最終確認日の混在を最新の確認日へ統一（見出し行・比較表）
- if sc:
-  text = re.sub(r'掲載情報の最終確認：\d{4}年\d{1,2}月\d{1,2}日',
-                f'掲載情報の最終確認：{jpdate(sc)}', text)
-  text = re.sub(r'最終確認 \d{4}/\d{1,2}/\d{1,2}',
-                '最終確認 ' + sc.replace('-', '/'), text)
- # 16f) 横レールの右端切れ対策（部品カタログ動き10種：横レールに
- # スクロール誘導の矢印ボタンと右端フェードを付ける）
- if 'rail-arrow-fix-20261208' not in text:
-  _rail_fix = (
-   '<style id="rail-arrow-fix-20261208">\n'
-   '.rail{scroll-padding-inline:8px}\n'
-   '.rail-wrap{position:relative}\n'
-   '.rail-next{position:absolute;right:2px;top:38%;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d7e1ec);background:rgba(255,255,255,.94);color:var(--blue,#3977B8);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(23,43,73,.18)}\n'
-   '</style>\n'
-   "<script>(function(){document.querySelectorAll('.rail').forEach(function(r){if(r.scrollWidth<=r.clientWidth+4)return;var w=document.createElement('div');w.className='rail-wrap';r.parentNode.insertBefore(w,r);w.appendChild(r);var b=document.createElement('button');b.type='button';b.className='rail-next';b.textContent='›';b.setAttribute('aria-label','横にスクロールして続きを見る');b.addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.8,behavior:'smooth'});});w.appendChild(b);function upd(){b.style.display=(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)?'none':'';}r.addEventListener('scroll',upd);upd();});})();</script>\n"
-   '</body>')
-  text = text.replace('</body>', _rail_fix, 1)
- # 17) 実機バグ修正（2026-12-08。部品カタログ: 横レール/リンクカード/
- # 下部タブバー/追従CTAの当てはめ。公開02のビジュアルは維持）
- # 17a) 横レール公式ビジュアル: 縦長art（324x576等）が巨大な縦長箱に
- # なり見切れるため、横長og（1200x630）が在るものはそちらへ替え、
- # 枠は1200/630固定・画像全体が収まるcontain（引き伸ばし・見切れなし）
- def _og_swap(m):
-  slug = m.group(2)
-  if (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').exists():
-   return m.group(1) + 'og-' + slug + '.webp' + m.group(3)
-  return m.group(0)
- text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*src="[^"]*/img/)art-([a-z0-9-]+)\.webp(")',
-               _og_swap, text)
- # 17a2) 横レール画像は遅延読み込みだと実機で黒箱に見えるため即時読み込み
- text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*?)loading="lazy"',
-               r'\1loading="eager"', text)
- text = re.sub(r'(<a class="car-art"[^>]*><img[^>]*?loading="eager")(?![^>]*fetchpriority)',
-               r'\1 fetchpriority="high"', text)
- # 17b) 人気ゲーム欄の空白（掲載終了なのに金額欄が空）を明示する
- for g in games:
-  if maxes.get(g['slug'], 0) <= 0:
-   text = re.sub(r'(/games/' + re.escape(g['slug']) + r'/"[^>]*>(?:(?!</a>).)*?<span class="mini-pt">)</span>',
-                 r'\g<1>掲載終了</span>', text, flags=re.S)
- # 17c) 下部メニューのリンク先重複は生成元（mh-tabcta=#cmp）で解消済み
- # 17d) 画像比率・ランキング折り返し・トップへ戻るボタンの重なり
- if 's02-template-20261208' not in text:
-  _fix = (
-   '<style id="s02-template-20261208">\n'
-   '/* S02再構築 2026-12-08: 公開版土台+注意テンプレ9-15+SIZE-STANDARD(B05/B07/B09/A12)。単一テンプレCSSをheadへ。検品(実機)と判定(GPT)は分ける */\n'
-   '*,*::before,*::after{box-sizing:border-box}\n'
-   'html,body{overflow-x:clip}\n'
-   ':root{color-scheme:only light}\n'
-   'html,html[data-theme="dark"]{color-scheme:only light;background:#F2F9FF;--dbg:#F2F9FF;--dhdr:#fff;--dsurface:#fff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C}\n'
-   'body,html[data-theme="dark"] body{background:#F2F9FF;color:#172B49;padding-bottom:calc(132px + env(safe-area-inset-bottom))}\n'
-   '.mh,.mh-nav,.mh-drawer,.mh-sheet,.mh-subnav,.mh-tabbar{background:#fff;color:#172B49}\n'
-   '.theme-toggle,[data-mh-theme],.pq-totop{display:none!important}\n'
-   'img,video,iframe{max-width:100%}\n'
-   'section[id],[id]{scroll-margin-top:96px}\n'
-   '.blk{margin:16px 0}\n'
-   'h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}\n'
-   'main>.kv{display:block;width:100%;max-width:100%;margin:0 0 4px;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#E3F3FE;box-sizing:border-box}\n'
-   'main>.kv picture{display:block;width:100%;height:100%}\n'
-   'main>.kv img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}\n'
-   '.fig{overflow:hidden;border:1px solid #BFE3F7;border-radius:14px;background:#fff}\n'
-   '.fig img{width:100%;height:auto;object-fit:contain;display:block}\n'
-   '/* 横レール B09: 矢印は右余白内、カードは枠+16/9 contain */\n'
-   '.rail-wrap{position:relative;padding-right:56px;box-sizing:border-box}\n'
-   '.rail{display:flex;overflow-x:auto;gap:12px;padding:4px 16px 12px 2px;align-items:stretch;mask-image:none;-webkit-mask-image:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}\n'
-   '.rail-next{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(255,255,255,.96);color:#1473B8;border:1px solid #BFE3F7;border-radius:50%;z-index:7}\n'
-   '.car-card,.rail-card,.gr-card,.rail-card2{min-width:0;overflow:hidden;padding:0;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;box-shadow:0 2px 8px rgba(23,43,73,.08)}\n'
-   '.rail>.car-card{flex:0 0 min(236px,66vw);width:min(236px,66vw)}\n'
-   '.rail>.rail-card{flex:0 0 min(188px,58vw);width:min(188px,58vw)}\n'
-   '.rail>.gr-card{flex:0 0 min(164px,52vw);width:min(164px,52vw)}\n'
-   '.rail>.rail-card2{flex:0 0 min(148px,48vw);width:min(148px,48vw)}\n'
-   '.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#E3F3FE}\n'
-   '.car-art img,.rail-art img,.rail-art2 img,.gr-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}\n'
-   '.car-body,.rail-body,.gr-body,.rail-body2{padding:12px;background:#fff;min-width:0}\n'
-   '.rail-name,.rail-name2,.gr-name{font-size:15px;line-height:1.4;color:#172B49;overflow-wrap:break-word}\n'
-   '.car-name{color:#fff;background:linear-gradient(180deg,transparent,rgba(10,20,35,.92));text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:15px;line-height:1.4;overflow-wrap:break-word}\n'
-   '.car-meta,.rail-sub,.gr-sub{font-size:13px;line-height:1.5;color:#52657C;white-space:normal;overflow-wrap:break-word}\n'
-   '.badges{display:flex;flex-wrap:wrap;gap:4px}\n'
-   '.bd,.svc-badge,.car-pt,.rail-new,.gr-new{display:inline-flex;align-items:center;min-height:24px;font-size:13px;line-height:1;padding:2px 8px;white-space:nowrap;max-width:100%}\n'
-   '.bd-pt,.car-pt{background:#FFC93C;color:#172B49}\n'
-   '.bd-svc{background:#E3F3FE;color:#1473B8}\n'
-   '.rail-new,.gr-new{position:absolute;top:8px;right:8px;z-index:3}\n'
-   '/* 人気・全ゲーム B07: 列はminmax(0,1fr)、高さは行内等高(固定高さなし)、題名は通常フローで切らない */\n'
-   '.popgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}\n'
-   '.allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}\n'
-   '.pop-card,.ag-cell{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;text-align:center;box-sizing:border-box}\n'
-   '.pop-card{padding:10px 8px}\n'
-   '.ag-cell{padding:6px 2px}\n'
-   '.pop-main{display:flex;flex-direction:column;align-items:center;flex:1 1 auto;width:100%;min-width:0;color:#172B49}\n'
-   '.pop-card img,.ag-cell img{width:36px;height:36px;flex:0 0 36px;object-fit:contain;margin:0 auto 6px;border-radius:9px;display:block}\n'
-   '.pop-main>span:first-of-type,.ag-name{display:block;width:100%;min-width:0;min-height:2.8em;font-size:12.5px;line-height:1.4;font-weight:700;color:#172B49;overflow-wrap:break-word;word-break:normal;line-break:strict}\n'
-   '.mini-pt,.ag-pt{display:block;width:100%;min-width:0;margin-top:auto;padding-top:4px;color:#1D5FA8;font-weight:700;white-space:nowrap;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.03em}\n'
-   '.pop-card .mini-pt{font-size:clamp(11px,3.2vw,13px)}\n'
-   '.ag-pt{font-size:clamp(10px,2.8vw,11.5px)}\n'
-   '.guide-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:44px;margin-top:8px;padding:6px 4px;box-sizing:border-box;background:#E3F3FE;color:#1473B8;border:1.5px solid #BFE3F7;border-radius:9px;font-size:13px;font-weight:800;line-height:1.3;text-align:center;overflow-wrap:break-word}\n'
-   '.guide-btn.coin{min-height:48px;font-size:15px;border-radius:14px}\n'
-   '.rank-row .guide-btn{width:auto;min-width:104px;padding:6px 14px}\n'
-   '/* キャンペーン B05: 説明は自動高・空行なし・濃色明示 */\n'
-   '.camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}\n'
-   '.camp-tile{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;box-sizing:border-box}\n'
-   '.camp-tile-img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#E3F3FE}\n'
-   '.tile-cap{display:block;padding:10px;background:#fff;color:#172B49;font-size:13px;line-height:1.5;font-weight:700;overflow-wrap:break-word;word-break:normal;line-break:strict}\n'
-   '/* その他部品: 切らない・はみ出さない */\n'
-   '.cmp-row,.rank-row,.news-row,.svc-card,.gtile,.feat,.stat,.qa,.hook{min-width:0;max-width:100%;box-sizing:border-box}\n'
-   '.rk-name,.rk-sub,.news-title,.cmp-game,.cmp-meta,.svc-car-name{overflow-wrap:break-word;word-break:normal;line-break:strict;min-width:0}\n'
-   '.cmp-amt,.bar-val,.ib-amt,.cta-amt,.cta-bonus,.bd-pt{white-space:nowrap;word-break:keep-all;font-variant-numeric:tabular-nums}\n'
-   '.svc-logo{border:1px solid #BFE3F7;border-radius:9px;background:#fff;overflow:hidden;box-sizing:border-box}\n'
-   '.svc-logo img{width:100%;height:100%;object-fit:contain;display:block}\n'
-   '.cmp-art,.rank-row img,.news-row img{aspect-ratio:1;object-fit:contain;border-radius:9px;background:#fff;flex:0 0 auto}\n'
-   '.copy{display:block;width:100%;text-align:center;box-sizing:border-box}\n'
-   '/* 浮動は一系統・同列1行(A12 44px) */\n'
-   '.mh-pill{left:12px;right:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-width:calc(100vw - 84px);height:44px;min-height:44px;box-sizing:border-box;z-index:57}\n'
-   '.mh-pill a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n'
-   '.mh-totop{right:12px;bottom:calc(62px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:58}\n'
-   '/* 検品修正 2026-12-08: 注意9-15 金額/題名切れ・キャンペーン空白・青ピル・浮動・縦空白 */\n'
-   'body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}\n'
-   '.blk{margin:12px 0}\n'
-   '.pop-main>span:first-of-type,.ag-name,.rail-name,.rail-name2,.gr-name{height:auto;max-height:none;overflow:visible;-webkit-line-clamp:none;overflow-wrap:anywhere}\n'
-   '.pop-main>span:first-of-type,.ag-name{font-size:12px}\n'
-   '.mini-pt,.ag-pt{overflow:visible;text-align:center}\n'
-   '.pop-card .mini-pt{font-size:clamp(10px,2.8vw,12px)}\n'
-   '.ag-pt{font-size:clamp(8.5px,2.3vw,10px)}\n'
-   '.pop-card .guide-btn{display:flex;font-size:12px;padding:6px 2px;white-space:normal}\n'
-   '.tile-cap{height:auto;min-height:0;overflow:visible;-webkit-line-clamp:none;flex:1 1 auto;padding:8px 10px}\n'
-   '.tile-cap b{color:#1473B8}\n'
-   '.camp-tile-img{object-fit:cover}\n'
-   '.chips .bd,.bd-info,.cp-tag{white-space:normal;overflow-wrap:break-word;line-height:1.4;height:auto;min-height:24px;text-align:center;border-radius:14px;padding:6px 10px}\n'
-   '.mh-pill{max-width:calc(100vw - 96px);bottom:calc(58px + env(safe-area-inset-bottom))}\n'
-   '.mh-totop{bottom:calc(58px + env(safe-area-inset-bottom))}\n'
-   '@media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}\n'
-   '.camp-grid .camp-tile .tile-cap{display:block;height:auto;max-height:none;overflow:visible;-webkit-line-clamp:unset;color:#172B49;background:#fff}\n'
-   '.camp-grid .camp-tile .camp-tile-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}\n'
-   '.popgrid .pop-main>span:first-of-type,.allgrid .ag-name{display:block;height:auto;max-height:none;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere;word-break:break-word}\n'
-   '.allgrid .ag-name{font-size:11px;min-height:2.6em}\n'
-   '.popgrid .mini-pt,.allgrid .ag-pt{display:block;overflow:visible;white-space:nowrap;text-align:center}\n'
-   '.chips .bd-info{white-space:normal;max-width:100%;height:auto;overflow-wrap:break-word;text-align:center}\n'
-   '.ad-slot{margin:8px 0}.ad{padding:8px 10px}\n'
-   '</style>\n'
-   '<script>/* s02-theme-fixed-light */(function(){var r=document.documentElement;function fix(){if(r.getAttribute("data-theme")!=="light")r.setAttribute("data-theme","light");document.querySelectorAll(".theme-toggle,[data-mh-theme]").forEach(function(b){b.remove();});}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:["data-theme"]});document.addEventListener("DOMContentLoaded",fix);})();</script>\n'
-  )
-  text = text.replace('</head>', _fix + '</head>', 1) if '</head>' in text else text.replace('</body>', _fix, 1)
-  _fail = (
-   '<style id="s02-fail-fix-20261208">\\n'
-   '/* 判定FAIL修正 R-01..R-05 注意9-15: body末尾で後段CSSより後に効かせる */\\n'
-   'body .popgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-auto-rows:auto;align-items:stretch}\\n'
-   'body .allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;grid-auto-rows:auto;align-items:stretch}\\n'
-   'body .popgrid .pop-card,body .allgrid .ag-cell{display:flex;flex-direction:column;height:auto;min-width:0;overflow:visible;background:#fff;color:#172B49}\\n'
-   'body .popgrid .pop-card{padding:8px 6px}\\n'
-   'body .allgrid .ag-cell{padding:6px 1px}\\n'
-   'body .popgrid .pop-main{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}\\n'
-   'body .popgrid .pop-main>span:first-of-type,body .allgrid .ag-name{display:block;width:100%;min-width:0;height:auto;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;color:#172B49}\\n'
-   'body .popgrid .pop-main>span:first-of-type{font-size:12px}\\n'
-   'body .allgrid .ag-name{font-size:11px}\\n'
-   'body .popgrid .mini-pt,body .allgrid .ag-pt{display:block;width:100%;min-width:0;height:auto;min-height:0;overflow:visible;white-space:nowrap;word-break:keep-all;text-align:center;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#1D5FA8}\\n'
-   'body .popgrid .mini-pt{font-size:clamp(10px,2.7vw,12px)}\\n'
-   'body .allgrid .ag-pt{font-size:clamp(8px,2.1vw,9.5px)}\\n'
-   'body .camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:auto;align-items:start}\\n'
-   'body .camp-grid a.camp-tile{display:flex;flex-direction:column;height:auto;min-width:0;overflow:hidden;background:#fff;color:#172B49}\\n'
-   'body .camp-grid a.camp-tile img.camp-tile-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;flex:0 0 auto}\\n'
-   'body .camp-grid a.camp-tile span.tile-cap{display:block;height:auto;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;flex:0 0 auto;padding:8px 10px;background:#fff;color:#172B49;font-size:12.5px;line-height:1.45;overflow-wrap:break-word}\\n'
-   'body .mh-pill{left:12px;right:auto;bottom:calc(58px + env(safe-area-inset-bottom));max-width:calc(100vw - 124px);height:44px;min-height:44px;box-sizing:border-box;z-index:57}\\n'
-   'body .mh-pill a{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\\n'
-   'body .mh-totop{right:12px;bottom:calc(58px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:58}\\n'
-   'body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}\\n'
-   'body .blk{margin:10px 0}\\n'
-   'body .blk.cp-card{padding:12px}\\n'
-   'body .ad-slot{margin:6px 0;min-height:0}\\n'
-   'body .ad{padding:6px 10px}\\n'
-   'body .car-body,body .rail-body,body .gr-body,body .rail-body2{padding:10px}\\n'
-   '/* 検品残修正 R-02..R-05 */\\n'
-   'body .cmp-row{height:auto;min-height:0;overflow:visible;padding:10px;margin-bottom:8px}\\n'
-   'body .cmp-top{display:flex;align-items:center;gap:8px;min-width:0}\\n'
-   'body .cmp-game{flex:1 1 auto;min-width:0}\\n'
-   'body .cmp-game img.cmp-art{width:44px;height:44px;flex:0 0 44px}\\n'
-   'body .cmp-top .guide-btn{width:auto;min-width:96px;flex:0 0 auto;margin:0;min-height:40px;padding:6px 10px;white-space:nowrap}\\n'
-   'body .cmp-svcs{margin:6px 0 4px}\\n'
-   'body .cmp-svc{flex-wrap:wrap;padding:5px 2px;line-height:1.4}\\n'
-   'body .car-body .badges,body .rail-card .badges,body .gr-meta{min-height:0;margin:6px 0}\\n'
-   'body .rail-card2 .rail-sub,body .gr-sub{min-height:0}\\n'
-   'body .ad-slot{margin:4px 0;min-height:0;line-height:1.2}\\n'
-   'body .ad-slot .ad-label{margin:0;font-size:11px;line-height:1.2}\\n'
-   'body .ad-slot iframe,body .ad-slot img{max-width:100%}\\n'
-   'body .mh-pill{max-width:calc(100vw - 150px);height:40px;min-height:40px;bottom:calc(56px + env(safe-area-inset-bottom));opacity:.94}\\n'
-   'body .mh-totop{width:40px;height:40px;bottom:calc(56px + env(safe-area-inset-bottom));opacity:.94}\\n'
-   'body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}\\n'
-   '</style>\\n'
-   '<script id="s02-ad-collapse-20261208">(function(){function c(){document.querySelectorAll(\'.ad-slot\').forEach(function(s){var v=false;s.querySelectorAll(\'iframe,img,ins,a\').forEach(function(e){var r=e.getBoundingClientRect();if(r.height>10&&r.width>10)v=true;});if(!v)s.style.display=\'none\';});}setTimeout(c,3000);})();</script>\n'
-  )
-  if 's02-fail-fix-20261208' not in text:
-   text = text.replace('</body>', _fail + '</body>', 1) if '</body>' in text else text + _fail
  return text
-
 
 
 # 生成対象から外す pages-src ページ（ROOT へ配置せず sitemap にも入れない）。
