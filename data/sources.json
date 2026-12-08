@@ -6325,49 +6325,49 @@
     "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。効果・解放条件は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   },
   {
-  "source_id": "s605",
-  "source_type": "公式",
-  "publisher": "Melsoft Games",
-  "title": "How can I manage my storage? — Family Island Help Center",
-  "url": "https://melsoft-games.Helpshift.com/hc/en/11-family-island/faq/1551-how-can-i-manage-my-storage/",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "公式ヘルプで、倉庫はBasic・Storehouse・Food・Rare・Eventsに分かれ、星アイコン付きアイテムは経験値へ交換でき、Rare資源は経験値化できず空き容量も使わないこと、Stone・Food・Wood・Storehouseの倉庫建物アップグレード、商人・シャーマン取引、Order Board、金インゴットで容量を増やせることを確認。倉庫満杯で集めた物は地面に落ち障害物の後ろに詰まる可能性がある。",
-  "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s606",
-  "source_type": "公式",
-  "publisher": "App Store",
-  "title": "熱血大作戦！- 三国志キングダムRPG｜App Store",
-  "url": "https://apps.apple.com/jp/app/%E7%86%B1%E8%A1%80%E5%A4%A7%E4%BD%9C%E6%88%A6-%E4%B8%89%E5%9B%BD%E5%BF%97%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0rpg/id6779548466",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "App Store公式説明で、ローグライクバトルはプレイごとにスキルとイベントが変化し戦況に合わせてビルドを組み立てること、育成・装備・宝物・騎乗の育成要素、ゲームを閉じている間も武将が自動育成しログインで報酬を得られることを確認。既存source s220と同一URL。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s607",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "ザ・グランドマフィア｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=com.yottagames.gameofmafiajp&hl=ja&gl=JP",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、組織を形成して産業を発展させること、組織メンバーと協力すること、別荘をレベルアップし隊員を訓練し産業へ投資してファミリーを拡大することを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s608",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "タウンシップ｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=com.playrix.township&hl=ja",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、住宅・工場・公共の建物を建設し農場で作物を育てること、期間限定イベントとレガッタ、マッチ3パズルで報酬を獲得して進行を加速できることを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
+    "source_id": "s605",
+    "source_type": "公式",
+    "publisher": "Melsoft Games",
+    "title": "How can I manage my storage? — Family Island Help Center",
+    "url": "https://melsoft-games.Helpshift.com/hc/en/11-family-island/faq/1551-how-can-i-manage-my-storage/",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "公式ヘルプで、倉庫はBasic・Storehouse・Food・Rare・Eventsに分かれ、星アイコン付きアイテムは経験値へ交換でき、Rare資源は経験値化できず空き容量も使わないこと、Stone・Food・Wood・Storehouseの倉庫建物アップグレード、商人・シャーマン取引、Order Board、金インゴットで容量を増やせることを確認。倉庫満杯で集めた物は地面に落ち障害物の後ろに詰まる可能性がある。",
+    "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s606",
+    "source_type": "公式",
+    "publisher": "App Store",
+    "title": "熱血大作戦！- 三国志キングダムRPG｜App Store",
+    "url": "https://apps.apple.com/jp/app/%E7%86%B1%E8%A1%80%E5%A4%A7%E4%BD%9C%E6%88%A6-%E4%B8%89%E5%9B%BD%E5%BF%97%E3%82%AD%E3%83%B3%E3%82%B0%E3%83%80%E3%83%A0rpg/id6779548466",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "App Store公式説明で、ローグライクバトルはプレイごとにスキルとイベントが変化し戦況に合わせてビルドを組み立てること、育成・装備・宝物・騎乗の育成要素、ゲームを閉じている間も武将が自動育成しログインで報酬を得られることを確認。既存source s220と同一URL。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s607",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "ザ・グランドマフィア｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.yottagames.gameofmafiajp&hl=ja&gl=JP",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、組織を形成して産業を発展させること、組織メンバーと協力すること、別荘をレベルアップし隊員を訓練し産業へ投資してファミリーを拡大することを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s608",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "タウンシップ｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.playrix.township&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、住宅・工場・公共の建物を建設し農場で作物を育てること、期間限定イベントとレガッタ、マッチ3パズルで報酬を獲得して進行を加速できることを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
   {
     "source_id": "s609",
     "source_type": "公式",
@@ -6401,7 +6401,7 @@
     "conditions": "Google Play公式説明で、3リールから5リールまでのスロット、ボーナス・マルチプライヤー、プログレッシブジャックポット、毎日の報酬、デイリーイベント・ミッション、フリースピン、ボーナスホイール、ミッション報酬、マイルストーンギフト、VIP特典、リアルマネーギャンブルではないことを確認。",
     "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   },
-{
+  {
     "source_id": "s612",
     "source_type": "公式",
     "publisher": "Google Play",
@@ -6412,7 +6412,7 @@
     "conditions": "Google Play公式説明で、配置・ローグライク要素のあるタワーディフェンス、食料による一時属性向上、金貨による永続属性向上、実験室のバフ研究、カード収集・アップグレード、放置要素、プレイしていない間もコインや報酬が貯まること、戦闘にはインターネット接続が必要なことを確認。",
     "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   },
-{
+  {
     "source_id": "s613",
     "source_type": "公式",
     "publisher": "Google Play",
@@ -6422,5 +6422,16 @@
     "checked_at": "2026-12-09",
     "conditions": "Google Play公式説明で、200以上のスロット、ビデオポーカー・ブラックジャック、ウェルカムボーナスと毎日の無料コイン、週間リーグの課題達成による報酬、毎日のスピン等のボーナス、友達とのギフト送受信、21歳以上向けでリアルマネーギャンブルや賞品はないことを確認。",
     "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-}
+  },
+  {
+    "source_id": "s614",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "パズル＆カオス｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.global.pnck&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、ファンタジー×マッチ3の策略RPG、マッチ3消去による攻撃・必殺技、預言者コテージで情報収集してからの探索、ヒーロー募集と兵隊派遣、城の自由建築、アライアンス参加、ドラゴン飼育を確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  }
 ]
