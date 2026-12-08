@@ -149,6 +149,13 @@ AUTOFIT_STRICT_CSS = (
  '.sticky-cta{max-width:100vw}.sticky-cta-bar{max-width:100%}'
  '.sticky-cta-bubble{max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.35}'
  '.sticky-cta-text{min-width:0;overflow-wrap:anywhere}'
+ # 旧型2件(royal-match/whiteout-survival)は攻略メニューバーが固定CTA内に
+ # 同居し高さ84px。他47件46pxへ揃えるため、メニューだけ上部追尾へ移す
+ # (表示条件はCTAと同じhtml.cta-on=520px超スクロール。文言・リンク不変)
+ '.sticky-cta:has(>.sticky-menu)>.sticky-menu{position:fixed;top:0;left:0;right:0;max-width:none;margin:0;z-index:81;display:flex;flex-direction:column-reverse;visibility:hidden;opacity:0;transition:opacity .25s ease}'
+ 'html.cta-on .sticky-cta:has(>.sticky-menu)>.sticky-menu{visibility:visible;opacity:1}'
+ '.sticky-cta:has(>.sticky-menu) .sm-bar{height:44px;align-items:center;gap:6px;padding:0 10px;background:var(--u-surface);border-bottom:1px solid var(--u-line);box-shadow:0 2px 8px rgb(18 58 109/.14)}'
+ '.sticky-cta:has(>.sticky-menu) .sm-panel{margin:0;border:0;border-bottom:1px solid var(--u-line);border-radius:0;max-height:70vh;overflow:auto}'
  '.header-top{flex-wrap:wrap}.header .logo{white-space:normal;min-width:0}.header-icons{flex-wrap:wrap}'
  # --- スマホ防御: 旧注入が残っても本文は1列、表は切らない ---
  '@media(max-width:767px){.cards,.cp-grid{display:block!important}'
