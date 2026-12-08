@@ -3387,6 +3387,9 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   return m.group(0)
  text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*src="[^"]*/img/)art-([a-z0-9-]+)\.webp(")',
                _og_swap, text)
+ # 17a2) 横レール画像は遅延読み込みだと実機で黒箱に見えるため即時読み込み
+ text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*?)loading="lazy"',
+               r'\1loading="eager"', text)
  # 17b) 人気ゲーム欄の空白（掲載終了なのに金額欄が空）を明示する
  for g in games:
   if maxes.get(g['slug'], 0) <= 0:
