@@ -943,6 +943,23 @@ body .blk.cp-card{padding:12px}
 body .ad-slot{margin:6px 0;min-height:0}
 body .ad{padding:6px 10px}
 body .car-body,body .rail-body,body .gr-body,body .rail-body2{padding:10px}
+/* 検品残修正 R-02..R-05 */
+body .cmp-row{height:auto;min-height:0;overflow:visible;padding:10px;margin-bottom:8px}
+body .cmp-top{display:flex;align-items:center;gap:8px;min-width:0}
+body .cmp-game{flex:1 1 auto;min-width:0}
+body .cmp-game img.cmp-art{width:44px;height:44px;flex:0 0 44px}
+body .cmp-top .guide-btn{width:auto;min-width:96px;flex:0 0 auto;margin:0;min-height:40px;padding:6px 10px;white-space:nowrap}
+body .cmp-svcs{margin:6px 0 4px}
+body .cmp-svc{flex-wrap:wrap;padding:5px 2px;line-height:1.4}
+body .car-body .badges,body .rail-card .badges,body .gr-meta{min-height:0;margin:6px 0}
+body .rail-card2 .rail-sub,body .gr-sub{min-height:0}
+body .ad-slot{margin:4px 0;min-height:0;line-height:1.2}
+body .ad-slot .ad-label{margin:0;font-size:11px;line-height:1.2}
+body .ad-slot iframe,body .ad-slot img{max-width:100%}
+body .mh-pill{max-width:calc(100vw - 150px);height:40px;min-height:40px;bottom:calc(56px + env(safe-area-inset-bottom));opacity:.94}
+body .mh-totop{width:40px;height:40px;bottom:calc(56px + env(safe-area-inset-bottom));opacity:.94}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 </style>
+<script id="s02-ad-collapse-20261208">(function(){function c(){document.querySelectorAll('.ad-slot').forEach(function(s){var v=false;s.querySelectorAll('iframe,img,ins,a').forEach(function(e){var r=e.getBoundingClientRect();if(r.height>10&&r.width>10)v=true;});if(!v)s.style.display='none';});}setTimeout(c,3000);})();</script>
 </body>
 </html>
