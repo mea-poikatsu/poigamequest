@@ -3447,6 +3447,12 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    'section.blk{max-width:100%;box-sizing:border-box;overflow:hidden}\n'
    'img{max-width:100%}\n'
    '.rail-next{width:44px;height:44px;top:30%}\n'
+   '/* 黒箱・見切れ・楕円・重なり再修正 2026-12-08: レール右端マスク除去、説明文高さ自動、ボタン44px固定、フッター全幅 */\n'
+   '.rail{mask-image:none;-webkit-mask-image:none}\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{background:#fff}\n'
+   '.tile-cap{height:auto;min-height:54px;-webkit-line-clamp:3}\n'
+   '.pop-card .guide-btn,.rank-row .guide-btn{display:flex;align-items:center;justify-content:center;height:44px;max-height:44px;flex:0 0 44px}\n'
+   '.copy{display:block;width:100%;text-align:center;box-sizing:border-box}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text

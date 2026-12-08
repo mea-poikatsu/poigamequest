@@ -869,6 +869,12 @@ h1,.lead,.hook{max-width:100%;overflow-wrap:anywhere}
 section.blk{max-width:100%;box-sizing:border-box;overflow:hidden}
 img{max-width:100%}
 .rail-next{width:44px;height:44px;top:30%}
+/* 黒箱・見切れ・楕円・重なり再修正 2026-12-08: レール右端マスク除去、説明文高さ自動、ボタン44px固定、フッター全幅 */
+.rail{mask-image:none;-webkit-mask-image:none}
+.car-art,.rail-art,.rail-art2,.gr-art{background:#fff}
+.tile-cap{height:auto;min-height:54px;-webkit-line-clamp:3}
+.pop-card .guide-btn,.rank-row .guide-btn{display:flex;align-items:center;justify-content:center;height:44px;max-height:44px;flex:0 0 44px}
+.copy{display:block;width:100%;text-align:center;box-sizing:border-box}
 </style>
 <script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>
 </body>
