@@ -3558,6 +3558,11 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.pop-main{margin-bottom:2px}\n'
    '.pop-main>span:first-of-type{min-height:35px;height:35px;overflow:hidden;font-size:13px;line-height:1.35}\n'
    '.pop-card .mini-pt{margin-top:2px;min-height:16px;line-height:1.45}\n'
+   '/* 実機NG修正6 2026-12-08: 横レール右被り削減・カード全体表示 */\n'
+   '.rail-wrap{padding-right:0}\n'
+   '.rail{padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}\n'
+   '.rail-next{width:44px;height:44px;right:8px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}\n'
+   'html[data-theme=\"dark\"] .rail-next{background:rgba(19,37,57,.88);color:#F2F7FC;border-color:rgba(242,247,252,.25)}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
