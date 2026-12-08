@@ -26,87 +26,130 @@ ADMAX_CSS = ('.ad-slot{margin:20px auto;text-align:center}'
              '@media(min-width:768px){.ad-sp{display:none}.ad-pc{display:block}}')
 
 
-# 自動フィット必須ルール（2026-12-06 strict・全サイト共通）。生成済みHTMLの直接編集ではなく、
-# seo_finalize が全生成ページの head 末尾へ注入する（site.css を読まない経路・static-perfect・
-# pages-src 経路も含む）。色味・機能・JS は変えない。カード型 grid は指定式
-# repeat(auto-fit,minmax(min(280px,100%),1fr))、アイコン/メニュー等の小タイル grid は
-# 列数を保ったまま minmax(0,1fr)＋子 min-width:0 で潰れ・横はみ出しを防ぐ。
-# レール/タブ等の横スクロール仕様は overflow-x:auto のまま（ページ自体は横スクロールさせない）。
+# 全ページ共通デザイン層（2026-12-09 統一修復）
+# seo_finalize が全生成ページの head 末尾へ1回だけ注入する唯一の共通層。
+# 役割は3つだけに絞る: (1)自動フィット土台 (2)カタログ部品の統一形
+# (表・カード・バッジ・チップ・開閉・タブ・タイル・通知・CTA)
+# (3)スマホ防御(本文1列・表は枠内横スクロール・固定CTA被り防止)。
+# 旧core-parts.css注入/cp-併記は既存ページを3列化したため使わない。
+# 部品は既存クラスへ当てる。新しい節・水増し文は足さない。
 AUTOFIT_STRICT_CSS = (
- '*,*::before,*::after {box-sizing:border-box}'
- 'body {margin:0; overflow-x:hidden}'
- 'img,video,iframe {max-width:100%; height:auto; display:block}'
- 'table{max-width:100%}'
- '.tscroll,.autofit-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}'
- 'pre{max-width:100%;overflow-x:auto}'
- 'input,select,textarea{max-width:100%}'
- '.svc-cards,.card-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
- '.bgrid,.bannergrid{grid-template-columns:repeat(2,minmax(0,1fr))}'
- ':where(.popgrid,.allgrid,.feats,.gtiles,.camp-grid,.tilegrid,.menu,.tm-menu,.bgrid,.bannergrid,.svc-cards,.card-grid)>*{min-width:0}'
- ':where(.chips,.badges,.genre,.footlinks,.foot-games,.fnav,.sns,.rmeta,.gr-meta,.mh-drow,.quicklinks-a,.sm-toc){flex-wrap:wrap}'
- ':where(.row,.rank-row,.ghead,.head,.cmp-svc,.svc-head,.stats,.flow,.meyasu)>*{min-width:0}'
- '.spd-main h1{font-size:clamp(20px,5.9vw,23px)}'
- '.spd-main h2{font-size:clamp(15px,4.3vw,17px);margin:clamp(16px,5.6vw,22px) 0 8px}'
- '.sec-head h2{font-size:clamp(14.5px,4.1vw,16px)}'
- '.ghead h1{font-size:clamp(17px,4.8vw,19px)}'
- '.blk h3,.panel h2,.xmedia-cards h2{font-size:clamp(13.5px,3.8vw,15px)}'
- '.sec{margin-top:clamp(16px,5.6vw,22px)}'
- # 巻き戻し2026-12-09: #targets min-width注入を除去（表切れの原因）
- '.tscroll{scrollbar-width:thin}'
- # 固定CTAが本文末尾・更新日・結論を覆わないよう下余白とアンカー余白を確保
+ # --- 土台: viewportはseo_finalizeで正規化。ここは寸法・はみ出し・比率 ---
+ ':root{--u-navy:#123a6d;--u-blue:#1b6ac9;--u-sky:#eaf3ff;--u-orange:#f26a1b;'
+ '--u-gold:#f5b301;--u-surface:#fff;--u-surface2:#f2f7fd;--u-text:#1d2b3a;'
+ '--u-muted:#5b6b7c;--u-line:#d7e3f2;--u-radius:14px;--u-radius-sm:9px;'
+ '--u-shadow:0 2px 10px rgb(18 58 109/.10)}'
+ 'html[data-theme="dark"]{--u-sky:#1b3552;--u-surface:#132539;--u-surface2:#1b3552;'
+ '--u-text:#e8eff7;--u-muted:#a9bdd2;--u-line:#2a435f;--u-shadow:0 2px 10px rgb(0 0 0/.45)}'
+ '*,*::before,*::after{box-sizing:border-box}'
  'html{scroll-padding-bottom:128px}'
- 'body:has(.sticky-cta){padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}'
- 'body:has(.sticky-cta) main{padding-bottom:28px}'
- 'html:not(.cta-on) .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
- 'html.cta-on .sticky-cta{transform:none;visibility:visible}'
- # 修復2 2026-12-09: 旧注入(cp-grid等)が残る個別ページでも本文3列化・表切れを起こさない防御。スマホは本文1列が正
- '@media(max-width:767px){.cards,.cp-grid{display:block!important}.cards>.card,.cp-grid>*{width:auto!important;max-width:100%!important}.card,.blk,.cp-card{overflow:visible!important}table{width:100%;max-width:100%}th,td{white-space:normal!important;overflow-wrap:anywhere}}'
- # 攻略メニューの現在地をインフロー側でも明示
- '.topmenu-a .menu a.now,.topmenu-a .tm-menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
- '.topmenu-a .menu a.now::after,.topmenu-a .tm-menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
- # 攻略メニュー固定化2026-12-09: topmenu-a外の静的メニューでも現在地だけ強調
- '.menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
- '.menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
- # 自動フィット全件監査2026-12-09: 部品カタログ土台が個タイトル全ページへ
- # 実際に効く形へ補完（viewportはseo_finalizeで正規化、表・横はみ出し・
- # container・grid/flex・clamp・CTA被りをここで共通化）。金額等は無変更。
  'html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}'
+ 'body{margin:0}'
  '.container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}'
  '.page,.wrap,main{max-width:100%}'
- 'img,video,iframe,svg,canvas{max-width:100%}'
+ 'img,video,iframe,svg,canvas{max-width:100%;height:auto}'
+ 'img,video,iframe{display:block}'
+ 'pre{max-width:100%;overflow-x:auto}'
+ 'input,select,textarea{max-width:100%}'
  'p,a,li,td,th,h1,h2,h3{overflow-wrap:break-word}'
- # 表: 3列以上は画面幅へ押し込まず横スクロール（カタログ .table-wrap 600px）。
- # 2列のスペック表は画面内に収める。#targets は上の760px指定が優先される。
- '.tscroll,.autofit-table-wrap,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}'
- # 修復2026-12-09: 4列以上の表は画面幅へ押し込まず、枠内横スクロールで全部読める形（本文・カードは1列のまま）
+ ':where(.grid,.pop-grid,.guide-links,.menu,.tm-menu,.bgrid,.bannergrid,.svc-cards,.card-grid,.tilegrid,.allgrid,.feats,.gtiles,.camp-grid,.popgrid,.chips,.badges,.genre,.footlinks,.foot-games,.fnav,.sns,.rmeta,.gr-meta,.mh-drow,.quicklinks-a,.sm-toc,.tabs,.toc,.gnav,.mh-nav,.quick,.row,.rank-row,.ghead,.head,.cmp-svc,.svc-head,.stats,.flow,.meyasu)>*{min-width:0}'
+ ':where(.chips,.badges,.genre,.footlinks,.foot-games,.fnav,.sns,.rmeta,.gr-meta,.mh-drow,.quicklinks-a,.sm-toc){flex-wrap:wrap}'
+ '.svc-cards,.card-grid,.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
+ '.bgrid,.bannergrid{grid-template-columns:repeat(2,minmax(0,1fr))}'
+ 'main h1,.ghead h1{font-size:clamp(17px,4.8vw,21px);line-height:1.35}'
+ '.spd-main h1{font-size:clamp(20px,5.9vw,23px)}'
+ 'main h2{font-size:clamp(15px,4.3vw,17px);line-height:1.4}'
+ 'main p{font-size:clamp(12.5px,3.6vw,14px);line-height:1.75}'
+ '.blk h3,.panel h2,.xmedia-cards h2{font-size:clamp(13.5px,3.8vw,15px)}'
+ # --- 統一形: 節パネル・見出し・リード(シンプルにしない。部品で区切る) ---
+ 'main .sec{margin:18px 10px 0;padding:14px 12px 16px;background:var(--u-surface);'
+ 'border:1px solid var(--u-line);border-radius:18px;box-shadow:var(--u-shadow);scroll-margin-top:118px}'
+ 'main .sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;'
+ 'margin:0 0 12px;padding:10px 12px;border:0;border-left:6px solid var(--u-orange);'
+ 'border-radius:var(--u-radius-sm);background:linear-gradient(90deg,var(--u-sky),var(--u-surface2))}'
+ 'main .sec-head h2{margin:0;color:var(--u-navy);font-weight:900}'
+ 'html[data-theme="dark"] main .sec-head h2{color:var(--u-text)}'
+ 'main .sec-head a{color:var(--u-blue);font-weight:800;white-space:nowrap}'
+ 'main h3{margin:16px 0 8px;padding-left:10px;border-left:4px solid var(--u-gold);color:var(--u-navy);line-height:1.45}'
+ 'html[data-theme="dark"] main h3{color:var(--u-text)}'
+ 'main .lead{margin:0 0 12px;padding:12px 14px;border:1px solid var(--u-line);'
+ 'border-left:5px solid var(--u-blue);border-radius:var(--u-radius-sm);background:var(--u-surface2);color:var(--u-text);line-height:1.75}'
+ 'main ul,main ol{padding-left:1.35em;line-height:1.75}'
+ 'main li{margin:4px 0}'
+ 'main li::marker{color:var(--u-orange);font-weight:900}'
+ # --- 表: 押し込まない。枠内横スクロール+見出し帯+縞+先頭列固定 ---
+ '.tscroll,.autofit-table-wrap,.table-wrap,.tblwrap{max-width:100%;overflow-x:auto;'
+ '-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:10px 0;'
+ 'border:1px solid var(--u-line);border-radius:var(--u-radius);background:var(--u-surface);box-shadow:var(--u-shadow)}'
+ 'main table{width:100%;max-width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}'
+ 'main th,main td{padding:10px 12px;border-bottom:1px solid var(--u-line);text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}'
+ 'main thead th,main tr:first-child th{background:linear-gradient(180deg,var(--u-navy),var(--u-blue));color:#fff;font-weight:900}'
+ 'main tbody tr:nth-child(even) td{background:var(--u-surface2)}'
+ 'main tbody th{background:var(--u-sky);color:var(--u-navy);font-weight:900}'
  'table.tbl-wide{min-width:600px}'
- # grid: 固定列数でも minmax(0,1fr) で潰れ・はみ出しを防ぐ
+ # --- カード・通知・バッジ・チップ(カタログ寸法: 角丸14/タップ48) ---
+ 'main .card,main .blk,main .panel,main .fbox,main .nz-camp{background:var(--u-surface);'
+ 'border:1px solid var(--u-line);border-radius:var(--u-radius);box-shadow:var(--u-shadow)}'
+ 'main .card,main .blk,main .panel{padding:14px;margin:12px 0}'
+ 'main .note,main .cnote,main .read-note,main .upd-note,main .risk-note{margin:12px 0;padding:12px 14px;'
+ 'border:1px solid var(--u-line);border-left:5px solid var(--u-gold);border-radius:var(--u-radius-sm);background:var(--u-surface2);line-height:1.7}'
+ 'main .risk-note{border-left-color:#d63f1f}'
+ '.bd,.badge,.svc-badge,.chip,.tag{display:inline-flex;align-items:center;gap:4px;min-height:26px;'
+ 'padding:2px 10px;border-radius:999px;font-size:12px;font-weight:900;line-height:1.4}'
+ '.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}'
+ 'main .kv{display:grid;grid-template-columns:minmax(7em,auto) 1fr;gap:6px 14px}'
+ # --- 目次・関連・メニュー: タイルで分かりやすく。順番は生成側で固定 ---
+ '.tocwrap{margin:14px 10px 0;padding:10px;border:1px solid var(--u-line);border-radius:var(--u-radius);background:var(--u-surface);box-shadow:var(--u-shadow)}'
+ '.tocbtn,.menu-toggle,.tm-toggle{min-height:48px;width:100%;border:0;border-radius:var(--u-radius-sm);'
+ 'background:linear-gradient(90deg,var(--u-navy),var(--u-blue));color:#fff;font-weight:900;cursor:pointer}'
+ '.toclist a{display:flex;justify-content:space-between;gap:10px;min-height:48px;align-items:center;'
+ 'padding:10px 12px;border-bottom:1px solid var(--u-line);color:var(--u-blue);font-weight:800;text-decoration:none}'
+ 'main .rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:4px 0 8px;list-style:none}'
+ 'main .rel li{margin:0}'
+ 'main .rel a{display:flex;align-items:center;min-height:48px;height:100%;padding:10px 12px;'
+ 'border:1px solid var(--u-line);border-radius:var(--u-radius-sm);background:var(--u-surface2);'
+ 'color:var(--u-blue);font-weight:800;text-decoration:none;line-height:1.45}'
+ '.menu,.tm-menu{display:grid;gap:8px}'
  '@media(max-width:767px){.menu,.tm-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}'
- '.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
- ':where(.grid,.pop-grid,.guide-links,.menu,.tm-menu,.bgrid,.bannergrid,.svc-cards,.card-grid,.tilegrid,.allgrid,.feats,.gtiles,.camp-grid)>*{min-width:0}'
- ':where(.tabs,.toc,.gnav,.mh-nav,.quick,.chips,.badges,.genre,.footlinks,.fnav,.sns)>*{min-width:0}'
- 'main h1{font-size:clamp(17px,4.8vw,21px)}'
- 'main h2{font-size:clamp(15px,4.3vw,17px)}'
- 'main p{font-size:clamp(12.5px,3.6vw,14px)}'
- # 固定CTA/下部タブバーが本文末尾を覆わない・狭幅ではみ出さない
+ '.menu a,.tm-menu a{display:flex;align-items:center;justify-content:center;min-height:48px;'
+ 'padding:8px 6px;border:1px solid var(--u-line);border-radius:var(--u-radius-sm);'
+ 'background:var(--u-surface2);color:var(--u-blue);font-weight:800;text-align:center;text-decoration:none;line-height:1.4}'
+ '.menu a.now,.tm-menu a.now{position:relative;border-color:var(--u-blue)!important;background:var(--u-sky)!important;'
+ 'color:var(--u-blue)!important;box-shadow:inset 0 0 0 2px var(--u-blue)}'
+ '.menu a.now::after,.tm-menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:var(--u-blue)}'
+ # --- 開閉・タブ・画像・CTA ---
+ '.acc{margin:10px 0;border:1px solid var(--u-line);border-radius:var(--u-radius);background:var(--u-surface);overflow:hidden}'
+ '.acc>button{min-height:48px;width:100%;padding:12px 14px;border:0;background:var(--u-surface2);'
+ 'color:var(--u-text);font-weight:900;text-align:left;cursor:pointer}'
+ '.acc.open .acc-body{display:block;padding:12px 14px;line-height:1.75}'
+ '.tabs{display:flex;overflow-x:auto;max-width:100%;gap:6px;padding-bottom:4px}'
+ '.tabs button{min-height:48px;flex:1 0 auto;padding:8px 14px;border:1px solid var(--u-line);'
+ 'border-radius:999px;background:var(--u-surface);color:var(--u-blue);font-weight:900;cursor:pointer}'
+ '.tabpanel.on{display:block}'
+ 'figure{max-width:100%;margin-inline:0}'
+ 'main img{border-radius:var(--u-radius-sm)}'
+ '.fig img,.keyart img,.game-hero img{width:100%;height:auto;object-fit:contain;border-radius:var(--u-radius);box-shadow:var(--u-shadow)}'
+ '.cta-btn,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;'
+ 'padding:12px 20px;border-radius:var(--u-radius);font-weight:900;text-decoration:none}'
+ '.ghead{border:1px solid var(--u-line);border-radius:18px;background:linear-gradient(135deg,var(--u-sky),var(--u-surface));box-shadow:var(--u-shadow)}'
+ '.breadcrumb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}'
+ # --- 固定CTA/下部バー: 本文末尾を覆わない ---
+ 'body:has(.sticky-cta){padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}'
+ 'body:has(.sticky-cta) main{padding-bottom:28px}'
  'body:has(.mh-tabbar){padding-bottom:calc(70px + env(safe-area-inset-bottom))}'
  'body:has(.sticky-cta):has(.mh-tabbar){padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}'
- '.sticky-cta{max-width:100vw;box-sizing:border-box}'
- '.sticky-cta-bar{max-width:100%;box-sizing:border-box}'
+ 'html:not(.cta-on) .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
+ 'html.cta-on .sticky-cta{transform:none;visibility:visible}'
+ '.sticky-cta{max-width:100vw}.sticky-cta-bar{max-width:100%}'
  '.sticky-cta-bubble{max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.35}'
  '.sticky-cta-text{min-width:0;overflow-wrap:anywhere}'
  '.header-top{flex-wrap:wrap}.header .logo{white-space:normal;min-width:0}.header-icons{flex-wrap:wrap}'
- # 消えたパーツ修復2026-12-09: カタログ(core-parts)の開閉・タブ・タイル寸法だけを
- # 既存部品へ当て、隠れている分へ到達できる形へ戻す。本文列数・金額等は無変更。
- '.acc>button{min-height:48px;width:100%;text-align:left}'
- '.acc.open .acc-body{display:block}'
- '.tabs{display:flex;overflow-x:auto;max-width:100%}'
- '.tabs button{min-height:48px;flex:1 0 auto}'
- '.tabpanel.on{display:block}'
- '.menu-toggle,.tm-toggle{min-height:48px;width:100%}'
- '.menu a,.tm-menu a{min-height:48px}'
- 'figure{max-width:100%;margin-inline:0}'
- '.fig img,.keyart img,.game-hero img{width:100%;height:auto;object-fit:contain}'
+ # --- スマホ防御: 旧注入が残っても本文は1列、表は切らない ---
+ '@media(max-width:767px){.cards,.cp-grid{display:block!important}'
+ '.cards>.card,.cp-grid>*{width:auto!important;max-width:100%!important}'
+ '.card,.blk,.cp-card{overflow:visible!important}'
+ 'main .sec{margin-inline:8px;padding:12px 10px 14px}'
+ 'main .rel{grid-template-columns:repeat(2,minmax(0,1fr))}}'
 )
 
 
@@ -3827,14 +3870,9 @@ def seo_finalize():
               '(h.scrollTop||document.body.scrollTop)>520);}'
               'window.addEventListener("scroll",u,{passive:true});u();})();</script><!-- /cta-reveal -->\n')
    text = text.replace('</body>', _cta_js + '</body>', 1)
-  # 部品カタログ60形・基幹34形 共通部品（2026-12-07）：全生成ページへ
-  # assets/core-parts.css を読み込ませる（ブランド変数は同ファイル冒頭）。
-  # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
+  # 旧core-parts注入マーカーだけ除去する（再注入しない。統一形は
+  # AUTOFIT_STRICT_CSS 1本で保守する）。
   text = re.sub(r'<!-- core-parts -->.*?<!-- /core-parts -->\n?', '', text, flags=re.S)
-  # 巻き戻し2026-12-09: core-parts.css注入を除去（.cards等の既存1列をgrid化し3列化・表切れ）
-  # 独自クラス→cp- 段階移行（2026-12-07 部品60形残り）：独自クラスは残し
-  # cp- を併記する（:where特異度0で既存適応層が優先）。冪等。
-  # 巻き戻し2026-12-09: cp-クラス併記を除去
   # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
   # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
   # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
@@ -4316,7 +4354,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
              '.row img{width:min(86px,21.9vw);height:auto;aspect-ratio:86/64}'
              '.ghead img{width:min(54px,13.7vw);height:auto;aspect-ratio:1}'
              '</style>\n')
- # 巻き戻し2026-12-09: 個タイトル統一の見た目注入を除去
+ # 自然比例のヒーローだけ比率を戻す
  if slug in ('puzzles-and-survival', 'bingo-blitz'):
   inject += '<style>.fig.hero-art img{aspect-ratio:auto}</style>\n'
  inject += f'<style>{ADMAX_CSS}</style>\n'
