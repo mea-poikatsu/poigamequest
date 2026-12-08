@@ -1610,6 +1610,9 @@ INVITE_BOX_CSS = ('<style>'
  '.invite-box .ib-meta{margin:4px 0 0;font-size:12.5px;color:#667}'
  '.invite-box a.ib-cta{display:block;margin:12px auto 0;width:min(420px,100%);box-sizing:border-box;background:linear-gradient(180deg,#f0563f,#d42a1e);color:#fff;text-decoration:none;font-weight:900;font-size:16px;border-radius:999px;padding:13px 20px;box-shadow:0 5px 0 #8f1f16}'
  '.invite-box .ib-game{margin:8px 0 0;font-size:12.5px}'
+ '.invite-box .ib-check{margin:14px auto 0;max-width:520px;text-align:left;font-size:13px;line-height:1.7}'
+ '.invite-box .ib-check p{margin:0}'
+ '.invite-box .ib-check ol{margin:4px 0;padding-left:1.4em}'
  '</style>')
 
 
@@ -1637,6 +1640,14 @@ def invite_box_html(g, cs, placement='invite', with_style=True, game_link=False,
  if game_link:
   game_html = (f'<p class="ib-game"><a href="{BP}/games/{e(g["slug"])}/">'
                f'{e(g["official_title"])}の攻略・案件一覧を見る →</a></p>')
+ check_html = ''
+ if placement in ('invite', 'middle'):
+  check_html = ('<div class="ib-check" aria-label="登録前チェック">'
+   '<p><strong>登録前に3つだけ確認してください。</strong></p><ol>'
+   '<li>紹介コード／紹介URL・案件リンクから始める</li>'
+   '<li>対象条件と期限を公式表示で確認する</li>'
+   '<li>登録完了画面まで進んだか確認する</li></ol>'
+   '<p>条件を満たさないと特典対象外になる場合があります。</p></div>')
  return ((INVITE_BOX_CSS if with_style else '')
          + '<section class="panel invite-box">'
          + f'<p class="ib-head">{e(head)}</p>'
@@ -1646,6 +1657,7 @@ def invite_box_html(g, cs, placement='invite', with_style=True, game_link=False,
          + f'<a class="ib-cta" href="{e(top["campaign_url"])}" target="_blank" rel="sponsored nofollow noopener" '
            f'data-ref-service="{e(top.get("service_name"))}" data-ref-placement="{placement}">'
            f'{e(top.get("service_name"))}で案件を見る ›</a>'
+         + check_html
          + game_html
          + '</section>')
 
