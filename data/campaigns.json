@@ -210,7 +210,7 @@
   {
     "campaign_id": "c008",
     "game_id": "g007",
-    "source_id": "s009",
+    "source_id": "s601",
     "service_name": "Freecash",
     "campaign_title": "Monopoly GO（ボード到達・多段階）",
     "completion_condition": "新規インストール後、期限内に指定のボードレベルへ到達すると段階ごとに報酬が付く形式（到達先と金額は自分のオファーページ表示が正）",
@@ -219,9 +219,9 @@
     "new_user_only": "新規インストール限定（過去にインストールしたことがある場合は対象外とする案内が一般的）",
     "campaign_url": "https://freecash.com/r/3BQLXB",
     "campaign_status": "終了",
-    "checked_at": "2026-11-25",
+    "checked_at": "2026-12-08",
     "info_rank": "C",
-    "freshness_note": "日本向けの期限は未確認（2026-12-03 表示標準形の適用で公開面から内部記録へ移行）",
+    "freshness_note": "2026-12-08公式再確認：Freecash公式の海外向けページではMonopoly Go!案件の表示がある一方、日本向けオファーページ（freecash.com/ja/offer配下）は確認できなかった。日本向け掲載は未確認のため台帳は終了のまま維持し、公開面の掲載中表示を外す",
     "trust_status": "未確認"
   },
   {
