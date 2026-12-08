@@ -3497,6 +3497,20 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}\n'
    '.rail-wrap{padding-right:50px;box-sizing:border-box}\n'
    '.rail-next{right:3px;top:50%;transform:translateY(-50%)}\n'
+   '/* 実機NG修正3 2026-12-08: ダーク濃紺カード白文字・固定ボタン同列・NEW枠内・キャンペーン語中折り返し */\n'
+   'html[data-theme="dark"] .pop-main,html[data-theme="dark"] .pop-main>span:first-of-type,html[data-theme="dark"] .rail-main,html[data-theme="dark"] .rail-main2,html[data-theme="dark"] .rail-name,html[data-theme="dark"] .rail-name2,html[data-theme="dark"] .gr-name,html[data-theme="dark"] .ag-name{color:#F2F7FC!important}\n'
+   'html[data-theme="dark"] .pop-card .mini-pt,html[data-theme="dark"] .mini-pt,html[data-theme="dark"] .ag-pt{color:#8FC1F2!important}\n'
+   'html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-theme="dark"] .car-meta{color:#B9C9DA!important}\n'
+   '.mh-totop{width:40px;height:40px;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px)}\n'
+   '.mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);min-height:40px;max-width:calc(100vw - 84px);padding:4px 6px 4px 12px;box-sizing:border-box}\n'
+   '.rail-next{width:40px;height:40px;right:5px}\n'
+   '.rail{padding-top:6px}\n'
+   '.rail-new{top:6px;right:6px;left:auto;bottom:auto}\n'
+   '.gr-new{top:6px;right:6px}\n'
+   '.tile-cap{display:block;word-break:normal;overflow-wrap:break-word;line-break:strict}\n'
+   '.tile-cap b{word-break:normal;overflow-wrap:break-word}\n'
+   'h2,.camp-title{word-break:keep-all;overflow-wrap:break-word}\n'
+   'body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text

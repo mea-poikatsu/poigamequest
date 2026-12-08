@@ -917,6 +917,20 @@ h2{word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
 .mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}
 .rail-wrap{padding-right:50px;box-sizing:border-box}
 .rail-next{right:3px;top:50%;transform:translateY(-50%)}
+/* 実機NG修正3 2026-12-08: ダーク濃紺カード白文字・固定ボタン同列・NEW枠内・キャンペーン語中折り返し */
+html[data-theme="dark"] .pop-main,html[data-theme="dark"] .pop-main>span:first-of-type,html[data-theme="dark"] .rail-main,html[data-theme="dark"] .rail-main2,html[data-theme="dark"] .rail-name,html[data-theme="dark"] .rail-name2,html[data-theme="dark"] .gr-name,html[data-theme="dark"] .ag-name{color:#F2F7FC!important}
+html[data-theme="dark"] .pop-card .mini-pt,html[data-theme="dark"] .mini-pt,html[data-theme="dark"] .ag-pt{color:#8FC1F2!important}
+html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-theme="dark"] .car-meta{color:#B9C9DA!important}
+.mh-totop{width:40px;height:40px;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px)}
+.mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);min-height:40px;max-width:calc(100vw - 84px);padding:4px 6px 4px 12px;box-sizing:border-box}
+.rail-next{width:40px;height:40px;right:5px}
+.rail{padding-top:6px}
+.rail-new{top:6px;right:6px;left:auto;bottom:auto}
+.gr-new{top:6px;right:6px}
+.tile-cap{display:block;word-break:normal;overflow-wrap:break-word;line-break:strict}
+.tile-cap b{word-break:normal;overflow-wrap:break-word}
+h2,.camp-title{word-break:keep-all;overflow-wrap:break-word}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 </style>
 </body>
 </html>
