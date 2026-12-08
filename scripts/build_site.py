@@ -3658,6 +3658,17 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.rail-name,.rail-name2,.gr-name,.car-name,.rk-name,.rk-sub,.news-title,.cmp-game,.svc-car-name{overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}\n'
    'h2{flex-wrap:wrap!important;overflow-wrap:anywhere!important}\n'
    '.guide-btn{white-space:normal!important;overflow-wrap:anywhere!important}\n'
+   '/* 実機NG修正15 2026-12-08: 浮動同列化・テキスト切れ/金額改行解消 */\n'
+   'body{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}\n'
+   '.mh-pill{bottom:calc(62px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 84px)!important;height:44px!important;min-height:44px!important}\n'
+   '.mh-pill a{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}\n'
+   '.mh-totop{bottom:calc(62px + env(safe-area-inset-bottom))!important}\n'
+   '.tile-cap,.ag-name,.pop-main>span:first-of-type,.rail-name,.rail-name2,.gr-name,.car-name,.rk-name,.rk-sub,.news-title,.cmp-game,.cmp-meta,.svc-car-name,h2,.guide-btn{overflow-wrap:break-word!important;word-break:normal!important;line-break:strict!important}\n'
+   '.car-meta,.rail-sub,.gr-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-break:strict!important}\n'
+   '.ag-pt,.mini-pt,.bd-pt,.car-pt,.cmp-amt,.bar-val,.ib-amt,.cta-amt,.cta-bonus{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;font-variant-numeric:tabular-nums!important}\n'
+   '.ag-pt,.pop-card .mini-pt{font-size:clamp(11px,3.3vw,13px)!important;letter-spacing:-.02em!important}\n'
+   '.badges{display:flex!important;flex-wrap:wrap!important;gap:4px!important;max-height:none!important;overflow:visible!important}\n'
+   '.bd,.svc-badge{white-space:nowrap!important;max-width:100%!important}\n'
    "</style>\n<script>/* s02-theme-fixed-light-20261208-fix14 */(function(){var r=document.documentElement;function fix(){if(r.getAttribute('data-theme')!=='light')r.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});try{localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light');}catch(e){}}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:['data-theme']});document.addEventListener('DOMContentLoaded',fix);})();</script>\n<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>\n</body>")
   text = text.replace('</body>', _fix, 1)
  return text
