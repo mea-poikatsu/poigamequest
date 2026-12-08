@@ -3600,6 +3600,10 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.camp-tile{display:flex;flex-direction:column;height:100%;min-height:0;box-sizing:border-box}\n'
    '.camp-tile-img{flex:0 0 auto;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover!important;display:block}\n'
    '.tile-cap{flex:0 0 76px;height:76px;min-height:76px;max-height:76px;display:flex;align-items:center;padding:8px 10px;box-sizing:border-box;overflow:hidden;font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}\n'
+   '/* 実機NG修正10 2026-12-08: ヒーロー左右ラインを他要素へ揃える（負マージン全幅を解除）・›被り解消（右余白を広げ矢印とカード間に間隔） */\n'
+   'main>.kv{margin:0 0 4px;width:100%;max-width:100%;box-sizing:border-box;border-radius:14px;overflow:hidden}\n'
+   '.rail-wrap{padding-right:60px;box-sizing:border-box}\n'
+   '.rail-next{right:4px}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
