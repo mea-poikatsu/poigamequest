@@ -3390,6 +3390,8 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  # 17a2) 横レール画像は遅延読み込みだと実機で黒箱に見えるため即時読み込み
  text = re.sub(r'(<a class="(?:car-art|rail-art|rail-art2|gr-art)"[^>]*><img[^>]*?)loading="lazy"',
                r'\1loading="eager"', text)
+ text = re.sub(r'(<a class="car-art"[^>]*><img[^>]*?loading="eager")(?![^>]*fetchpriority)',
+               r'\1 fetchpriority="high"', text)
  # 17b) 人気ゲーム欄の空白（掲載終了なのに金額欄が空）を明示する
  for g in games:
   if maxes.get(g['slug'], 0) <= 0:
@@ -3456,6 +3458,24 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.tile-cap{height:auto;min-height:54px;-webkit-line-clamp:3}\n'
    '.pop-card .guide-btn,.rank-row .guide-btn{display:flex;align-items:center;justify-content:center;height:44px;max-height:44px;flex:0 0 44px}\n'
    '.copy{display:block;width:100%;text-align:center;box-sizing:border-box}\n'
+   '/* 残りバグ修正 2026-12-08: 白カード文字色・6桁金額・初回黒・ランキングボタン・固定重なり・画像帯・キャンペーン折り返し */\n'
+   '.pop-card,.ag-cell,.car-card,.rail-card,.gr-card,.rail-card2,html[data-theme="dark"] .pop-card,html[data-theme="dark"] .ag-cell,html[data-theme="dark"] .car-card,html[data-theme="dark"] .rail-card,html[data-theme="dark"] .gr-card,html[data-theme="dark"] .rail-card2{color:#172B49}\n'
+   '.pop-card .ag-name,.ag-cell .ag-name,.car-name,.rail-name,.gr-name,.rail-name2{color:#172B49}\n'
+   '.popgrid,.allgrid{gap:10px 6px}\n'
+   '.pop-card,.ag-cell{padding:8px 2px}\n'
+   '.mini-pt,.ag-pt{font-size:clamp(9px,2.55vw,11px);letter-spacing:-.03em;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}\n'
+   '.rank-row .guide-btn{flex:0 0 auto;width:auto;min-width:104px;height:44px;max-height:44px;padding:8px 14px;overflow:visible}\n'
+   'body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}\n'
+   '.mh-pill{bottom:calc(54px + env(safe-area-inset-bottom) + 8px);max-width:calc(100vw - 76px)}\n'
+   '.mh-totop{width:44px;height:44px;bottom:calc(54px + env(safe-area-inset-bottom) + 58px)}\n'
+   '.kv{aspect-ratio:auto}\n'
+   '.kv picture,.kv img{height:auto!important}\n'
+   '.fig img{max-height:none}\n'
+   '.gr-art{aspect-ratio:1200/630}\n'
+   '.camp-tile-img{aspect-ratio:auto;height:auto}\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{background:#eef4fb;color:#3977B8;font-size:12px}\n'
+   '.tile-cap{display:block;height:auto;min-height:0;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere}\n'
+   'h2{font-size:clamp(19px,5.4vw,24px);overflow-wrap:break-word}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
