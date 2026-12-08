@@ -326,14 +326,17 @@ h2 .h2sub{
 }
 .car-art{
   position:relative;
-  display:block
+  display:block;
+  aspect-ratio:16/9;
+  background:#eef4fb;
+  overflow:hidden
 }
 .car-art-img{
   width:100%;
   aspect-ratio:16/9;
   object-fit:cover;
   display:block;
-  height:auto
+  height:100%
 }
 .car-pt{
   position:absolute;
@@ -813,13 +816,16 @@ ol.rank li:nth-child(3) .rk{
   flex-direction:column
 }
 .rail-art{
-  display:block
+  display:block;
+  aspect-ratio:16/9;
+  background:#eef4fb;
+  overflow:hidden
 }
 .rail-art img{
   width:100%;
   aspect-ratio:16/9;
   object-fit:cover;
-  height:auto
+  height:100%
 }
 .rail-body{
   padding:9px 11px 11px;
@@ -860,13 +866,16 @@ ol.rank li:nth-child(3) .rk{
 }
 .rail-art2{
   display:block;
-  position:relative
+  position:relative;
+  aspect-ratio:16/10;
+  background:#eef4fb;
+  overflow:hidden
 }
 .rail-art2 img{
   width:100%;
   aspect-ratio:16/10;
   object-fit:cover;
-  height:auto
+  height:100%
 }
 .rail-new{
   position:absolute;
@@ -923,7 +932,7 @@ ol.rank li:nth-child(3) .rk{
   width:100%;
   aspect-ratio:16/10;
   object-fit:cover;
-  height:auto;
+  height:100%;
   border-radius:11px 11px 0 0
 }
 .gr-body{
@@ -1791,7 +1800,7 @@ footer.site .sns{
   display:-webkit-box;
   -webkit-box-orient:vertical;
   -webkit-line-clamp:2;
-  height:54px;
+  min-height:54px;
   overflow:hidden;
   padding:8px 10px;
   background:#fff;
