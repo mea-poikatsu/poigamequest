@@ -51,6 +51,24 @@ AUTOFIT_STRICT_CSS = (
  '.ghead h1{font-size:clamp(17px,4.8vw,19px)}'
  '.blk h3,.panel h2,.xmedia-cards h2{font-size:clamp(13.5px,3.8vw,15px)}'
  '.sec{margin-top:clamp(16px,5.6vw,22px)}'
+ # 実機崩れ修正2026-12-09: 早見表は画面幅へ押し込まず横スクロールで読ませる
+ '#targets table{min-width:760px;width:760px;table-layout:auto}'
+ '#targets th,#targets td{word-break:keep-all;overflow-wrap:normal;line-height:1.55;vertical-align:top}'
+ '#targets th:nth-child(1),#targets td:nth-child(1){min-width:96px}'
+ '#targets th:nth-child(2),#targets td:nth-child(2){min-width:150px}'
+ '#targets th:nth-child(3),#targets td:nth-child(3){min-width:132px}'
+ '#targets th:nth-child(4),#targets td:nth-child(4){min-width:300px}'
+ '#targets th:nth-child(5),#targets td:nth-child(5){min-width:150px}'
+ '.tscroll{scrollbar-width:thin}'
+ # 固定CTAが本文末尾・更新日・結論を覆わないよう下余白とアンカー余白を確保
+ 'html{scroll-padding-bottom:128px}'
+ 'body:has(.sticky-cta){padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}'
+ 'body:has(.sticky-cta) main{padding-bottom:28px}'
+ 'html.cta-js .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
+ 'html.cta-js.cta-on .sticky-cta{transform:none;visibility:visible}'
+ # 攻略メニューの現在地をインフロー側でも明示
+ '.topmenu-a .menu a.now,.topmenu-a .tm-menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
+ '.topmenu-a .menu a.now::after,.topmenu-a .tm-menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
 )
 
 
@@ -1237,10 +1255,12 @@ FLOW_STICKY_CTA_CSS = ("<style>"
 
 FLOW_STICKY_CTA_JS = ("<script>(function(){"
 "var c=document.getElementById('stickyCta');if(!c)return;"
+"document.documentElement.classList.add('cta-js');"
 "function upd(){var h=document.documentElement;"
 "var max=h.scrollHeight-h.clientHeight;"
 "var r=max>0?(h.scrollTop||document.body.scrollTop)/max:0;"
-"c.classList.toggle('alt',r>=0.5);}"
+"c.classList.toggle('alt',r>=0.5);"
+"document.documentElement.classList.toggle('cta-on',(h.scrollTop||document.body.scrollTop)>520);}"
 "window.addEventListener('scroll',upd,{passive:true});"
 "window.addEventListener('resize',upd);upd();})();</script>")
 
@@ -2106,11 +2126,19 @@ def static_menu_items(g):
  return items or None
 
 
-def unified_menu_html(items):
+def unified_menu_html(items, current_path=None):
  """静的ページと同じ見た目のメニュー（アイコン付きタイル）を組み立てる。"""
- tiles = ''.join(
-  f'<a href="{e(href)}"{" class=\"hot\"" if hot else ""}><span class="mi">{e(icon)}</span>{e(label)}</a>'
-  for href, icon, label, hot in items)
+ def _tile(href, icon, label, hot):
+  cls = []
+  if hot:
+   cls.append('hot')
+  now = bool(current_path) and href.rstrip('/') == current_path.rstrip('/')
+  if now:
+   cls.append('now')
+  c = f' class="{" ".join(cls)}"' if cls else ''
+  aria = ' aria-current="page"' if now else ''
+  return f'<a href="{e(href)}"{c}{aria}><span class="mi">{e(icon)}</span>{e(label)}</a>'
+ tiles = ''.join(_tile(href, icon, label, hot) for href, icon, label, hot in items)
  label = '<div class="menu-label">▼ 攻略メニュー ▼</div>'
  if len(items) <= 6:
   return f'<div class="topmenu-a">{label}<div class="menu">' + tiles + '</div></div>'
@@ -2148,7 +2176,7 @@ def top_menu_html(g, k, siblings):
  slug = g['slug']
  unified = static_menu_items(g)
  if unified:
-  return unified_menu_html(unified)
+  return unified_menu_html(unified, f"{BP}/games/{slug}/{k.get('topic_slug','')}/")
  tiles = [f'<a href="{BP}/games/{e(slug)}/"><span class="tml">攻略トップ</span></a>']
  for sib in siblings:
   if sib.get('static_page'):
@@ -3630,6 +3658,13 @@ def seo_finalize():
   text = re.sub(r'<!-- autofit-strict -->.*?<!-- /autofit-strict -->\n?', '', text, flags=re.S)
   if '</head>' in text:
    text = text.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
+  text = re.sub(r'<!-- cta-reveal -->.*?<!-- /cta-reveal -->\n?', '', text, flags=re.S)
+  if 'sticky-cta' in text and '</body>' in text:
+   _cta_js = ('<!-- cta-reveal --><script>(function(){var h=document.documentElement;'
+              'h.classList.add("cta-js");function u(){h.classList.toggle("cta-on",'
+              '(h.scrollTop||document.body.scrollTop)>520);}'
+              'window.addEventListener("scroll",u,{passive:true});u();})();</script><!-- /cta-reveal -->\n')
+   text = text.replace('</body>', _cta_js + '</body>', 1)
   # 部品カタログ60形・基幹34形 共通部品（2026-12-07）：全生成ページへ
   # assets/core-parts.css を読み込ませる（ブランド変数は同ファイル冒頭）。
   # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
@@ -3922,6 +3957,17 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  text, _mhn = re.subn(r'<header class="header">.*?</header>',
                       lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
  text = normalize_hero_layout(text, slug, hero_html)
+ # 現在地明示2026-12-09: インフロー攻略メニューの現在ページタイルへ now を付ける
+ if name != 'index.html':
+  _cur = re.escape(name)
+  def _now_sub(m):
+   tag, attrs = m.group(0), m.group(1) or ''
+   if 'now' in attrs:
+    return tag
+   if 'class="' in attrs:
+    return tag.replace('class="', 'class="now ', 1).replace('>', ' aria-current="page">', 1)
+   return tag.replace('>', ' class="now" aria-current="page">', 1)
+  text = re.sub(r'<a href="(?:\./)?' + _cur + r'"([^>]*)>', _now_sub, text, count=1)
  full_title = re.search(r'<title>(.*?)</title>', text, re.S).group(1).strip()
  _normalized = normalize_title(full_title)
  if _normalized != full_title:
