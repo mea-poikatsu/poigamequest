@@ -28,7 +28,7 @@ override = """<style>
 .svc-logo img{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center}
 .kv{overflow:hidden}
 .kv img,.kv-link img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
-.fig{overflow:hidden;border-radius:10px}
+.fig{aspect-ratio:auto!important;overflow:visible!important;border-radius:10px}
 .fig img{width:100%;height:auto!important;aspect-ratio:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
 img{max-width:100%}
 .camp-grid{align-items:start}
