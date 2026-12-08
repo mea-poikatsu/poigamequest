@@ -57,7 +57,22 @@ header{background:linear-gradient(90deg,var(--deep),var(--ac) 58%,var(--ac2));bo
 .drawer{display:none;background:#fff;border-top:1px solid #e6ebf3;box-shadow:0 16px 30px rgba(20,35,70,.18)}
 .drawer.open{display:block}.drawer nav{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:auto;padding:12px 14px}
 .drawer a{background:#f3f6fb;border-radius:999px;padding:9px 14px;text-decoration:none}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}.toc a{display:block;border:1px solid #cfd8e6;border-radius:10px;padding:10px 12px;font-weight:700;color:var(--deep);text-decoration:none;background:#f4f9ff;overflow-wrap:anywhere}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}.tile{display:block;border:2px solid var(--ac);border-radius:14px;padding:14px 12px;font-weight:900;color:var(--deep);text-decoration:none;background:linear-gradient(180deg,#eaf6ff,#fff);overflow-wrap:anywhere}.tile small{display:block;font-weight:600;color:#667085;margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}.chip{border:1px solid #cfd8e6;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;max-width:100%}.more{display:inline-block;margin-top:12px;font-weight:900;color:var(--deep)}</style></head><body>
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:8px}.toc a{display:block;border:1px solid #cfd8e6;border-radius:10px;padding:10px 12px;font-weight:700;color:var(--deep);text-decoration:none;background:#f4f9ff;overflow-wrap:anywhere}.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}.tile{display:block;border:2px solid var(--ac);border-radius:14px;padding:14px 12px;font-weight:900;color:var(--deep);text-decoration:none;background:linear-gradient(180deg,#eaf6ff,#fff);overflow-wrap:anywhere}.tile small{display:block;font-weight:600;color:#667085;margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 8px}.chip{border:1px solid #cfd8e6;background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;max-width:100%}.more{display:inline-block;margin-top:12px;font-weight:900;color:var(--deep)}
+/* 細部仕上げ 2026-12-08: アンカー隠れ・バッジ重なり防止 */
+html{scroll-padding-top:96px}
+section[id],.card[id]{scroll-margin-top:96px}
+.item{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.item>b{display:block;max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.item .amt{display:block;width:fit-content;max-width:100%;margin-top:10px;clear:both;position:relative;z-index:1}
+.item .muted{max-width:100%;overflow-wrap:anywhere}
+.ranksec .item>b{padding-right:4px}
+.pickup{padding-top:22px}
+.pickup .band{padding-right:76px}
+.pickup .amt{display:inline-block}
+.tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){html{scroll-padding-top:88px}section[id],.card[id]{scroll-margin-top:88px}.pickup .band{padding-right:64px}.amt{font-size:20px}}
+</style></head><body>
 <header><div class="hd"><span class="logo">POIGAMEQUEST</span><span class="tag">ポイ活ゲーム攻略<br>Wiki</span><button class="menu" id="menubtn" aria-expanded="false" aria-controls="drawer">メニュー</button></div><div class="drawer" id="drawer"><nav><a href="#search">ゲーム検索</a><a href="#rank">ランキング</a><a href="#sites">主要ポイントサイト</a><a href="https://mea-poikatsu.github.io/poigamequest/games/">全ゲーム一覧</a></nav></div></header>
 <main class="wrap"><div class="hero"><img src="https://mea-poikatsu.github.io/poigamequest/preview-20261208/s02-hero-brand.jpg" alt="POIGAMEQUESTのキービジュアル"></div>
 <section class="card"><h1>ポイ活ゲーム攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」</h1>
