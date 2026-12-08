@@ -4133,6 +4133,18 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
              '.row img{width:min(86px,21.9vw);height:auto;aspect-ratio:86/64}'
              '.ghead img{width:min(54px,13.7vw);height:auto;aspect-ratio:1}'
              '</style>\n')
+ # 個タイトル統一（2026-12-09）：static-perfect のインラインCSSは版が
+ # 複数あるため、見出し・節余白・lead・ヒーロー比率だけをビルド時注入で
+ # 全個タイトル共通へ寄せる（色は各タイトルのまま、文面・数値は不変）。
+ inject += ('<style>'
+            'main .sec{margin:0 0 14px}'
+            'main h2{font-size:16px;line-height:1.4;margin:0 0 10px}'
+            'main .lead{font-size:13.5px;line-height:1.7}'
+            'main img{max-width:100%}'
+            '.keyart img{width:100%;aspect-ratio:2.15/1;object-fit:cover}'
+            '</style>\n')
+ if slug in ('puzzles-and-survival', 'bingo-blitz'):
+  inject += '<style>.fig.hero-art img{aspect-ratio:auto}</style>\n'
  inject += f'<style>{ADMAX_CSS}</style>\n'
  text = text.replace('</head>', inject + '</head>', 1)
  text = text.replace('</header>', '</header>\n<main>', 1)
@@ -4142,11 +4154,28 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  text = text.replace('<footer', (bottom_band + '\n' if bottom_band else '') + admax_slot() + '\n</main>\n<footer', 1)
  if bottom_band and not _has_footer:
   text = text.replace('</body>', bottom_band + '\n</body>', 1)
- # 案件リンクの中間帯：概要（lead）の直後＝本文の前半の区切りに置く
+ # 案件リンクの中間帯：結論leadの直後＝本文の前半の区切りに置く。
+ # 結論leadが無い個タイトルは最初の節（ポイ活案件）の直後に置き、
+ # leadの位置のばらつきで招待ボックスが後半へ流れるのを防ぐ。
  if middle_band:
-  lm = re.search(r'<p class="lead">.*?</p>', text, re.S)
-  if lm:
-   text = text[:lm.end()] + '\n' + middle_band + '\n' + text[lm.end():]
+  lm = (re.search(r'<p class="lead">\s*結論：.*?</p>', text, re.S) if name == 'index.html' else None)
+  lm = lm or re.search(r'<p class="lead">.*?</p>', text, re.S)
+  _pos = None
+  if lm and '結論：' in lm.group(0):
+   _pos = lm.end()
+  else:
+   _sm = re.search(r'<section[\s>]', text) if name == 'index.html' else None
+   if _sm:
+    _depth = 0
+    for _tm in re.finditer(r'</?section[\s>]', text[_sm.start():]):
+     _depth += -1 if _tm.group(0).startswith('</') else 1
+     if _depth == 0:
+      _pos = _sm.start() + _tm.end()
+      break
+   if _pos is None and lm:
+    _pos = lm.end()
+  if _pos is not None:
+   text = text[:_pos] + '\n' + middle_band + '\n' + text[_pos:]
 
  def perfect_resolver(src):
   if src.startswith('img/'):
