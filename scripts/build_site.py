@@ -76,6 +76,8 @@ AUTOFIT_STRICT_CSS = (
  # 表: 3列以上は画面幅へ押し込まず横スクロール（カタログ .table-wrap 600px）。
  # 2列のスペック表は画面内に収める。#targets は上の760px指定が優先される。
  '.tscroll,.autofit-table-wrap,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}'
+ # 修復2026-12-09: 4列以上の表は画面幅へ押し込まず、枠内横スクロールで全部読める形（本文・カードは1列のまま）
+ 'table.tbl-wide{min-width:600px}'
  # grid: 固定列数でも minmax(0,1fr) で潰れ・はみ出しを防ぐ
  '@media(max-width:767px){.menu,.tm-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}'
  '.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
@@ -118,14 +120,25 @@ def wrap_tables_autofit(text):
   def handle_starttag(self, tag, attrs):
    cls = (dict(attrs).get('class') or '') + ' ' + (dict(attrs).get('style') or '')
    wrapped = False
+   if tag in ('th', 'td'):
+    for e in reversed(self.stack):
+     if e[0] == 'table':
+      if e[3] is not None and e[4] == 1:
+       e[3] += 1
+      break
+   if tag == 'tr':
+    for e in reversed(self.stack):
+     if e[0] == 'table':
+      e[4] += 1
+      break
    if tag == 'table':
-    anc_cls = ' '.join(c for _t, c, _w in self.stack)
-    anc_table = any(t == 'table' for t, _c, _w in self.stack)
+    anc_cls = ' '.join(c for _t, c, _w, *_r in self.stack)
+    anc_table = any(t == 'table' for t, _c, _w, *_r in self.stack)
     if not anc_table and not re.search(r'(?:tscroll|autofit-table-wrap|table-wrap|tbl-wrap|overflow-x\s*:\s*(?:auto|scroll))', anc_cls):
      inserts.append((self._offset(), '<div class="autofit-table-wrap">'))
      wrapped = True
    if tag not in void:
-    self.stack.append((tag, cls, wrapped))
+    self.stack.append([tag, cls, wrapped, 0 if tag == 'table' else None, 0, self._offset() if tag == 'table' else None])
 
   def handle_startendtag(self, tag, attrs):
    pass
@@ -135,6 +148,15 @@ def wrap_tables_autofit(text):
     if self.stack[i][0] == tag:
      popped = self.stack[i:]
      del self.stack[i:]
+     if tag == 'table' and popped and popped[0][3] and popped[0][3] >= 4 and 'tbl-wide' not in popped[0][1]:
+      _s = popped[0][5]; _e = text.find('>', _s)
+      _tag = text[_s:_e]
+      if 'class="' in _tag:
+       inserts.append((_s + _tag.index('class="') + 7, 'tbl-wide '))
+      elif "class='" in _tag:
+       inserts.append((_s + _tag.index("class='") + 7, 'tbl-wide '))
+      else:
+       inserts.append((_s + 6, ' class="tbl-wide"'))
      if tag == 'table' and popped and popped[0][2]:
       end = text.find('>', self._offset())
       if end >= 0:
