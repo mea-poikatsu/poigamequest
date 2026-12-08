@@ -72,6 +72,52 @@ section[id],.card[id]{scroll-margin-top:96px}
 .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .tbl th,.tbl td{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:480px){html{scroll-padding-top:88px}section[id],.card[id]{scroll-margin-top:88px}.pickup .band{padding-right:64px}.amt{font-size:20px}}
+
+/* 縦並び解消 2026-12-08: 2列グリッド・横レール・タイル */
+.wrap{max-width:1180px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid>.item:first-child{grid-column:span 2}
+.item{padding:16px 12px 12px}
+.item b{font-size:14px}
+.item .amt{font-size:16px;line-height:1.4;padding:4px 8px}
+.item .muted{font-size:12px}
+.item:nth-child(4n+2){background:linear-gradient(160deg,#fff,#eef6ff)}
+.item:nth-child(4n+3){background:linear-gradient(160deg,#fff,#fff6e8)}
+.item:nth-child(4n){background:linear-gradient(160deg,#fff,#ffeef2)}
+.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.step{padding:12px 8px;font-size:13px;font-weight:700;text-align:center}
+.step i{margin:0 auto 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{padding:12px 8px;text-align:center;font-size:13px}
+.stat b{font-size:24px}
+.hotlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hotlist li{border:0;border-radius:16px;padding:12px;background:linear-gradient(160deg,#fff,#fff6e8);box-shadow:0 10px 22px rgba(20,35,70,.13);align-content:start}
+.hotlist li:first-child{grid-column:span 2;background:linear-gradient(120deg,#fff3c4,#fff)}
+.hotlist .amt{font-size:16px}
+.shelf,.toc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+.shelf::-webkit-scrollbar,.toc::-webkit-scrollbar,.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.tile{flex:0 0 42%;scroll-snap-align:start;min-height:92px}
+.toc a{flex:0 0 auto;scroll-snap-align:start;white-space:nowrap}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}
+.chip{flex:0 0 auto}
+.ranksec .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.ranksec .item{flex:0 0 62%;scroll-snap-align:start}
+.rel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rel a{text-align:center}
+.code{gap:6px}.code code{padding:8px 6px;font-size:13px}.copy{padding:9px 10px;font-size:13px}
+.card{padding:16px 14px}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid>.item:first-child{grid-column:span 2}
+ .hotlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .tile{flex-basis:24%}
+ .ranksec .item{flex-basis:31%}
+}
+@media(min-width:1024px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hotlist{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .hotlist li:first-child{grid-column:span 1}
+}
 </style></head><body>
 <header><div class="hd"><span class="logo">POIGAMEQUEST</span><span class="tag">ポイ活ゲーム攻略<br>Wiki</span><button class="menu" id="menubtn" aria-expanded="false" aria-controls="drawer">メニュー</button></div><div class="drawer" id="drawer"><nav><a href="#search">ゲーム検索</a><a href="#rank">ランキング</a><a href="#sites">主要ポイントサイト</a><a href="https://mea-poikatsu.github.io/poigamequest/games/">全ゲーム一覧</a></nav></div></header>
 <main class="wrap"><div class="hero"><img src="https://mea-poikatsu.github.io/poigamequest/preview-20261208/s02-hero-brand.jpg" alt="POIGAMEQUESTのキービジュアル"></div>
