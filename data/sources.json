@@ -6345,5 +6345,16 @@
   "checked_at": "2026-12-09",
   "conditions": "App Store公式説明で、ローグライクバトルはプレイごとにスキルとイベントが変化し戦況に合わせてビルドを組み立てること、育成・装備・宝物・騎乗の育成要素、ゲームを閉じている間も武将が自動育成しログインで報酬を得られることを確認。既存source s220と同一URL。",
   "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+},
+{
+  "source_id": "s607",
+  "source_type": "公式",
+  "publisher": "Google Play",
+  "title": "ザ・グランドマフィア｜Google Play",
+  "url": "https://play.google.com/store/apps/details?id=com.yottagames.gameofmafiajp&hl=ja&gl=JP",
+  "published_at": "",
+  "checked_at": "2026-12-09",
+  "conditions": "Google Play公式説明で、組織を形成して産業を発展させること、組織メンバーと協力すること、別荘をレベルアップし隊員を訓練し産業へ投資してファミリーを拡大することを確認。",
+  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
 }
 ]
