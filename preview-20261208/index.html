@@ -931,6 +931,41 @@ html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-them
 .tile-cap b{word-break:normal;overflow-wrap:break-word}
 h2,.camp-title{word-break:keep-all;overflow-wrap:break-word}
 body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+/* 実機NG修正4 2026-12-08: 白背景濃色/濃紺背景白を明示・固定重なり・NEW枠内・画像全体収まり・キャンペーン語中折り返し */
+.pop-card,.ag-cell,.car-card,.rail-card,.gr-card,.rail-card2,html[data-theme="dark"] .pop-card,html[data-theme="dark"] .ag-cell,html[data-theme="dark"] .car-card,html[data-theme="dark"] .rail-card,html[data-theme="dark"] .gr-card,html[data-theme="dark"] .rail-card2{background:#fff!important;color:#172B49!important}
+.pop-main,.pop-main>span:first-of-type,.rail-main,.rail-main2,.rail-name,.rail-name2,.gr-name,.ag-name,html[data-theme="dark"] .pop-main,html[data-theme="dark"] .pop-main>span:first-of-type,html[data-theme="dark"] .rail-main,html[data-theme="dark"] .rail-main2,html[data-theme="dark"] .rail-name,html[data-theme="dark"] .rail-name2,html[data-theme="dark"] .gr-name,html[data-theme="dark"] .ag-name{color:#172B49!important}
+.rail-sub,.gr-sub,.car-meta,html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-theme="dark"] .car-meta{color:#52657C!important}
+.mini-pt,.ag-pt,html[data-theme="dark"] .mini-pt,html[data-theme="dark"] .ag-pt,html[data-theme="dark"] .pop-card .mini-pt{color:#1D5FA8!important}
+.car-name{color:#fff!important}
+.tile-cap{background:#fff;color:#172B49;word-break:keep-all;overflow-wrap:break-word;line-break:strict;font-size:13px;line-height:1.5}
+.tile-cap b{word-break:keep-all;overflow-wrap:break-word}
+h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
+.car-art,.rail-art,.rail-art2,.gr-art{background:#fff;overflow:hidden}
+.car-art img,.rail-art img,.rail-art2 img,.gr-art img{object-fit:contain!important;object-position:center}
+.fig img{object-fit:contain!important;height:auto!important}
+.rail{padding-top:10px}
+.rail-new,.gr-new{top:8px;right:8px;left:auto;bottom:auto;z-index:3}
+.gr-new{width:36px;height:36px}
+.rail-wrap{padding-right:52px}
+.rail-next{width:44px;height:44px;right:4px;z-index:6;font-size:18px}
+.mh-totop{width:40px;height:40px;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);z-index:58}
+.mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);max-width:calc(100vw - 96px);min-height:48px;overflow:hidden}
+.mh-pill a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.car-art,.rail-art,.rail-art2,.gr-art{aspect-ratio:16/9}
+.rail{align-items:stretch;gap:12px}
+.rail>.car-card{flex-basis:min(272px,78vw);width:min(272px,78vw)}
+.rail>.rail-card{flex-basis:min(216px,72vw);width:min(216px,72vw)}
+.rail>.gr-card{flex-basis:min(186px,68vw);width:min(186px,68vw)}
+.rail>.rail-card2{flex-basis:min(168px,62vw);width:min(168px,62vw)}
+.car-name,.rail-name,.rail-name2,.gr-name{font-size:15px;line-height:1.4}
+.rail-sub,.gr-sub,.car-meta{font-size:13px;line-height:1.5}
+.pop-main>span:first-of-type,.ag-name{font-size:13px;line-height:1.4}
+.bd,.svc-badge,.car-pt,.rail-new{min-height:24px;height:24px;font-size:13px;line-height:1;padding:2px 8px;box-sizing:border-box}
+.guide-btn{min-height:44px;height:44px;font-size:15px;border-radius:9px}
+.guide-btn.coin{min-height:48px;height:48px;font-size:16px;border-radius:14px}
+.pop-card .guide-btn{height:44px;min-height:44px;font-size:13px}
+.car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border-radius:14px}
+body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 </style>
 </body>
 </html>
