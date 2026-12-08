@@ -69,6 +69,9 @@ AUTOFIT_STRICT_CSS = (
  # 攻略メニューの現在地をインフロー側でも明示
  '.topmenu-a .menu a.now,.topmenu-a .tm-menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
  '.topmenu-a .menu a.now::after,.topmenu-a .tm-menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
+ # 攻略メニュー固定化2026-12-09: topmenu-a外の静的メニューでも現在地だけ強調
+ '.menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
+ '.menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
 )
 
 
@@ -1379,7 +1382,14 @@ def flow_sticky_menu_html(g, ks, cs, icons, current_path, toc_entries=None, pane
  経路Aと同一形式）。メニュー項目が無い／アイコンが無いゲームでは出さない
  （経路A・適用器のスキップ条件と同一）。パネルの並びは .sm-toc（ゲーム
  トップのみ・先頭）→ メニュータイル → D2 チップ列。"""
- items = flow_menu_items(g, ks, cs)
+ # 攻略メニュー固定化2026-12-09: 追跡バーもインフローと同じ正本
+ # （ゲームトップのメニュー）を使い、ページごとに項目・順番を替えない
+ _canon = static_menu_items(g)
+ if _canon:
+  items = [{'path': href, 'icon': icon, 'label': label, 'hot': hot}
+           for href, icon, label, hot in _canon]
+ else:
+  items = flow_menu_items(g, ks, cs)
  icon = icon_url(icons, g['game_id']) if icons else ''
  if not items or not icon:
   return ''
@@ -1388,11 +1398,16 @@ def flow_sticky_menu_html(g, ks, cs, icons, current_path, toc_entries=None, pane
   cls = []
   if it.get('hot'):
    cls.append('hot')
-  if it['path'] == current_path:
+  _p = it['path']
+  if _p == current_path or _p == BP + current_path:
    cls.append('now')
+   aria = ' aria-current="page"'
+  else:
+   aria = ''
   c = f' class="{" ".join(cls)}"' if cls else ''
   mi = f'<span class="mi">{e(it["icon"])}</span>' if it.get('icon') else ''
-  return f'<a href="{BP}{e(it["path"])}"{c}>{mi}{e(it["label"])}</a>'
+  href = _p if _p.startswith((BP + '/', 'http://', 'https://')) else BP + _p
+  return f'<a href="{e(href)}"{c}{aria}>{mi}{e(it["label"])}</a>'
 
  panel = []
  if toc_entries:
@@ -2105,7 +2120,9 @@ def menu_label(k):
 
 def static_menu_items(g):
  """静的ゲーム（page_mode=static）のトップが持つ攻略メニュー項目を読み取る。
- 静的ページと攻略ページでメニューを統一するため（提案3・2026-11-27）。
+ これがそのタイトル内の攻略メニューの正本で、全ページ（インフロー・
+ 追跡バー・生成トピック・条件ページ）は項目・順番をこの順に固定し、
+ 現在地だけを強調する（2026-12-09 本人指摘「メニューが入れ替わる」）。
  戻り値は (href, icon, label, hot) のリスト。読み取れなければ None。"""
  if g.get('page_mode') != 'static':
   return None
@@ -2113,18 +2130,94 @@ def static_menu_items(g):
  if not path.exists():
   return None
  h = path.read_text(encoding='utf-8')
+ # 追跡バー側の複製ではなく、最初に出るインフロー側メニューを正本にする
  m = re.search(r'<div class="menu(?: folded)?"[^>]*>(.*?)</div>', h, re.S)
  if not m:
   return None
  items = []
- for href, attrs, icon, label in re.findall(r'<a href="([^"]+)"([^>]*)><span class="mi">([^<]*)</span>([^<]*)</a>', m.group(1)):
+ seen = set()
+ for href, attrs, inner in re.findall(r'<a href="([^"]+)"([^>]*)>(.*?)</a>', m.group(1), re.S):
+  mi = re.search(r'<span class="mi">([^<]*)</span>', inner)
+  icon = mi.group(1) if mi else ''
+  label = re.sub(r'<[^>]+>', '', inner).strip()
+  if icon and label.startswith(icon):
+   label = label[len(icon):].strip()
+  if not label:
+   continue
   if href.startswith('#'):
    href = f"{BP}/games/{g['slug']}/{href}"
   elif not href.startswith(('/', 'http://', 'https://', 'mailto:', 'tel:')):
    href = f"{BP}/games/{g['slug']}/{href}"
+  if href in seen:
+   continue
+  seen.add(href)
   items.append((href, icon, label, 'hot' in attrs))
  return items or None
 
+
+def _menu_tiles_html(items, slug, name):
+ """正本メニューを静的ページ用の相対リンクのタイル列にする。
+ 項目・順番は正本のまま、現在ページのタイルだけ now を付ける。"""
+ prefix = f"{BP}/games/{slug}/"
+ tiles = []
+ for href, icon, label, hot in items:
+  rel = href[len(prefix):] if href.startswith(prefix) else href
+  if rel.startswith('#'):
+   rel = rel if name == 'index.html' else 'index.html' + rel
+  elif rel == '':
+   rel = 'index.html'
+  now = (name != 'index.html' and rel == name)
+  cls = []
+  if hot:
+   cls.append('hot')
+  if now:
+   cls.append('now')
+  c = ' class="' + ' '.join(cls) + '"' if cls else ''
+  aria = ' aria-current="page"' if now else ''
+  tiles.append(f'<a href="{e(rel)}"{c}{aria}><span class="mi">{e(icon)}</span>{e(label)}</a>')
+ return ''.join(tiles)
+
+
+_MENU_TOGGLE_HTML = ('<button type="button" class="menu-toggle" id="menuToggle" '
+                     'aria-expanded="false">もっと見る ▼</button>'
+                     "<script>(function(){var tg=document.getElementById('menuToggle'),"
+                     "mg=document.getElementById('menuGrid');"
+                     "tg.addEventListener('click',function(){var f=mg.classList.toggle('folded');"
+                     "tg.textContent=f?'もっと見る ▼':'閉じる ▲';"
+                     "tg.setAttribute('aria-expanded',String(!f));});})();</script>")
+
+
+def normalize_static_menus(text, slug, name, items):
+ """静的ページ内に手写しされた攻略メニュー（インフロー・追跡バー）を
+ 正本（ゲームトップの項目・順番）へ全て置き換える。もっと見るの内側も
+ 正本順のままで、現在地だけ強調する（2026-12-09）。"""
+ if not items:
+  return text
+ tiles = _menu_tiles_html(items, slug, name)
+ sm = text.find('<div class="sticky-menu"')
+ sm_end = _div_close_end(text, sm) if sm >= 0 else -1
+ matches = [m for m in re.finditer(r'<div class="menu(?: folded)?"[^>]*>(.*?)</div>', text, re.S)
+            if '<a ' in m.group(1) and '<div' not in m.group(1)]
+ for m in reversed(matches):
+  in_sticky = sm >= 0 and sm <= m.start() < sm_end
+  if in_sticky:
+   repl = f'<div class="menu">{tiles}</div>'
+   text = text[:m.start()] + repl + text[m.end():]
+   continue
+  if len(items) > 6:
+   repl = f'<div class="menu folded" id="menuGrid">{tiles}</div>'
+   tail = text[m.end():m.end() + 700]
+   if 'menu-toggle' not in tail:
+    repl += _MENU_TOGGLE_HTML
+  else:
+   repl = f'<div class="menu">{tiles}</div>'
+   # 6件以下では折りたたみ自体を外す（直後のトグル＋スクリプトも除去）
+   tm = re.match(r'\s*<button type="button" class="menu-toggle"[^>]*>.*?</button>'
+                 r'(?:<script>.*?</script>)?', text[m.end():], re.S)
+   if tm:
+    text = text[:m.end()] + text[m.end() + tm.end():]
+  text = text[:m.start()] + repl + text[m.end():]
+ return text
 
 def unified_menu_html(items, current_path=None):
  """静的ページと同じ見た目のメニュー（アイコン付きタイル）を組み立てる。"""
@@ -2176,7 +2269,9 @@ def top_menu_html(g, k, siblings):
  slug = g['slug']
  unified = static_menu_items(g)
  if unified:
-  return unified_menu_html(unified, f"{BP}/games/{slug}/{k.get('topic_slug','')}/")
+  _ts = str(k.get('topic_slug') or '').strip('/')
+  _cur = f"{BP}/games/{slug}/{_ts}/" if _ts else f"{BP}/games/{slug}/"
+  return unified_menu_html(unified, _cur)
  tiles = [f'<a href="{BP}/games/{e(slug)}/"><span class="tml">攻略トップ</span></a>']
  for sib in siblings:
   if sib.get('static_page'):
@@ -2397,16 +2492,21 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
  # 末尾の攻略メニュー導線（PARTS_SPEC §7 menu_full の経路B側実装）。
  # conditions ページは関連ページ節を持たないため、末尾に同ゲームの
  # 主要ページへのリンク列を置き、行き止まりを作らない
- menu_links = [f'<li><a href="{BP}/games/{e(slug)}/">{e(title)}のポイ活攻略</a></li>']
- for k in (ks or []):
-  if not k.get('static_page'):
-   menu_links.append(f'<li><a href="{BP}/games/{e(slug)}/{e(k["topic_slug"])}/">{e(topic_title(k))}</a></li>')
+ _canon = static_menu_items(g)
+ if _canon:
+  menu_links = [f'<li><a href="{e(href)}">{e(label)}</a></li>'
+                for href, _icon, label, _hot in _canon]
+ else:
+  menu_links = [f'<li><a href="{BP}/games/{e(slug)}/">{e(title)}のポイ活攻略</a></li>']
+  for k in (ks or []):
+   if not k.get('static_page'):
+    menu_links.append(f'<li><a href="{BP}/games/{e(slug)}/{e(k["topic_slug"])}/">{e(topic_title(k))}</a></li>')
  menu_sec = ('<section class="panel"><h2>攻略メニュー</h2><ul class="clean">'
              + ''.join(menu_links) + '</ul></section>')
  body = ('<main class="wrap">' + breadcrumb(crumbs)
          + f'<h1>{e(title)}のポイ活達成条件・確認記録</h1>'
          + game_hero_html(g)
-         + top_menu_html(g, {}, ks or [])
+         + top_menu_html(g, {'topic_slug': 'conditions'}, ks or [])
          + flow_quick_links_block(g, current_path, with_css=True)
          + '<p>掲載サービスごとの達成条件と確認記録を、情報源・確認日・バージョンを区別して整理します。サービスや時期によって条件は異なります。'
          + caution + '</p>'
@@ -3920,7 +4020,7 @@ _ACC_BIND_RE = re.compile(
 
 
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
-                         middle_band='', bottom_band=''):
+                         middle_band='', bottom_band='', menu_items=None):
  # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
  text = resolve_campaign_tokens(text, strict=True)
  # 情報提供待ち削減（2026-12-07）：CSSコメント内の表示文言反復は計測ノイズ
@@ -3957,8 +4057,11 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  text, _mhn = re.subn(r'<header class="header">.*?</header>',
                       lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
  text = normalize_hero_layout(text, slug, hero_html)
+ # 攻略メニュー固定化2026-12-09: 手写しメニューを正本の項目・順番へ置換
+ if menu_items:
+  text = normalize_static_menus(text, slug, name, menu_items)
  # 現在地明示2026-12-09: インフロー攻略メニューの現在ページタイルへ now を付ける
- if name != 'index.html':
+ if not menu_items and name != 'index.html':
   _cur = re.escape(name)
   def _now_sub(m):
    tag, attrs = m.group(0), m.group(1) or ''
@@ -4492,6 +4595,7 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
  if slug == 'fortivale-defenders':
   hero_html = (f'<figure class="keyart"><img src="{BP}/img/og-fortivale-defenders.webp" '
                'alt="フォーティヴェイルの勇者のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
+ menu_items = static_menu_items(g)
  paths = []
  for txt in sorted(src_dir.glob('*.html.txt')):
   name = txt.name[:-4]
@@ -4501,7 +4605,7 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
   mid_band = invite_box_html(g, cs, placement='middle', with_style=False)
   bot_band = campaign_band_html(g, cs, placement='bottom', with_style=False)
   out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html,
-                             middle_band=mid_band, bottom_band=bot_band)
+                             middle_band=mid_band, bottom_band=bot_band, menu_items=menu_items)
   if name == 'conditions.html':
    out = stackbar_for_steptables(tabify_step_lists(out))
   if name == 'faq.html':
