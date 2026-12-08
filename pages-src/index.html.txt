@@ -618,7 +618,7 @@ section[id]{scroll-margin-top:58px}
 <section class="blk">
   <div class="nl">
     <p>新しいゲーム案件と条件変更を、週1回まとめて受け取る<br><strong>ポイクエ通信（無料ニュースレター）</strong></p>
-    <a href="https://mea-poikatsu.github.io/poinavia/">登録ページへ</a>
+    <a href="https://mea-poikatsu.github.io/poinavia/?utm_source=poigamequest&utm_medium=internal&utm_campaign=cross-site&utm_content=footer">登録ページへ</a>
   </div>
 </section>
 
@@ -639,7 +639,7 @@ section[id]{scroll-margin-top:58px}
     <a href="https://mea-poikatsu.github.io/poigamequest/how-to-read/">案件条件の見方</a>
     <a href="https://mea-poikatsu.github.io/poigamequest/editorial-policy/">編集方針</a>
     <a href="https://mea-poikatsu.github.io/poigamequest/about/">このサイトについて</a>
-    <a href="https://mea-poikatsu.github.io/poilinka/">紹介コード掲示板 POILINKA</a>
+    <a href="https://mea-poikatsu.github.io/poilinka/?utm_source=poigamequest&utm_medium=internal&utm_campaign=cross-site&utm_content=footer">紹介コード掲示板 POILINKA</a>
   </div>
   <div class="sns">
     <a href="https://x.com/Boukansaizin000">X（@Boukansaizin000）</a>
