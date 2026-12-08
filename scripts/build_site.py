@@ -3520,6 +3520,38 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '<script>/* s02-theme-fixed-light */(function(){var r=document.documentElement;function fix(){if(r.getAttribute("data-theme")!=="light")r.setAttribute("data-theme","light");document.querySelectorAll(".theme-toggle,[data-mh-theme]").forEach(function(b){b.remove();});}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:["data-theme"]});document.addEventListener("DOMContentLoaded",fix);})();</script>\n'
   )
   text = text.replace('</head>', _fix + '</head>', 1) if '</head>' in text else text.replace('</body>', _fix, 1)
+  _fail = (
+   '<style id="s02-fail-fix-20261208">\\n'
+   '/* 判定FAIL修正 R-01..R-05 注意9-15: body末尾で後段CSSより後に効かせる */\\n'
+   'body .popgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;grid-auto-rows:auto;align-items:stretch}\\n'
+   'body .allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;grid-auto-rows:auto;align-items:stretch}\\n'
+   'body .popgrid .pop-card,body .allgrid .ag-cell{display:flex;flex-direction:column;height:auto;min-width:0;overflow:visible;background:#fff;color:#172B49}\\n'
+   'body .popgrid .pop-card{padding:8px 6px}\\n'
+   'body .allgrid .ag-cell{padding:6px 1px}\\n'
+   'body .popgrid .pop-main{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0}\\n'
+   'body .popgrid .pop-main>span:first-of-type,body .allgrid .ag-name{display:block;width:100%;min-width:0;height:auto;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;line-height:1.35;overflow-wrap:anywhere;word-break:break-word;color:#172B49}\\n'
+   'body .popgrid .pop-main>span:first-of-type{font-size:12px}\\n'
+   'body .allgrid .ag-name{font-size:11px}\\n'
+   'body .popgrid .mini-pt,body .allgrid .ag-pt{display:block;width:100%;min-width:0;height:auto;min-height:0;overflow:visible;white-space:nowrap;word-break:keep-all;text-align:center;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:#1D5FA8}\\n'
+   'body .popgrid .mini-pt{font-size:clamp(10px,2.7vw,12px)}\\n'
+   'body .allgrid .ag-pt{font-size:clamp(8px,2.1vw,9.5px)}\\n'
+   'body .camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-rows:auto;align-items:start}\\n'
+   'body .camp-grid a.camp-tile{display:flex;flex-direction:column;height:auto;min-width:0;overflow:hidden;background:#fff;color:#172B49}\\n'
+   'body .camp-grid a.camp-tile img.camp-tile-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;flex:0 0 auto}\\n'
+   'body .camp-grid a.camp-tile span.tile-cap{display:block;height:auto;min-height:0;max-height:none;overflow:visible;-webkit-line-clamp:unset;flex:0 0 auto;padding:8px 10px;background:#fff;color:#172B49;font-size:12.5px;line-height:1.45;overflow-wrap:break-word}\\n'
+   'body .mh-pill{left:12px;right:auto;bottom:calc(58px + env(safe-area-inset-bottom));max-width:calc(100vw - 124px);height:44px;min-height:44px;box-sizing:border-box;z-index:57}\\n'
+   'body .mh-pill a{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\\n'
+   'body .mh-totop{right:12px;bottom:calc(58px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:58}\\n'
+   'body{padding-bottom:calc(112px + env(safe-area-inset-bottom))}\\n'
+   'body .blk{margin:10px 0}\\n'
+   'body .blk.cp-card{padding:12px}\\n'
+   'body .ad-slot{margin:6px 0;min-height:0}\\n'
+   'body .ad{padding:6px 10px}\\n'
+   'body .car-body,body .rail-body,body .gr-body,body .rail-body2{padding:10px}\\n'
+   '</style>\\n'
+  )
+  if 's02-fail-fix-20261208' not in text:
+   text = text.replace('</body>', _fail + '</body>', 1) if '</body>' in text else text + _fail
  return text
 
 
