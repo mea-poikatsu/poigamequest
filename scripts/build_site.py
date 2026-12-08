@@ -485,8 +485,8 @@ MH_CSS = ('<style>'
 '.game-art{aspect-ratio:auto!important;height:auto!important}'
 '.svc-logo img{width:100%!important;height:100%!important;object-fit:contain!important}'
 '.keyart img,.fig.hero-art img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}'
-'.fig{aspect-ratio:auto!important;overflow:visible!important}'
-'.fig img{width:100%;height:auto!important;object-fit:contain!important}'
+'.fig{display:block!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important}'
+'.fig img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}'
 ':root{--mh-h:93px;--pq-navy:#172B49;--pq-sky:#2EA3F2;--pq-blue:#3977B8;--pq-deep:#1B5FC1;--pq-gold:#F5B800;--pq-cta:#FF6900;--pq-tint:#EAF2FC}'
 '.mh{position:sticky;top:0;z-index:90;background:#fff;box-shadow:0 1px 5px rgba(23,43,73,.16)}'
 '.mh-band{display:flex;align-items:center;gap:6px;padding:7px 10px 6px;background:linear-gradient(90deg,#172B49,#3977B8);color:#fff}'
@@ -3616,7 +3616,7 @@ def seo_finalize():
    'lead':('cp-lead',),'source':('cp-source',),'imgcredit':('cp-source',),'spec':('cp-summary',),
    'st-dl':('cp-summary',),'kv':('cp-summary',),'row':('cp-row',),'verdict':('cp-metric-card',),
    'stat':('cp-metric-card',),'rel':('cp-news-list',),'toclist':('cp-news-list',),
-   'xmedia-list':('cp-gallery',),'keyart':('cp-media',),'hero-art':('cp-media',),'fig':('cp-media',),
+   'xmedia-list':('cp-gallery',),'keyart':('cp-media',),'hero-art':('cp-media',),
    'camp-band':('cp-banner',),'disc':('cp-notice',),'note':('cp-notice',),'read-note':('cp-notice',),
    'sticky-menu':('cp-subnav',),'sb-track':('cp-progress',)}
   def _cp_tag(m):
