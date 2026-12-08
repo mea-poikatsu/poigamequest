@@ -77,7 +77,7 @@ def local_target(page: Path, href: str):
 
 def main():
     errors=[]; warnings=[]
-    html_files=sorted(p for p in ROOT.rglob('*.html') if not any(x in p.parts for x in ('.git','__pycache__','dist','_site','preview-20261208')))
+    html_files=sorted(p for p in ROOT.rglob('*.html') if not any(x in p.parts for x in ('.git','__pycache__','dist','_site')))
     parsed_docs={}
     for p in html_files:
         rel=p.relative_to(ROOT).as_posix(); d=Doc(); parsed_docs[p.resolve()]=d

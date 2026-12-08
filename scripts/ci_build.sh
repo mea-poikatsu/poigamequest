@@ -32,7 +32,6 @@ elif [ -f logo-symbol.png ]; then cp logo-symbol.png dist/; else echo "WARN: log
 # GSC所有権確認ファイルは監査（*.html走査）対象外にするため repo 内では .txt 付きで保持し、ここで本来の名前に戻す
 cp static/google3ee751214639f822.html.txt dist/google3ee751214639f822.html
 cp static/ee3206d3bc3c40a990d1906f880a07df.txt dist/
-if [ -d preview-20261208 ]; then cp -r preview-20261208 dist/; fi
 ls -la dist/
 # 旧値関門はdist組み立て後に実行する（組み立て前だと前回distの旧表示を拾い、金額更新自体が止まる）
 python3 scripts/old_value_gate.py --root . --config data/old-value-gate-config.json --image-manifest data/image-manifest.json
