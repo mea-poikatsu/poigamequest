@@ -72,6 +72,34 @@ AUTOFIT_STRICT_CSS = (
  # 攻略メニュー固定化2026-12-09: topmenu-a外の静的メニューでも現在地だけ強調
  '.menu a.now{position:relative;border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important;box-shadow:inset 0 0 0 2px #3977b8}'
  '.menu a.now::after{content:"現在";position:absolute;top:2px;right:4px;font-size:8.5px;font-weight:800;color:#3977b8}'
+ # 自動フィット全件監査2026-12-09: 部品カタログ土台が個タイトル全ページへ
+ # 実際に効く形へ補完（viewportはseo_finalizeで正規化、表・横はみ出し・
+ # container・grid/flex・clamp・CTA被りをここで共通化）。金額等は無変更。
+ 'html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}'
+ '.container{width:100%;max-width:1200px;margin:0 auto;padding:0 16px}'
+ '.page,.wrap,main{max-width:100%}'
+ 'img,video,iframe,svg,canvas{max-width:100%}'
+ 'p,a,li,td,th,h1,h2,h3{overflow-wrap:break-word}'
+ # 表: 3列以上は画面幅へ押し込まず横スクロール（カタログ .table-wrap 600px）。
+ # 2列のスペック表は画面内に収める。#targets は上の760px指定が優先される。
+ '.tscroll table:has(tr>:nth-child(3)),.autofit-table-wrap table:has(tr>:nth-child(3)),.table-wrap table:has(tr>:nth-child(3)),div[style*="overflow-x:auto"]>table:has(tr>:nth-child(3)),div[style*="overflow-x: auto"]>table:has(tr>:nth-child(3)){min-width:600px}'
+ '.tscroll,.autofit-table-wrap,.table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}'
+ # grid: 固定列数でも minmax(0,1fr) で潰れ・はみ出しを防ぐ
+ '@media(max-width:767px){.menu,.tm-menu{grid-template-columns:repeat(3,minmax(0,1fr))}}'
+ '.grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}'
+ ':where(.grid,.pop-grid,.guide-links,.menu,.tm-menu,.bgrid,.bannergrid,.svc-cards,.card-grid,.tilegrid,.allgrid,.feats,.gtiles,.camp-grid)>*{min-width:0}'
+ ':where(.tabs,.toc,.gnav,.mh-nav,.quick,.chips,.badges,.genre,.footlinks,.fnav,.sns)>*{min-width:0}'
+ 'main h1{font-size:clamp(17px,4.8vw,21px)}'
+ 'main h2{font-size:clamp(15px,4.3vw,17px)}'
+ 'main p{font-size:clamp(12.5px,3.6vw,14px)}'
+ # 固定CTA/下部タブバーが本文末尾を覆わない・狭幅ではみ出さない
+ 'body:has(.mh-tabbar){padding-bottom:calc(70px + env(safe-area-inset-bottom))}'
+ 'body:has(.sticky-cta):has(.mh-tabbar){padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}'
+ '.sticky-cta{max-width:100vw;box-sizing:border-box}'
+ '.sticky-cta-bar{max-width:100%;box-sizing:border-box}'
+ '.sticky-cta-bubble{max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.35}'
+ '.sticky-cta-text{min-width:0;overflow-wrap:anywhere}'
+ '.header-top{flex-wrap:wrap}.header .logo{white-space:normal;min-width:0}.header-icons{flex-wrap:wrap}'
 )
 
 
@@ -96,12 +124,12 @@ def wrap_tables_autofit(text):
    return line_starts[line - 1] + col
 
   def handle_starttag(self, tag, attrs):
-   cls = dict(attrs).get('class') or ''
+   cls = (dict(attrs).get('class') or '') + ' ' + (dict(attrs).get('style') or '')
    wrapped = False
    if tag == 'table':
     anc_cls = ' '.join(c for _t, c, _w in self.stack)
     anc_table = any(t == 'table' for t, _c, _w in self.stack)
-    if not anc_table and not re.search(r'(?:tscroll|autofit-table-wrap|table-wrap|tbl-wrap)', anc_cls):
+    if not anc_table and not re.search(r'(?:tscroll|autofit-table-wrap|table-wrap|tbl-wrap|overflow-x\s*:\s*(?:auto|scroll))', anc_cls):
      inserts.append((self._offset(), '<div class="autofit-table-wrap">'))
      wrapped = True
    if tag not in void:
@@ -3646,6 +3674,7 @@ def build_404():
  page = page_shell('ページが見つかりません｜POIGAMEQUEST（ポイゲームクエスト）',
                    'お探しのページは見つかりませんでした。URLが変更・削除されたか、入力ミスの可能性があります。トップページやゲーム一覧からお探しください。',
                    'noindex, follow', None, None, body)
+ page = page.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
  (ROOT / '404.html').write_text(page, encoding='utf-8')
 
 
@@ -3658,7 +3687,7 @@ def seo_finalize():
  JSON-LD・広告を入れない（転送スタブ等）。"""
  import datetime
  files = []
- for pat in ('index.html', 'contact.html', 'svc-*.html', 'about/index.html',
+ for pat in ('*.html', 'about/index.html',
              'editorial-policy/index.html', 'how-to-read/index.html',
              'privacy/index.html', 'games/**/*.html'):
   files.extend(sorted(ROOT.glob(pat)))
@@ -3754,6 +3783,12 @@ def seo_finalize():
   # 自動フィット必須ルール（strict）：未ラップ表を横スクロール枠で包み、
   # 共通CSSを head 末尾へ注入する。静的ページは生成元＝出力のため、
   # マーカー区間を毎回置き換えて二重注入を防ぐ（冪等）。
+  # 自動フィット土台: viewport を全ページで正規化（欠落・旧表記を残さない）
+  _vp = '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">'
+  if re.search(r'<meta[^>]+name="viewport"[^>]*>', text, re.I):
+   text = re.sub(r'<meta[^>]+name="viewport"[^>]*>', _vp, text, count=1, flags=re.I)
+  elif '</head>' in text:
+   text = text.replace('</head>', _vp + '\n</head>', 1)
   text = wrap_tables_autofit(text)
   text = re.sub(r'<!-- autofit-strict -->.*?<!-- /autofit-strict -->\n?', '', text, flags=re.S)
   if '</head>' in text:
