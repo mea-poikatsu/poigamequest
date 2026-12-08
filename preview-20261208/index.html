@@ -825,7 +825,6 @@ html,body{overflow-x:clip}
 img,video,iframe{max-width:100%}
 section[id],[id]{scroll-margin-top:96px}
 .rail,.tabs,.tb-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.rail>*{flex:0 0 auto}
 .pop-card,.rail-card2,.gr-card,.camp-tile,.cmp-row,.rank-row,.news-row{min-width:0}
 .rk-name,.rail-name,.ag-name,.cmp-game,.news-title,.gr-name{overflow-wrap:anywhere;min-width:0}
 .svc-badge,.bd,.chip,.mini-pt,.ag-pt,.cmp-amt{white-space:nowrap;flex-shrink:0}
@@ -833,15 +832,43 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}
 </style>
 <style id="realdevice-fix-20261208">
-.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#EAF2FC}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;object-fit:contain!important;display:block}
+/* サイズ標準 B09/B05/C01/C02/C06/A12: カード幅を固定し同列等高、画像は全体収まり */
+.car-card,.rail-card,.gr-card,.rail-card2{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.rail{align-items:stretch;gap:12px;padding:4px 2px 12px}
+.rail>.car-card{flex:0 0 min(272px,78vw);width:min(272px,78vw);max-width:78vw;min-width:0}
+.rail>.rail-card{flex:0 0 min(216px,72vw);width:min(216px,72vw);max-width:72vw;min-width:0}
+.rail>.gr-card{flex:0 0 min(186px,68vw);width:min(186px,68vw);max-width:68vw;min-width:0}
+.rail>.rail-card2{flex:0 0 min(168px,62vw);width:min(168px,62vw);max-width:62vw;min-width:0}
+.car-art,.rail-art,.rail-art2{display:block;position:relative;width:100%;aspect-ratio:1200/630;overflow:hidden;background:#fff}
+.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff}
+.car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+.kv img,.fig img{width:100%;max-width:100%;height:auto;object-fit:contain;display:block}
+.fig img{max-height:340px;margin:0 auto}
+.camp-tile-img{object-fit:contain!important;background:#fff}
+h1,.lead,.hook{max-width:100%;overflow-wrap:anywhere}
+.car-meta{min-height:2.6em}
+.svc-badge,.bd,.car-pt{display:inline-flex;align-items:center;min-height:24px;font-size:12.5px;line-height:1.3;padding:2px 8px;box-sizing:border-box}
+.guide-btn{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;box-sizing:border-box;font-size:14px;padding:8px 12px}
+.guide-btn.coin{min-height:48px;font-size:15px}
+.pop-card .guide-btn{width:100%;min-height:44px;font-size:12px;padding:6px 4px}
 .rk-name,.rk-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}
+.mh-totop{width:48px;height:48px;bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}
 .pq-totop{display:none!important}
-.mh-pill{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}
-.guide-btn{white-space:nowrap;box-sizing:border-box}
-.pop-card .guide-btn{width:100%}
-.rail-next{top:30%}
+.mh-pill{min-height:44px;max-width:calc(100vw - 84px);bottom:calc(54px + env(safe-area-inset-bottom) + 10px);left:12px;box-sizing:border-box}
+.kv,.fig{display:block;width:100%;max-width:100%;overflow:hidden;border-radius:14px;box-sizing:border-box}
+.kv{aspect-ratio:16/9;background:#fff}
+.kv picture,.kv img{width:100%;height:100%!important;object-fit:contain!important;display:block}
+.fig{border:1px solid var(--line);background:#fff}
+.pop-card,.ag-cell{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;box-sizing:border-box;overflow:hidden}
+.pop-card img,.ag-cell img{width:min(64px,100%);aspect-ratio:1;object-fit:contain!important;margin:0 auto 5px;display:block}
+.camp-tile,.svc-card,.cmp-row,.gtile,.feat,.stat,.qa,.hook{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-sizing:border-box;max-width:100%}
+.camp-tile-img{width:100%;aspect-ratio:16/9;object-fit:contain!important;display:block;background:#fff}
+.svc-logo{border:1px solid var(--line);border-radius:9px;background:#fff;box-sizing:border-box;overflow:hidden}
+.svc-logo img{width:100%;height:100%!important;object-fit:contain!important;display:block}
+.cmp-art,.rank-row img,.news-row img{aspect-ratio:1;object-fit:contain!important;border-radius:9px;background:#fff;flex:0 0 auto}
+section.blk{max-width:100%;box-sizing:border-box;overflow:hidden}
+img{max-width:100%}
+.rail-next{width:44px;height:44px;top:30%}
 </style>
 <script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>
 </body>
