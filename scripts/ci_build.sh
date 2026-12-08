@@ -12,6 +12,37 @@ mkdir -p dist
 cp index.html sitemap.xml sitemap-index.xml robots.txt 404.html dist/
 cp -r games about editorial-policy how-to-read privacy assets dist/
 cp -r preview-20261208 dist/
+
+# プレビューは生成元から自動で作り直す（本番indexを土台にnoindex＋ライトのみ＋枠フィット）
+python3 - <<'PYEOF'
+import re, pathlib
+src = pathlib.Path('dist/index.html').read_text(encoding='utf-8')
+src = src.replace('content="index,follow"', 'content="noindex,nofollow"')
+override = """<style>
+.car-art,.rail-art{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:transparent!important}
+.rail-art2,.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:transparent!important}
+.car-art>img,.rail-art>img,.rail-art2>img,.gr-art>img{width:100%;height:100%!important;max-width:100%;object-fit:cover!important;object-position:center 20%;display:block}
+.camp-tile-img{width:100%;aspect-ratio:16/9;height:auto!important;object-fit:cover!important;object-position:center;overflow:hidden;display:block;background:transparent!important}
+.pop-card img,.pop-main img,.rank-row img,.rank-link img,.ag-cell img,.cmp-game img.cmp-art,img.news-ic{aspect-ratio:1;height:auto!important;object-fit:contain!important;object-position:center;background:#fff;overflow:hidden}
+.svc-logo{aspect-ratio:118/56;overflow:hidden;background:#fff;border-radius:10px}
+.svc-logo img{width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center}
+.kv{overflow:hidden}
+.kv img,.kv-link img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+.fig{overflow:hidden;border-radius:10px}
+.fig img{width:100%;height:auto!important;aspect-ratio:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
+img{max-width:100%}
+.camp-grid{align-items:start}
+.camp-tile{height:auto}
+.tile-cap{display:block;-webkit-line-clamp:unset;min-height:0;padding:9px 10px;font-size:13.5px;line-height:1.45}
+html{color-scheme:only light}
+[data-mh-theme],.theme-toggle{display:none!important}
+html,body{overflow-x:hidden}
+</style><script>document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('theme','light')}catch(e){}</script>"""
+if '</head>' in src:
+    src = src.replace('</head>', override + '</head>', 1)
+pathlib.Path('dist/preview-20261208/index.html').write_text(src, encoding='utf-8')
+print('preview regenerated', len(src))
+PYEOF
 # 承認済みページ（サービス詳細・お問い合わせ）とトップ専用画像（pages-assets の .b64 を復号）
 for f in svc-*.html contact.html; do
   if [ -f "$f" ]; then cp "$f" dist/; fi
