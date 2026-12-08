@@ -1,0 +1,207 @@
+{
+ "generated": "2026-12-09",
+ "source": "S02-TITLE-PRODUCTION-MANIFEST-20261209.json",
+ "count": 50,
+ "items": {
+  "angry-smash": {
+   "title": "Angry Smash - Physics Puzzle",
+   "theme": "t-pop"
+  },
+  "arrow-odyssey-escape-puzzle": {
+   "title": "Arrow Odyssey: Escape Puzzle",
+   "theme": "t-pop"
+  },
+  "bingo-blitz": {
+   "title": "Bingo Blitz",
+   "theme": "t-pop"
+  },
+  "blade-war-three-kingdoms": {
+   "title": "ブレードウォー（ブレードウォー三国）",
+   "theme": "t-sengoku"
+  },
+  "coin-master": {
+   "title": "Coin Master - コインマスター",
+   "theme": "t-pop"
+  },
+  "coin-master-board-adventure": {
+   "title": "Coin Master Board Adventure",
+   "theme": "t-pop"
+  },
+  "color-link": {
+   "title": "Color Link",
+   "theme": "t-pop"
+  },
+  "color-rush": {
+   "title": "Color Rush",
+   "theme": "t-pop"
+  },
+  "disney-solitaire": {
+   "title": "Disney Solitaire ディズニー ソリティア",
+   "theme": "t-pop"
+  },
+  "doomsday-last-survivors": {
+   "title": "ドゥームズデイ：ラストサバイバー",
+   "theme": "t-surv"
+  },
+  "family-island": {
+   "title": "ファミリーアイランド - ファーム冒険ゲーム",
+   "theme": "t-farm"
+  },
+  "fortivale-defenders": {
+   "title": "フォーティヴェイルの勇者",
+   "theme": "t-dark"
+  },
+  "gourmet-journey": {
+   "title": "グルメ・ジャーニー(Tasty Travels)",
+   "theme": "t-farm"
+  },
+  "hero-wars-alliance": {
+   "title": "ヒーローウォーズ：アライアンス - 放置系RPG",
+   "theme": "t-dark"
+  },
+  "highroller-vegas": {
+   "title": "ハイローラー ベガス",
+   "theme": "t-casino"
+  },
+  "kingshot": {
+   "title": "キングショット",
+   "theme": "t-kingdom"
+  },
+  "kinoko-densetsu": {
+   "title": "キノコ伝説",
+   "theme": "t-dark"
+  },
+  "last-asylum-plague": {
+   "title": "ラストアサイラム：プレイグ",
+   "theme": "t-surv"
+  },
+  "mafia-city": {
+   "title": "マフィア・シティ-極道風雲",
+   "theme": "t-sf"
+  },
+  "memento-mori": {
+   "title": "メメントモリ",
+   "theme": "t-dark"
+  },
+  "merge-cooking": {
+   "title": "Merge Cooking®",
+   "theme": "t-farm"
+  },
+  "mistplay": {
+   "title": "Mistplay",
+   "theme": "t-other"
+  },
+  "moman-time": {
+   "title": "モーマンタイム",
+   "theme": "t-other"
+  },
+  "monopoly-go": {
+   "title": "MONOPOLY GO!",
+   "theme": "t-pop"
+  },
+  "nekketsu-daisakusen": {
+   "title": "熱血大作戦！- 三国志キングダムRPG",
+   "theme": "t-sengoku"
+  },
+  "puzzles-and-chaos": {
+   "title": "パズル＆カオス",
+   "theme": "t-dark"
+  },
+  "puzzles-and-conquest": {
+   "title": "パズル＆コンクエスト",
+   "theme": "t-kingdom"
+  },
+  "puzzles-and-survival": {
+   "title": "パズル＆サバイバル",
+   "theme": "t-surv"
+  },
+  "rock-n-cash-casino": {
+   "title": "ロックンキャッシュカジノ-スロットゲーム",
+   "theme": "t-casino"
+  },
+  "royal-kingdom": {
+   "title": "ロイヤルキングダム",
+   "theme": "t-kingdom"
+  },
+  "royal-match": {
+   "title": "ロイヤルマッチ",
+   "theme": "t-pop"
+  },
+  "sengoku-fubu": {
+   "title": "戦国布武：我が天下戦国編",
+   "theme": "t-sengoku"
+  },
+  "shonin-horoki": {
+   "title": "商人放浪記：あきんどの成り上がり道",
+   "theme": "t-sengoku"
+  },
+  "shukka-buta": {
+   "title": "出荷ぶた",
+   "theme": "t-farm"
+  },
+  "slot-mate": {
+   "title": "Slot Mate - 3Dスロットカジノゲーム",
+   "theme": "t-casino"
+  },
+  "tenchi-eiyuden": {
+   "title": "天地英雄伝",
+   "theme": "t-sengoku"
+  },
+  "the-ants": {
+   "title": "ザ・アンツ",
+   "theme": "t-surv"
+  },
+  "the-grand-mafia": {
+   "title": "ザ・グランドマフィア",
+   "theme": "t-sf"
+  },
+  "tiles-mystery-stacked-match": {
+   "title": "Tiles Mystery: Stacked Match",
+   "theme": "t-pop"
+  },
+  "toon-blast": {
+   "title": "トゥーンブラスト",
+   "theme": "t-pop"
+  },
+  "top-war": {
+   "title": "トップウォー",
+   "theme": "t-sf"
+  },
+  "township": {
+   "title": "タウンシップ",
+   "theme": "t-farm"
+  },
+  "tub-match-3d": {
+   "title": "Tub Match 3D: Float Puzzle",
+   "theme": "t-pop"
+  },
+  "vegas-craze-casino": {
+   "title": "ベガス クレイズ カジノ",
+   "theme": "t-casino"
+  },
+  "viking-rise": {
+   "title": "ヴァイキングライズ",
+   "theme": "t-kingdom"
+  },
+  "war-of-towers": {
+   "title": "War of Towers",
+   "theme": "t-kingdom"
+  },
+  "western-farm-klondike": {
+   "title": "ウエスタン農場 - クロンダイクの冒険",
+   "theme": "t-farm"
+  },
+  "whiteout-survival": {
+   "title": "ホワイトアウト・サバイバル",
+   "theme": "t-ice"
+  },
+  "wild-survival": {
+   "title": "Wild Survival",
+   "theme": "t-surv"
+  },
+  "zombie-panic": {
+   "title": "ゾンビ・パニック",
+   "theme": "t-surv"
+  }
+ }
+}
