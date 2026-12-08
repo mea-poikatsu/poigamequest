@@ -51,8 +51,14 @@ header{background:linear-gradient(90deg,var(--deep),var(--ac) 58%,var(--ac2));bo
 .code code{background:#fff8e6;border:2px dashed var(--gold);border-radius:12px;text-align:center;letter-spacing:.04em}
 .copy{background:linear-gradient(90deg,var(--deep),var(--ac));box-shadow:0 8px 18px rgba(20,35,70,.25);border-radius:12px}
 .pin .item:after{content:"";position:absolute;top:16px;right:16px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--ac) 45%,var(--deep));box-shadow:0 4px 8px rgba(0,0,0,.28)}
+
+.amt{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;word-break:break-word}
+.item{min-width:0;overflow:hidden}.grid>*{min-width:0}
+.drawer{display:none;background:#fff;border-top:1px solid #e6ebf3;box-shadow:0 16px 30px rgba(20,35,70,.18)}
+.drawer.open{display:block}.drawer nav{display:flex;flex-wrap:wrap;gap:8px;max-width:1100px;margin:auto;padding:12px 14px}
+.drawer a{background:#f3f6fb;border-radius:999px;padding:9px 14px;text-decoration:none}
 </style></head><body>
-<header><div class="hd"><span class="logo">POIGAMEQUEST</span><span class="tag">ポイ活ゲーム攻略<br>Wiki</span><button class="menu">メニュー</button></div></header>
+<header><div class="hd"><span class="logo">POIGAMEQUEST</span><span class="tag">ポイ活ゲーム攻略<br>Wiki</span><button class="menu" id="menubtn" aria-expanded="false" aria-controls="drawer">メニュー</button></div><div class="drawer" id="drawer"><nav><a href="#search">ゲーム検索</a><a href="#rank">ランキング</a><a href="#sites">主要ポイントサイト</a></nav></div></header>
 <main class="wrap"><div class="hero"><img src="https://mea-poikatsu.github.io/poigamequest/preview-20261208/s02-hero-brand.jpg" alt="POIGAMEQUESTのキービジュアル"></div>
 <section class="card"><h1>ポイ活ゲーム攻略Wiki「POIGAMEQUEST（ポイゲームクエスト）」</h1>
 <p>ポイ活ゲームの攻略・案件条件・何日で終わるかの目安を、ゲームごとにまとめたWikiです。どのポイントサイトに載っているか、最大で何ポイントもらえるか、条件と期限、紹介コードの特典まで、始める前に比べられます。</p>
@@ -60,15 +66,20 @@ header{background:linear-gradient(90deg,var(--deep),var(--ac) 58%,var(--ac2));bo
 <p class="muted">確認済み 掲載情報の最終確認：2026年12月3日（案件ごとに公式掲載を確認しています）</p></section>
 <section class="card pickup"><span class="ribbon">注目</span><div class="band">いまいちばん高い案件</div><p><span class="amt">合計380,497円分</span></p>
 <p>天地英雄伝｜モッピー：天地英雄伝（SKYFLAG掲載・モッピー経由）</p><p class="muted">期限：インストール日から30日以内（全ステップ共通）。問い合わせもインストールから30日以内／全13ステップ</p></section>
-<section class="card"><h2>ゲーム検索</h2><div class="search"><input id="q" type="search" placeholder="ゲーム名で探す" aria-label="ゲーム名で探す"></div>
+<section class="card" id="search"><h2>ゲーム検索</h2><div class="search"><input id="q" type="search" placeholder="ゲーム名で探す" aria-label="ゲーム名で探す"></div>
 <div class="tabs"><button class="tab on" data-q="">すべて</button><button class="tab" data-q="モッピー">モッピー</button><button class="tab" data-q="Freecash">Freecash</button></div>
 <p class="muted" id="cnt"></p><div class="grid"><article class="item" data-search="天地英雄伝 モッピー"><b>天地英雄伝</b><div class="amt">最大380,497円</div><p class="muted">モッピー</p></article><article class="item" data-search="Bingo Blitz Freecash"><b>Bingo Blitz</b><div class="amt">最大317,618円</div><p class="muted">Freecash</p></article><article class="item" data-search="Coin Master Board Adventure "><b>Coin Master Board Adventure</b><div class="amt">最大289,228円</div><p class="muted"></p></article><article class="item" data-search="Slot Mate - 3Dスロットカジノゲーム モッピー"><b>Slot Mate - 3Dスロットカジノゲーム</b><div class="amt">最大188,976円</div><p class="muted">モッピー</p></article><article class="item" data-search="トゥーンブラスト "><b>トゥーンブラスト</b><div class="amt">最大164,924円</div><p class="muted"></p></article></div></section>
 <div class="ad">広告</div>
-<section class="card ranksec"><h2>ポイ活ゲームランキング</h2><p class="muted">最大ポイントの比較（上位5ゲーム）。掲載情報は2026年12月7日時点の確認内容です。</p><div class="grid"><article class="item" data-search="天地英雄伝 モッピー"><b>天地英雄伝</b><div class="amt">最大380,497円</div><p class="muted">モッピー</p></article><article class="item" data-search="Bingo Blitz Freecash"><b>Bingo Blitz</b><div class="amt">最大317,618円</div><p class="muted">Freecash</p></article><article class="item" data-search="Coin Master Board Adventure "><b>Coin Master Board Adventure</b><div class="amt">最大289,228円</div><p class="muted"></p></article><article class="item" data-search="Slot Mate - 3Dスロットカジノゲーム モッピー"><b>Slot Mate - 3Dスロットカジノゲーム</b><div class="amt">最大188,976円</div><p class="muted">モッピー</p></article><article class="item" data-search="トゥーンブラスト "><b>トゥーンブラスト</b><div class="amt">最大164,924円</div><p class="muted"></p></article></div></section>
+<section class="card ranksec" id="rank"><h2>ポイ活ゲームランキング</h2><p class="muted">最大ポイントの比較（上位5ゲーム）。掲載情報は2026年12月7日時点の確認内容です。</p><div class="grid"><article class="item" data-search="天地英雄伝 モッピー"><b>天地英雄伝</b><div class="amt">最大380,497円</div><p class="muted">モッピー</p></article><article class="item" data-search="Bingo Blitz Freecash"><b>Bingo Blitz</b><div class="amt">最大317,618円</div><p class="muted">Freecash</p></article><article class="item" data-search="Coin Master Board Adventure "><b>Coin Master Board Adventure</b><div class="amt">最大289,228円</div><p class="muted"></p></article><article class="item" data-search="Slot Mate - 3Dスロットカジノゲーム モッピー"><b>Slot Mate - 3Dスロットカジノゲーム</b><div class="amt">最大188,976円</div><p class="muted">モッピー</p></article><article class="item" data-search="トゥーンブラスト "><b>トゥーンブラスト</b><div class="amt">最大164,924円</div><p class="muted"></p></article></div></section>
 <div class="ad">広告</div>
-<section class="card"><h2>主要ポイントサイト</h2><table class="tbl"><tr><th>サイト</th><th>特典</th></tr><tr><td>ハピタス</td><td>2,300円（2026年12月31日まで）</td></tr><tr><td>ワラウ</td><td>2,500円（2027年1月31日まで）</td></tr><tr><td>モッピー</td><td>7,000円</td></tr><tr><td>Freecash</td><td>1,430円分＋毎日のルーレットで無条件ボーナス</td></tr></table></section>
-<div class="ad">広告</div></main><div id="toast"></div><script>const q=document.querySelector('#q'),items=[...document.querySelectorAll('[data-search]')];
-function filt(){const v=(q.value||'').toLowerCase();let n=0;items.forEach(e=>{const ok=!v||e.dataset.search.toLowerCase().includes(v);e.style.display=ok?'':'none';if(ok)n++});document.querySelector('#cnt').textContent=n+'件表示中'}
+<section class="card" id="sites"><h2>主要ポイントサイト</h2><table class="tbl"><tr><th>サイト</th><th>特典</th></tr><tr><td>ハピタス</td><td>2,300円（2026年12月31日まで）</td></tr><tr><td>ワラウ</td><td>2,500円（2027年1月31日まで）</td></tr><tr><td>モッピー</td><td>7,000円</td></tr><tr><td>Freecash</td><td>1,430円分＋毎日のルーレットで無条件ボーナス</td></tr></table></section>
+<div class="ad">広告</div></main><div id="toast"></div><script>const q=document.querySelector('#q');let tabq='';
+const scope=document.querySelector('#search,#boards')||document;
+const items=[...scope.querySelectorAll('[data-search]')];
+function filt(){const v=(q.value||'').toLowerCase(),t=tabq.toLowerCase();let n=0;items.forEach(e=>{const d=e.dataset.search.toLowerCase();const ok=(!v||d.includes(v))&&(!t||d.includes(t));e.style.display=ok?'':'none';if(ok)n++});document.querySelector('#cnt').textContent=n+'件表示中'}
 q.addEventListener('input',filt);
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');q.value=t.dataset.q||'';filt()});
+document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>{document.querySelectorAll('.tab').forEach(y=>y.classList.remove('on'));x.classList.add('on');tabq=x.dataset.q||'';filt()});
+const mb=document.querySelector('#menubtn'),dr=document.querySelector('#drawer');
+mb.onclick=()=>{const open=dr.classList.toggle('open');mb.setAttribute('aria-expanded',open)};
+dr.querySelectorAll('a').forEach(a=>a.onclick=()=>{dr.classList.remove('open');mb.setAttribute('aria-expanded','false')});
 document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.code)}catch(e){}const t=document.querySelector('#toast');t.textContent='コピーしました';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)});filt();</script></body></html>
