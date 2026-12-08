@@ -6312,5 +6312,16 @@
     "checked_at": "2026-12-09",
     "conditions": "公式ヘルプのイベント一覧。Crown RushとStar Tournamentはレベル25から、Toon Passはレベル勝利でバッジを集めてコイン・ブースター・ライフを得る形、Team TournamentとSky Piratesはチームでスターを集める形、Gnome Battleは10人超のチーム所属が参加条件。",
     "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。開催時期と報酬は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s604",
+    "source_type": "公式",
+    "publisher": "Moon Active",
+    "title": "What are Pets? — Coin Master Help Center",
+    "url": "https://support.coinmastergame.com/hc/en-us/articles/360001264694-What-are-Pets",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "公式ヘルプで、ペットは村4から利用でき、Foxyはレイドで4つ目を掘って追加コイン、TigerはBeastsカードコレクション完成で解放され攻撃コインを増やし、RhinoはCreaturesカードコレクション完成で解放されシールドがある場合でも攻撃を防ぐ可能性があることを確認。Rhinoは孵化直後10%で、XPポーションでレベルを上げると確率が上がる。",
+    "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。効果・解放条件は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   }
 ]
