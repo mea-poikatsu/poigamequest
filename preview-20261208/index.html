@@ -978,10 +978,10 @@ body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .pop-main{margin-bottom:2px}
 .pop-main>span:first-of-type{min-height:35px;height:35px;overflow:hidden;font-size:13px;line-height:1.35}
 .pop-card .mini-pt{margin-top:2px;min-height:16px;line-height:1.45}
-/* 実機NG修正6 2026-12-08: 横レール右被り削減・カード全体表示 */
-.rail-wrap{padding-right:0}
+/* 実機NG修正6・8 2026-12-08: 横レール右被り解消・矢印は右余白内・カード全体表示 */
+.rail-wrap{padding-right:48px;box-sizing:border-box}
 .rail{padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}
-.rail-next{width:44px;height:44px;right:8px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}
+.rail-next{width:44px;height:44px;right:2px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}
 html[data-theme="dark"] .rail-next{background:rgba(19,37,57,.88);color:#F2F7FC;border-color:rgba(242,247,252,.25)}
 /* 実機NG修正7 2026-12-08: キャンペーンカード高さ・余白統一 */
 .camp-grid{grid-auto-rows:1fr;gap:10px;align-items:stretch}
