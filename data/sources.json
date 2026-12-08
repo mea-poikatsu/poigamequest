@@ -6323,5 +6323,16 @@
     "checked_at": "2026-12-09",
     "conditions": "公式ヘルプで、ペットは村4から利用でき、Foxyはレイドで4つ目を掘って追加コイン、TigerはBeastsカードコレクション完成で解放され攻撃コインを増やし、RhinoはCreaturesカードコレクション完成で解放されシールドがある場合でも攻撃を防ぐ可能性があることを確認。Rhinoは孵化直後10%で、XPポーションでレベルを上げると確率が上がる。",
     "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。効果・解放条件は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-  }
+  },
+{
+  "source_id": "s605",
+  "source_type": "公式",
+  "publisher": "Melsoft Games",
+  "title": "How can I manage my storage? — Family Island Help Center",
+  "url": "https://melsoft-games.Helpshift.com/hc/en/11-family-island/faq/1551-how-can-i-manage-my-storage/",
+  "published_at": "",
+  "checked_at": "2026-12-09",
+  "conditions": "公式ヘルプで、倉庫はBasic・Storehouse・Food・Rare・Eventsに分かれ、星アイコン付きアイテムは経験値へ交換でき、Rare資源は経験値化できず空き容量も使わないこと、Stone・Food・Wood・Storehouseの倉庫建物アップグレード、商人・シャーマン取引、Order Board、金インゴットで容量を増やせることを確認。倉庫満杯で集めた物は地面に落ち障害物の後ろに詰まる可能性がある。",
+  "limitations": "ゲーム仕様の公式案内であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+}
 ]
