@@ -833,10 +833,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 @media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}
 </style>
 <style id="realdevice-fix-20261208">
-.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#172B49}
+.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;aspect-ratio:1200/630;overflow:hidden;background:#EAF2FC}
 .car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;object-fit:contain!important;display:block}
 .rk-name,.rk-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.mh-totop,.pq-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}
+.mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}
+.pq-totop{display:none!important}
+.mh-pill{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}
+.guide-btn{white-space:nowrap;box-sizing:border-box}
+.pop-card .guide-btn{width:100%}
 .rail-next{top:30%}
 </style>
 <script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>
