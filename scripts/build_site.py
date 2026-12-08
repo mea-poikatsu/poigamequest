@@ -545,10 +545,8 @@ MH_CSS = ('<style>'
 MH_JS = ('(function(){'
 'var mh=document.querySelector(".mh");if(!mh)return;'
 'var root=document.documentElement;'
-'function setTheme(t){root.setAttribute("data-theme",t);try{localStorage.setItem("poigame-theme",t);localStorage.setItem("pq-theme",t);}catch(e){}}'
-'var saved=null;try{saved=localStorage.getItem("poigame-theme")||localStorage.getItem("pq-theme");}catch(e){}'
-'if(saved==="dark"||saved==="light")root.setAttribute("data-theme",saved);'
-'else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)root.setAttribute("data-theme","dark");'
+'function setTheme(){root.setAttribute("data-theme","light");try{localStorage.setItem("poigame-theme","light");localStorage.setItem("pq-theme","light");}catch(e){}}'
+'setTheme();'
 'function applyFont(v){root.style.fontSize=v;var z=parseFloat(v)/16;root.style.zoom=(z&&isFinite(z))?String(z):"";}'
 'var fs=null;try{fs=localStorage.getItem("mh-font");}catch(e){}'
 'if(fs)applyFont(fs);'
@@ -572,7 +570,7 @@ MH_JS = ('(function(){'
 'document.querySelectorAll("[data-mh-close]").forEach(function(b){b.addEventListener("click",closeLayers);});'
 'document.querySelectorAll(".mh-drawer a").forEach(function(a){a.addEventListener("click",closeLayers);});'
 'document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeLayers();});'
-'document.querySelectorAll("[data-mh-theme]").forEach(function(b){b.addEventListener("click",function(){setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark");});});'
+'document.querySelectorAll("[data-mh-theme]").forEach(function(b){b.remove();});'
 'document.querySelectorAll("[data-mh-font]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-mh-font");applyFont(v);try{localStorage.setItem("mh-font",v);}catch(e){}});});'
 'var input=document.querySelector("[data-mh-input]"),results=document.querySelector("[data-mh-results]");'
 'var INDEX=__MH_INDEX__;'
@@ -607,7 +605,6 @@ def common_header(current_label=''):
   + f'<a class="mh-logo" href="{BP}/" aria-label="{SITE_NAME} トップページ"><img src="{BP}/img/logo-horizontal-a-20261206.webp" alt="{SITE_NAME}" width="1200" height="241"></a>'
   + '<div class="mh-bacts">'
   + '<button type="button" class="mh-ibtn" data-mh-search aria-label="ゲーム検索を開く" aria-expanded="false">🔍<span>検索</span></button>'
-  + '<button type="button" class="mh-ibtn" data-mh-theme aria-label="テーマを切り替える">🌙<span>テーマ</span></button>'
   + '</div>'
   + f'<a class="mh-cta" href="{cta}">特典・案件一覧へ</a>'
   + '</div>'
@@ -623,7 +620,7 @@ def common_header(current_label=''):
   + '<div class="mh-dsec">サイトの案内</div>'
   + f'<nav class="mh-dnav">{flinks}</nav>'
   + '<div class="mh-dsec">表示</div>'
-  + '<div class="mh-drow"><button type="button" data-mh-theme>テーマ切替</button>'
+  + '<div class="mh-drow">'
   + '<button type="button" data-mh-font="15px">文字 小</button>'
   + '<button type="button" data-mh-font="16px">文字 標準</button>'
   + '<button type="button" data-mh-font="17.5px">文字 大</button></div>'
@@ -2502,20 +2499,18 @@ def build_guide_rail():
     return ''.join(out)
 
 
-# ---------- サイトトップ／お問い合わせのダークモード ----------
-# ゲームページ側の theme_toggle 部品（EXPANSION_BASE/parts/theme-toggle.html）と
-# 同じ仕組みを、サイトトップ（index.html）とお問い合わせ（contact.html）にも入れる。
-#   INIT  : localStorage 'poigame-theme' → 端末の prefers-color-scheme の順で
-#           html[data-theme] を決める（ゲームページとキーを共有し、選択を引き継ぐ）
-#   CSS   : 暗テーマの上書き。色はトップのカラースロット（案C：深い空→明るい空の
-#           グラデ、金額は金茶 #C98A04）から作った暗テーマ値。背景だけ暗転させず
-#           文字色も必ず暗テーマ側で上書きする（dark-contrast-fix の学び）
-#   TOGGLE: ヘッダー右のアイコン列（.hacts）へ .hact と同じ見た目で追加する
+# ---------- サイトトップ／お問い合わせのテーマ固定（2026-12-08） ----------
+# ダーク切り替えで崩れないよう、ライトへ固定する。
+#   INIT  : 保存値・端末設定によらず html[data-theme] を light にする
+#   CSS   : color-scheme:light。旧ダークCSSは残るが data-theme=dark にならない
+#   TOGGLE: 切替ボタンは出さず、残っていたら取り除く
 # pages-src の再生成で消えないよう、オーバーレイ時にビルド側で差し込む。
 TOP_THEME_PAGES = {'index.html', 'contact.html'}
-TOP_THEME_INIT = """<script>(function(){try{var t=localStorage.getItem('poigame-theme');if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>"""
+TOP_THEME_INIT = """<script>/* s02-theme-fixed-light-20261208 */(function(){document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light');}catch(e){}})();</script>"""
 TOP_THEME_CSS = """<style>
 /* === top-dark-theme-2026-11-26 === */
+:root{color-scheme:light}
+.theme-toggle,[data-mh-theme]{display:none!important}
 html[data-theme="dark"]{--dbg:#0A1524;--dhdr:#0E1E33;--dsurface:#132539;--dsurface2:#1B3552;--dline:#2A435F;--dline2:#33527A;--dline3:#22384F;--dink:#E8EFF7;--dink2:#EAF2FB;--dmut:#93A9C2;--dlink:#82B4E8;--dsub:#BFD9F2;--dsub2:#B9C9DA}
 .theme-toggle .ic{font-size:19px;line-height:1}
 html[data-theme="dark"]{color-scheme:dark;background:var(--dbg)}
@@ -2629,7 +2624,7 @@ html[data-theme="dark"] .tb-logo{color:var(--dink2)}
 html[data-theme="dark"] .tb-nav a{background:var(--dsurface2);color:var(--dsub)}
 /* === /top-dark-theme === */
 </style>"""
-TOP_THEME_TOGGLE = """<script>(function(){var host=document.querySelector('.hacts')||document.querySelector('.header-icons');if(!host)return;var cur=document.documentElement.getAttribute('data-theme')||'light';var d=document.createElement('div');d.className='hact theme-toggle';d.setAttribute('role','button');d.setAttribute('tabindex','0');d.setAttribute('aria-label','表示テーマを切り替える');function draw(){d.innerHTML='<span class="ic">'+(cur==='dark'?'☀️':'🌙')+'</span><span>テーマ</span>';}function flip(){cur=(cur==='dark')?'light':'dark';document.documentElement.setAttribute('data-theme',cur);try{localStorage.setItem('poigame-theme',cur);}catch(e){}draw();}draw();d.addEventListener('click',flip);d.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();flip();}});host.appendChild(d);})();</script>"""
+TOP_THEME_TOGGLE = """<script>/* s02-theme-fixed-light-20261208 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>"""
 
 
 # ---------- 正本サービスの値の差し込み（pages-src） ----------
@@ -3604,6 +3599,16 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    'main>.kv{margin:0 0 4px;width:100%;max-width:100%;box-sizing:border-box;border-radius:14px;overflow:hidden}\n'
    '.rail-wrap{padding-right:60px;box-sizing:border-box}\n'
    '.rail-next{right:4px}\n'
+   '/* 実機NG修正11 2026-12-08: テーマをライトへ固定・ヒーロー左右対称・›被り解消 */\n'
+   ':root{color-scheme:light}\n'
+   'html[data-theme="dark"]{color-scheme:light}\n'
+   '.theme-toggle,[data-mh-theme]{display:none!important}\n'
+   'main>.kv{align-self:stretch;margin:0 auto 4px;width:100%;max-width:100%;aspect-ratio:16/9;box-sizing:border-box;border-radius:14px;overflow:hidden;background:#E3F3FE}\n'
+   'main>.kv picture{display:block;width:100%;height:100%;margin:0 auto}\n'
+   'main>.kv img{display:block;width:100%;height:100%!important;max-width:100%;margin:0 auto;object-fit:contain!important;object-position:center center;transform:none}\n'
+   '.rail-wrap{position:relative;padding-right:68px;box-sizing:border-box}\n'
+   '.rail{padding-right:20px;scroll-padding-right:20px;mask-image:none;-webkit-mask-image:none}\n'
+   '.rail-next{right:12px;width:44px;height:44px;top:50%;transform:translateY(-50%)}\n'
    '</style>\n</body>')
   text = text.replace('</body>', _fix, 1)
  return text
