@@ -4263,7 +4263,7 @@ document.querySelectorAll('.svc-copy').forEach(function(b){
 .svc-logo.logo-wide img{object-fit:contain!important;object-position:center}
 .kv{overflow:hidden}
 .kv img,.kv-link img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
-.fig{overflow:hidden;border-radius:10px}
+.fig{display:block!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;border-radius:10px}
 .fig img{width:100%;height:auto!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
 img{max-width:100%}
 .camp-grid{align-items:start}
@@ -4275,7 +4275,7 @@ html{color-scheme:only light}
 /* ロゴ1枚絵＋下欄メイン／仕組み図は全体表示（D06ステップ・D09画像枠の形） */
 .camp-tile-img{object-fit:cover!important;object-position:center}
 .tile-cap{display:block;-webkit-line-clamp:unset;min-height:0;padding:9px 10px;font-size:13.5px;line-height:1.45}
-.fig img{width:100%;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center}
+.fig img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center}
 html,body{overflow-x:hidden}
 img{max-width:100%}
 </style>
