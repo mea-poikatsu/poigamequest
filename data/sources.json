@@ -6378,5 +6378,16 @@
     "checked_at": "2026-12-09",
     "conditions": "公式サイトで、育成・編成が戦略の鍵であること、迫力のフルオートバトル、ゲームから離れている間も少女たちが戦い続けることを確認。",
     "limitations": "公式サイトの紹介であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s610",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "Tub Match 3D: Float Puzzle｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=fun.rgpd.qba.tubmatch3d",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、浮かぶ3Dオブジェクトをタップして保持スロットへ移すこと、同じものを3つ揃えると消えること、上部のターゲットボックスを埋めるとレベル完了になること、保持スロットを満杯にしないよう注意が必要なこと、水の浮力と物理演算を確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   }
 ]
