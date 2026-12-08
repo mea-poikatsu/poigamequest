@@ -3625,6 +3625,19 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.camp-tile-img{margin:0;border-radius:0}\n'
    '.tile-cap{margin:0;background:#fff;border-top:0}\n'
    '.pop-card,.ag-cell{overflow:hidden;background:#fff!important}\n'
+   '/* 実機NG修正13 2026-12-08: タイル・カードを部品テンプレ標準（B05画像カード/B07タイル/B09横レール）へ寄せる */\n'
+   '.rail,.allgrid,.popgrid,.camp-grid{gap:12px}\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{aspect-ratio:16/9!important}\n'
+   '.car-art img,.rail-art img,.rail-art2 img,.gr-art img,.camp-tile-img{object-fit:contain!important;object-position:center}\n'
+   '.car-body,.rail-body,.gr-body,.rail-body2{padding:12px!important;min-height:96px;box-sizing:border-box}\n'
+   '.car-name,.rail-name,.gr-name{font-size:15px;line-height:1.4}\n'
+   '.car-meta,.rail-sub,.gr-meta,.gr-sub{font-size:13px;line-height:1.5}\n'
+   '.ag-cell,.pop-card{padding:12px!important;border:1px solid #BFE3F7;border-radius:14px;box-sizing:border-box}\n'
+   '.ag-cell img,.pop-card img{width:40px;height:40px;aspect-ratio:1;object-fit:contain!important;margin:0 auto 8px;border-radius:9px}\n'
+   '.ag-name,.pop-main>span:first-of-type{font-size:14px;line-height:1.4}\n'
+   '.ag-pt,.pop-card .mini-pt{font-size:13px;line-height:1.5}\n'
+   '.pop-card .guide-btn{font-size:15px}\n'
+   '.tile-cap{padding:12px!important;font-size:13px;line-height:1.5}\n'
    "</style>\n<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>\n</body>")
   text = text.replace('</body>', _fix, 1)
  return text
