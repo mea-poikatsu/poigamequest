@@ -821,268 +821,78 @@ document.querySelectorAll('.svc-copy').forEach(function(b){
 .rail-next{position:absolute;right:2px;top:38%;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d7e1ec);background:rgba(255,255,255,.94);color:var(--blue,#3977B8);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(23,43,73,.18)}
 </style>
 <script>(function(){document.querySelectorAll('.rail').forEach(function(r){if(r.scrollWidth<=r.clientWidth+4)return;var w=document.createElement('div');w.className='rail-wrap';r.parentNode.insertBefore(w,r);w.appendChild(r);var b=document.createElement('button');b.type='button';b.className='rail-next';b.textContent='›';b.setAttribute('aria-label','横にスクロールして続きを見る');b.addEventListener('click',function(){r.scrollBy({left:r.clientWidth*0.8,behavior:'smooth'});});w.appendChild(b);function upd(){b.style.display=(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)?'none':'';}r.addEventListener('scroll',upd);upd();});})();</script>
-<style id="catalog-template-fixes-20261208">
-/* 部品カタログ当てはめ: 共通76形土台(自動フィット)・動き10種(アンカー/横レール)・リンク24形(カード/チップ/番号)・S02特有13件。生成元で一本化 */
+<style id="s02-root-fix-20261208">
+/* S02根本修正 2026-12-08: 後付け修正16層を撤去し、注意テンプレ+SIZE-STANDARD(B05/B07/B09/A12)+templates.css(minmax(0,1fr)/min-width:0/contain)で一本化。固定高さ・文字縮小JS・浮動二系統を廃止 */
 *,*::before,*::after{box-sizing:border-box}
 html,body{overflow-x:clip}
+:root{color-scheme:only light}
+html,html[data-theme="dark"]{color-scheme:only light;background:#F2F9FF;--dbg:#F2F9FF;--dhdr:#fff;--dsurface:#fff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C}
+body,html[data-theme="dark"] body{background:#F2F9FF;color:#172B49;padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+.mh,.mh-nav,.mh-drawer,.mh-sheet,.mh-subnav,.mh-tabbar{background:#fff;color:#172B49}
+.theme-toggle,[data-mh-theme],.pq-totop{display:none!important}
 img,video,iframe{max-width:100%}
 section[id],[id]{scroll-margin-top:96px}
-.rail,.tabs,.tb-nav{overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-.pop-card,.rail-card2,.gr-card,.camp-tile,.cmp-row,.rank-row,.news-row{min-width:0}
-.rk-name,.rail-name,.ag-name,.cmp-game,.news-title,.gr-name{overflow-wrap:anywhere;min-width:0}
-.svc-badge,.bd,.chip,.mini-pt,.ag-pt,.cmp-amt{white-space:nowrap;flex-shrink:0}
-a,button{-webkit-tap-highlight-color:transparent}
+.blk{margin:16px 0}
+h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+main>.kv{display:block;width:100%;max-width:100%;margin:0 0 4px;aspect-ratio:16/9;overflow:hidden;border-radius:14px;background:#E3F3FE;box-sizing:border-box}
+main>.kv picture{display:block;width:100%;height:100%}
+main>.kv img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.fig{overflow:hidden;border:1px solid #BFE3F7;border-radius:14px;background:#fff}
+.fig img{width:100%;height:auto;object-fit:contain;display:block}
+/* 横レール B09: 矢印は右余白内、カードは枠+16/9 contain */
+.rail-wrap{position:relative;padding-right:56px;box-sizing:border-box}
+.rail{display:flex;overflow-x:auto;gap:12px;padding:4px 16px 12px 2px;align-items:stretch;mask-image:none;-webkit-mask-image:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rail-next{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(255,255,255,.96);color:#1473B8;border:1px solid #BFE3F7;border-radius:50%;z-index:7}
+.car-card,.rail-card,.gr-card,.rail-card2{min-width:0;overflow:hidden;padding:0;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;box-shadow:0 2px 8px rgba(23,43,73,.08)}
+.rail>.car-card{flex:0 0 min(236px,66vw);width:min(236px,66vw)}
+.rail>.rail-card{flex:0 0 min(188px,58vw);width:min(188px,58vw)}
+.rail>.gr-card{flex:0 0 min(164px,52vw);width:min(164px,52vw)}
+.rail>.rail-card2{flex:0 0 min(148px,48vw);width:min(148px,48vw)}
+.car-art,.rail-art,.rail-art2,.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#E3F3FE}
+.car-art img,.rail-art img,.rail-art2 img,.gr-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.car-body,.rail-body,.gr-body,.rail-body2{padding:12px;background:#fff;min-width:0}
+.rail-name,.rail-name2,.gr-name{font-size:15px;line-height:1.4;color:#172B49;overflow-wrap:break-word}
+.car-name{color:#fff;background:linear-gradient(180deg,transparent,rgba(10,20,35,.92));text-shadow:0 1px 3px rgba(0,0,0,.6);font-size:15px;line-height:1.4;overflow-wrap:break-word}
+.car-meta,.rail-sub,.gr-sub{font-size:13px;line-height:1.5;color:#52657C;white-space:normal;overflow-wrap:break-word}
+.badges{display:flex;flex-wrap:wrap;gap:4px}
+.bd,.svc-badge,.car-pt,.rail-new,.gr-new{display:inline-flex;align-items:center;min-height:24px;font-size:13px;line-height:1;padding:2px 8px;white-space:nowrap;max-width:100%}
+.bd-pt,.car-pt{background:#FFC93C;color:#172B49}
+.bd-svc{background:#E3F3FE;color:#1473B8}
+.rail-new,.gr-new{position:absolute;top:8px;right:8px;z-index:3}
+/* 人気・全ゲーム B07: 列はminmax(0,1fr)、高さは行内等高(固定高さなし)、題名は通常フローで切らない */
+.popgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;align-items:stretch}
+.pop-card,.ag-cell{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;text-align:center;box-sizing:border-box}
+.pop-card{padding:10px 8px}
+.ag-cell{padding:8px 4px}
+.pop-main{display:flex;flex-direction:column;align-items:center;flex:1 1 auto;width:100%;min-width:0;color:#172B49}
+.pop-card img,.ag-cell img{width:40px;height:40px;flex:0 0 40px;object-fit:contain;margin:0 auto 6px;border-radius:9px;display:block}
+.pop-main>span:first-of-type,.ag-name{display:block;width:100%;min-width:0;min-height:2.8em;font-size:12.5px;line-height:1.4;font-weight:700;color:#172B49;overflow-wrap:break-word;word-break:normal;line-break:strict}
+.mini-pt,.ag-pt{display:block;width:100%;min-width:0;margin-top:auto;padding-top:4px;color:#1D5FA8;font-weight:700;white-space:nowrap;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pop-card .mini-pt{font-size:clamp(11px,3.2vw,13px)}
+.ag-pt{font-size:clamp(10px,2.8vw,11.5px)}
+.guide-btn{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:44px;margin-top:8px;padding:6px 4px;box-sizing:border-box;background:#E3F3FE;color:#1473B8;border:1.5px solid #BFE3F7;border-radius:9px;font-size:13px;font-weight:800;line-height:1.3;text-align:center;overflow-wrap:break-word}
+.guide-btn.coin{min-height:48px;font-size:15px;border-radius:14px}
+.rank-row .guide-btn{width:auto;min-width:104px;padding:6px 14px}
+/* キャンペーン B05: 説明は自動高・空行なし・濃色明示 */
+.camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.camp-tile{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;box-sizing:border-box}
+.camp-tile-img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:#E3F3FE}
+.tile-cap{display:block;padding:10px;background:#fff;color:#172B49;font-size:13px;line-height:1.5;font-weight:700;overflow-wrap:break-word;word-break:normal;line-break:strict}
+/* その他部品: 切らない・はみ出さない */
+.cmp-row,.rank-row,.news-row,.svc-card,.gtile,.feat,.stat,.qa,.hook{min-width:0;max-width:100%;box-sizing:border-box}
+.rk-name,.rk-sub,.news-title,.cmp-game,.cmp-meta,.svc-car-name{overflow-wrap:break-word;word-break:normal;line-break:strict;min-width:0}
+.cmp-amt,.bar-val,.ib-amt,.cta-amt,.cta-bonus,.bd-pt{white-space:nowrap;word-break:keep-all;font-variant-numeric:tabular-nums}
+.svc-logo{border:1px solid #BFE3F7;border-radius:9px;background:#fff;overflow:hidden;box-sizing:border-box}
+.svc-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.cmp-art,.rank-row img,.news-row img{aspect-ratio:1;object-fit:contain;border-radius:9px;background:#fff;flex:0 0 auto}
+.copy{display:block;width:100%;text-align:center;box-sizing:border-box}
+/* 浮動は一系統・同列1行(A12 44px) */
+.mh-pill{left:12px;right:auto;bottom:calc(62px + env(safe-area-inset-bottom));max-width:calc(100vw - 84px);height:44px;min-height:44px;box-sizing:border-box;z-index:57}
+.mh-pill a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-totop{right:12px;bottom:calc(62px + env(safe-area-inset-bottom));width:44px;height:44px;z-index:58}
 @media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}
 </style>
-<style id="realdevice-fix-20261208">
-/* サイズ標準 B09/B05/C01/C02/C06/A12: カード幅を固定し同列等高、画像は全体収まり */
-.car-card,.rail-card,.gr-card,.rail-card2{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.rail{align-items:stretch;gap:12px;padding:4px 2px 12px}
-.rail>.car-card{flex:0 0 min(272px,78vw);width:min(272px,78vw);max-width:78vw;min-width:0}
-.rail>.rail-card{flex:0 0 min(216px,72vw);width:min(216px,72vw);max-width:72vw;min-width:0}
-.rail>.gr-card{flex:0 0 min(186px,68vw);width:min(186px,68vw);max-width:68vw;min-width:0}
-.rail>.rail-card2{flex:0 0 min(168px,62vw);width:min(168px,62vw);max-width:62vw;min-width:0}
-.car-art,.rail-art,.rail-art2{display:block;position:relative;width:100%;aspect-ratio:1200/630;overflow:hidden;background:#fff}
-.gr-art{display:block;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img{width:100%;height:100%!important;max-width:100%;object-fit:contain!important;object-position:center;display:block}
-.kv img,.fig img{width:100%;max-width:100%;height:auto;object-fit:contain;display:block}
-.fig img{max-height:340px;margin:0 auto}
-.camp-tile-img{object-fit:contain!important;background:#fff}
-h1,.lead,.hook{max-width:100%;overflow-wrap:anywhere}
-.car-meta{min-height:2.6em}
-.svc-badge,.bd,.car-pt{display:inline-flex;align-items:center;min-height:24px;font-size:12.5px;line-height:1.3;padding:2px 8px;box-sizing:border-box}
-.guide-btn{display:flex;flex:0 0 auto;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;box-sizing:border-box;font-size:14px;padding:8px 12px}
-.guide-btn.coin{min-height:48px;font-size:15px}
-.pop-card .guide-btn{width:100%;min-height:44px;font-size:12px;padding:6px 4px}
-.rk-name,.rk-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.mh-totop{width:48px;height:48px;bottom:calc(54px + env(safe-area-inset-bottom) + 62px);right:12px}
-.pq-totop{display:none!important}
-.mh-pill{min-height:44px;max-width:calc(100vw - 84px);bottom:calc(54px + env(safe-area-inset-bottom) + 10px);left:12px;box-sizing:border-box}
-.kv,.fig{display:block;width:100%;max-width:100%;overflow:hidden;border-radius:14px;box-sizing:border-box}
-.kv{aspect-ratio:16/9;background:#fff}
-.kv picture,.kv img{width:100%;height:100%!important;object-fit:contain!important;display:block}
-.fig{border:1px solid var(--line);background:#fff}
-.pop-card,.ag-cell{border:1px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;box-sizing:border-box;overflow:hidden}
-.pop-card img,.ag-cell img{width:min(64px,100%);aspect-ratio:1;object-fit:contain!important;margin:0 auto 5px;display:block}
-.camp-tile,.svc-card,.cmp-row,.gtile,.feat,.stat,.qa,.hook{border:1px solid var(--line);border-radius:14px;overflow:hidden;box-sizing:border-box;max-width:100%}
-.camp-tile-img{width:100%;aspect-ratio:16/9;object-fit:contain!important;display:block;background:#fff}
-.svc-logo{border:1px solid var(--line);border-radius:9px;background:#fff;box-sizing:border-box;overflow:hidden}
-.svc-logo img{width:100%;height:100%!important;object-fit:contain!important;display:block}
-.cmp-art,.rank-row img,.news-row img{aspect-ratio:1;object-fit:contain!important;border-radius:9px;background:#fff;flex:0 0 auto}
-section.blk{max-width:100%;box-sizing:border-box;overflow:hidden}
-img{max-width:100%}
-.rail-next{width:44px;height:44px;top:30%}
-/* 黒箱・見切れ・楕円・重なり再修正 2026-12-08: レール右端マスク除去、説明文高さ自動、ボタン44px固定、フッター全幅 */
-.rail{mask-image:none;-webkit-mask-image:none}
-.car-art,.rail-art,.rail-art2,.gr-art{background:#fff}
-.tile-cap{height:auto;min-height:54px;-webkit-line-clamp:3}
-.pop-card .guide-btn,.rank-row .guide-btn{display:flex;align-items:center;justify-content:center;height:44px;max-height:44px;flex:0 0 44px}
-.copy{display:block;width:100%;text-align:center;box-sizing:border-box}
-</style>
-<script>/* s02-theme-fixed-light-20261208 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>
-<style id="s02-remaining-fix-20261208">
-.pop-card,.ag-cell,.car-card,.rail-card,.gr-card,.rail-card2,html[data-theme="dark"] .pop-card,html[data-theme="dark"] .ag-cell,html[data-theme="dark"] .car-card,html[data-theme="dark"] .rail-card,html[data-theme="dark"] .gr-card,html[data-theme="dark"] .rail-card2{color:#172B49}
-.pop-card .ag-name,.ag-cell .ag-name,.car-name,.rail-name,.gr-name,.rail-name2{color:#172B49}
-.popgrid,.allgrid{gap:10px 6px}
-.pop-card,.ag-cell{padding:8px 2px}
-.mini-pt,.ag-pt{font-size:clamp(9px,2.55vw,11px);letter-spacing:-.03em;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:100%}
-.rank-row .guide-btn{flex:0 0 auto;width:auto;min-width:104px;height:44px;max-height:44px;padding:8px 14px;overflow:visible}
-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-.mh-pill{bottom:calc(54px + env(safe-area-inset-bottom) + 8px);max-width:calc(100vw - 76px)}
-.mh-totop{width:44px;height:44px;bottom:calc(54px + env(safe-area-inset-bottom) + 58px)}
-.kv{aspect-ratio:auto}
-.kv picture,.kv img{height:auto!important}
-.fig img{max-height:none}
-.gr-art{aspect-ratio:1200/630}
-.camp-tile-img{aspect-ratio:auto;height:auto}
-.car-art,.rail-art,.rail-art2,.gr-art{background:#eef4fb;color:#3977B8;font-size:12px}
-.tile-cap{display:block;height:auto;min-height:0;-webkit-line-clamp:unset;overflow:visible;overflow-wrap:anywhere}
-h2{font-size:clamp(19px,5.4vw,24px);overflow-wrap:break-word}
-/* 実機NG修正2 2026-12-08: 白/濃紺カード文字・固定重なり・図解/ロゴ見切れ・黒帯/NEW・キャンペーン・レール矢印 */
-.pop-main,.pop-main>span:first-of-type,.rail-main,.rail-main2,.rail-name,.gr-name,.ag-name,.pop-card .mini-pt{color:#172B49!important}
-.pop-main>span:first-of-type{font-weight:800}
-.car-name{color:#fff!important;background:linear-gradient(180deg,transparent,rgba(10,20,35,.92));text-shadow:0 1px 3px rgba(0,0,0,.6);z-index:2}
-.car-pt{z-index:2}
-.mh,.mh-band,.mh-logo{overflow:visible}
-.mh-logo{padding:2px 0}
-.mh-logo img{height:auto!important;max-height:24px;width:auto;object-fit:contain}
-.fig{overflow:visible;height:auto;max-height:none}
-.fig img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img{object-fit:cover!important}
-.rail{padding-top:14px}
-.rail-art2,.gr-art{overflow:visible}
-.rail-new{top:-9px;bottom:auto;left:8px;z-index:3}
-.camp-tile-img{aspect-ratio:16/9;height:auto;object-fit:cover!important}
-.tile-cap{flex:1 1 auto;display:flex;align-items:center;flex-wrap:wrap;gap:2px 4px}
-h2{word-break:keep-all;overflow-wrap:normal;text-wrap:balance}
-.mh-pill{max-width:calc(100vw - 150px)}
-.mh-totop{bottom:calc(54px + env(safe-area-inset-bottom) + 62px)}
-.rail-wrap{padding-right:50px;box-sizing:border-box}
-.rail-next{right:3px;top:50%;transform:translateY(-50%)}
-/* 実機NG修正3 2026-12-08: ダーク濃紺カード白文字・固定ボタン同列・NEW枠内・キャンペーン語中折り返し */
-html[data-theme="dark"] .pop-main,html[data-theme="dark"] .pop-main>span:first-of-type,html[data-theme="dark"] .rail-main,html[data-theme="dark"] .rail-main2,html[data-theme="dark"] .rail-name,html[data-theme="dark"] .rail-name2,html[data-theme="dark"] .gr-name,html[data-theme="dark"] .ag-name{color:#F2F7FC!important}
-html[data-theme="dark"] .pop-card .mini-pt,html[data-theme="dark"] .mini-pt,html[data-theme="dark"] .ag-pt{color:#8FC1F2!important}
-html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-theme="dark"] .car-meta{color:#B9C9DA!important}
-.mh-totop{width:40px;height:40px;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px)}
-.mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);min-height:40px;max-width:calc(100vw - 84px);padding:4px 6px 4px 12px;box-sizing:border-box}
-.rail-next{width:40px;height:40px;right:5px}
-.rail{padding-top:6px}
-.rail-new{top:6px;right:6px;left:auto;bottom:auto}
-.gr-new{top:6px;right:6px}
-.tile-cap{display:block;word-break:normal;overflow-wrap:break-word;line-break:strict}
-.tile-cap b{word-break:normal;overflow-wrap:break-word}
-h2,.camp-title{word-break:keep-all;overflow-wrap:break-word}
-body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
-/* 実機NG修正4 2026-12-08: 白背景濃色/濃紺背景白を明示・固定重なり・NEW枠内・画像全体収まり・キャンペーン語中折り返し */
-.pop-card,.ag-cell,.car-card,.rail-card,.gr-card,.rail-card2,html[data-theme="dark"] .pop-card,html[data-theme="dark"] .ag-cell,html[data-theme="dark"] .car-card,html[data-theme="dark"] .rail-card,html[data-theme="dark"] .gr-card,html[data-theme="dark"] .rail-card2{background:#fff!important;color:#172B49!important}
-.pop-main,.pop-main>span:first-of-type,.rail-main,.rail-main2,.rail-name,.rail-name2,.gr-name,.ag-name,html[data-theme="dark"] .pop-main,html[data-theme="dark"] .pop-main>span:first-of-type,html[data-theme="dark"] .rail-main,html[data-theme="dark"] .rail-main2,html[data-theme="dark"] .rail-name,html[data-theme="dark"] .rail-name2,html[data-theme="dark"] .gr-name,html[data-theme="dark"] .ag-name{color:#172B49!important}
-.rail-sub,.gr-sub,.car-meta,html[data-theme="dark"] .rail-sub,html[data-theme="dark"] .gr-sub,html[data-theme="dark"] .car-meta{color:#52657C!important}
-.mini-pt,.ag-pt,html[data-theme="dark"] .mini-pt,html[data-theme="dark"] .ag-pt,html[data-theme="dark"] .pop-card .mini-pt{color:#1D5FA8!important}
-.car-name{color:#fff!important}
-.tile-cap{background:#fff;color:#172B49;word-break:keep-all;overflow-wrap:break-word;line-break:strict;font-size:13px;line-height:1.5}
-.tile-cap b{word-break:keep-all;overflow-wrap:break-word}
-h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;letter-spacing:-.01em}
-.car-art,.rail-art,.rail-art2,.gr-art{background:#fff;overflow:hidden}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img{object-fit:contain!important;object-position:center}
-.fig img{object-fit:contain!important;height:auto!important}
-.rail{padding-top:10px}
-.rail-new,.gr-new{top:8px;right:8px;left:auto;bottom:auto;z-index:3}
-.gr-new{width:36px;height:36px}
-.rail-wrap{padding-right:52px}
-.rail-next{width:44px;height:44px;right:4px;z-index:6;font-size:18px}
-.mh-totop{width:40px;height:40px;right:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);z-index:58}
-.mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);max-width:calc(100vw - 96px);min-height:48px;overflow:hidden}
-.mh-pill a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.car-art,.rail-art,.rail-art2,.gr-art{aspect-ratio:16/9}
-.rail{align-items:stretch;gap:10px}
-.rail>.car-card{flex-basis:min(236px,66vw);width:min(236px,66vw)}
-.rail>.rail-card{flex-basis:min(188px,58vw);width:min(188px,58vw)}
-.rail>.gr-card{flex-basis:min(164px,52vw);width:min(164px,52vw)}
-.rail>.rail-card2{flex-basis:min(148px,48vw);width:min(148px,48vw)}
-.car-name,.rail-name,.rail-name2,.gr-name{font-size:15px;line-height:1.4}
-.rail-sub,.gr-sub,.car-meta{font-size:13px;line-height:1.5}
-.pop-main>span:first-of-type,.ag-name{font-size:13px;line-height:1.4}
-.bd,.svc-badge,.car-pt,.rail-new{min-height:24px;height:24px;font-size:13px;line-height:1;padding:2px 8px;box-sizing:border-box}
-.guide-btn{min-height:44px;height:44px;font-size:15px;border-radius:9px}
-.guide-btn.coin{min-height:48px;height:48px;font-size:16px;border-radius:14px}
-.pop-card .guide-btn{height:44px;min-height:44px;font-size:13px}
-.car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border-radius:14px}
-body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
-/* 実機NG修正5 2026-12-08: 全ゲーム一覧カード余白詰め・高さ統一・サイズ統一 */
-.allgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}
-.ag-cell{height:100%;padding:6px 2px;gap:2px;justify-content:flex-start;box-sizing:border-box}
-.ag-cell img{width:min(56px,100%);aspect-ratio:1;object-fit:contain!important;margin:0 auto 2px;border-radius:12px;display:block}
-.ag-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:35px;min-height:35px;font-size:13px;line-height:1.35;font-weight:700}
-.ag-pt{margin-top:2px;padding-top:0;min-height:16px;font-size:11px;line-height:1.45}
-.popgrid{grid-auto-rows:auto;gap:8px 6px;align-items:stretch}
-.pop-card{height:100%;padding:6px 2px;gap:2px;box-sizing:border-box}
-.pop-card img{width:min(56px,100%);margin:0 auto 2px;border-radius:12px}
-.pop-main{margin-bottom:2px}
-.pop-main>span:first-of-type{min-height:35px;height:35px;overflow:hidden;font-size:13px;line-height:1.35}
-.pop-card .mini-pt{margin-top:2px;min-height:16px;line-height:1.45}
-/* 実機NG修正6・8 2026-12-08: 横レール右被り解消・矢印は右余白内・カード全体表示 */
-.rail-wrap{padding-right:48px;box-sizing:border-box}
-.rail{padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}
-.rail-next{width:44px;height:44px;right:2px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}
-html[data-theme="dark"] .rail-next{background:rgba(19,37,57,.88);color:#F2F7FC;border-color:rgba(242,247,252,.25)}
-/* 実機NG修正9 2026-12-08: 全体バランス・カラー統一・ヒーロー基準（空色E3F3FE/ドラゴン青1473B8/紺172B49/金FFC93C/罫BFE3F7）・カード幅縮小で次カード表示 */
-.car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border:1px solid #BFE3F7;border-radius:14px;background:#fff;color:#172B49}
-.guide-btn{background:#E3F3FE;color:#1473B8;border:1.5px solid #BFE3F7}
-.bd-pt,.car-pt{background:#FFC93C;color:#172B49;border-color:#E8A90C}
-.bd-svc{background:#E3F3FE;color:#1473B8;border-color:#BFE3F7}
-/* 実機NG修正7 2026-12-08: キャンペーンカード高さ・余白統一 */
-.camp-grid{grid-auto-rows:1fr;gap:10px;align-items:stretch}
-.camp-tile{display:flex;flex-direction:column;height:100%;min-height:0;box-sizing:border-box}
-.camp-tile-img{flex:0 0 auto;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover!important;display:block}
-.tile-cap{flex:0 0 76px;height:76px;min-height:76px;max-height:76px;display:flex;align-items:center;padding:8px 10px;box-sizing:border-box;overflow:hidden;font-size:12.5px;line-height:1.45;word-break:keep-all;overflow-wrap:break-word}
-/* 実機NG修正10 2026-12-08: ヒーロー左右ラインを他要素へ揃える（負マージン全幅を解除）・›被り解消（右余白を広げ矢印とカード間に間隔） */
-main>.kv{margin:0 0 4px;width:100%;max-width:100%;box-sizing:border-box;border-radius:14px;overflow:hidden}
-.rail-wrap{padding-right:60px;box-sizing:border-box}
-.rail-next{right:4px}
-/* 実機NG修正11 2026-12-08: テーマをライトへ固定・ヒーロー左右対称・›被り解消 */
-:root{color-scheme:light}
-html[data-theme="dark"]{color-scheme:light}
-.theme-toggle,[data-mh-theme]{display:none!important}
-main>.kv{align-self:stretch;margin:0 auto 4px;width:100%;max-width:100%;aspect-ratio:16/9;box-sizing:border-box;border-radius:14px;overflow:hidden;background:#E3F3FE}
-main>.kv picture{display:block;width:100%;height:100%;margin:0 auto}
-main>.kv img{display:block;width:100%;height:100%!important;max-width:100%;margin:0 auto;object-fit:contain!important;object-position:center center;transform:none}
-.rail-wrap{position:relative;padding-right:68px;box-sizing:border-box}
-.rail{padding-right:20px;scroll-padding-right:20px;mask-image:none;-webkit-mask-image:none}
-.rail-next{right:12px;width:44px;height:44px;top:50%;transform:translateY(-50%)}
-/* 実機NG修正12 2026-12-08: ライト固定をダーク属性でも効かせる・›被り解消・カード画像と文を一体に */
-html[data-theme="dark"]{color-scheme:light!important;--dbg:#F2F9FF;--dhdr:#ffffff;--dsurface:#ffffff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C;background:#F2F9FF!important}
-html[data-theme="dark"] body{background:#F2F9FF!important;color:#172B49!important}
-.theme-toggle,[data-mh-theme]{display:none!important;visibility:hidden!important}
-.rail-wrap{position:relative;padding-right:72px;box-sizing:border-box}
-.rail{overflow-x:auto;padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}
-.rail-next{right:14px;width:44px;height:44px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.94)!important;color:#1473B8!important;border:1px solid #BFE3F7;z-index:6}
-.car-card,.rail-card,.gr-card,.rail-card2,.camp-tile{overflow:hidden!important;padding:0!important;gap:0!important;background:#fff!important;border:1px solid #BFE3F7;border-radius:14px;box-shadow:0 2px 8px rgba(23,43,73,.08)}
-.car-art,.rail-art,.rail-art2,.gr-art{display:block;width:100%;margin:0;border-radius:0;overflow:hidden!important;flex:0 0 auto;background:#E3F3FE}
-.car-art,.rail-art,.rail-art2{aspect-ratio:1200/630}
-.gr-art{aspect-ratio:16/9}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img,.camp-tile-img{display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover!important;object-position:center}
-.car-body,.rail-body,.gr-body,.rail-body2{margin:0;background:#fff;border-top:0;padding:10px 12px 12px}
-.camp-tile-img{margin:0;border-radius:0}
-.tile-cap{margin:0;background:#fff;border-top:0}
-.pop-card,.ag-cell{overflow:hidden;background:#fff!important}
-/* 実機NG修正13 2026-12-08: タイル・カードを部品テンプレ標準（B05画像カード/B07タイル/B09横レール）へ寄せる */
-.rail,.allgrid,.popgrid,.camp-grid{gap:12px}
-.car-art,.rail-art,.rail-art2,.gr-art{aspect-ratio:16/9!important}
-.car-art img,.rail-art img,.rail-art2 img,.gr-art img,.camp-tile-img{object-fit:contain!important;object-position:center}
-.car-body,.rail-body,.gr-body,.rail-body2{padding:12px!important;min-height:96px;box-sizing:border-box}
-.car-name,.rail-name,.gr-name{font-size:15px;line-height:1.4}
-.car-meta,.rail-sub,.gr-meta,.gr-sub{font-size:13px;line-height:1.5}
-.ag-cell,.pop-card{padding:12px!important;border:1px solid #BFE3F7;border-radius:14px;box-sizing:border-box}
-.ag-cell img,.pop-card img{width:40px;height:40px;aspect-ratio:1;object-fit:contain!important;margin:0 auto 8px;border-radius:9px}
-.ag-name,.pop-main>span:first-of-type{font-size:14px;line-height:1.4}
-.ag-pt,.pop-card .mini-pt{font-size:13px;line-height:1.5}
-.pop-card .guide-btn{font-size:15px}
-.tile-cap{padding:12px!important;font-size:13px;line-height:1.5}
-/* 実機NG修正14 2026-12-08: ライト実表示固定・›マスク/浮動被り・テキスト切れ解消 */
-:root{color-scheme:only light!important}
-html,html[data-theme="dark"]{color-scheme:only light!important;background:#F2F9FF!important;--dbg:#F2F9FF;--dhdr:#fff;--dsurface:#fff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C}
-body,html[data-theme="dark"] body{background:#F2F9FF!important;color:#172B49!important}
-.mh,.mh-nav,html[data-theme="dark"] .mh,html[data-theme="dark"] .mh-nav,html[data-theme="dark"] .mh-drawer,html[data-theme="dark"] .mh-sheet,html[data-theme="dark"] .mh-subnav,html[data-theme="dark"] .mh-tabbar{background:#fff!important;color:#172B49!important}
-.mh-nav a,html[data-theme="dark"] .mh-nav a,html[data-theme="dark"] .mh-subnav a{background:#E3F3FE!important;color:#1473B8!important}
-html[data-theme="dark"] .mh-dnav a,html[data-theme="dark"] .mh-sheet-head,html[data-theme="dark"] .mh-results a,html[data-theme="dark"] .mh-tabbar a.mh-tab{color:#172B49!important}
-.theme-toggle,[data-mh-theme]{display:none!important;visibility:hidden!important}
-.rail-wrap{position:relative!important;padding-right:72px!important;box-sizing:border-box!important;overflow:visible!important}
-.rail{overflow-x:auto!important;padding-right:16px!important;scroll-padding-right:16px!important;mask-image:none!important;-webkit-mask-image:none!important}
-.rail-next{right:14px!important;width:44px!important;height:44px!important;top:50%!important;transform:translateY(-50%)!important;background:rgba(255,255,255,.96)!important;color:#1473B8!important;border:1px solid #BFE3F7!important;z-index:7!important}
-body{padding-bottom:calc(196px + env(safe-area-inset-bottom))!important}
-.mh-pill{left:12px!important;right:auto!important;bottom:calc(62px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 84px)!important;min-height:44px!important;box-sizing:border-box!important;z-index:57!important}
-.mh-totop{right:12px!important;bottom:calc(118px + env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;z-index:58!important}
-.tile-cap{flex:1 1 auto!important;height:auto!important;min-height:64px!important;max-height:none!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;word-break:normal!important;overflow-wrap:anywhere!important}
-.ag-name,.pop-main>span:first-of-type{height:auto!important;min-height:39px!important;overflow:visible!important;-webkit-line-clamp:unset!important;overflow-wrap:anywhere!important}
-.rail-card .badges,.badges{max-height:none!important;overflow:visible!important}
-.rail-name,.rail-name2,.gr-name,.car-name,.rk-name,.rk-sub,.news-title,.cmp-game,.svc-car-name{overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere!important}
-h2{flex-wrap:wrap!important;overflow-wrap:anywhere!important}
-.guide-btn{white-space:normal!important;overflow-wrap:anywhere!important}
-/* 実機NG修正15 2026-12-08: 浮動同列化・テキスト切れ/金額改行解消 */
-body{padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}
-.mh-pill{bottom:calc(62px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 84px)!important;height:44px!important;min-height:44px!important}
-.mh-pill a{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-.mh-totop{bottom:calc(62px + env(safe-area-inset-bottom))!important}
-.tile-cap,.ag-name,.pop-main>span:first-of-type,.rail-name,.rail-name2,.gr-name,.car-name,.rk-name,.rk-sub,.news-title,.cmp-game,.cmp-meta,.svc-car-name,h2,.guide-btn{overflow-wrap:break-word!important;word-break:normal!important;line-break:strict!important}
-.car-meta,.rail-sub,.gr-sub{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:break-word!important;line-break:strict!important}
-.ag-pt,.mini-pt,.bd-pt,.car-pt,.cmp-amt,.bar-val,.ib-amt,.cta-amt,.cta-bonus{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;font-variant-numeric:tabular-nums!important}
-.ag-pt,.pop-card .mini-pt{font-size:clamp(11px,3.3vw,13px)!important;letter-spacing:-.02em!important}
-.badges{display:flex!important;flex-wrap:wrap!important;gap:4px!important;max-height:none!important;overflow:visible!important}
-.bd,.svc-badge{white-space:nowrap!important;max-width:100%!important}
-/* 実機NG修正16 2026-12-08: 文字を枠内フィット・タイル高さ統一・縦幅を伸ばさない */
-.popgrid,.allgrid{gap:8px 6px!important;grid-auto-rows:auto!important;align-items:stretch!important}
-.pop-card{height:162px!important;min-height:162px!important;max-height:162px!important;padding:8px 4px!important;box-sizing:border-box!important;overflow:hidden!important;min-width:0!important}
-.ag-cell{height:112px!important;min-height:112px!important;max-height:112px!important;padding:8px 4px!important;box-sizing:border-box!important;overflow:hidden!important;min-width:0!important}
-.pop-main{display:flex!important;flex-direction:column!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important}
-.pop-card img,.ag-cell img{width:40px!important;height:40px!important;flex:0 0 40px!important;margin:0 auto 6px!important;object-fit:contain!important}
-.pop-main>span:first-of-type,.ag-name{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:32px!important;min-height:32px!important;max-height:32px!important;overflow:hidden!important;font-size:12.5px!important;line-height:1.25!important;text-align:center!important;overflow-wrap:break-word!important;word-break:normal!important;line-break:strict!important}
-.pop-card .mini-pt,.ag-pt{display:block!important;width:100%!important;height:16px!important;min-height:16px!important;max-height:16px!important;margin-top:2px!important;padding:0!important;overflow:hidden!important;font-size:clamp(10px,2.8vw,11.5px)!important;line-height:16px!important;letter-spacing:-.05em!important;white-space:nowrap!important;text-align:center!important}
-.pop-card .guide-btn{width:100%!important;height:44px!important;min-height:44px!important;max-height:44px!important;margin-top:6px!important;padding:0 2px!important;box-sizing:border-box!important;font-size:12.5px!important;line-height:44px!important;white-space:nowrap!important;overflow:hidden!important}
-.tile-cap{height:54px!important;min-height:54px!important;max-height:54px!important;padding:10px!important;box-sizing:border-box!important;overflow:hidden!important;font-size:12.5px!important;line-height:1.4!important}
-.camp-grid{gap:8px 6px!important;grid-auto-rows:auto!important;align-items:stretch!important}
-</style>
-<script>/* s02-text-fit-fix16 */(function(){function fit(el,min){if(!el)return;var s=parseFloat(getComputedStyle(el).fontSize)||12.5;el.style.fontSize=s+'px';var guard=0;while((el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)&&s>min&&guard<12){s=Math.max(min,s-0.5);el.style.fontSize=s+'px';guard++;}}function run(){document.querySelectorAll('.pop-main>span:first-of-type,.ag-name').forEach(function(e){fit(e,9.5)});document.querySelectorAll('.pop-card .mini-pt,.ag-pt').forEach(function(e){fit(e,9)});document.querySelectorAll('.tile-cap').forEach(function(e){fit(e,10)});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();window.addEventListener('resize',run);})();</script>
-<script>/* s02-theme-fixed-light-20261208-fix14 */(function(){var r=document.documentElement;function fix(){if(r.getAttribute('data-theme')!=='light')r.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});try{localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light');}catch(e){}}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:['data-theme']});document.addEventListener('DOMContentLoaded',fix);})();</script>
-<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>
+<script>/* s02-theme-fixed-light */(function(){var r=document.documentElement;function fix(){if(r.getAttribute("data-theme")!=="light")r.setAttribute("data-theme","light");document.querySelectorAll(".theme-toggle,[data-mh-theme]").forEach(function(b){b.remove();});}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:["data-theme"]});document.addEventListener("DOMContentLoaded",fix);})();</script>
 </body>
 </html>
