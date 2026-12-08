@@ -37,7 +37,7 @@ img{max-width:100%}
 html{color-scheme:only light}
 [data-mh-theme],.theme-toggle{display:none!important}
 html,body{overflow-x:hidden}
-</style><script>document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('theme','light')}catch(e){}</script>"""
+</style><script>document.documentElement.setAttribute('data-theme','light');try{localStorage.setItem('theme','light');localStorage.setItem('poigame-theme','light');localStorage.setItem('pq-theme','light')}catch(e){}</script>"""
 if '</head>' in src:
     src = src.replace('</head>', override + '</head>', 1)
 pathlib.Path('dist/preview-20261208/index.html').write_text(src, encoding='utf-8')
