@@ -952,11 +952,11 @@ h2{font-size:clamp(18px,5vw,24px);word-break:keep-all;overflow-wrap:break-word;l
 .mh-pill{left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);max-width:calc(100vw - 96px);min-height:48px;overflow:hidden}
 .mh-pill a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .car-art,.rail-art,.rail-art2,.gr-art{aspect-ratio:16/9}
-.rail{align-items:stretch;gap:12px}
-.rail>.car-card{flex-basis:min(272px,78vw);width:min(272px,78vw)}
-.rail>.rail-card{flex-basis:min(216px,72vw);width:min(216px,72vw)}
-.rail>.gr-card{flex-basis:min(186px,68vw);width:min(186px,68vw)}
-.rail>.rail-card2{flex-basis:min(168px,62vw);width:min(168px,62vw)}
+.rail{align-items:stretch;gap:10px}
+.rail>.car-card{flex-basis:min(236px,66vw);width:min(236px,66vw)}
+.rail>.rail-card{flex-basis:min(188px,58vw);width:min(188px,58vw)}
+.rail>.gr-card{flex-basis:min(164px,52vw);width:min(164px,52vw)}
+.rail>.rail-card2{flex-basis:min(148px,48vw);width:min(148px,48vw)}
 .car-name,.rail-name,.rail-name2,.gr-name{font-size:15px;line-height:1.4}
 .rail-sub,.gr-sub,.car-meta{font-size:13px;line-height:1.5}
 .pop-main>span:first-of-type,.ag-name{font-size:13px;line-height:1.4}
@@ -983,6 +983,11 @@ body{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 .rail{padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}
 .rail-next{width:44px;height:44px;right:2px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.88);border:1px solid rgba(23,43,73,.18);box-shadow:0 2px 8px rgba(10,20,35,.18);z-index:6}
 html[data-theme="dark"] .rail-next{background:rgba(19,37,57,.88);color:#F2F7FC;border-color:rgba(242,247,252,.25)}
+/* 実機NG修正9 2026-12-08: 全体バランス・カラー統一・ヒーロー基準（空色E3F3FE/ドラゴン青1473B8/紺172B49/金FFC93C/罫BFE3F7）・カード幅縮小で次カード表示 */
+.car-card,.rail-card,.gr-card,.rail-card2,.pop-card,.ag-cell,.camp-tile{border:1px solid #BFE3F7;border-radius:14px;background:#fff;color:#172B49}
+.guide-btn{background:#E3F3FE;color:#1473B8;border:1.5px solid #BFE3F7}
+.bd-pt,.car-pt{background:#FFC93C;color:#172B49;border-color:#E8A90C}
+.bd-svc{background:#E3F3FE;color:#1473B8;border-color:#BFE3F7}
 /* 実機NG修正7 2026-12-08: キャンペーンカード高さ・余白統一 */
 .camp-grid{grid-auto-rows:1fr;gap:10px;align-items:stretch}
 .camp-tile{display:flex;flex-direction:column;height:100%;min-height:0;box-sizing:border-box}
