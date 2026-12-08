@@ -3390,7 +3390,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  if 'rail-arrow-fix-20261208' not in text:
   _rail_fix = (
    '<style id="rail-arrow-fix-20261208">\n'
-   '.rail{scroll-padding-inline:8px;mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}\n'
+   '.rail{scroll-padding-inline:8px}\n'
    '.rail-wrap{position:relative}\n'
    '.rail-next{position:absolute;right:2px;top:38%;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--line,#d7e1ec);background:rgba(255,255,255,.94);color:var(--blue,#3977B8);font-size:18px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(23,43,73,.18)}\n'
    '</style>\n'
@@ -3421,10 +3421,10 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
                  r'\g<1>掲載終了</span>', text, flags=re.S)
  # 17c) 下部メニューのリンク先重複は生成元（mh-tabcta=#cmp）で解消済み
  # 17d) 画像比率・ランキング折り返し・トップへ戻るボタンの重なり
- if 's02-root-fix-20261208' not in text:
+ if 's02-template-20261208' not in text:
   _fix = (
-   '<style id="s02-root-fix-20261208">\n'
-   '/* S02根本修正 2026-12-08: 後付け修正16層を撤去し、注意テンプレ+SIZE-STANDARD(B05/B07/B09/A12)+templates.css(minmax(0,1fr)/min-width:0/contain)で一本化。固定高さ・文字縮小JS・浮動二系統を廃止 */\n'
+   '<style id="s02-template-20261208">\n'
+   '/* S02再構築 2026-12-08: 公開版土台+注意テンプレ9-15+SIZE-STANDARD(B05/B07/B09/A12)。単一テンプレCSSをheadへ。検品(実機)と判定(GPT)は分ける */\n'
    '*,*::before,*::after{box-sizing:border-box}\n'
    'html,body{overflow-x:clip}\n'
    ':root{color-scheme:only light}\n'
@@ -3463,12 +3463,12 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.rail-new,.gr-new{position:absolute;top:8px;right:8px;z-index:3}\n'
    '/* 人気・全ゲーム B07: 列はminmax(0,1fr)、高さは行内等高(固定高さなし)、題名は通常フローで切らない */\n'
    '.popgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}\n'
-   '.allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px;align-items:stretch}\n'
+   '.allgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;align-items:stretch}\n'
    '.pop-card,.ag-cell{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;background:#fff;color:#172B49;border:1px solid #BFE3F7;border-radius:14px;text-align:center;box-sizing:border-box}\n'
    '.pop-card{padding:10px 8px}\n'
-   '.ag-cell{padding:8px 4px}\n'
+   '.ag-cell{padding:6px 2px}\n'
    '.pop-main{display:flex;flex-direction:column;align-items:center;flex:1 1 auto;width:100%;min-width:0;color:#172B49}\n'
-   '.pop-card img,.ag-cell img{width:40px;height:40px;flex:0 0 40px;object-fit:contain;margin:0 auto 6px;border-radius:9px;display:block}\n'
+   '.pop-card img,.ag-cell img{width:36px;height:36px;flex:0 0 36px;object-fit:contain;margin:0 auto 6px;border-radius:9px;display:block}\n'
    '.pop-main>span:first-of-type,.ag-name{display:block;width:100%;min-width:0;min-height:2.8em;font-size:12.5px;line-height:1.4;font-weight:700;color:#172B49;overflow-wrap:break-word;word-break:normal;line-break:strict}\n'
    '.mini-pt,.ag-pt{display:block;width:100%;min-width:0;margin-top:auto;padding-top:4px;color:#1D5FA8;font-weight:700;white-space:nowrap;word-break:keep-all;font-variant-numeric:tabular-nums;letter-spacing:-.03em}\n'
    '.pop-card .mini-pt{font-size:clamp(11px,3.2vw,13px)}\n'
@@ -3499,8 +3499,8 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.pop-main>span:first-of-type,.ag-name,.rail-name,.rail-name2,.gr-name{height:auto;max-height:none;overflow:visible;-webkit-line-clamp:none;overflow-wrap:anywhere}\n'
    '.pop-main>span:first-of-type,.ag-name{font-size:12px}\n'
    '.mini-pt,.ag-pt{overflow:visible;text-align:center}\n'
-   '.pop-card .mini-pt{font-size:clamp(10px,2.9vw,12.5px)}\n'
-   '.ag-pt{font-size:clamp(9px,2.5vw,11px)}\n'
+   '.pop-card .mini-pt{font-size:clamp(10px,2.8vw,12px)}\n'
+   '.ag-pt{font-size:clamp(8.5px,2.3vw,10px)}\n'
    '.pop-card .guide-btn{display:flex;font-size:12px;padding:6px 2px;white-space:normal}\n'
    '.tile-cap{height:auto;min-height:0;overflow:visible;-webkit-line-clamp:none;flex:1 1 auto;padding:8px 10px}\n'
    '.tile-cap b{color:#1473B8}\n'
@@ -3509,10 +3509,17 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.mh-pill{max-width:calc(100vw - 96px);bottom:calc(58px + env(safe-area-inset-bottom))}\n'
    '.mh-totop{bottom:calc(58px + env(safe-area-inset-bottom))}\n'
    '@media (max-width:640px){section[id],[id]{scroll-margin-top:84px}}\n'
+   '.camp-grid .camp-tile .tile-cap{display:block;height:auto;max-height:none;overflow:visible;-webkit-line-clamp:unset;color:#172B49;background:#fff}\n'
+   '.camp-grid .camp-tile .camp-tile-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}\n'
+   '.popgrid .pop-main>span:first-of-type,.allgrid .ag-name{display:block;height:auto;max-height:none;overflow:visible;-webkit-line-clamp:unset;overflow-wrap:anywhere;word-break:break-word}\n'
+   '.allgrid .ag-name{font-size:11px;min-height:2.6em}\n'
+   '.popgrid .mini-pt,.allgrid .ag-pt{display:block;overflow:visible;white-space:nowrap;text-align:center}\n'
+   '.chips .bd-info{white-space:normal;max-width:100%;height:auto;overflow-wrap:break-word;text-align:center}\n'
+   '.ad-slot{margin:8px 0}.ad{padding:8px 10px}\n'
    '</style>\n'
    '<script>/* s02-theme-fixed-light */(function(){var r=document.documentElement;function fix(){if(r.getAttribute("data-theme")!=="light")r.setAttribute("data-theme","light");document.querySelectorAll(".theme-toggle,[data-mh-theme]").forEach(function(b){b.remove();});}fix();new MutationObserver(fix).observe(r,{attributes:true,attributeFilter:["data-theme"]});document.addEventListener("DOMContentLoaded",fix);})();</script>\n'
   )
-  text = text.replace('</body>', _fix, 1)
+  text = text.replace('</head>', _fix + '</head>', 1) if '</head>' in text else text.replace('</body>', _fix, 1)
  return text
 
 
