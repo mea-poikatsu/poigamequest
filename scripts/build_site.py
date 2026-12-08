@@ -3609,7 +3609,23 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    '.rail-wrap{position:relative;padding-right:68px;box-sizing:border-box}\n'
    '.rail{padding-right:20px;scroll-padding-right:20px;mask-image:none;-webkit-mask-image:none}\n'
    '.rail-next{right:12px;width:44px;height:44px;top:50%;transform:translateY(-50%)}\n'
-   '</style>\n</body>')
+   '/* 実機NG修正12 2026-12-08: ライト固定をダーク属性でも効かせる・›被り解消・カード画像と文を一体に */\n'
+   'html[data-theme="dark"]{color-scheme:light!important;--dbg:#F2F9FF;--dhdr:#ffffff;--dsurface:#ffffff;--dsurface2:#E3F3FE;--dline:#BFE3F7;--dline2:#BFE3F7;--dline3:#BFE3F7;--dink:#172B49;--dink2:#172B49;--dmut:#52657C;--dlink:#1473B8;--dsub:#52657C;--dsub2:#52657C;background:#F2F9FF!important}\n'
+   'html[data-theme="dark"] body{background:#F2F9FF!important;color:#172B49!important}\n'
+   '.theme-toggle,[data-mh-theme]{display:none!important;visibility:hidden!important}\n'
+   '.rail-wrap{position:relative;padding-right:72px;box-sizing:border-box}\n'
+   '.rail{overflow-x:auto;padding-right:16px;scroll-padding-right:16px;mask-image:none;-webkit-mask-image:none}\n'
+   '.rail-next{right:14px;width:44px;height:44px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.94)!important;color:#1473B8!important;border:1px solid #BFE3F7;z-index:6}\n'
+   '.car-card,.rail-card,.gr-card,.rail-card2,.camp-tile{overflow:hidden!important;padding:0!important;gap:0!important;background:#fff!important;border:1px solid #BFE3F7;border-radius:14px;box-shadow:0 2px 8px rgba(23,43,73,.08)}\n'
+   '.car-art,.rail-art,.rail-art2,.gr-art{display:block;width:100%;margin:0;border-radius:0;overflow:hidden!important;flex:0 0 auto;background:#E3F3FE}\n'
+   '.car-art,.rail-art,.rail-art2{aspect-ratio:1200/630}\n'
+   '.gr-art{aspect-ratio:16/9}\n'
+   '.car-art img,.rail-art img,.rail-art2 img,.gr-art img,.camp-tile-img{display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover!important;object-position:center}\n'
+   '.car-body,.rail-body,.gr-body,.rail-body2{margin:0;background:#fff;border-top:0;padding:10px 12px 12px}\n'
+   '.camp-tile-img{margin:0;border-radius:0}\n'
+   '.tile-cap{margin:0;background:#fff;border-top:0}\n'
+   '.pop-card,.ag-cell{overflow:hidden;background:#fff!important}\n'
+   "</style>\n<script>/* s02-theme-fixed-light-20261208-fix12 */document.documentElement.setAttribute('data-theme','light');document.querySelectorAll('.theme-toggle,[data-mh-theme]').forEach(function(b){b.remove();});</script>\n</body>")
   text = text.replace('</body>', _fix, 1)
  return text
 
