@@ -309,7 +309,7 @@ html[data-theme="dark"] .hook a,html[data-theme="dark"] td a,html[data-theme="da
 <div class="modepanel on" id="panelShot">
   <div class="tool-card"><h4>1. スクリーンショット</h4>
     <div class="filebox">ファイルを選ぶか、このページに画像を貼り付け（ペースト）してください<br><input type="file" id="fileInput" accept="image/*" style="margin-top:8px;font-family:inherit"></div>
-    <div class="shot-wrap" id="shotWrap" style="display:none"><img id="shotImg" alt="読み込んだスクリーンショット"><div id="gridOverlay"></div></div>
+    <div class="shot-wrap" id="shotWrap" style="display:none"><img id="shotImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="読み込んだスクリーンショット"><div id="gridOverlay"></div></div>
     <p class="cnote" style="font-size:11px;color:#888">画像はこのページの中だけで処理します。外部サーバーへは送信しません。</p>
   </div>
   <div class="tool-card"><h4>2. グリッド合わせ</h4>
