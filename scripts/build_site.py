@@ -1734,6 +1734,66 @@ def flow_sticky_cta_html(g, cs):
          + FLOW_STICKY_CTA_JS)
 
 
+def _neutralize_sticky_tab_js(text):
+ """タブ切替JSによる共通stickyの書き換えを除去する（PARTIAL対応）。
+
+ 共通stickyは最高額掲載中案件（campaigns.json由来）で固定する。
+ 原稿側applySvcがstickyのサービス名・金額・href・data-ref-serviceを
+ 招待URL等の原稿データへ書き換えると共通仕様と不一致になるため、
+ stickyだけを書き換え対象から外す。本文CTA（.cta-btn等）の切替は維持。
+ 対象は実測した2形のみ：パズサバ形と汎用data-svctabs形。
+ """
+ # パズサバ形
+ text = text.replace("document.querySelectorAll('.cta-btn,#stickyCtaBar')",
+                     "document.querySelectorAll('.cta-btn')")
+ text = text.replace(
+  "  document.querySelectorAll('.sticky-svc').forEach(function(e){e.textContent=d.name});\n", "")
+ text = text.replace(
+  "  document.querySelectorAll('.sticky-amt').forEach(function(e){e.textContent=d.amt});\n", "")
+ text = text.replace(
+  "  var bar=document.getElementById('stickyCtaBar');\n"
+  "  if(bar)bar.setAttribute('href',d.url);\n", "")
+ # 汎用data-svctabs形
+ text = text.replace(
+  "    var bar=document.getElementById('stickyCtaBar');\n"
+  "    if(bar){bar.setAttribute('href',url);\n"
+  "      var s=bar.querySelector('.sticky-svc');if(s)s.textContent=label;\n"
+  "      var m2=bar.querySelector('.sticky-amt');if(m2)m2.textContent=amt;}\n", "")
+ return text
+
+
+def replace_static_sticky_cta(text, g, cs, insert_if_missing=True):
+ """静的原稿のstickyを共通部品へ置換し、JS競合を除く。
+
+ 下層ページでは既存stickyがあるページだけ置換し、sticky無しページへ
+ 新規追加しない（例外形を保持）。"""
+ common = flow_sticky_cta_html(g, cs)
+ if not common:
+  return text
+ text = _neutralize_sticky_tab_js(text)
+ start = text.find('<div class="sticky-cta"')
+ if start < 0:
+  return text.replace('</body>', common + '</body>', 1) if insert_if_missing else text
+ end = _div_close_end(text, start)
+ if not end:
+  return text
+ inner = text[start:end]
+ menu_start = inner.find('<div class="sticky-menu">')
+ if menu_start >= 0:
+  menu_end = _div_close_end(inner, menu_start)
+  if menu_end:
+   menu = inner[menu_start:menu_end]
+   common = common.replace(
+    '<div class="sticky-cta" id="stickyCta">',
+    '<div class="sticky-cta" id="stickyCta">' + menu, 1)
+ prefix = re.sub(
+  r'<style>\.sticky-cta \.sticky-cta-bar,\.sticky-cta\.alt '
+  r'\.sticky-cta-bar\{background:#172B49 !important;color:#fff '
+  r'!important;box-shadow:0 6px 18px rgba\(0,0,0,\.35\)\}</style>\s*$',
+  '', text[:start])
+ return prefix + common + text[end:]
+
+
 CAMPAIGN_BAND_CSS = ('<style>'
  '.camp-band{margin:20px 0;padding:14px 16px;border:1.5px solid rgba(212,42,30,.45);border-radius:12px;background:rgba(240,86,63,.07)}'
  '.camp-band h2{margin:0 0 10px;font-size:17px}'
@@ -4869,6 +4929,7 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
   bot_band = campaign_band_html(g, cs, placement='bottom', with_style=False)
   out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html,
                              middle_band=mid_band, bottom_band=bot_band, menu_items=menu_items)
+  out = replace_static_sticky_cta(out, g, cs, insert_if_missing=(name == 'index.html'))
   if name == 'conditions.html':
    out = stackbar_for_steptables(tabify_step_lists(out))
   if name == 'faq.html':
