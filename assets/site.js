@@ -3,7 +3,7 @@
 // ・ゲーム名検索は、このページの静的HTMLに存在するゲームカードを絞り込む方式（外部通信なし）。
 //   絞り込みはゲーム名のみ。ジャンル・難易度・OS等の追加フィルタは仕様外のため実装しない。
 // ・referral_click 計測：案件CTA（data-ref-service / data-ref-placement 属性付きリンク）の
-//   クリックを GA4 イベントとして送信する。site_id は 's07' で統一する。
+//   クリックを GA4 イベントとして送信する。site_id は 's02' で統一する（旧 s07 は過去データのみ、集計時読み替え）。
 //   媒体別UTM（utm_source / utm_medium / utm_campaign / utm_content / utm_term）が
 //   URLに付いている場合は、同じイベントへそのまま含めて媒体別の帰属を測れるようにする。
 (function () {
@@ -36,6 +36,7 @@
     document.querySelectorAll('form[data-game-search]').forEach(function (form) {
       var input = form.querySelector('input');
       form.addEventListener('submit', function (ev) {
+        if (typeof window.gtag === 'function') window.gtag('event', 'search', { site_id: 's02', page_type: 'game' });
         // 同一ページ内にカードがある場合はページ遷移せず絞り込む
         if (document.querySelector('.game-card')) {
           ev.preventDefault();
@@ -64,7 +65,8 @@
       var eventParams = {
         service: a.getAttribute('data-ref-service') || '',
         placement: a.getAttribute('data-ref-placement') || '',
-        site_id: 's07'
+        site_id: 's02',
+        page_type: (location.pathname.indexOf('/games/') !== -1 ? 'game' : (location.pathname === '/poigamequest/' || location.pathname.endsWith('/index.html') ? 'hub' : 'page'))
       };
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
         var value = params.get(key);
@@ -72,5 +74,31 @@
       });
       window.gtag('event', 'referral_click', eventParams);
     }
+  });
+
+  // cta_click: 紹介リンク（data-ref-service / sponsored）以外の主要CTAのみ
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var a = t && t.closest ? t.closest('a.cta-btn, a.mh-cta, a.mh-dcta, a.register-btn, a.btn-primary') : null;
+    if (!a) return;
+    if (a.hasAttribute('data-ref-service')) return;
+    var rel = (a.getAttribute('rel') || '').split(/\s+/);
+    if (rel.indexOf('sponsored') !== -1) return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'cta_click', { site_id: 's02', placement: a.getAttribute('data-position') || a.className || '', page_type: 'page' });
+    }
+  });
+
+  // generate_lead: お問い合わせ送信完了ページ（?sent=1）到達時のみ。個人情報は送らない。
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get('sent') === '1' && location.pathname.indexOf('contact') !== -1) {
+        if (!sessionStorage.getItem('pq-lead-sent')) {
+          sessionStorage.setItem('pq-lead-sent', '1');
+          if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { site_id: 's02', form_type: 'contact', page_type: 'contact' });
+        }
+      }
+    } catch (e) {}
   });
 })();
