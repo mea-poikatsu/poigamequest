@@ -41,6 +41,7 @@ AUTOFIT_STRICT_CSS = (
  '--u-shadow:0 2px 10px rgb(18 58 109/.10)}'
  'html[data-theme="dark"]{--u-sky:#1b3552;--u-surface:#132539;--u-surface2:#1b3552;'
  '--u-text:#e8eff7;--u-muted:#a9bdd2;--u-line:#2a435f;--u-shadow:0 2px 10px rgb(0 0 0/.45)}'
+ 'html[data-theme="dark"] body:has(main.wrap){color:#e8eff7;background:#0a1524}html[data-theme="dark"] main.wrap{background:#0e1e33;color:#e8eff7}html[data-theme="dark"] main.wrap h1,html[data-theme="dark"] main.wrap .panel h2,html[data-theme="dark"] main.wrap .panel p{color:#e8eff7}html[data-theme="dark"] body:has(main.wrap) .breadcrumb,html[data-theme="dark"] body:has(main.wrap) .breadcrumb a{color:#a9bdd2}html[data-theme="dark"] body:has(main.wrap) footer{background:#132539;color:#a9bdd2;border-top-color:#2a435f}html[data-theme="dark"] body:has(main.wrap) .footlinks{color:#e8eff7}html[data-theme="dark"] main.wrap table{background:#132539;color:#e8eff7}html[data-theme="dark"] main.wrap td{color:#e8eff7}html[data-theme="dark"] main.wrap td a{color:#a9c8e8}html[data-theme="dark"] body:has(main.wrap) header .brand,html[data-theme="dark"] body:has(main.wrap) header nav a{color:#e8eff7}'
  '*,*::before,*::after{box-sizing:border-box}'
  'html{scroll-padding-bottom:128px}'
  'html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}'
