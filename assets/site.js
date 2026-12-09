@@ -1,9 +1,9 @@
-// S07 ポイ活ゲーム攻略Wiki 共通スクリプト
+// S02 ポイ活ゲーム攻略Wiki 共通スクリプト
 // ・ゲーム一覧は scripts/build_site.py で静的HTML化するため、実行時データ取得は行わない。
 // ・ゲーム名検索は、このページの静的HTMLに存在するゲームカードを絞り込む方式（外部通信なし）。
 //   絞り込みはゲーム名のみ。ジャンル・難易度・OS等の追加フィルタは仕様外のため実装しない。
 // ・referral_click 計測：案件CTA（data-ref-service / data-ref-placement 属性付きリンク）の
-//   クリックを GA4 イベントとして送信する。site_id は 's02' で統一する（旧 s07 は過去データのみ、集計時読み替え）。
+//   クリックを GA4 イベントとして送信する。site_id は 's02' で統一する。
 //   媒体別UTM（utm_source / utm_medium / utm_campaign / utm_content / utm_term）が
 //   URLに付いている場合は、同じイベントへそのまま含めて媒体別の帰属を測れるようにする。
 (function () {
@@ -11,6 +11,16 @@
 
   function normalize(s) {
     return (s || '').toLowerCase().replace(/\s+/g, '');
+  }
+
+  // 実際のページ種別判定（referral_click / cta_click 共通）
+  function pageType() {
+    var path = location.pathname || '';
+    if (/(^|\/)contact(\.html)?\/?$/.test(path)) return 'contact';
+    if (path.indexOf('/games/') !== -1) return 'game';
+    if (/(^|\/)svc-[^/]+\.html$/.test(path)) return 'service';
+    if (path === '/' || path === '/poigamequest/' || path === '/index.html' || path === '/poigamequest/index.html') return 'hub';
+    return 'page';
   }
 
   function applyFilter(form) {
@@ -66,7 +76,7 @@
         service: a.getAttribute('data-ref-service') || '',
         placement: a.getAttribute('data-ref-placement') || '',
         site_id: 's02',
-        page_type: (location.pathname.indexOf('/games/') !== -1 ? 'game' : (location.pathname === '/poigamequest/' || location.pathname.endsWith('/index.html') ? 'hub' : 'page'))
+        page_type: pageType()
       };
       ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (key) {
         var value = params.get(key);
@@ -85,20 +95,41 @@
     var rel = (a.getAttribute('rel') || '').split(/\s+/);
     if (rel.indexOf('sponsored') !== -1) return;
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'cta_click', { site_id: 's02', placement: a.getAttribute('data-position') || a.className || '', page_type: 'page' });
+      window.gtag('event', 'cta_click', { site_id: 's02', placement: a.getAttribute('data-position') || a.className || '', page_type: pageType() });
     }
   });
 
   // generate_lead: お問い合わせ送信完了ページ（?sent=1）到達時のみ。個人情報は送らない。
-  document.addEventListener('DOMContentLoaded', function () {
+  // gtag未準備時は準備できるまで待ってから送信し、送信できた場合だけ重複防止を確定する。
+  // 重複防止は「この到達1回」単位（送信後にsentパラメータをURLから除去し再読み込みでの二重発火を防ぐ）。
+  // セッション単位の恒久フラグは使わないため、後日の正当な再送信は改めて計測される。
+  var leadSent = false;
+  function sendGenerateLead(attempt) {
+    if (leadSent) return;
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', { site_id: 's02', form_type: 'contact', page_type: 'contact' });
+      leadSent = true;
+      try {
+        var url = new URL(location.href);
+        url.searchParams.delete('sent');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+      return;
+    }
+    if (attempt < 40) {
+      setTimeout(function () { sendGenerateLead(attempt + 1); }, 250);
+    }
+    // 10秒待ってもgtag未準備なら送信済みにしない（sentパラメータを残し再読み込みで再試行可能にする）
+  }
+  function checkGenerateLead() {
     try {
       var params = new URLSearchParams(location.search);
-      if (params.get('sent') === '1' && location.pathname.indexOf('contact') !== -1) {
-        if (!sessionStorage.getItem('pq-lead-sent')) {
-          sessionStorage.setItem('pq-lead-sent', '1');
-          if (typeof window.gtag === 'function') window.gtag('event', 'generate_lead', { site_id: 's02', form_type: 'contact', page_type: 'contact' });
-        }
-      }
+      if (params.get('sent') === '1' && pageType() === 'contact') sendGenerateLead(0);
     } catch (e) {}
-  });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkGenerateLead);
+  } else {
+    checkGenerateLead();
+  }
 })();
