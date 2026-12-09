@@ -4248,6 +4248,14 @@ _ACC_BIND_RE = re.compile(
 
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
                          middle_band='', bottom_band='', menu_items=None):
+ # 旧金額185,213円の是正（2026-12-09）：static-perfect原稿の直書きを
+ # 案件金額トークンへ付け替え、正本 campaigns.json から解決する。
+ text = text.replace(
+  '<span class="nz-game">キングショット</span><span class="nz-main"><span class="svc-badge sb-freecash">Freecash</span> 合計¥185,213</span>',
+  '<span class="nz-game">キングショット</span><span class="nz-main"><span class="svc-badge sb-freecash">Freecash</span> 合計¥@@CAMPAIGN|c086|total@@（iOS）・¥@@CAMPAIGN|c085|total@@（Android）</span>')
+ text = text.replace(
+  '報酬：<b>合計¥185,213（Freecash・円表示）',
+  '報酬：<b>合計¥@@CAMPAIGN|c086|total@@（Freecash・円表示・iOS）')
  # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
  text = resolve_campaign_tokens(text, strict=True)
  # 情報提供待ち削減（2026-12-07）：CSSコメント内の表示文言反復は計測ノイズ
