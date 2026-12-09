@@ -3168,9 +3168,13 @@ def _os_label(c):
  両OS掲載では空。判定は正本の campaign_title／eligible_os から。"""
  title = str(c.get('campaign_title') or '')
  os_ = str(c.get('eligible_os') or '')
- if 'iOS掲載' in title or os_.startswith('iOS（'):
+ if 'iOS/Android' in os_ or 'iOS／Android' in os_:
+  return ''
+ if ('iOS掲載' in title or '（iOS版' in title or os_ in ('iOS', 'iOS版')
+     or os_.startswith('iOS（')):
   return '（iOS掲載）'
- if 'Android掲載' in title or os_.startswith('Android（'):
+ if ('Android掲載' in title or '（Android版' in title
+     or os_ in ('Android', 'Android版') or os_.startswith('Android（')):
   return '（Android掲載）'
  return ''
 
@@ -4258,6 +4262,28 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
   '報酬：<b>合計¥@@CAMPAIGN|c086|total@@（Freecash・円表示・iOS）')
  # 案件金額トークンを正本 campaigns.json から解決する（直書き禁止の受け皿）
  text = resolve_campaign_tokens(text, strict=True)
+ # 旧導線除去（2026-12-10）：現行3サイト外の旧運営サイト導線を生成時に外す
+ for _old_url in ('https://mea-poikatsu.github.io/mea-ranking/',
+                  'https://mea-poikatsu.github.io/mea-code-search/',
+                  'https://mea-poikatsu.github.io/mea-kantan-guide/'):
+  text = re.sub(r'<li><a href="' + re.escape(_old_url) + r'"[^>]*>.*?</li>',
+                '', text, flags=re.S)
+  text = re.sub(r'<a class="xmedia-card" href="' + re.escape(_old_url)
+                + r'"[^>]*>.*?</a>', '', text, flags=re.S)
+ # 公式確認日是正（2026-12-10）：タウンシップの案件ブロックだけ、
+ # 直後の公式リンクで案件を特定し campaigns.json の checked_at へ置換。
+ # ワラウc019/c020はchecked_at同日のため対象に含めず現行日を維持する。
+ if slug == 'township':
+  _camps = _campaigns_by_id()
+  for _cid, _href in (('c028', 'https://pc.moppy.jp/'),
+                      ('c025', 'https://hapitas.jp/item/detail/itemid/103272/apn/navigation_category')):
+   _checked = str(_camps[_cid].get('checked_at') or '')
+   if _checked:
+    text = text.replace(
+     '<p class="kv">公式確認日：2026-11-25</p><p class="kv"><a href="'
+     + _href + '"',
+     '<p class="kv">公式確認日：' + _checked
+     + '</p><p class="kv"><a href="' + _href + '"')
  # 情報提供待ち削減（2026-12-07）：CSSコメント内の表示文言反復は計測ノイズ
  # のため生成時に除去する。本文が実在する行カードのサムネイル不足は
  # 「情報提供待ち」と出さず、リンク先の種類に合うアイコン枠へ替える。
