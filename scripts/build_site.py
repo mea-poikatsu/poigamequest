@@ -145,6 +145,14 @@ AUTOFIT_STRICT_CSS = (
  'body:has(.sticky-cta) main{padding-bottom:28px}'
  'body:has(.mh-tabbar){padding-bottom:calc(70px + env(safe-area-inset-bottom))}'
  'body:has(.sticky-cta):has(.mh-tabbar){padding-bottom:calc(132px + env(safe-area-inset-bottom))!important}'
+ '.mh-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:stretch;gap:4px;background:#fff;border-top:1px solid #d7e1ec;padding:4px 8px calc(4px + env(safe-area-inset-bottom));height:calc(54px + env(safe-area-inset-bottom));box-sizing:border-box}'
+ '.mh-tabbar a.mh-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:700;color:#172B49;text-decoration:none;border-radius:9px}'
+ '.mh-tabbar a.mh-tab .ic{font-size:17px;line-height:1}'
+ '.mh-tabbar .mh-tabcta{flex:1.35;display:flex;align-items:center}'
+ '.mh-tabbar .mh-tabcta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;background:#FF6900;color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;text-decoration:none;white-space:nowrap}'
+ 'html[data-theme="dark"] .mh-tabbar{background:#1d2733;border-top-color:#2c3a49}'
+ 'html[data-theme="dark"] .mh-tabbar a.mh-tab{color:#e8eef4}'
+ 'body:has(.mh-tabbar) .sticky-cta{bottom:calc(54px + env(safe-area-inset-bottom))}'
  'html:not(.cta-on) .sticky-cta{transform:translateY(140%);transition:transform .25s ease;visibility:hidden}'
  'html.cta-on .sticky-cta{transform:none;visibility:visible}'
  '.sticky-cta{max-width:100vw}.sticky-cta-bar{max-width:100%}'
@@ -995,17 +1003,11 @@ def top_chrome(boost_count=0):
  pill = (f'<div class="mh-pill" data-mh-pill><a href="#boost">増量中の案件 {boost_count}件</a>'
          '<button type="button" data-mh-pill-close aria-label="通知を閉じる">×</button></div>') if boost_count else ''
  css = ('<style>'
-        'body{padding-bottom:calc(54px + env(safe-area-inset-bottom) + 58px)}'
-        '.mh-subnav{position:sticky;top:var(--mh-h);z-index:55;display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:#fff;scrollbar-width:none;box-shadow:0 1px 4px rgba(23,43,73,.10)}'
+         '.mh-subnav{position:sticky;top:var(--mh-h);z-index:55;display:flex;gap:6px;overflow-x:auto;padding:6px 10px;background:#fff;scrollbar-width:none;box-shadow:0 1px 4px rgba(23,43,73,.10)}'
         '.mh-subnav::-webkit-scrollbar{display:none}'
         '.mh-subnav a{flex:0 0 auto;display:flex;align-items:center;min-height:32px;white-space:nowrap;font-size:12.5px;font-weight:700;color:#1B5FC1;background:#EAF2FC;border-radius:999px;padding:0 11px;text-decoration:none}'
         '#search,#boost,#ranking,#cmp,#campaign,#svc,#updates,#popular{scroll-margin-top:calc(var(--mh-h) + 52px)}'
-        '.mh-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:stretch;gap:4px;background:#fff;border-top:1px solid #d7e1ec;padding:4px 8px calc(4px + env(safe-area-inset-bottom));height:calc(54px + env(safe-area-inset-bottom));box-sizing:border-box}'
-        '.mh-tabbar a.mh-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:700;color:#172B49;text-decoration:none;border-radius:9px}'
-        '.mh-tabbar a.mh-tab .ic{font-size:17px;line-height:1}'
-        '.mh-tabbar .mh-tabcta{flex:1.35;display:flex;align-items:center}'
-        '.mh-tabbar .mh-tabcta a{flex:1;display:flex;align-items:center;justify-content:center;min-height:40px;background:#FF6900;color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;text-decoration:none;white-space:nowrap}'
-        '.mh-pill{position:fixed;left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);z-index:58;display:none;align-items:center;gap:4px;background:#172B49;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
+             '.mh-pill{position:fixed;left:12px;bottom:calc(54px + env(safe-area-inset-bottom) + 10px);z-index:58;display:none;align-items:center;gap:4px;background:#172B49;color:#fff;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
         '.mh-pill.show{display:flex}'
         '.mh-pill a{color:#fff;font-size:12.5px;font-weight:800;text-decoration:none}'
         '.mh-pill button{border:0;background:rgba(255,255,255,.16);color:#fff;width:min(24px,6.1vw);height:auto;aspect-ratio:1;border-radius:50%;font-size:13px;cursor:pointer}'
@@ -1013,9 +1015,7 @@ def top_chrome(boost_count=0):
         '.mh-totop.show{display:block}'
         'html[data-theme="dark"] .mh-subnav{background:#1d2733}'
         'html[data-theme="dark"] .mh-subnav a{background:#243447;color:#bcd7f5}'
-        'html[data-theme="dark"] .mh-tabbar{background:#1d2733;border-top-color:#2c3a49}'
-        'html[data-theme="dark"] .mh-tabbar a.mh-tab{color:#e8eef4}'
-        '</style>')
+          '</style>')
  js = ('<script>(function(){'
        'var pill=document.querySelector("[data-mh-pill]"),totop=document.querySelector("[data-mh-totop]"),dismissed=false,autohidden=false,tick=false,hideTimer=null;'
        'function upd(){var y=window.scrollY||0;if(y<=420){autohidden=false;if(hideTimer){clearTimeout(hideTimer);hideTimer=null;}}var show=!dismissed&&!autohidden&&y>420;if(show){var boost=document.querySelector("#boost");if(boost){var r=boost.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)show=false;}}if(pill){var was=pill.classList.contains("show");pill.classList.toggle("show",show);if(show&&!was){if(hideTimer)clearTimeout(hideTimer);hideTimer=setTimeout(function(){autohidden=true;pill.classList.remove("show");},5000);}if(!show&&hideTimer){clearTimeout(hideTimer);hideTimer=null;}}if(totop)totop.classList.toggle("show",y>600);tick=false;}'
@@ -1025,20 +1025,23 @@ def top_chrome(boost_count=0):
        '})();</script>')
  return (css
          + f'<nav class="mh-subnav" aria-label="注目コンテンツ">{links}</nav>'
-         + '<nav class="mh-tabbar" aria-label="下部メニュー">'
-         + f'<a class="mh-tab" href="{BP}/"><span class="ic">⌂</span>トップ</a>'
-         + f'<a class="mh-tab" href="{BP}/games/"><span class="ic">🎮</span>ゲーム一覧</a>'
-         + f'<a class="mh-tab" href="{BP}/#ranking"><span class="ic">🏆</span>ランキング</a>'
-         + f'<span class="mh-tabcta"><a href="{BP}/#ranking">特典・案件一覧へ</a></span>'
-         + '</nav>'
+         + mh_tabbar()
          + pill
          + '<button type="button" class="mh-totop" data-mh-totop aria-label="トップへ戻る">↑</button>'
          + js)
 
 
+def mh_tabbar():
+ return ('<nav class="mh-tabbar" aria-label="下部メニュー">'
+         + f'<a class="mh-tab" href="{BP}/"><span class="ic">⌂</span>トップ</a>'
+         + f'<a class="mh-tab" href="{BP}/games/"><span class="ic">🎮</span>ゲーム一覧</a>'
+         + f'<a class="mh-tab" href="{BP}/#ranking"><span class="ic">🏆</span>ランキング</a>'
+         + f'<span class="mh-tabcta"><a href="{BP}/#ranking">特典・案件一覧へ</a></span>'
+         + '</nav>')
+
+
 def bottom_nav():
- links = ''.join(f'<a href="{BP}{p}">{t}</a>' for p, t in NAV)
- return f'<nav class="bottomnav" aria-label="モバイルナビゲーション">{links}</nav>'
+ return mh_tabbar()
 
 
 def site_footer():
@@ -4032,6 +4035,14 @@ def seo_finalize():
   # 旧core-parts注入マーカーだけ除去する（再注入しない。統一形は
   # AUTOFIT_STRICT_CSS 1本で保守する）。
   text = re.sub(r'<!-- core-parts -->.*?<!-- /core-parts -->\n?', '', text, flags=re.S)
+  # 静的ページ（生成元=出力）にも下部ナビを1件だけ入れる（冪等）
+  if 'class="bottomnav"' in text:
+   text = re.sub(r'<nav class="bottomnav".*?</nav>', mh_tabbar(), text, count=1, flags=re.S)
+  if text.count('class="mh-tabbar"') == 0 and '</body>' in text:
+   text = text.replace('</body>', mh_tabbar() + '\n</body>', 1)
+  _mh = text.count('class="mh-tabbar"')
+  if _mh != 1:
+   print(f'WARN mh-tabbar count={_mh}: {i["rel"]}')
   # sitemap lastmod 自動生成（2026-12-07 全体改善12）：本文（<main>内、
   # script/style/コメント除く）のハッシュを data/sitemap-lastmod.json と比べ、
   # 本文が変わったページだけ lastmod を当日（JST）へ進める。変わっていない
