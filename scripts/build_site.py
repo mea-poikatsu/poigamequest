@@ -2885,11 +2885,41 @@ def build_guide_rail():
     import datetime
     today = datetime.date.today()
     items = []
+    curated = {(slug, fname): (game, sub, img)
+               for slug, game, fname, sub, img in GUIDE_RAIL_PAGES}
+    # 全ゲームの攻略ページ更新日を走査し、新着・更新へ連動させる
+    # （キュレーション8件固定だと他タイトル更新が反映されないため）。
+    seen = set()
+    if PERFECT_DIR.exists():
+        for page in sorted(PERFECT_DIR.glob('*/*.txt')):
+            slug, fname = page.parent.name, page.name[:-4]
+            if not fname.endswith('.html') or fname in ('index.html', 'board.html', 'conditions.html', 'contribute.html'):
+                continue
+            upd, title = _rail_page_meta(slug, fname)
+            if not upd or not title:
+                continue
+            _names = {g.get('slug'): g.get('official_title') for g in load('games')}
+            game, sub, img = curated.get(
+                (slug, fname), (_names.get(slug) or slug, '攻略ページの最新更新', f'../../img/og-{slug}.webp'))
+            items.append(dict(slug=slug, game=game, fname=fname, sub=sub,
+                              img=img, upd=upd, title=title))
+            seen.add((slug, fname))
     for slug, game, fname, sub, img in GUIDE_RAIL_PAGES:
-        upd, title = _rail_page_meta(slug, fname)
-        items.append(dict(slug=slug, game=game, fname=fname, sub=sub, img=img,
-                          upd=upd, title=title))
+        if fname in ('board.html', 'conditions.html', 'contribute.html', 'index.html'):
+            continue
+        if (slug, fname) not in seen:
+            upd, title = _rail_page_meta(slug, fname)
+            items.append(dict(slug=slug, game=game, fname=fname, sub=sub,
+                              img=img, upd=upd, title=title))
     items.sort(key=lambda x: x['upd'] or (0, 0, 0), reverse=True)
+    # 同一ゲーム最大2件で他タイトルの更新も並ぶようにする
+    picked, per_game = [], {}
+    for it in items:
+        if per_game.get(it['slug'], 0) >= 2:
+            continue
+        per_game[it['slug']] = per_game.get(it['slug'], 0) + 1
+        picked.append(it)
+    items = picked
     out = []
     for it in items[:GUIDE_RAIL_LIMIT]:
         name = it['title'] or it['fname']
@@ -3486,6 +3516,21 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
               'html body details summary{min-height:52px;display:flex;align-items:center;cursor:pointer}'
               'html body .guide-btn{min-height:52px}'
               '@media(min-width:760px){html body .mh-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}}'
+              # 2026-12-10 実機指摘: ヒーロー枠/行ズレ/ボタン・画像カード余白
+              'html body .kv{margin:0 0 12px;border-radius:24px;overflow:hidden}'
+              'html body .kv img,html body .kv picture{display:block;width:100%;border-radius:24px}'
+              'html body .guide-btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;box-sizing:border-box;line-height:1.3}'
+              'html body .pop-card .guide-btn{margin-top:auto}'
+              'html body .pop-main>span:first-of-type{height:2.7em;overflow:hidden}'
+              'html body .mini-pt{height:15px}'
+              'html body .gr-card{overflow:hidden}'
+              'html body .gr-new{top:6px;right:6px}'
+              'html body .rail-art2,html body .gr-art,html body .car-art{aspect-ratio:16/10;overflow:hidden}'
+              'html body .car-art{aspect-ratio:16/9}'
+              'html body .rail-art2 img,html body .gr-art img,html body .car-art img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}'
+              'html body .ag-name{height:2.7em;overflow:hidden}'
+              'html body .ag-pt{height:17px;overflow:hidden}'
+              'html body h2 .h2sub{color:#fff;opacity:.92}'
               '</style>')
   text = text.replace('</head>', _app_css + '</head>', 1)
 
