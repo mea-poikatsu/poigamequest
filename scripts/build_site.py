@@ -3386,6 +3386,21 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  text = re.sub(r'(<div class="stat"><div class="n">)[\d,]+(</div><div class="l">掲載中の案件</div>)',
                lambda m: f'{m.group(1)}{n_camp}{m.group(2)}', text)
 
+ # 1a) 目的別3導線（2026-12-09 preview PASS部品の組み込み）
+ # 件数は正本データから算出し、金額・コード・URL・広告タグは変更しない。
+ if 'class="purpose-nav"' not in text:
+  _purpose_css = ('<style>.purpose-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}'
+                  '.purpose-nav a{background:#fff;border:1px solid #c9d6ec;border-radius:16px;padding:16px;color:inherit;text-decoration:none;box-shadow:0 10px 26px rgba(23,58,117,.08)}'
+                  '.purpose-nav strong{display:block;font-size:16px;margin-bottom:6px}'
+                  '.purpose-nav span{font-size:13px;color:#5b6b86;line-height:1.5}'
+                  '@media(max-width:760px){.purpose-nav{gap:8px}.purpose-nav a{padding:12px 10px}.purpose-nav strong{font-size:14px}.purpose-nav span{font-size:11px}}</style>')
+  _purpose = ('<nav class="purpose-nav" aria-label="目的から探す">'
+              f'<a href="#ranking"><strong>高額案件を探す</strong><span>掲載中{n_camp}案件の金額と条件を比べて選ぶ</span></a>'
+              f'<a href="#popular"><strong>人気から選ぶ</strong><span>掲載{len(games)}ゲームのランキング上位を確認</span></a>'
+              '<a href="#search"><strong>進め方を知る</strong><span>開始前の注意を検索から確認</span></a></nav>')
+  text = text.replace('</head>', _purpose_css + '</head>', 1)
+  text = text.replace('<p class="checked-line">', _purpose + '<p class="checked-line">', 1)
+
  # 1b) トップ検索候補を公開ゲーム全件＋search_aliasへ付け替える
  # 静的リストのままでは新規タイトルと別名追加が検索に効かないため、
  # 既存の読み仮名だけ残して正本データから毎回生成する。
