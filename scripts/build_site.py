@@ -710,7 +710,7 @@ MH_JS = ('(function(){'
 'document.querySelectorAll("[data-mh-font]").forEach(function(b){b.addEventListener("click",function(){var v=b.getAttribute("data-mh-font");applyFont(v);try{localStorage.setItem("mh-font",v);}catch(e){}});});'
 'var input=document.querySelector("[data-mh-input]"),results=document.querySelector("[data-mh-results]");'
 'var INDEX=__MH_INDEX__;'
-'function render(q){if(!results)return;q=(q||'').toLowerCase();var list=INDEX.filter(function(it){return !q||it.t.toLowerCase().indexOf(q)>=0||(it.k&&it.k.toLowerCase().indexOf(q)>=0);}).slice(0,12);'
+'function render(q){if(!results)return;q=(q||"").toLowerCase();var list=INDEX.filter(function(it){return !q||it.t.toLowerCase().indexOf(q)>=0||(it.k&&it.k.toLowerCase().indexOf(q)>=0);}).slice(0,12);'
 'if(!list.length){results.innerHTML="<p>該当するゲームが見つかりませんでした。</p>";return;}'
 'results.innerHTML=list.map(function(it){return "<a href=\\""+it.u+"\\">"+it.t+"</a>";}).join("");}'
 'if(input){input.addEventListener("input",function(){render(input.value.trim());});render("");}'
@@ -847,6 +847,13 @@ PARTS_CSS = ('<style>'
 '@media(prefers-reduced-motion:reduce){button.pq-loading::after{animation:none}}'
 '.pq-acc>button:focus-visible,.pq-share a:focus-visible,.pq-share button:focus-visible,.pq-totop:focus-visible{outline:3px solid var(--pq-gold);outline-offset:2px}'
 '@media(prefers-reduced-motion:reduce){.mh-drawer,.mh-sheet{transition:none}}'
+# C07 期限表示（.dates）文字11px→12px（2026-12-09）
+'.dates{font-size:12px!important;line-height:1.6}'
+# E04 トースト／スナックバー（コードコピー完了通知・2026-12-09）
+'.pq-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:90;max-width:calc(100vw - 32px);box-sizing:border-box;padding:11px 18px;border-radius:999px;background:rgba(23,43,73,.94);color:#fff;font-size:13.5px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 6px 20px rgba(23,43,73,.35);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}'
+'.pq-toast.show{opacity:1;transform:translate(-50%,0)}'
+'html[data-theme="dark"] .pq-toast{background:rgba(232,238,244,.95);color:#172B49}'
+'@media(prefers-reduced-motion:reduce){.pq-toast{transition:none}}'
 '</style>')
 
 PARTS_JS = ('(function(){'
@@ -892,10 +899,10 @@ PARTS_JS = ('(function(){'
 'if(foot.tagName==="MAIN")foot.appendChild(row);else foot.parentNode.insertBefore(row,foot);'
 'var cb=row.querySelector("[data-pq-copy]");'
 'cb.addEventListener("click",function(){'
-'function done(){cb.textContent="コピーしました ✓";setTimeout(function(){cb.textContent="リンクをコピー";},1800);}'
-'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){cb.textContent="コピーできませんでした";});}'
+'function done(){cb.textContent="コピーしました ✓";pqToast("コピーしました");setTimeout(function(){cb.textContent="リンクをコピー";},1800);}'
+'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){cb.textContent="コピーできませんでした";pqToast("コピーできませんでした");});}'
 'else{var ta=document.createElement("textarea");ta.value=url;document.body.appendChild(ta);ta.select();'
-'try{document.execCommand("copy");done();}catch(e){cb.textContent="コピーできませんでした";}ta.remove();}});}}'
+'try{if(document.execCommand("copy"))done();else{cb.textContent="コピーできませんでした";pqToast("コピーできませんでした");}}catch(e){cb.textContent="コピーできませんでした";pqToast("コピーできませんでした");}ta.remove();}});}}'
 # トップへ戻る（要素4）: トップ専用 chrome のあるページには二重に付けない
 'if(!document.querySelector("[data-mh-totop]")){'
 'var tt=document.createElement("button");tt.type="button";tt.className="pq-totop";'
@@ -910,6 +917,25 @@ PARTS_JS = ('(function(){'
 'if(btn&&!btn.disabled){btn.disabled=true;btn.classList.add("pq-loading");btn.setAttribute("aria-busy","true");'
 'setTimeout(function(){btn.disabled=false;btn.classList.remove("pq-loading");btn.removeAttribute("aria-busy");},15000);}});});'
 '}'
+# E04 トースト本体＋コードコピー（s02-referral-code-copy）への通知
+'var pqToastTimer=null;'
+'function pqToast(msg){var t=document.querySelector(".pq-toast");'
+'if(!t){t=document.createElement("div");t.className="pq-toast";t.setAttribute("role","status");t.setAttribute("aria-live","polite");document.body.appendChild(t);}'
+'t.textContent=msg;t.classList.add("show");'
+'if(pqToastTimer)clearTimeout(pqToastTimer);'
+'pqToastTimer=setTimeout(function(){t.classList.remove("show");},2200);}'
+'document.addEventListener("click",function(ev){'
+'var b=ev.target.closest?ev.target.closest(".spd-copy,[data-copy],.copybtn,.copy-btn,button.copy"):null;'
+'if(!b)return;'
+'var code=b.getAttribute("data-copy");'
+'if(!code){var box=b.closest(".codebox,.spd,.cb");var el=box?box.querySelector(".cb-code,code"):null;code=el?el.textContent.trim():"";}'
+'if(!code)return;'
+'function ok(){pqToast("コピーしました");}'
+'function ng(){pqToast("コピーできませんでした");}'
+'function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();'
+'try{if(document.execCommand("copy"))ok();else ng();}catch(e){ng();}ta.remove();}'
+'if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(ok,fallback);}else fallback();'
+'});'
 'init();document.addEventListener("DOMContentLoaded",init);'
 'var n=0,iv=setInterval(function(){init();if(++n>40||document.readyState==="complete")clearInterval(iv);},400);'
 '})();')
@@ -2045,7 +2071,7 @@ def build_top(games, campaigns_by_game, knowledge_by_game, history, icons=None):
  _hosts = set()
  for _cs in campaigns_by_game.values():
   _hosts |= campaign_hosts_from_campaigns(_cs)
- return sponsoredize('\n'.join(head) + '\n' + body, _hosts)
+ return sponsoredize(inject_visual_band('\n'.join(head) + '\n' + body), _hosts)
 GENRE_GROUPS = [('パズルゲーム', ['puzzles-and-survival', 'puzzles-and-conquest', 'puzzles-and-chaos', 'color-link']),
                 ('放置ゲーム', ['kinoko-densetsu', 'hero-wars-alliance'])]
 
@@ -2073,9 +2099,9 @@ def build_list(visible, campaigns_by_game, any_indexable, icons=None):
          + f'<section aria-label="公開中のゲーム"><h2>掲載中のゲーム</h2>{body_cards}</section>'
          + genre_html + '</main>')
  ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': 'ポイ活ゲーム一覧', 'url': BASE + '/games/'} if BASE else None
- return page_shell('ポイ活ゲームの一覧・検索｜POIGAMEQUEST（ポイゲームクエスト）',
+ return inject_visual_band(page_shell('ポイ活ゲームの一覧・検索｜POIGAMEQUEST（ポイゲームクエスト）',
                    'ポイ活ゲームの案件・攻略情報を一覧で検索できます。パズルゲームや放置ゲームなど、遊びたいゲームの達成条件・最大ポイントをゲームごとに確認できます。',
-                   robots, '/games/', ld, body, og_type='website'), robots
+                   robots, '/games/', ld, body, og_type='website')), robots
 
 
 def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, icons=None):
@@ -2204,7 +2230,7 @@ def build_detail(g, ks, cs, history_entries, sources_by_id, rail_games=None, ico
  page = page_shell(f'{title_name}のポイ活攻略｜達成条件・進め方・注意点',
                    desc,
                    robots, f'/games/{slug}/', ld, body, og_image=og_url, og_image_size=og_size)
- return page, indexable
+ return inject_visual_band(page, slug, title, compact=False), indexable
 
 
 def topic_title(k):
@@ -2358,6 +2384,66 @@ def unified_menu_html(items, current_path=None):
          + script + '</div>')
 
 
+
+# --- S02全ページ ビジュアル帯＋部品注入（2026-12-09、作業ブランチ） ---
+# 生成経路ごとに1回だけ注入する。seo_finalize等の全ページ共通注入には
+# 入れない（転送ページ・対象外への波及防止）。冪等マーカー data-s02-visual。
+_TITLE_VISUAL = None
+_TV_THEMES = {
+ 't-sengoku': ('#7a1f1f', '#c0392b', '戦国・和風'), 't-dark': ('#1b1035', '#5b2a86', 'ダークファンタジー'),
+ 't-sf': ('#0b2a4a', '#1f7a8c', 'SF・軍事'), 't-pop': ('#ff7a59', '#ffb347', 'パズル・ポップ'),
+ 't-ice': ('#1b4f72', '#5dade2', 'サバイバル'), 't-farm': ('#2e7d32', '#aed581', 'ほのぼの・農場'),
+ 't-kingdom': ('#4a2c6d', '#b7950b', 'ファンタジー・王国'), 't-casino': ('#145a32', '#f1c40f', 'カジノ'),
+ 't-surv': ('#4e342e', '#e67e22', 'サバイバル・終末'), 't-other': ('#37474f', '#90a4ae', 'その他'),
+ 't-brand': ('#e65100', '#ffb74d', 'POIGAMEQUEST'),
+}
+_TV_CSS = ('<style>.tv-band{box-sizing:border-box;max-width:100%;overflow:hidden;border-radius:14px;'
+ 'margin:12px 0;padding:14px 16px;color:#fff;background:linear-gradient(120deg,var(--tv-a),var(--tv-b))}'
+ '.tv-band .tv-title{font-size:clamp(18px,5vw,28px);font-weight:900;line-height:1.25;overflow-wrap:anywhere}'
+ '.tv-band.tv-compact{padding:10px 14px}.tv-band.tv-compact .tv-title{font-size:clamp(15px,4vw,20px)}'
+ '.tv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}'
+ '.tv-chips a,.tv-chip{background:rgba(255,255,255,.92);color:#222;border-radius:999px;'
+ 'padding:4px 12px;font-size:13px;font-weight:700;text-decoration:none}</style>')
+
+def _title_visual():
+ global _TITLE_VISUAL
+ if _TITLE_VISUAL is None:
+  try:
+   _TITLE_VISUAL = json.loads((DATA / 'title-visual.json').read_text(encoding='utf-8')).get('items', {})
+  except Exception:
+   _TITLE_VISUAL = {}
+ return _TITLE_VISUAL
+
+def visual_band_html(slug=None, title=None, compact=False):
+ ent = _title_visual().get(slug or '', {})
+ theme = ent.get('theme', 't-brand' if not slug else 't-other')
+ a, b, label = _TV_THEMES.get(theme, _TV_THEMES['t-other'])
+ name = title or ent.get('title') or 'POIGAMEQUEST'
+ if slug:
+  links = (f'<a href="{BP}/games/{e(slug)}/">攻略トップ</a>'
+           f'<a href="{BP}/games/{e(slug)}/conditions/">達成条件</a>'
+           f'<a href="{BP}/games/">ゲーム一覧</a>')
+ else:
+  links = (f'<a href="{BP}/">トップ</a><a href="{BP}/games/">ゲーム一覧</a>'
+           f'<a href="{BP}/how-to-read/">情報の見方</a>')
+ cls = 'tv-band tv-compact' if compact else 'tv-band'
+ return (_TV_CSS + f'<section class="{cls}" data-s02-visual="1" data-theme="{e(theme)}" '
+         f'style="--tv-a:{a};--tv-b:{b}" aria-label="{e(name)}">'
+         f'<div class="tv-title">{e(name)}</div>'
+         f'<div class="tv-chips"><span class="tv-chip">{e(label)}</span>{links}</div></section>')
+
+def inject_visual_band(text, slug=None, title=None, compact=False):
+ if 'data-s02-visual=' in text:
+  return text
+ band = visual_band_html(slug, title, compact)
+ m = re.search(r'</h1>', text, flags=re.I)
+ if m:
+  return text[:m.end()] + band + text[m.end():]
+ m = re.search(r'<body[^>]*>', text, flags=re.I)
+ if m:
+  return text[:m.end()] + band + text[m.end():]
+ return band + text
+
 def game_hero_html(g):
  """経路B共通のヒーロー（2026-12-05 創設者決定）：そのゲームのビジュアル
  としてゲーム別OGPカード（1200×630）を使い、h1 の直下に置く。
@@ -2503,7 +2589,7 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  page = page_shell(f'{title}：{topic_title(k)}',
                    f'{title}：{k["topic"]}の具体的な手順、失敗しやすい点、確認できた根拠を整理します。',
                    robots, f'/games/{slug}/{k["topic_slug"]}/', ld, body, og_image=og_url, og_image_size=og_size)
- return page, indexable
+ return inject_visual_band(page, slug, title, compact=True), indexable
 
 
 # 案件表示の標準形（2026-12-03 創設者指示・全ページ統一）：数字はそのまま載せ、更新日だけを記載し、
@@ -2642,7 +2728,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
  page = page_shell(cond_title,
                    cond_desc[:140],
                    robots, f'/games/{slug}/conditions/', ld, body, og_image=og_url, og_image_size=og_size)
- return page, indexable
+ return inject_visual_band(page, slug, title, compact=True), indexable
 
 
 # ---------- 静的ページの後処理（canonical・計測・ベースパス） ----------
@@ -2689,7 +2775,7 @@ def process_static(rel, canonical_path):
  # 広告（忍者AdMax）：書き戻し前に </body> 直前へ1枠。マーカーで囲み、再ビルド時は冒頭で除去してから入れ直す（冪等）。
  if '</body>' in text:
   text = text.replace('</body>', '<!-- build:admax -->' + admax_slot() + '<!-- /build:admax -->\n</body>', 1)
- p.write_text(text, encoding='utf-8')
+ p.write_text(inject_visual_band(text), encoding='utf-8')
 
 
 # ---------- トップ「新着・更新の攻略」レールの自動生成 ----------
@@ -3737,7 +3823,7 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
             text = re.sub(r'<body[^>]*>', lambda m: m.group(0) + '\n' + _ins, text, count=1)
         # 法務・表示 1-2 適用点4：apply_pages_overlay の書き出し直前（トップ／svc／contact）
         text = sponsoredize(text)
-        (ROOT / name).write_text(text, encoding='utf-8')
+        (ROOT / name).write_text(inject_visual_band(text), encoding='utf-8')
         if name != 'index.html':
             index_paths.append('/' + name)
 
@@ -3762,7 +3848,7 @@ def build_404():
                    'お探しのページは見つかりませんでした。URLが変更・削除されたか、入力ミスの可能性があります。トップページやゲーム一覧からお探しください。',
                    'noindex, follow', None, None, body)
  page = page.replace('</head>', '<!-- autofit-strict --><style>' + AUTOFIT_STRICT_CSS + '</style><!-- /autofit-strict -->\n</head>', 1)
- (ROOT / '404.html').write_text(page, encoding='utf-8')
+ (ROOT / '404.html').write_text(inject_visual_band(page), encoding='utf-8')
 
 
 
@@ -4419,7 +4505,7 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
 
  text = add_img_dims(text, perfect_resolver)
  # 法務・表示 1-2 適用点3：convert_perfect_page の戻り値（経路A＝静的完成版）
- return sponsoredize(text)
+ return sponsoredize(inject_visual_band(text, slug, None, compact=(name != 'index.html')))
 
 
 _STEP_HDR_RE = re.compile(r'(<p class="kv"><b>ステップ内訳（全\d+件）</b></p>)\s*<ul>(.*?)</ul>', re.S)
