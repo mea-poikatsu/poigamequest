@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ポイ活ゲーム攻略｜条件・何日で終わるか・紹介コード比較【POIGAMEQUEST】</title>
-<link rel="icon" type="image/png" sizes="32x32" href="__BP__/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="__BP__/favicon-180.png">
+<link rel="icon" href="__BP__/favicon.ico?v=20261210" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="__BP__/favicon-16.png?v=20261210">
+<link rel="icon" type="image/png" sizes="32x32" href="__BP__/favicon-32.png?v=20261210">
+<link rel="apple-touch-icon" sizes="180x180" href="__BP__/favicon-180.png?v=20261210">
+<link rel="icon" type="image/png" sizes="192x192" href="__BP__/favicon-192.png?v=20261210">
+<link rel="icon" type="image/png" sizes="512x512" href="__BP__/favicon-512.png?v=20261210">
 <meta name="description" content="ポイ活ゲームをゲーム名で探し、案件条件・何日で終わるかの目安・攻略・ポイントサイト別金額と紹介コードを比べられるWiki。ランキング、期限が近い案件、招待特典まで確認できます。">
 <style>
 :root{--accent:#FF6900;--navy:#172B49;--blue:#3977B8;--lblue:#EAF2FC;--warn:#FFF1E4;--green:#E9F5EF;--purp:#F0ECFA;--ink:#222;--mut:#5a6a7d;--line:#d7e1ec;--sky:#2E8BD8;--skydeep:#1B5FC1;--gold:#FFC93C}
