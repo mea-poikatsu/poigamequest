@@ -3401,6 +3401,26 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   text = text.replace('</head>', _purpose_css + '</head>', 1)
   text = text.replace('<p class="checked-line">', _purpose + '<p class="checked-line">', 1)
 
+ # 1a-2) アプリ風（2026-12-09 PASS方向性・S02隔離実装）
+ # 既存部品の見た目のみ差し替え。金額・コード・URL・条件・期限・広告タグ・検索ロジック不変。冪等ガード付き。
+ if 'data-app-visual="s02"' not in text:
+  _app_css = ('<style data-app-visual="s02">'
+              ':root{--app-main:#7c3aed;--app-main2:#2563eb;--app-soft:#f1eaff}'
+              'body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;background:#f7f5ff}'
+              'html body .mh-tabbar{left:12px;right:12px;bottom:12px;height:74px;border:1px solid #e5e0ff;border-radius:24px;box-shadow:0 14px 36px rgba(60,30,140,.20);padding:8px;background:rgba(255,255,255,.97)}'
+              'html body .mh-tabbar a.mh-tab{min-height:52px;border-radius:16px;font-size:11.5px}'
+              'html body .mh-tabbar .mh-tabcta a{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--app-main),var(--app-main2))}'
+              'html body .mh-subnav a{min-height:52px;border-radius:999px;padding:0 16px;background:var(--app-soft);color:var(--app-main)}'
+              'html body .purpose-nav a{border-radius:24px;min-height:52px;box-shadow:0 10px 26px rgba(80,40,180,.12)}'
+              'html body .blk,html body .pop-card,html body .gr-card,html body .rail-card,html body .rail-card2,html body .camp-tile,html body .feat,html body .stat{border-radius:24px}'
+              'html body .chip,html body .schip{min-height:52px;display:inline-flex;align-items:center}'
+              'html body #q{min-height:52px;border-radius:22px}'
+              'html body details summary{min-height:52px;display:flex;align-items:center;cursor:pointer}'
+              'html body .guide-btn{min-height:52px}'
+              '@media(min-width:760px){html body .mh-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}}'
+              '</style>')
+  text = text.replace('</head>', _app_css + '</head>', 1)
+
  # 1b) トップ検索候補を公開ゲーム全件＋search_aliasへ付け替える
  # 静的リストのままでは新規タイトルと別名追加が検索に効かないため、
  # 既存の読み仮名だけ残して正本データから毎回生成する。
