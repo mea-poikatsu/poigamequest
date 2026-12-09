@@ -3449,6 +3449,22 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
  _search_js = 'var GAMES = ' + json.dumps(_search_entries, ensure_ascii=False).replace('</', '<\\/') + ';'
  text = re.sub(r'var GAMES = \[.*?\];', lambda _m: _search_js, text, count=1, flags=re.S)
 
+ # 1c) トップ検索の該当なし案内（2026-12-09）
+ # 候補0件時に枠を隠すだけだと無反応に見えるため、案内文と
+ # 人気・高額案件への導線を表示する。検索ロジック自体は不変。冪等。
+ if 'data-search-empty="top"' not in text:
+  _empty_css = ('<style data-search-empty="top">'
+                '.sres a{display:flex;align-items:center;min-height:52px;box-sizing:border-box}.sres-empty p{margin:0;padding:14px;font-size:14.5px;color:var(--ink)}'
+                '.sres-empty a{display:flex;align-items:center;min-height:52px;padding:0 14px;box-sizing:border-box}'
+                '</style>')
+  _empty_js = ("if(!hits.length){ box.innerHTML = '<div class=\"sres-empty\" role=\"status\">"
+               "<p>該当するゲームが見つかりませんでした。別の名前で探すか、下の導線から選んでください。</p>"
+               "<a href=\"#popular\">人気のポイ活ゲームを見る</a>"
+               "<a href=\"#ranking\">高額案件ランキングを見る</a></div>';"
+               " box.style.display='block'; return; }")
+  text = text.replace('</head>', _empty_css + '</head>', 1)
+  text = text.replace("if(!hits.length){ box.style.display='none'; return; }", _empty_js, 1)
+
  # 2) ランキング（バー＋ポイント順）を生成へ付け替え＋注記の確認日
  bars, points = _top_ranking_blocks(games, campaigns_by_game, icons)
  if bars:
