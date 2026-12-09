@@ -847,6 +847,8 @@ PARTS_CSS = ('<style>'
 '@media(prefers-reduced-motion:reduce){button.pq-loading::after{animation:none}}'
 '.pq-acc>button:focus-visible,.pq-share a:focus-visible,.pq-share button:focus-visible,.pq-totop:focus-visible{outline:3px solid var(--pq-gold);outline-offset:2px}'
 '@media(prefers-reduced-motion:reduce){.mh-drawer,.mh-sheet{transition:none}}'
+# C07 期限表示（.dates）文字11px→12px（2026-12-09）
+'.dates{font-size:12px!important;line-height:1.6}'
 # E04 トースト／スナックバー（コードコピー完了通知・2026-12-09）
 '.pq-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:90;max-width:calc(100vw - 32px);box-sizing:border-box;padding:11px 18px;border-radius:999px;background:rgba(23,43,73,.94);color:#fff;font-size:13.5px;font-weight:800;line-height:1.4;text-align:center;box-shadow:0 6px 20px rgba(23,43,73,.35);opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease}'
 '.pq-toast.show{opacity:1;transform:translate(-50%,0)}'
