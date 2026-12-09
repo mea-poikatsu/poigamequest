@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the S07 game wiki from the five ledgers (games/campaigns/knowledge/sources/campaign_history).
+"""Generate the S02 game wiki from the five ledgers (games/campaigns/knowledge/sources/campaign_history).
 
 - ビルド冒頭で validate_data.py を実行し、失敗したら生成を中止する。
 - 生成判定（掲載資格＋公開状態）と index 判定（G01〜G12相当）は分離する。
-- ベースパスは S07_SITE_BASE_PATH（既定 /poigamequest）で差し替え可能。
-  S07_SITE_BASE_URL はパス付き（https://host/poigamequest）も許可し、
+- ベースパスは環境変数 S02_SITE_BASE_PATH（既定 /poigamequest）で差し替え可能。
+  S02_SITE_BASE_URL はパス付き（https://host/poigamequest）も許可し、
   canonical・sitemap はその実ホストが確定したときだけ出力する。
 - 全ページに GA4（G-8BB8V3DRW8）と referral_click 計測（site.js）を組み込む。広告は忍者AdMax（SP/PC各1枠）を全ページに組み込む（創設者指示 2026-12-05）。
 - JSONデータは必ずエスケープしてから挿入し、原文HTMLは無加工で挿入しない。
@@ -295,19 +295,19 @@ def replace_title_tag(text, new_title):
 
 
 def resolve_base():
- raw_url = os.environ.get('S07_SITE_BASE_URL', '').strip().rstrip('/')
- env_path = os.environ.get('S07_SITE_BASE_PATH', '').strip()
+ raw_url = (os.environ.get('S02_SITE_BASE_URL') or os.environ.get('S07_SITE_BASE_URL', '')).strip().rstrip('/')  # 旧名は互換のため受理
+ env_path = (os.environ.get('S02_SITE_BASE_PATH') or os.environ.get('S07_SITE_BASE_PATH', '')).strip()  # 旧名は互換のため受理
  origin = ''
  url_path = ''
  if raw_url:
   u = urlparse(raw_url)
   if u.scheme != 'https' or not u.netloc or u.query or u.fragment:
-   raise SystemExit('ERROR: S07_SITE_BASE_URLは https://host[/path] の形式で指定してください（query・fragment不可）')
+   raise SystemExit('ERROR: S02_SITE_BASE_URLは https://host[/path] の形式で指定してください（query・fragment不可）')
   origin = f'{u.scheme}://{u.netloc}'
   url_path = u.path.rstrip('/')
  if env_path:
   if not env_path.startswith('/') or '://' in env_path:
-   raise SystemExit('ERROR: S07_SITE_BASE_PATHは /path の形式で指定してください')
+   raise SystemExit('ERROR: S02_SITE_BASE_PATHは /path の形式で指定してください')
   bp = env_path.rstrip('/') or '/'
  elif url_path:
   bp = url_path
@@ -316,7 +316,7 @@ def resolve_base():
  if bp == '/':
   bp = ''
  if url_path and bp != url_path:
-  raise SystemExit('ERROR: S07_SITE_BASE_PATH と S07_SITE_BASE_URL のパスが一致しません')
+  raise SystemExit('ERROR: S02_SITE_BASE_PATH と S02_SITE_BASE_URL のパスが一致しません')
  return bp, (origin + bp) if origin else ''
 
 
@@ -930,7 +930,7 @@ PARTS_JS = ('(function(){'
 'var code=b.getAttribute("data-copy");'
 'if(!code){var box=b.closest(".codebox,.spd,.cb");var el=box?box.querySelector(".cb-code,code"):null;code=el?el.textContent.trim():"";}'
 'if(!code)return;'
-'function ok(){pqToast("コピーしました");}'
+'function ok(){pqToast("コピーしました");if(typeof window.gtag==="function")window.gtag("event","code_copy",{site_id:"s02",page_type:"page"});}'
 'function ng(){pqToast("コピーできませんでした");}'
 'function fallback(){var ta=document.createElement("textarea");ta.value=code;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();'
 'try{if(document.execCommand("copy"))ok();else ng();}catch(e){ng();}ta.remove();}'
