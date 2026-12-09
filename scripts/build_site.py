@@ -362,12 +362,12 @@ def ga4_snippet():
 def favicon_links():
  # ファビコン実ファイルはリポジトリ直下（サイトルート）に配置し、ci_build.sh が dist へコピーする
  return '\n'.join([
-  f'<link rel="icon" href="{BP}/favicon.ico" sizes="any">',
-  f'<link rel="icon" type="image/png" sizes="16x16" href="{BP}/favicon-16.png">',
-  f'<link rel="icon" type="image/png" sizes="32x32" href="{BP}/favicon-32.png">',
-  f'<link rel="apple-touch-icon" sizes="180x180" href="{BP}/favicon-180.png">',
-  f'<link rel="icon" type="image/png" sizes="192x192" href="{BP}/favicon-192.png">',
-  f'<link rel="icon" type="image/png" sizes="512x512" href="{BP}/favicon-512.png">'])
+  f'<link rel="icon" href="{BP}/favicon.ico?v=20261210" sizes="any">',
+  f'<link rel="icon" type="image/png" sizes="16x16" href="{BP}/favicon-16.png?v=20261210">',
+  f'<link rel="icon" type="image/png" sizes="32x32" href="{BP}/favicon-32.png?v=20261210">',
+  f'<link rel="apple-touch-icon" sizes="180x180" href="{BP}/favicon-180.png?v=20261210">',
+  f'<link rel="icon" type="image/png" sizes="192x192" href="{BP}/favicon-192.png?v=20261210">',
+  f'<link rel="icon" type="image/png" sizes="512x512" href="{BP}/favicon-512.png?v=20261210">'])
 
 
 def logo_img(cls):
@@ -3894,6 +3894,8 @@ def apply_pages_overlay(index_paths, top_featured='', games=None, campaigns_by_g
                 ld_objs = [{'@context': 'https://schema.org', '@type': 'WebPage', 'name': short, 'url': BASE + cpath},
                            breadcrumb_ld([('トップ', '/'), (short, None)], cpath)]
         inject = social_meta(full_title, desc, cpath, None, None, og_type)
+        if 'rel="icon"' not in text:
+            inject += '\n' + favicon_links()
         for obj in ld_objs:
             s = jsonld(obj)
             if s:
