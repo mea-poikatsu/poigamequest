@@ -2899,8 +2899,13 @@ def build_guide_rail():
             if not upd or not title:
                 continue
             _names = {g.get('slug'): g.get('official_title') for g in load('games')}
+            # og画像が無いゲームは実在するキービジュアルへ落とす（404防止）
+            _def_img = (f'../../img/og-{slug}.webp'
+                        if (ROOT / 'img' / f'og-{slug}.webp').is_file()
+                        or (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').is_file()
+                        else 'keyart.webp')
             game, sub, img = curated.get(
-                (slug, fname), (_names.get(slug) or slug, '攻略ページの最新更新', f'../../img/og-{slug}.webp'))
+                (slug, fname), (_names.get(slug) or slug, '攻略ページの最新更新', _def_img))
             items.append(dict(slug=slug, game=game, fname=fname, sub=sub,
                               img=img, upd=upd, title=title))
             seen.add((slug, fname))
@@ -2930,9 +2935,14 @@ def build_guide_rail():
             dbadge = f'<span class="gr-date">{it["upd"][1]}月{it["upd"][2]}日更新</span>'
             if 0 <= (today - datetime.date(*it['upd'])).days <= 7:
                 ribbon = '<span class="gr-new" role="img" aria-label="新しく更新されたページ"></span>'
+        # 非キュレーション画像は ../../img/og-<slug>.webp 形式のため、
+        # games/<slug>/img/ を前置すると games/img/ へ解決され404になる。
+        _img = it['img']
+        _src = (f'{BP}/img/{_img.rsplit("/", 1)[-1]}' if _img.startswith('../../')
+                else f'{BP}/games/{it["slug"]}/img/{_img}')
         out.append(
             f'<article class="gr-card"><a class="gr-art" href="{e(url)}" aria-label="{e(name)}">'
-            f'<img src="{BP}/games/{it["slug"]}/img/{it["img"]}" alt="{e(name)}の画像" loading="lazy">{ribbon}</a>'
+            f'<img src="{e(_src)}" alt="{e(name)}の画像" loading="lazy">{ribbon}</a>'
             f'<div class="gr-body"><span class="gr-meta"><span class="gr-game">{e(it["game"])}</span>{dbadge}</span>'
             f'<a class="gr-name" href="{e(url)}">{e(name)}</a>'
             f'<span class="gr-sub">{e(it["sub"])}</span></div></article>')
@@ -3508,7 +3518,10 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
               'html body .mh-tabbar{left:12px;right:12px;bottom:12px;height:74px;border:1px solid #e5e0ff;border-radius:24px;box-shadow:0 14px 36px rgba(60,30,140,.20);padding:8px;background:rgba(255,255,255,.97)}'
               'html body .mh-tabbar a.mh-tab{min-height:52px;border-radius:16px;font-size:11.5px}'
               'html body .mh-tabbar .mh-tabcta a{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--app-main),var(--app-main2))}'
-              'html body .mh-subnav a{min-height:52px;border-radius:999px;padding:0 16px;background:var(--app-soft);color:var(--app-main)}'
+              'html body .mh-subnav a{min-height:52px;border-radius:999px;padding:0 16px;background:#e9e2ff;color:#5b21b6;border:1px solid #c4b5fd;font-weight:800}'
+              'html body header.site nav{background:linear-gradient(90deg,#14509e,#1f74c4)}'
+              'html body header.site nav a{color:#fff;font-weight:800}'
+              'html body .tv-chips a,html body .tv-chip{background:#fff;color:#172B49;font-weight:800}'
               'html body .purpose-nav a{border-radius:24px;min-height:52px;box-shadow:0 10px 26px rgba(80,40,180,.12)}'
               'html body .blk,html body .pop-card,html body .gr-card,html body .rail-card,html body .rail-card2,html body .camp-tile,html body .feat,html body .stat{border-radius:24px}'
               'html body .chip,html body .schip{min-height:52px;display:inline-flex;align-items:center}'
@@ -3517,8 +3530,15 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
               'html body .guide-btn{min-height:52px}'
               '@media(min-width:760px){html body .mh-tabbar{left:50%;right:auto;transform:translateX(-50%);width:min(640px,calc(100% - 32px))}}'
               # 2026-12-10 実機指摘: ヒーロー枠/行ズレ/ボタン・画像カード余白
-              'html body .kv{margin:0 0 12px;border-radius:24px;overflow:hidden}'
-              'html body .kv img,html body .kv picture{display:block;width:100%;border-radius:24px}'
+              # 汎用 main .kv（key-valueグリッド）と衝突し右列が空くため block 化
+              'html body main .kv{display:block;margin:0 0 12px;border-radius:24px;overflow:hidden}'
+              'html body .kv picture{display:block;width:100%}'
+              'html body .kv img{display:block;width:100%;height:min(56.25vw,900px)!important;object-fit:cover!important;border-radius:24px}'
+              'html body .car-card,html body .gr-card{flex-grow:1}'
+              'html body .gr-meta{height:44px;overflow:hidden;align-content:flex-start}'
+              'html body .gr-name{height:2.8em;overflow:hidden}'
+              'html body .ad-slot{background:transparent}'
+              'html body .ad-slot iframe{display:block;margin:0 auto;max-width:100%}'
               'html body .guide-btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;box-sizing:border-box;line-height:1.3}'
               'html body .pop-card .guide-btn{margin-top:auto}'
               'html body .pop-main>span:first-of-type{height:2.7em;overflow:hidden}'
@@ -3731,6 +3751,31 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   return open_tag + inner2 + '</a>'
  text = re.sub(r'(<a\b[^>]*href="[^"]*/games/([a-z0-9-]+)/"[^>]*>)(.*?)(</a>)',
                _anchor_sub, text, flags=re.S)
+
+ # 10b) 注目の高額案件レールは正本の最大額順で生成する
+ # （静的並びのままだと金額更新に追随せず順序が崩れるため）
+ _top5 = sorted((g for g in games if maxes.get(g['slug'], 0) > 0),
+                key=lambda g: -maxes[g['slug']])[:5]
+ if len(_top5) == 5:
+  _cards = []
+  for _g in _top5:
+   _slug = _g['slug']
+   _art = (f'art-{_slug}.webp' if (ROOT / 'img' / f'art-{_slug}.webp').is_file()
+           else f'og-{_slug}.webp')
+   _badges = ''.join(_svc_badge(s) for s, _ in
+                     _game_service_values(campaigns_by_game.get(_g['game_id'], [])))
+   _url = f"{BASE or BP}/games/{_slug}/"
+   _cards.append(
+    f'<article class="car-card"><a class="car-art" href="{e(_url)}">'
+    f'<img class="car-art-img" src="{BP}/img/{_art}" alt="{e(_g["official_title"])}の公式ビジュアル" loading="lazy">'
+    f'<span class="car-pt">最大{maxes[_slug]:,}円</span>'
+    f'<span class="car-name">{e(_g["official_title"])}</span></a>'
+    f'<div class="car-body"><p class="car-meta">{e(_g.get("publisher") or "")}／{e(_g.get("supported_os") or "")}</p>'
+    f'<div class="badges">{_badges}</div>'
+    f'<a class="guide-btn coin" href="{e(_url)}">攻略を見る</a></div></article>')
+  text = re.sub(r'(<h2>注目の高額案件.*?<div class="rail">).*?(</div>\s*</section>)',
+                lambda m: m.group(1) + ''.join(_cards) + m.group(2),
+                text, count=1, flags=re.S)
 
  # 11) 新着・更新（campaign_history から日付降順で生成。静的転記を置換）
  if history is not None:
