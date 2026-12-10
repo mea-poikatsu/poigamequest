@@ -3515,7 +3515,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
   _app_css = ('<style data-app-visual="s02">'
               ':root{--app-main:#7c3aed;--app-main2:#2563eb;--app-soft:#f1eaff}'
               'body{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;background:#f7f5ff}'
-              'html body .mh-tabbar{left:12px;right:12px;bottom:12px;height:74px;border:1px solid #e5e0ff;border-radius:24px;box-shadow:0 14px 36px rgba(60,30,140,.20);padding:8px;background:rgba(255,255,255,.97)}'
+              'html body .mh-tabbar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:74px;border:1px solid #e5e0ff;border-radius:24px;box-shadow:0 14px 36px rgba(60,30,140,.20);padding:8px;background:rgba(255,255,255,.97)}'
               'html body .mh-tabbar a.mh-tab{min-height:52px;border-radius:16px;font-size:11.5px}'
               'html body .mh-tabbar .mh-tabcta a{min-height:52px;border-radius:16px;background:linear-gradient(135deg,var(--app-main),var(--app-main2))}'
               'html body .mh-subnav a{min-height:52px;border-radius:999px;padding:0 16px;background:#e9e2ff;color:#5b21b6;border:1px solid #c4b5fd;font-weight:800}'
