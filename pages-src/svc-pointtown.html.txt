@@ -59,7 +59,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-hero-alt" role="img" aria-label="ポイントタウン 招待特典 @@VALUE|pointtown|benefit@@"><span class="hn">ポイントタウン</span><span class="hb">招待特典 @@VALUE|pointtown|benefit@@</span></div>
 <h1>ポイントタウン</h1>
 <p class="spd-tag">ミッション達成で特典がもらえる、GMOメディア運営のポイントサイト</p>
-<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|pointtown|benefit@@</div><div class="bs">ミッション達成で友達に2,000pt</div></div>
+<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|pointtown|benefit@@</div><div class="bs">ミッション達成で友達に2,000円分</div></div>
 <button type="button" class="spd-code spd-copy" data-copy="@@VALUE|pointtown|code@@"><span class="cl">アプリ用コード</span><span class="cv">@@VALUE|pointtown|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">このコードはアプリ用です。Webではこのページのボタンから登録ページを開いてください</p>
 <a class="spd-cta" href="@@VALUE|pointtown|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ポイントタウン" data-ref-placement="svc_detail">ポイントタウンに無料登録する</a>
