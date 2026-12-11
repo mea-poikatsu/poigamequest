@@ -6599,50 +6599,50 @@
     "conditions": "Google Play公式説明で、矢印をタップすると指す方向へ滑ること、塞がれた矢印は動かないため先に進路を空けること、盤面の全矢印を消すとレベルクリアになること、タイマーもライフもなく順序を考えるゲームであること、レイヤー盤面では上の層を消してから次の層が現れること、ミラーで矢印が新しい角度へ出ること、氷が溶けるまで矢印が固定されること、シャッターは開閉するため動かすタイミングが重要であること、パイプでは矢印が別の場所から出ること、レベルごとに新しい配置になることを確認。",
     "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
   },
-{
-  "source_id": "s630",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "Top War: Battle Game｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=com.topwar.gp",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、建物・スキル・ユニットは合成して強化でき、2つを合成すると待ち時間なく即座に強化が完了すること、伝説英雄を集めて陸・海・空の部隊を率いること、英雄と部隊を固有スキルや装備で強化できること、荒れた島に基地を建てて軍を訓練し戦力を上げること、サーバー対サーバー戦・ダークフォース・ウォーロボット・週次の首都王座争奪戦など多様なモードで連盟とともに戦えることを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s631",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "War of Towers｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=com.my.and.wartower&hl=ja",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、戦いでゴールドを稼ぎ資源を配分して武器をアップグレードすること、重機関銃・ロケットランチャー・キャノンタワー・火炎塔を様々なマップに配置すること、自動エイミングのトップダウン視点で徐々に強くなる敵ウェーブへ計画的に対抗すること、農民・消防士・海賊など専用武器付きの多様なキャラクターをアンロックして課題に合うヒーローを選ぶこと、30種類以上の武器をアンロック・アップグレードできることを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s632",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "Merge Cooking®｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=com.merge.cooking.theme.restaurant.food",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、食材をタップ・ドラッグ・マージして料理を作ること、フライパン・ジュースブレンダー・オーブン・カクテルシェーカーなど7種類の調理設備で実在の調理を再現すること、食材をマージして空腹の客へ提供すること、世界各地の料理・レシピとレストランのテーマを解放し、レストランを改装できること、調理スキルを上げて世界のレシピを習得できることを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
-{
-  "source_id": "s633",
-  "source_type": "公式",
-  "publisher": "Google Play",
-  "title": "Tub Match 3D: Float Puzzle｜Google Play",
-  "url": "https://play.google.com/store/apps/details?id=fun.rgpd.qba.tubmatch3d",
-  "published_at": "",
-  "checked_at": "2026-12-09",
-  "conditions": "Google Play公式説明で、浮かぶ3Dオブジェクトをタップして保持スロットへ移すこと、同じものを3つ揃えると消えること、上部のターゲットボックスを埋めるとレベル完了になること、保持スロットを満杯にしない注意、水の浮力と物理演算、アヒル・星・サイコロなど多様な3Dモデル、空間認識と視覚的な仕分け速度が求められることを確認。",
-  "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
-},
+  {
+    "source_id": "s630",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "Top War: Battle Game｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.topwar.gp",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、建物・スキル・ユニットは合成して強化でき、2つを合成すると待ち時間なく即座に強化が完了すること、伝説英雄を集めて陸・海・空の部隊を率いること、英雄と部隊を固有スキルや装備で強化できること、荒れた島に基地を建てて軍を訓練し戦力を上げること、サーバー対サーバー戦・ダークフォース・ウォーロボット・週次の首都王座争奪戦など多様なモードで連盟とともに戦えることを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s631",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "War of Towers｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.my.and.wartower&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、戦いでゴールドを稼ぎ資源を配分して武器をアップグレードすること、重機関銃・ロケットランチャー・キャノンタワー・火炎塔を様々なマップに配置すること、自動エイミングのトップダウン視点で徐々に強くなる敵ウェーブへ計画的に対抗すること、農民・消防士・海賊など専用武器付きの多様なキャラクターをアンロックして課題に合うヒーローを選ぶこと、30種類以上の武器をアンロック・アップグレードできることを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s632",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "Merge Cooking®｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.merge.cooking.theme.restaurant.food",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、食材をタップ・ドラッグ・マージして料理を作ること、フライパン・ジュースブレンダー・オーブン・カクテルシェーカーなど7種類の調理設備で実在の調理を再現すること、食材をマージして空腹の客へ提供すること、世界各地の料理・レシピとレストランのテーマを解放し、レストランを改装できること、調理スキルを上げて世界のレシピを習得できることを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
+  {
+    "source_id": "s633",
+    "source_type": "公式",
+    "publisher": "Google Play",
+    "title": "Tub Match 3D: Float Puzzle｜Google Play",
+    "url": "https://play.google.com/store/apps/details?id=fun.rgpd.qba.tubmatch3d",
+    "published_at": "",
+    "checked_at": "2026-12-09",
+    "conditions": "Google Play公式説明で、浮かぶ3Dオブジェクトをタップして保持スロットへ移すこと、同じものを3つ揃えると消えること、上部のターゲットボックスを埋めるとレベル完了になること、保持スロットを満杯にしない注意、水の浮力と物理演算、アヒル・星・サイコロなど多様な3Dモデル、空間認識と視覚的な仕分け速度が求められることを確認。",
+    "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする"
+  },
   {
     "source_id": "s634",
     "source_type": "公式",
@@ -6708,5 +6708,203 @@
     "checked_at": "2026-12-09",
     "conditions": "App Store公式説明で、スピンして報酬を獲得し村を大きくすること、フレンドの村を攻撃してコインを略奪すること、スピンからシールドを獲得して他プレイヤーの反撃から村を守ること、カードを集めてカードセットをコンプし次なる村をアンロックすること、フレンドとチームを組むことを確認。",
     "limitations": "公式ストア説明であり、案件の金額・条件・期限の正本ではない。仕様は更新で変わり得るため、参加時点のゲーム内表示を正とする。"
+  },
+  {
+    "source_id": "s640",
+    "source_type": "公式",
+    "publisher": "Mnmfun Technology Co., Limited（Google Play掲載）",
+    "title": "Wild Survival - 野蛮な生存者：最後の戦い - Google Play のアプリ",
+    "url": "https://play.google.com/store/apps/details?id=com.and.wild.sur.victory&hl=ja&gl=US",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、タワーディフェンスと配置・ローグライク要素、放置型要素、食料による一時属性向上、金貨による永続属性向上、才能ポイント配分、実験室でのバフ研究、カード収集・アップグレード、スキン、究極武器、ランキング、定期コンテスト、放置報酬、インターネット接続の必要性を確認した。",
+    "limitations": "各強化の効果量、解放条件、放置報酬の量と上限、課金商品の価格・効果は公式ストア説明では確認できていないため断定していない。"
+  },
+  {
+    "source_id": "s641",
+    "source_type": "公式",
+    "publisher": "Scopely, Inc.（App Store掲載）",
+    "title": "MONOPOLY GO! (モノポリー GO!)アプリ - App Store",
+    "url": "https://apps.apple.com/jp/app/monopoly-go-%E3%83%A2%E3%83%8E%E3%83%9D%E3%83%AA%E3%83%BC-go/id1621328561",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、サイコロを振ってGOを通過しレンタル料とカードで帝国を建設すること、ランドマークのアップグレード、期間限定イベントとミニゲーム、トーナメント、ステッカーアルバムの収集と交換、協力とソロの遊び方、基本無料で一部有料アイテムがあること、インターネット接続が必要なことを確認した。",
+    "limitations": "商品価格、サイコロ回復の仕様、イベントごとの報酬量と必要量、アルバム報酬の詳細は公式ストア説明では確認できていないため断定していない。"
+  },
+  {
+    "source_id": "s642",
+    "source_type": "公式",
+    "publisher": "PLAYLINKS Corp.（Google Play掲載）",
+    "title": "Vegas Craze Casino - Apps on Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.playlinks.vegascraze",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、多数のスロット台、ビデオポーカーやブラックジャックなどのテーブルゲーム、開始時のウェルカムボーナス、毎日の無料コイン、デイリースピンやSNS報酬などのボーナス、週間リーグ、娯楽目的で実在のお金の賭博や賞品はないことを確認した。",
+    "limitations": "台ごとの還元率や当たりやすさ、進行に必要な経験値、コイン購入の価格と量、リーグ報酬の詳細は公式ストア説明では確認できていないため断定していない。"
+  },
+  {
+    "source_id": "s643",
+    "source_type": "公式",
+    "publisher": "37GAMES（Google Play掲載）",
+    "title": "Puzzles & Conquest - Apps on Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.global.tmslg",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、マッチ3コンボと英雄スキルによる戦闘、属性相性と英雄スキル設定、英雄募集と領地発展へのバフ、探索での資源収集・魔物狩り・領地建築・部隊拡張、クランでのリアルタイム対戦、世界サーバーでの戦闘、基本無料で一部有料アイテムがあること、インターネット接続が必要なことを確認した。",
+    "limitations": "英雄性能、属性倍率、資源量、購読サービスの価格と効果、対戦報酬、新要素の解放条件の詳細は公式ストア説明では確定できないため断定していない。"
+  },
+  {
+    "source_id": "s644",
+    "source_type": "公式",
+    "publisher": "37GAMES／BUILDING-BLOCKS NETWORK TECHNOLOGY CO., LIMITED（Google Play掲載）",
+    "title": "パズル＆カオス - Google Play のアプリ",
+    "url": "https://play.google.com/store/apps/details?id=com.global.pnck&hl=ja&gl=jp&showAllReviews=true",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、マッチ3ダンジョンと英雄スキル、預言者コテージでの情報収集と巨大マップ探索、ヒーロー募集と兵隊派遣、城の自由建築、アライアンスでの協力と情報取得、ドラゴンの飼育と卵の受け取りを確認した。",
+    "limitations": "英雄・兵隊・ドラゴンの具体性能、資源量、情報収集の効果量、アライアンス報酬、課金商品の価格と効果は公式ストア説明では確定できないため断定していない。"
+  },
+  {
+    "source_id": "s645",
+    "source_type": "公式",
+    "publisher": "WISENESS GAME ONLINE INTERNATIONAL LTD（App Store掲載）",
+    "title": "ラストアサイラム：プレイグアプリ - App Store",
+    "url": "https://apps.apple.com/jp/app/%E3%83%A9%E3%82%B9%E3%83%88%E3%82%A2%E3%82%B5%E3%82%A4%E3%83%A9%E3%83%A0-%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B0/id6756989323",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式ストア説明で、ドクターとして治療・調薬・警備指揮・避難所建設を担うこと、病院運営の診察予約・診断・調合・治療・病室と医療機器の管理・病棟拡張・生産性向上、英雄育成とスキル・罠・タワーディフェンスによるネズミの大群とキングネズミへの防衛、生存者派遣による木材・薬草・食料・重要物資の収集、生産施設建設・倉庫拡張・避難所アップグレード、廃墟争奪の要素を確認した。",
+    "limitations": "治療時間や調合条件、英雄・罠の性能、資源量、アップグレード条件、対人報酬、課金商品の価格と効果は公式ストア説明では確定できないため断定していない。"
+  },
+  {
+    "source_id": "s646",
+    "source_type": "公式",
+    "publisher": "VoyagerOne Pte. Ltd.（App Store販売元）／Phantix Games",
+    "title": "マフィア・シティ-極道風雲アプリ - App Store",
+    "url": "https://apps.apple.com/jp/app/%E3%83%9E%E3%83%95%E3%82%A3%E3%82%A2-%E3%82%B7%E3%83%86%E3%82%A3-%E6%A5%B5%E9%81%93%E9%A2%A8%E9%9B%B2/id1235569398",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。公式ストア説明に、同盟を結んで縄張りを広げるストラテジーであること、別荘を管理し産業に投資してバフを獲得すること、組織のプレイヤーと協力すれば電撃戦・集団戦で有利になること、英雄を育成・強化できること、翻訳システムで世界中のプレイヤーと交流できることが明記されていた。公式サイト https://mafia.phantixgames.com/ja/ も同日に開いて存在を確認した。",
+    "limitations": "ストア説明は機能の概要であり、個別の数値効率やイベント条件は含まない。購読型特典の内容は説明に記載があるが、本稿では金額を扱わず、購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s647",
+    "source_type": "公式",
+    "publisher": "EVISTA PTE. LTD.",
+    "title": "Blade War:Three Kingdoms - Apps on Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.starutopia.global",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。Google Play公式説明に、流民を受け入れて役割を与えること、放置で木材や道具や物資をためられること、作物を育てて食料を確保し木材と石材で建物を建てること、全武将が同じレベルを共有し技能を組み合わせられること、同盟で物資を分け合い助け合えることが明記されていた。",
+    "limitations": "ストア説明は英語版の概要であり、日本語版の画面表記と細部が異なる場合がある。個別の数値やイベント条件は含まないため、購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s648",
+    "source_type": "公式",
+    "publisher": "FUN FORMULA PTE. LTD.",
+    "title": "ゾンビ・パニック - Google Play のアプリ",
+    "url": "https://play.google.com/store/apps/details?id=com.ddup.zombiewaves.zw&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。Google Play公式説明に、探索で仲間とめぐり会うこと、武器を手にゾンビを撃破すること、片手で楽々操作できること、数百の組み合わせを誇るローグライトスキルと最終スキル、様々なシーン、行く手を阻む数々の強力なボスが明記されていた。アプリ内購入とランダムな商品を含む旨の表示も確認した。",
+    "limitations": "ストア説明は機能の概要であり、個別のスキル性能、ボスの行動、育成効率は含まない。購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s649",
+    "source_type": "公式",
+    "publisher": "PLAYLINKS Corp.",
+    "title": "Slot Mate - Vegas Slot Casino - Apps on Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.playlinks.slotmate&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。Google Play公式説明に、三リールと五リールの台にボーナスや倍率があること、プログレッシブジャックポットとボーナスラウンド、デイリー報酬、友達との贈り物とランキング、デイリーイベントとミッション、VIP特典、任意のアプリ内購入があること、実際の金銭の賭けではないことが明記されていた。",
+    "limitations": "ストア説明は英語版の概要であり、日本語版の画面表記と細部が異なる場合がある。当選確率や個別の報酬内容は含まないため、購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s650",
+    "source_type": "公式",
+    "publisher": "IGG.COM",
+    "title": "ドゥームズデイ：ラストサバイバー 公式サイト",
+    "url": "http://dls.igg.com/index.php?lang=jpn",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。公式サイトに、軍隊や民間人を率いてシェルターを守ること、ゾンビを駆除したり他のシェルターを襲撃したりできること、同盟を組んで仲間を増やし共に敵に立ち向かうこと、才能あるヒーローを集めて軍隊を率いてシェルターを守ること、シェルター内から広大な世界マップまで描かれていることが明記されていた。",
+    "limitations": "公式サイトは世界観と機能の概要であり、個別の数値、育成効率、イベント条件は含まない。購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s651",
+    "source_type": "公式",
+    "publisher": "株式会社EAGLE",
+    "title": "出荷ぶた-養豚場育成ゲーム！ポイ活可能の放置で癒しの牧場経営 - Google Play のアプリ",
+    "url": "https://play.google.com/store/apps/details?id=com.eagle_developers.shukapig&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "2026-12-12確認。Google Play公式説明に、ぶたにエサをあげて成長させトラックで出荷するとゲーム内資金が増えること、高級なエサや厩舎を購入できること、エサ購入で牧場生産力が上がり新種と育成数が増えること、アプリを開いていない間も出荷できること、交配は一日に一回できること、フレンドから投資してもらえること、ゲーム内資金とEPは別のものであることが明記されていた。",
+    "limitations": "ストア説明は機能の概要であり、個別の生産効率、図鑑の完成条件、交換条件の詳細は含まない。交換に必要な条件はアプリ内で確認する旨が説明にあり、購入判断はゲーム内表示の再確認を前提とする。"
+  },
+  {
+    "source_id": "s652",
+    "source_type": "公式",
+    "publisher": "NEXTERS GLOBAL LTD（Google Play掲載）",
+    "title": "ヒーローウォーズ：アライアンス — 放置系ロールプレイング",
+    "url": "https://play.google.com/store/apps/details?id=com.nexters.herowars&hl=ja&gl=jp",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、80以上のヒーロー、6つの派閥、アリーナ、タワー、ギルド、アドベンチャー、タイタンバトル、アプリ内購入（ランダムな商品を含む）を確認した。",
+    "limitations": "ストア説明は要素の存在確認に限られ、個別ヒーローの性能、育成費用、最適編成は確認できない。"
+  },
+  {
+    "source_id": "s653",
+    "source_type": "公式",
+    "publisher": "River Game HK Limited（Google Play掲載、表示名RiverGame）",
+    "title": "トップウォー",
+    "url": "https://play.google.com/store/apps/details?id=com.topwar.gp&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、建物・スキル・ユニットの合成による即時アップグレード、英雄が陸軍・海軍・空軍を指揮すること、島の基地発展、基本プレイ無料でアイテム課金があることを確認した。",
+    "limitations": "ストア説明では個別英雄の性能、合成素材の必要量、購入内容の価格や効果は確認できない。"
+  },
+  {
+    "source_id": "s654",
+    "source_type": "公式",
+    "publisher": "37GAMES ENTERTAINMENT（Google Play掲載）",
+    "title": "商人放浪記-あきんどの成り上がり道",
+    "url": "https://play.google.com/store/apps/details?id=com.global.dzgjp&hl=ja&gl=jp",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、両替屋・旅籠屋・養生所の経営、専門の家来の派遣、商会に参加しての異国貿易、荘園管理、廂房内装、書院建設、アプリ内購入があることを確認した。",
+    "limitations": "ストア説明では個別家来の性能、店舗育成の必要量、購入内容の価格や効果は確認できない。"
+  },
+  {
+    "source_id": "s655",
+    "source_type": "公式",
+    "publisher": "VIZOR APPS LTD.（Google Play掲載）",
+    "title": "ウエスタン農場 (クロンダイクの冒険)",
+    "url": "https://play.google.com/store/apps/details?id=com.vizorapps.klondike&hl=ja&gl=jp",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、農園開発、建物建設、資源生産、注文対応、新たな土地の探索、タスク、ミニゲーム、テーマイベント、一部のゲーム内リソースの有料購入を確認した。",
+    "limitations": "ストア説明ではエネルギー回復量、生産時間、購入内容の価格や効果は確認できない。"
+  },
+  {
+    "source_id": "s656",
+    "source_type": "公式",
+    "publisher": "CENTURY GAMES PTE. LTD.（Google Play掲載）",
+    "title": "Tasty Travels: Merge Game",
+    "url": "https://play.google.com/store/apps/details?id=com.fatmerge.global&pli=1",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、同じ食材のマージによる料理作成、500以上の食材、観光客の依頼によるレシピと目的地の解放、コインを集めて新しい旅行先を解放すること、ランダムな商品を含む購入を確認した。",
+    "limitations": "ストア説明では個別の組み合わせ、注文の必要量、購入内容の価格や効果は確認できない。"
+  },
+  {
+    "source_id": "s657",
+    "source_type": "公式",
+    "publisher": "StarUnion（Google Play掲載）",
+    "title": "ザ・アンツ：アンダーグラウンド キングダム",
+    "url": "https://play.google.com/store/apps/details?id=com.allstarunion.ta.jp&hl=ja",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "公式説明で、蟻塚の建設と拡張、女王アリの保護、異変卵の孵化による特化アリ、昆虫を飼いならして戦闘や蟻塚の成長に使うこと、アライアンスでの協力、一部有料アイテムを確認した。",
+    "limitations": "ストア説明では個別特化アリの性能、建設や育成の必要量、購入内容の価格や効果は確認できない。"
   }
 ]
