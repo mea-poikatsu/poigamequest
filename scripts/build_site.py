@@ -1626,6 +1626,12 @@ def flow_sticky_menu_html(g, ks, cs, icons, current_path, toc_entries=None, pane
  else:
   items = flow_menu_items(g, ks, cs)
  icon = icon_url(icons, g['game_id']) if icons else ''
+ if not icon:
+  # アイコン未登録でも追跡バー（攻略メニュー）を欠かさない
+  for _cand in (f'icon-{g["slug"]}.webp', f'og-{g["slug"]}.webp'):
+   if (ROOT / 'pages-assets' / (_cand + '.b64')).is_file():
+    icon = f'{BP}/img/{_cand}'
+    break
  if not items or not icon:
   return ''
 
@@ -2447,6 +2453,10 @@ def static_menu_items(g):
    continue
   seen.add(href)
   items.append((href, icon, label, 'hot' in attrs))
+ # パズサバ基準（2026-12-12）：ポイ活案件タイルは先頭でなく3番目
+ _camp = [it for it in items if it[2] == 'ポイ活案件' or it[0].endswith('#campaign')]
+ if _camp and items.index(_camp[0]) != 2 and len(items) > 2:
+  items.remove(_camp[0]); items.insert(2, _camp[0])
  return items or None
 
 
@@ -2517,6 +2527,17 @@ def normalize_static_menus(text, slug, name, items):
     text = text[:m.end()] + text[m.end() + tm.end():]
   text = text[:m.start()] + repl + text[m.end():]
  return text
+
+def static_menu_block(items, slug, name):
+ """正本メニューをインフロー攻略メニュー一式（見出し＋タイル＋折りたたみ）
+ にする。メニューが無い静的ページへの挿入用（2026-12-12）。"""
+ tiles = _menu_tiles_html(items, slug, name)
+ label = '<div class="menu-label">▼ 攻略メニュー ▼</div>'
+ if len(items) <= 6:
+  return f'<div class="topmenu-a">{label}<div class="menu">{tiles}</div></div>'
+ return (f'<div class="topmenu-a">{label}<div class="menu folded" id="menuGrid">{tiles}</div>'
+         + _MENU_TOGGLE_HTML + '</div>')
+
 
 def unified_menu_html(items, current_path=None):
  """静的ページと同じ見た目のメニュー（アイコン付きタイル）を組み立てる。"""
@@ -2602,6 +2623,38 @@ def inject_visual_band(text, slug=None, title=None, compact=False):
   return text[:m.end()] + band + text[m.end():]
  return band + text
 
+def static_hero_html(g):
+ """静的タイトルの正本ヒーロー（ゲームトップの figure）。
+ 静的配下・生成トピック・条件ページすべてでこれを使い、ページごとに
+ ヒーロー画像が変わらないようにする（2026-12-12 本人指摘）。
+ 相対 img/ は生成ページ（1階層下）でも解決できる絶対パスへ直す。"""
+ if g.get('page_mode') != 'static':
+  return None
+ slug = g['slug']
+ if slug == 'fortivale-defenders':
+  return (f'<figure class="keyart"><img src="{BP}/img/og-fortivale-defenders.webp" '
+          'alt="フォーティヴェイルの勇者のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
+ top_txt = PERFECT_DIR / slug / 'index.html.txt'
+ if not top_txt.is_file():
+  return None
+ top_text = top_txt.read_text(encoding='utf-8')
+ gi = top_text.find('<div class="ghead"')
+ if gi < 0:
+  return None
+ di = top_text.find('<div class="dates">', gi)
+ a0 = _div_close_end(top_text, di) if di >= 0 else _div_close_end(top_text, gi)
+ if not a0:
+  return None
+ sp = _hero_figure_span(top_text, a0, len(top_text))
+ if not sp:
+  return None
+ sp = _wrap_blk_span(top_text, sp)
+ hero = top_text[sp[0]:sp[1]]
+ hero = hero.replace('src="img/', f'src="{BP}/games/{slug}/img/')
+ hero = hero.replace('src="./img/', f'src="{BP}/games/{slug}/img/')
+ return hero
+
+
 def game_hero_html(g):
  """経路B共通のヒーロー（2026-12-05 創設者決定）：そのゲームのビジュアル
  としてゲーム別OGPカード（1200×630）を使い、h1 の直下に置く。
@@ -2610,6 +2663,9 @@ def game_hero_html(g):
  OGPカードが無いゲームはアイコンへフォールバックする。"""
  slug = g['slug']
  title = g['official_title']
+ _static_hero = static_hero_html(g)
+ if _static_hero:
+  return _static_hero
  if (ROOT / 'pages-assets' / f'og-{slug}.webp.b64').is_file():
   return (f'<figure class="game-hero"><img src="{BP}/img/og-{e(slug)}.webp" '
           f'alt="{e(title)}のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
@@ -2726,6 +2782,17 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  for sib in siblings:
   if sib.get('knowledge_id') != k.get('knowledge_id') and not sib.get('static_page'):
    related.append(f'<li><a href="{BP}/games/{e(slug)}/{e(sib["topic_slug"])}/">{e(sib["topic"])}</a></li>')
+ # 薄いページ底上げ（2026-12-12）：既存データ（手順見出し・同ゲーム攻略の
+ # 結論・注意点）だけで構成を厚くする。新しい事実・数値は作らない。
+ _steps = [x for x in (k.get('steps') or []) if isinstance(x, dict) and x.get('heading')]
+ if _steps:
+  main_parts.append('<section class="panel" id="checklist"><h2>進め方チェックリスト</h2><ul class="clean">'
+                    + ''.join(f'<li>☐ {e(x["heading"])}</li>' for x in _steps) + '</ul></section>')
+ _sibs = [x for x in siblings if x.get('knowledge_id') != k.get('knowledge_id') and not x.get('static_page') and x.get('conclusion')]
+ if _sibs:
+  main_parts.append('<section class="panel" id="related-guides"><h2>あわせて読みたい攻略</h2><ul class="clean">'
+                    + ''.join(f'<li><a href="{BP}/games/{e(slug)}/{e(x["topic_slug"])}/">{e(topic_title(x))}</a>：{e(x["conclusion"])}</li>' for x in _sibs[:6])
+                    + '</ul></section>')
  aside = ('<section class="panel"><h2>目次</h2>' + toc + '</section>'
           '<section class="panel"><h2>関連ページ</h2><ul class="clean">' + ''.join(related) + '</ul></section>')
  indexable = topic_indexable(k, sources_by_id)
@@ -2754,7 +2821,7 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  page = page_shell(f'{title}：{topic_title(k)}',
                    f'{title}：{k["topic"]}の具体的な手順、失敗しやすい点、確認できた根拠を整理します。',
                    robots, f'/games/{slug}/{k["topic_slug"]}/', ld, body, og_image=og_url, og_image_size=og_size)
- return inject_visual_band(page, slug, title, compact=True), indexable
+ return inject_visual_band(page, slug, title, compact=False), indexable
 
 
 # 案件表示の標準形（2026-12-03 創設者指示・全ページ統一）：数字はそのまま載せ、更新日だけを記載し、
@@ -2893,7 +2960,7 @@ def build_conditions(g, cs, history_by_campaign, sources_by_id, ks=None, icons=N
  page = page_shell(cond_title,
                    cond_desc[:140],
                    robots, f'/games/{slug}/conditions/', ld, body, og_image=og_url, og_image_size=og_size)
- return inject_visual_band(page, slug, title, compact=True), indexable
+ return inject_visual_band(page, slug, title, compact=False), indexable
 
 
 # ---------- 静的ページの後処理（canonical・計測・ベースパス） ----------
@@ -4424,18 +4491,23 @@ def _wrap_blk_span(text, span):
  return span
 
 
-def normalize_hero_layout(text, slug, hero_html):
+def normalize_hero_layout(text, slug, hero_html, menu_html=None):
  """経路A（静的ページ）の並び統一（2026-12-05 創設者決定）：
  ghead＋dates の直後を「ヒーロー→攻略メニュー→チップ群」とし、
  概要（lead）はその下に残す。ヒーローはゲームトップの figure を複製し、
  表示サイズは各ゲームのトップに合わせる（ゲーム内で統一）。"""
  gi = text.find('<div class="ghead"')
  if gi < 0:
-  return text
- di = text.find('<div class="dates">', gi)
- anchor = _div_close_end(text, di) if di >= 0 else _div_close_end(text, gi)
- if not anchor:
-  return text
+  # ghead が無いページでもヒーロー＋攻略メニューを h1 直後へ統一配置する
+  hm = re.search(r'</h1>', text, flags=re.I)
+  if not hm:
+   return text
+  anchor = hm.end()
+ else:
+  di = text.find('<div class="dates">', gi)
+  anchor = _div_close_end(text, di) if di >= 0 else _div_close_end(text, gi)
+  if not anchor:
+   return text
  panel = None
  pi = text.find('<div class="sticky-menu"')
  if pi >= 0:
@@ -4474,7 +4546,7 @@ def normalize_hero_layout(text, slug, hero_html):
      menu_span = (mi, _extend_menu_block(text, de))
     break
  # 既存ヒーロー（メニューより前にあるものだけをヒーローとみなす）
- hero_span = _hero_figure_span(text, anchor, menu_span[0] if menu_span else len(text))
+ hero_span = _hero_figure_span(text, anchor, len(text))
  if hero_span and in_panel(hero_span[0]):
   hero_span = None
  if hero_span:
@@ -4486,14 +4558,17 @@ def normalize_hero_layout(text, slug, hero_html):
   ce = _div_close_end(text, ci)
   if ce:
    chips_span = (ci, ce)
- hero_final = hero_html
- if hero_span is not None and slug != 'fortivale-defenders':
-  hero_final = text[hero_span[0]:hero_span[1]]
+ # ヒーローは常にゲームトップの正本を使う。配下ページ固有の keyart を
+ # 残すとページごとにヒーローが変わる（2026-12-12 本人指摘）。
+ hero_final = hero_html or (text[hero_span[0]:hero_span[1]] if hero_span else None)
  parts = []
  if hero_final:
   parts.append(hero_final)
  if menu_span:
   parts.append(text[menu_span[0]:menu_span[1]])
+ elif menu_html:
+  # 攻略メニューが無いページへ正本メニューを挿入する（2026-12-12）
+  parts.append(menu_html)
  if chips_span:
   parts.append(text[chips_span[0]:chips_span[1]])
  if not parts:
@@ -4515,8 +4590,66 @@ _ACC_BIND_RE = re.compile(
  r"open\?'－':'＋';\s*\}\);\s*\}\);)")
 
 
+def benchmark_enrichment_html(g, ks, cs, menu_items, rail_games=None, top=False):
+ """パズサバトップ基準の不足要素だけを既存データで補う（2026-12-12）。
+ 結論・案件早見表・STEP・トピック画像・概要・到達目安・次案件カード。
+ 新しい事実・金額は作らず、games/campaigns/knowledge の実データのみ使う。
+ 呼び出し側で既存要素がある場合はその節を省く（markers 引数で制御）。"""
+ slug = g['slug']; title = g.get('official_title') or slug
+ active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS]
+ parts = []
+ # 案件早見表＋条件表
+ if active:
+  rows = ''.join(
+   f'<tr><td>{e(c.get("service_name"))}</td><td>{e(c.get("reward_amount"))}</td>'
+   f'<td>{e(c.get("deadline"))}</td><td>{e((c.get("reward_stages") or [""])[-1])}</td></tr>'
+   for c in active)
+  parts.append(('hayami','<section class="panel" data-benchmark="hayami"><h2>案件早見表・条件表</h2>'
+               '<div class="tscroll"><table><tr><th>掲載サービス</th><th>報酬</th><th>期限</th><th>最終ステップ</th></tr>'
+               + rows + '</table></div>'
+               f'<p><a href="{BP}/games/{e(slug)}/conditions/">案件条件の詳細を確認する →</a></p></section>'))
+ # STEP攻略（knowledge の手順見出しをそのまま）
+ _ks = [k for k in (ks or []) if k.get('steps')]
+ if _ks:
+  lis = []
+  for k in _ks[:5]:
+   heads = ' → '.join(e(x.get('heading')) for x in k['steps'] if isinstance(x, dict) and x.get('heading'))
+   href = f'{BP}/games/{slug}/' + (k.get('page_file','').replace('index.html','') if k.get('page_file') else f"{k.get('topic_slug','')}/")
+   lis.append(f'<li><a href="{e(href)}">{e(topic_title(k))}</a><br>STEP：{heads}</li>')
+  parts.append(('step','<section class="panel" data-benchmark="step"><h2>STEP攻略の流れ</h2><ul class="clean">'
+               + ''.join(lis) + '</ul></section>'))
+ # トピック画像タイル（メニュー項目＋ヒーロー画像）
+ if menu_items:
+  hero = static_hero_html(g) or ''
+  _m = re.search(r'<img[^>]+src="([^"]+)"', hero)
+  img = _m.group(1) if _m else f'{BP}/img/og-{slug}.webp'
+  tiles = ''.join(
+   f'<a class="row" href="{e(href)}"><img src="{e(img)}" alt="{e(title)} {e(label)}" loading="lazy">'
+   f'<div><div class="rtitle">{e(icon)} {e(label)}</div></div></a>'
+   for href, icon, label, hot in menu_items[:14])
+  parts.append(('topics','<section class="panel" data-benchmark="topics"><h2>攻略トピック</h2><div class="rows">'
+               + tiles + '</div></section>'))
+ if top:
+  # 概要・到達目安
+  parts.append(('overview','<section class="panel" data-benchmark="overview"><h2>ゲーム概要・到達目安</h2>'
+               f'<p>{e(g.get("wiki_summary"))}</p>'
+               f'<p>運営・配信元：{e(g.get("publisher"))}／対応OS：{e(g.get("supported_os"))}／最終確認：{e(g.get("last_checked_at"))}</p></section>'))
+  # 次にチェックしたい案件（画像付きカード）
+  if rail_games:
+   cards = ''.join(
+    f'<a class="row" href="{BP}/games/{e(rg["slug"])}/">'
+    f'<img src="{BP}/img/og-{e(rg["slug"])}.webp" alt="{e(rg.get("official_title"))}" loading="lazy">'
+    f'<div><div class="rtitle">{e(rg.get("official_title"))}のポイ活攻略</div></div></a>'
+    for rg in rail_games if rg.get('slug') != slug)
+   if cards:
+    parts.append(('next','<section class="panel" data-benchmark="next"><h2>次にチェックしたい案件</h2><div class="rows">'
+                 + cards + '</div></section>'))
+ return parts
+
+
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
-                         middle_band='', bottom_band='', menu_items=None):
+                         middle_band='', bottom_band='', menu_items=None, game_title=None,
+                         sticky_html='', enrichment_parts=None):
  # 旧金額185,213円の是正（2026-12-09）：static-perfect原稿の直書きを
  # 案件金額トークンへ付け替え、正本 campaigns.json から解決する。
  text = text.replace(
@@ -4582,7 +4715,8 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  # 共通ヘッダー（案5・SPEC §7）：旧 .header を共通部品へ付け替える
  text, _mhn = re.subn(r'<header class="header">.*?</header>',
                       lambda m: common_header('ゲーム詳細'), text, count=1, flags=re.S)
- text = normalize_hero_layout(text, slug, hero_html)
+ text = normalize_hero_layout(text, slug, hero_html,
+                              static_menu_block(menu_items, slug, name) if menu_items else None)
  # 攻略メニュー固定化2026-12-09: 手写しメニューを正本の項目・順番へ置換
  if menu_items:
   text = normalize_static_menus(text, slug, name, menu_items)
@@ -4812,6 +4946,11 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  if slug in ('puzzles-and-survival', 'bingo-blitz'):
   inject += '<style>.fig.hero-art img{aspect-ratio:auto}</style>\n'
  inject += f'<style>{ADMAX_CSS}</style>\n'
+ # 攻略メニュー色・形をパズサバ基準へ統一（紫ホット等の版差を上書き）
+ inject += ('<style>.menu a,.tm-menu a{border:1.5px solid #c9def5!important;background:#F4FAFF!important;color:#172B49!important}'
+            '.menu a.hot,.tm-menu a.hot{border-color:#e08a7d!important;background:#fdf0ec!important;color:#9c2418!important}'
+            '.menu a.now,.tm-menu a.now{border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important}'
+            '.keyart img,.fig.hero-art img,.game-hero img{width:100%;height:auto;object-fit:contain}</style>\n')
  text = text.replace('</head>', inject + '</head>', 1)
  text = text.replace('</header>', '</header>\n<main>', 1)
  # 広告（忍者AdMax）：</main> 直前（<footer 直前）へ1枠。案件リンクの
@@ -4856,7 +4995,28 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
 
  text = add_img_dims(text, perfect_resolver)
  # 法務・表示 1-2 適用点3：convert_perfect_page の戻り値（経路A＝静的完成版）
- return sponsoredize(inject_visual_band(text, slug, None, compact=(name != 'index.html')))
+ # 関連ページ節の重複を除く（2つ目以降）
+ _seen_rel = [0]
+ def _dedupe_rel(m):
+  _seen_rel[0] += 1
+  return m.group(0) if _seen_rel[0] == 1 else ''
+ text = re.sub(r'<section[^>]*>\s*<h2[^>]*>関連ページ</h2>.*?</section>', _dedupe_rel, text, flags=re.S)
+ # パズサバ基準の不足節だけを本文末尾（footer前）へ足す
+ if enrichment_parts:
+  _add = []
+  for _key, _html in enrichment_parts:
+   if f'data-benchmark="{_key}"' not in text:
+    _add.append(_html)
+  if _add:
+   _block = '\n'.join(_add)
+   if '<footer' in text:
+    text = text.replace('<footer', _block + '\n<footer', 1)
+   else:
+    text = text.replace('</body>', _block + '\n</body>', 1)
+ if sticky_html and 'class="sticky-menu"' not in text:
+  text = text.replace('</body>', sticky_html + '\n</body>', 1)
+ # ビジュアル帯はトップ／配下で同じ大きさ・同じタイトルにする
+ return sponsoredize(inject_visual_band(text, slug, game_title, compact=False))
 
 
 _STEP_HDR_RE = re.compile(r'(<p class="kv"><b>ステップ内訳（全\d+件）</b></p>)\s*<ul>(.*?)</ul>', re.S)
@@ -5073,7 +5233,7 @@ _LISTTABLE_PAGES = {
 }
 
 
-def apply_static_overlay(g, folder, icons=None, cs=None):
+def apply_static_overlay(g, folder, icons=None, cs=None, ks=None, rail_games=None):
  slug = g['slug']
  icon_targets = {}
  if icons:
@@ -5096,23 +5256,42 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
  # ディレクトリの相対パスのため流用できる）。フォーティヴェイルは
  # トップのヒーローが縦長の公式スクショのため、横長のゲーム別OGP
  # カード（1200×630）へ付け替える（2026-12-05 創設者決定の横長化）。
- hero_html = None
- top_txt = src_dir / 'index.html.txt'
- if top_txt.is_file():
-  top_text = top_txt.read_text(encoding='utf-8')
-  gi = top_text.find('<div class="ghead"')
-  if gi >= 0:
-   di = top_text.find('<div class="dates">', gi)
-   a0 = _div_close_end(top_text, di) if di >= 0 else _div_close_end(top_text, gi)
-   if a0:
-    sp = _hero_figure_span(top_text, a0, len(top_text))
-    if sp:
-     sp = _wrap_blk_span(top_text, sp)
-     hero_html = top_text[sp[0]:sp[1]]
- if slug == 'fortivale-defenders':
-  hero_html = (f'<figure class="keyart"><img src="{BP}/img/og-fortivale-defenders.webp" '
-               'alt="フォーティヴェイルの勇者のキービジュアル" width="1200" height="630" fetchpriority="high"></figure>')
+ hero_html = static_hero_html(g)
  menu_items = static_menu_items(g)
+ # メニューが基準（14件）に満たない場合、実在ページのタイルで補う
+ if menu_items is not None and len(menu_items) < 14:
+  _have = {h for h, *_ in menu_items}
+  _extra = []
+  for k in (ks or []):
+   if k.get('static_page'):
+    continue
+   _href = f"{BP}/games/{slug}/{k.get('topic_slug','')}/"
+   if _href not in _have:
+    _extra.append((_href, '', menu_label(k), False))
+  if cs:
+   _href = f'{BP}/games/{slug}/conditions/'
+   if _href not in _have:
+    _extra.append((_href, '📋', '案件条件', False))
+  for _fn, _ic, _lb in (('faq.html','❓','よくある質問'),('board.html','💬','掲示板')):
+   if (src_dir / (_fn + '.txt')).is_file():
+    _href = f'{BP}/games/{slug}/{_fn}'
+    if _href not in _have:
+     _extra.append((_href, _ic, _lb, False))
+  menu_items = menu_items + _extra[:14 - len(menu_items)]
+ def _enrichment_for(txt_path, name):
+  # 既存ページに要素がある節は足さない（パズサバ等の作り込み済みを壊さない）
+  try:
+   _src = txt_path.read_text(encoding='utf-8')
+  except Exception:
+   return None
+  _all = benchmark_enrichment_html(g, ks, cs, menu_items, rail_games, top=(name == 'index.html'))
+  _markers = {'hayami': '早見', 'step': 'STEP', 'topics': '攻略トピック',
+              'overview': '到達目安', 'next': '次にチェック'}
+  _out = []
+  for _key, _html in _all:
+   if _markers[_key] not in _src:
+    _out.append((_key, _html))
+  return _out or None
  paths = []
  for txt in sorted(src_dir.glob('*.html.txt')):
   name = txt.name[:-4]
@@ -5121,8 +5300,12 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
   # 静的トップも同じ位置で底上げする（物差しも改善対象・2026-12-06）
   mid_band = invite_box_html(g, cs, placement='middle', with_style=False)
   bot_band = campaign_band_html(g, cs, placement='bottom', with_style=False)
+  _cur = f'/games/{slug}/' if name == 'index.html' else f'/games/{slug}/{name}'
   out = convert_perfect_page(txt.read_text(encoding='utf-8'), slug, name, icon_targets, img_dims, hero_html,
-                             middle_band=mid_band, bottom_band=bot_band, menu_items=menu_items)
+                             middle_band=mid_band, bottom_band=bot_band, menu_items=menu_items,
+                             game_title=g.get('official_title'),
+                             sticky_html=flow_sticky_menu_html(g, ks or [], cs or [], icons, _cur),
+                             enrichment_parts=_enrichment_for(txt, name))
   out = replace_static_sticky_cta(out, g, cs, insert_if_missing=(name == 'index.html'))
   if name == 'conditions.html':
    out = stackbar_for_steptables(tabify_step_lists(out))
@@ -5265,7 +5448,7 @@ def main():
    if p.is_dir() and p.name not in keep:
     shutil.rmtree(p)
   if static_mode:
-   index_paths.extend(apply_static_overlay(g, folder, icons, cs))
+   index_paths.extend(apply_static_overlay(g, folder, icons, cs, ks, [rg for rg, _ in rail_games]))
  list_page, list_robots = build_list(visible, campaigns_by_game, any(detail_indexable.values()), icons)
  (games_dir / 'index.html').write_text(list_page, encoding='utf-8')
  if list_robots.startswith('index'):
