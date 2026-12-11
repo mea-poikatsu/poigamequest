@@ -2453,6 +2453,8 @@ def static_menu_items(g):
    continue
   seen.add(href)
   items.append((href, icon, label, 'hot' in attrs))
+ if g['slug'] in TOOLS_KIT_SLUGS and not any(h.endswith('/tools.html') for h, *_ in items):
+  items.append((f"{BP}/games/{g['slug']}/tools.html", '🧰', '便利ツール', False))
  # パズサバ基準（2026-12-12）：ポイ活案件タイルは先頭でなく3番目
  _camp = [it for it in items if it[2] == 'ポイ活案件' or it[0].endswith('#campaign')]
  if _camp and items.index(_camp[0]) != 2 and len(items) > 2:
@@ -4647,6 +4649,204 @@ def benchmark_enrichment_html(g, ks, cs, menu_items, rail_games=None, top=False)
  return parts
 
 
+
+# --- S02便利ツール共通キット6種（2026-12-12、設計 s02-tools-design-20261212） ---
+# 簡易38タイトルへ、パズサバ tools.html 型の便利ツールを生成側テンプレで展開する。
+# 材料は campaigns.reward_stages/deadline/tracking・exclusion と knowledge の
+# steps/cautions の既存データのみ。金額・コード・URLは変更せず再掲のみ。
+# 固有数値が無い範囲はユーザー入力式で計算し、固定数値を捏造しない。
+# 計算はブラウザ内完結・外部送信なし（入力値はどこにも送らない）。
+TOOLS_KIT_SLUGS = {
+ 'angry-smash', 'highroller-vegas', 'tiles-mystery-stacked-match', 'mistplay',
+ 'moman-time', 'vegas-craze-casino', 'royal-kingdom', 'last-asylum-plague',
+ 'monopoly-go', 'wild-survival', 'puzzles-and-conquest', 'mafia-city',
+ 'puzzles-and-chaos', 'doomsday-last-survivors', 'kinoko-densetsu', 'shukka-buta',
+ 'viking-rise', 'hero-wars-alliance', 'arrow-odyssey-escape-puzzle', 'top-war',
+ 'fortivale-defenders', 'slot-mate', 'disney-solitaire', 'blade-war-three-kingdoms',
+ 'zombie-panic', 'war-of-towers', 'shonin-horoki', 'merge-cooking',
+ 'western-farm-klondike', 'rock-n-cash-casino', 'gourmet-journey', 'color-rush',
+ 'color-link', 'the-ants', 'coin-master', 'coin-master-board-adventure',
+ 'family-island', 'toon-blast',
+}
+
+_TOOLS_CSS = ('<style>.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin:10px 0}'
+ '.tk-grid label{display:block;font-size:13px;font-weight:700}.tk-grid input{width:100%;box-sizing:border-box;padding:10px;margin-top:4px;'
+ 'border:1px solid #b9cbe2;border-radius:9px;font-size:16px}.tk-out{background:#eaf3ff;border:1px solid #b9cbe2;border-radius:12px;'
+ 'padding:12px 14px;margin:10px 0;line-height:1.7}.tk-check{list-style:none;padding:0}.tk-check li{padding:8px 0;border-bottom:1px solid #d7e3f2}'
+ '.tk-check input{width:20px;height:20px;vertical-align:-4px;margin-right:8px}.tk-note{font-size:13px;color:#5b6b7c;line-height:1.7}'
+ 'html[data-theme="dark"] .tk-out{background:#1b3552}html[data-theme="dark"] .tk-grid input{background:#132539;color:#e8eff7}</style>')
+
+def _stage_reward_num(stage):
+ part = str(stage).rsplit('＝', 1)[-1] if '＝' in str(stage) else ''
+ m = re.search(r'([\d,]+(?:\.\d+)?)', part)
+ return float(m.group(1).replace(',', '')) if m else None
+
+def _deadline_days(cs):
+ for c in cs or []:
+  m = re.search(r'(\d+)\s*日以内', str(c.get('deadline') or ''))
+  if m:
+   return int(m.group(1))
+ return ''
+
+def tools_kit_html(g, ks, cs):
+ """便利ツール6種（到達ペース/期限逆算・STEP早見・開始前チェック・
+ 撤退ライン・日ごとルート・失敗リスク早見）を1節で返す。"""
+ slug = g['slug']; title = g.get('official_title') or slug
+ active = [c for c in (cs or []) if c.get('campaign_status') in ACTIVE_STATUS]
+ top = top_active_campaign(cs or [])
+ stages = (top or {}).get('reward_stages') or []
+ n_stages = len(stages)
+ days = _deadline_days(active)
+ parts = [_TOOLS_CSS,
+  '<section class="panel" id="tools" data-tools-kit="1"><h2>便利ツール（無料・ブラウザ内計算）</h2>'
+  f'<p>{e(title)}の到達ペース計算、STEP早見、開始前チェック、撤退ライン判定、'
+  '日ごとルート、失敗リスク早見をまとめました。計算はこのページの中で完結し、'
+  '入力した値は外部へ送信されません。前提データは当サイトの案件条件・攻略データと同一です。'
+  '固有の数値表が無い範囲は、あなたの現在値・目標・1日量を入れて計算する方式で、'
+  '推定の固定数値は入れていません。</p>']
+ # 1. 到達ペース／期限逆算計算機
+ parts.append(
+  '<h3>1. 到達ペース／期限逆算計算機</h3>'
+  '<p class="tk-note">計算式：残り量＝目標−現在、必要日数＝切り上げ（残り量÷1日の進捗量）、'
+  '期限日＝開始日＋期限日数、1日必要量＝残り量÷残り日数。単位はSTEP・レベル・ウェーブなど、'
+  'あなたの目標に合わせて同じ単位で入れてください。</p>'
+  '<div class="tk-grid">'
+  '<label>開始日<input type="date" id="tk-start"></label>'
+  f'<label>期限（日数）<input type="number" id="tk-days" min="1" value="{e(days)}" placeholder="例：30"></label>'
+  '<label>現在の到達<input type="number" id="tk-cur" min="0" value="0"></label>'
+  f'<label>目標<input type="number" id="tk-goal" min="0" value="{e(n_stages or "")}" placeholder="目標値"></label>'
+  '<label>1日の進捗量<input type="number" id="tk-per" min="0" step="any" placeholder="例：1"></label>'
+  '</div><div class="tk-out" id="tk-pace-out">開始日・期限・現在・目標・1日の進捗量を入れると、ここに結果が出ます。</div>')
+ # 2. STEP早見表（累計割合で後半集中を可視化）
+ _step_src = active if any(c.get('reward_stages') for c in active) else (cs or [])
+ if _step_src:
+  tbls = []
+  for c in _step_src:
+   st = c.get('reward_stages') or []
+   if not st:
+    continue
+   nums = [_stage_reward_num(x) for x in st]
+   total = sum(n for n in nums if n) if all(n is not None for n in nums) else 0
+   rows = []; cum = 0
+   for i, x in enumerate(st, 1):
+    cond, _, rew = str(x).rpartition('＝')
+    if nums[i - 1] is not None:
+     cum += nums[i - 1]
+    pct = f'{cum / total * 100:.1f}%' if total else '—'
+    rows.append(f'<tr><td>{i}</td><td>{e(cond or x)}</td><td>{e(rew)}</td><td>{pct}</td></tr>')
+   tbls.append(f'<h4>{e(c.get("service_name"))}：{e(c.get("campaign_title"))}（全{len(st)}ステップ）</h4>'
+               '<div class="tscroll"><table><tr><th>STEP</th><th>条件</th><th>報酬</th><th>累計割合</th></tr>'
+               + ''.join(rows) + '</table></div>')
+  if tbls:
+   _ended = '' if any(c.get('reward_stages') for c in active) else '現在掲載中の段階報酬データが無いため、直近の掲載記録（終了掲載を含む）の段階表です。再開時は条件ページで最新条件を確認してください。'
+   parts.append('<h3>2. STEP早見表</h3><p class="tk-note">' + _ended + '累計割合は各掲載の段階報酬の合計に対する割合です。'
+                '後半のSTEPに報酬が集中している掲載は、序盤の部分到達で得られる割合が小さい点に注意してください。'
+                '金額・条件は案件条件データの再掲で、変更していません。</p>' + ''.join(tbls))
+ if not any(c.get('reward_stages') for c in (cs or [])):
+  _rows = ''.join(f'<tr><td>{e(c.get("service_name"))}</td><td>{e(c.get("completion_condition"))}</td><td>{e(c.get("deadline"))}</td></tr>' for c in (cs or []))
+  parts.append('<h3>2. STEP早見表</h3><p class="tk-note">段階報酬の内訳データが無いため、達成条件と期限の早見表です。'
+               'STEP数は上の計算機の目標欄へ、掲載ページで確認した値を入れてください（推定値は入れていません）。</p>'
+               '<div class="tscroll"><table><tr><th>掲載サービス</th><th>達成条件</th><th>期限</th></tr>' + _rows + '</table></div>')
+ # 3. 開始前チェックリスト
+ if top is None and cs:
+  top = cs[0]
+ if top:
+  items = []
+  for label, key in (('新規限定条件', 'new_user_only'), ('対象OS', 'eligible_os'),
+                     ('達成期限', 'deadline'), ('成果判定・計測条件', 'tracking_conditions'),
+                     ('対象外・否認条件', 'exclusion_conditions'), ('ポイント付与時期', 'point_grant_timing')):
+   v = str(top.get(key) or '').strip()
+   if v:
+    items.append(f'<li><label><input type="checkbox">{e(label)}を確認した：{e(v)}</label></li>')
+  if items:
+   parts.append(f'<h3>3. 開始前チェックリスト</h3><p class="tk-note">対象掲載（{e(top.get("service_name"))}／状態：{e(top.get("campaign_status"))}）の条件データから生成しています。'
+                '掲載ごとに条件が違う場合は、選んだ掲載の条件ページで確認してください。チェック状態は保存・送信されません。</p>'
+                '<ul class="tk-check">' + ''.join(items) + '</ul>'
+                f'<p><a href="{BP}/games/{e(slug)}/conditions/">案件条件の詳細を確認する →</a></p>')
+ # 4. 撤退ライン判定
+ parts.append(
+  '<h3>4. 撤退ライン判定</h3>'
+  '<p class="tk-note">残り日数と実測ペースから到達見込みを出します。到達を保証するものではなく、'
+  '部分取りで止めるか続けるかの判断材料です。上の計算機の現在・目標・1日の進捗量を使います。</p>'
+  '<div class="tk-grid"><label>残り日数<input type="number" id="tk-left" min="0" placeholder="例：10"></label></div>'
+  '<div class="tk-out" id="tk-retreat-out">残り日数を入れると、到達見込みと撤退ラインの目安が出ます。</div>')
+ # 5. 日ごとルート表
+ route = None
+ for k in ks or []:
+  if k.get('steps') and ('日ごと' in str(k.get('topic') or '') or 'ルート' in str(k.get('topic') or '')):
+   route = k; break
+ if route is None:
+  cand = [k for k in (ks or []) if k.get('steps')]
+  route = max(cand, key=lambda k: len(k['steps'])) if cand else None
+ if route:
+  rows = ''.join(
+   f'<tr><td class="tk-route-day">{i}日目</td><td>{e(x.get("heading"))}</td><td>{e(x.get("text"))}</td></tr>'
+   for i, x in enumerate(route['steps'], 1) if isinstance(x, dict))
+  parts.append(f'<h3>5. 日ごとルート表</h3><p class="tk-note">「{e(topic_title(route))}」の手順を日ごとの表にしたものです。'
+               '開始日を入れると日付が入ります。進み具合に合わせて前後させてください。</p>'
+               '<div class="tk-grid"><label>開始日<input type="date" id="tk-route-start"></label></div>'
+               '<div class="tscroll"><table><tr><th>日</th><th>やること</th><th>内容</th></tr>'
+               + rows + '</table></div>')
+ # 6. 失敗リスク早見
+ risks = [(topic_title(k), str(k.get('cautions') or '').strip()) for k in (ks or []) if str(k.get('cautions') or '').strip()]
+ if risks:
+  rows = ''.join(f'<tr><td>{e(t)}</td><td>{e(c)}</td></tr>' for t, c in risks)
+  parts.append('<h3>6. 失敗リスク早見</h3><p class="tk-note">攻略データの注意点を詰まり所別に表化したものです。</p>'
+               '<div class="tscroll"><table><tr><th>詰まり所</th><th>失敗リスク・注意点</th></tr>'
+               + rows + '</table></div>')
+ parts.append(
+  f'<p class="tk-note">対象外・概数について：ゲーム固有の必要資源表など、公式・攻略・実測で複数一致を確認できていない数値は'
+  f'このツールに入れていません。確認できた範囲から順に追加します。最終確認：{e(g.get("last_checked_at"))}／'
+  f'<a href="{BP}/games/{e(slug)}/">{e(title)}攻略トップへ戻る</a></p></section>')
+ parts.append(
+  "<script>(function(){function v(id){var el=document.getElementById(id);return el?el.value:'';}"
+  "function num(id){var n=parseFloat(v(id));return isNaN(n)?null:n;}"
+  "function fmt(d){return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';}"
+  "function calc(){var out=document.getElementById('tk-pace-out');if(!out)return;"
+  "var cur=num('tk-cur'),goal=num('tk-goal'),per=num('tk-per'),days=num('tk-days'),sv=v('tk-start');"
+  "if(cur===null||goal===null){out.textContent='現在と目標を入れてください。';return;}"
+  "var rest=Math.max(0,goal-cur),msg='残り量：'+rest;"
+  "if(per&&per>0){msg+='／必要日数：約'+Math.ceil(rest/per)+'日（1日'+per+'ペース）';}"
+  "if(sv&&days){var s=new Date(sv+'T00:00:00'),dl=new Date(s.getTime()+days*86400000);"
+  "msg+='／期限日：'+fmt(dl);var left=Math.ceil((dl-new Date())/86400000);"
+  "if(left>0){msg+='／今日から残り'+left+'日／1日必要量：約'+(rest/left).toFixed(2);"
+  "if(per&&per>0){msg+=Math.ceil(rest/per)<=left?'／このペースなら期限内に届く見込みです。':'／このペースでは期限に届かない見込みです。ペースを上げるか、部分取りを前提にしてください。';}}"
+  "else{msg+='／期限を過ぎています。';}}"
+  "out.textContent=msg;retreat(rest,cur,goal,per);}"
+  "function retreat(rest,cur,goal,per){var out=document.getElementById('tk-retreat-out');if(!out)return;"
+  "var left=num('tk-left');if(left===null||per===null||cur===null||goal===null){"
+  "out.textContent='残り日数と、上の計算機の現在・目標・1日の進捗量を入れてください。';return;}"
+  "var proj=cur+per*left;"
+  "out.textContent='到達見込み：約'+proj.toFixed(1)+'（目標'+goal+'）／'"
+  "+(proj>=goal?'目標に届く見込みです。期限と条件を再確認して続けてください。'"
+  ":'目標には届かない見込みです。届く範囲の部分取りで止めるか、1日の進捗量を上げられるかで判断してください。到達保証ではありません。');}"
+  "['tk-start','tk-days','tk-cur','tk-goal','tk-per','tk-left'].forEach(function(id){"
+  "var el=document.getElementById(id);if(el){el.addEventListener('input',calc);el.addEventListener('change',calc);}});"
+  "var rs=document.getElementById('tk-route-start');"
+  "if(rs){rs.addEventListener('change',function(){if(!rs.value)return;"
+  "var s=new Date(rs.value+'T00:00:00');"
+  "document.querySelectorAll('.tk-route-day').forEach(function(td,i){"
+  "var d=new Date(s.getTime()+i*86400000);td.textContent=(i+1)+'日目（'+fmt(d)+'）';});});}"
+  "calc();})();</script>")
+ return ''.join(parts)
+
+def build_tools_page(g, ks, cs, icons=None, menu_items=None):
+ """簡易タイトル専用の便利ツールページ（tools.html、パズサバ型）。"""
+ slug = g['slug']; title = g.get('official_title') or slug
+ crumbs = [('トップ', '/'), ('ゲーム一覧', '/games/'), (title, f'/games/{slug}/'), ('便利ツール', None)]
+ ld = breadcrumb_ld(crumbs, f'/games/{slug}/tools.html')
+ menu = unified_menu_html(menu_items, f'{BP}/games/{slug}/tools.html') if menu_items else ''
+ body = ('<main class="wrap">' + breadcrumb(crumbs)
+         + f'<h1>{e(title)}の便利ツール</h1>' + game_hero_html(g) + menu
+         + tools_kit_html(g, ks, cs)
+         + campaign_band_html(g, cs or []) + '</main>')
+ og_url, og_size = game_og_image(g['game_id'], slug)
+ page = page_shell(f'{title}の便利ツール｜到達ペース計算・STEP早見・撤退ライン',
+                   f'{title}の到達ペース／期限逆算計算機、STEP早見表、開始前チェックリスト、撤退ライン判定、日ごとルート表、失敗リスク早見。無料・ブラウザ内計算で外部送信なし。',
+                   'index,follow', f'/games/{slug}/tools.html', ld, body,
+                   og_image=og_url, og_image_size=og_size)
+ return inject_visual_band(page, slug, title, compact=False)
+
 def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, hero_html=None,
                          middle_band='', bottom_band='', menu_items=None, game_title=None,
                          sticky_html='', enrichment_parts=None):
@@ -5319,6 +5519,10 @@ def apply_static_overlay(g, folder, icons=None, cs=None, ks=None, rail_games=Non
   (folder / name).write_text(out, encoding='utf-8')
   if name not in ('index.html', 'board.html'):
    paths.append(f'/games/{slug}/{name}')
+ if slug in TOOLS_KIT_SLUGS:
+  (folder / 'tools.html').write_text(
+   build_tools_page(g, ks or [], cs or [], icons, menu_items), encoding='utf-8')
+  paths.append(f'/games/{slug}/tools.html')
  img_dir = src_dir / 'img'
  if img_dir.is_dir():
   out_img = folder / 'img'
