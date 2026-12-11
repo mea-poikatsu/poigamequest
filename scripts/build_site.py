@@ -4794,6 +4794,7 @@ def tools_kit_html(g, ks, cs):
   parts.append('<h3>6. 失敗リスク早見</h3><p class="tk-note">攻略データの注意点を詰まり所別に表化したものです。</p>'
                '<div class="tscroll"><table><tr><th>詰まり所</th><th>失敗リスク・注意点</th></tr>'
                + rows + '</table></div>')
+ parts.append(genre_tool_html(g))
  parts.append(
   f'<p class="tk-note">対象外・概数について：ゲーム固有の必要資源表など、公式・攻略・実測で複数一致を確認できていない数値は'
   f'このツールに入れていません。確認できた範囲から順に追加します。最終確認：{e(g.get("last_checked_at"))}／'
@@ -4829,6 +4830,212 @@ def tools_kit_html(g, ks, cs):
   "var d=new Date(s.getTime()+i*86400000);td.textContent=(i+1)+'日目（'+fmt(d)+'）';});});}"
   "calc();})();</script>")
  return ''.join(parts)
+
+# --- S02ジャンル固有ツール（2026-12-12、設計 s02-tools-design-20261212） ---
+# 材料: coin-master村コスト（最下段1スター目×30概算・Mania20%/最下段65%・安全貯蓄+10%は提案値）、
+# monopoly-go 2d6確率・公式回復/倍率、カジノ収支（公式ベット段階表なし＝入力式）、
+# 城系CC型（Viking Rise Lv2-25 / Last Asylum節目 / The Ants節目は複数出典一致範囲のみ表化、
+# 他は数値表未調達のためユーザー入力式）。金額・コード・URL変更なし、外部送信なし。
+_CASTLE_NAMES = {
+ 'last-asylum-plague': '教会（Sanctuary）', 'puzzles-and-conquest': '城（Castle）',
+ 'mafia-city': '別荘（Mansion）', 'puzzles-and-chaos': 'センターキャッスル（Citadel）',
+ 'viking-rise': '首領本部（Chief\u2019s Hall）', 'blade-war-three-kingdoms': '火炉',
+ 'the-ants': '女王アリ', 'moman-time': '時代昇格', 'top-war': 'ユーザーレベル・研究',
+}
+_CASINO_SLUGS = {'highroller-vegas', 'vegas-craze-casino', 'slot-mate', 'rock-n-cash-casino'}
+# Viking Rise Chief's Hall: (到達Lv, 前提, Food=Wood, Stone) 複数出典一致。Lv15資源は単一出典のため除外し注記。
+_VIKING_ROWS = [
+ (2,'Infantry Barracks Lv1',1800,0),(3,'Walls Lv2',4000,0),(4,'Walls Lv3',12700,0),
+ (5,'Walls Lv4、Infirmary Lv5',27600,0),(6,'Walls Lv5、Warehouse Lv5',48800,25100),
+ (7,"Walls Lv6、Eagle's Nest Lv6",72200,37200),(8,'Walls Lv7、Infantry Barracks Lv7',108300,55800),
+ (9,'Walls Lv8、Tribe Hall Lv8',150800,77700),(10,'Walls Lv9、Academy Lv9',212000,109000),
+ (11,'Walls Lv10、Infirmary Lv10',297000,153000),(12,'Walls Lv11、Warehouse Lv11',416000,214000),
+ (13,'Walls Lv12、Pikemen Barracks Lv12',582000,300000),(14,'Walls Lv13、Tribe Hall Lv13',815000,420000),
+ (16,'Walls Lv15、Academy Lv15',1500000,820000),(17,'Walls Lv16、Infirmary Lv16',3100000,1600000),
+ (18,'Walls Lv17、Warehouse Lv17',4600000,2300000),(19,'Walls Lv18、Archer Barracks Lv18',6700000,3400000),
+ (20,'Walls Lv19、Tribe Hall Lv19',9700000,5000000),
+ (21,'Walls Lv20、Academy Lv20、Hall of Valor Lv20',19500000,10000000),
+ (22,'Walls Lv21、Infirmary Lv21、Pikemen Barracks Lv21',29200000,15000000),
+ (23,'Walls Lv22、Warehouse Lv22',43800000,22600000),
+ (24,'Walls Lv23、Porter Barracks Lv23',65800000,33900000),
+ (25,'Walls Lv24、Divination Shack Lv24、Academy Lv24',131600000,67800000),
+]
+# Last Asylum Sanctuary節目: (到達Lv, 前提, Grain=Timber概数, Herb概数, 基礎時間) 2サイト一致の節目のみ
+_LAST_ROWS = [
+ (4,'Lumber Depot 1、Granary 1、Herb Storage 1','2,598','0','5分'),
+ (5,'Walls 3','約19,730','0','10分'),(6,'Walls 5','約92,710','0','34分'),
+ (8,'Training Grounds 6、Alliance Hall 5','約395.6K','0','3時間1分'),
+ (10,'Walls 9、Infirmary 7','約748.7K','約232.9K','5時間35分'),
+ (11,'Training Grounds 10、Research Lab 7','1.85M','約601.8K','7時間14分'),
+ (15,'Research Lab 14、Training Grounds 14、Herb Garden 7','6.47M','2.29M','22時間15分'),
+ (20,'Research Lab 19、Alliance Hall 18、Farm 10','60.03M','18.41M','4日23時間40分'),
+ (24,'Research Lab 23、Walls 23、Lumber Depot 10','171.2M','56.25M','15日19時間21分'),
+ (25,'Research Lab 24、Training Grounds 24、Herb Storage 10','277.9M','97.53M','22日3時間5分'),
+ (30,'Research Lab 29、Training Grounds 29、Antitoxin Workshop 15','1.36B','441.3M','102日14時間53分'),
+]
+# The Ants Queen節目: (到達Lv, 前提, 資源6種 肉/植物/菌/湿土/砂/甘露, 時間) 派生一致のため注記付き
+_ANTS_ROWS = [
+ (10,'Feeding Ground 9、Healing Pool 9','68,000／70,000／28,000／140,000／100,000／180,000','約5時間40分'),
+ (15,'Feeding Ground 14、Aphid 14','720,000／740,000／200,000／1,000,000／1,000,000／1,200,000','約22時間9分'),
+ (16,'Feeding Ground 15、Alliance Center 15','1,000,000／1,000,000／300,000／2,000,000／1,400,000／1,600,000','約1日6時間'),
+ (20,'Feeding Ground 19、Plant Flora 19','12,000,000／12,000,000／1,400,000／20,000,000／16,000,000／12,000,000','96時間10分'),
+ (25,'Feeding Ground 24、Alliance Center 24、人口350,000','60,000,000／60,000,000／3,800,000／120,000,000／88,000,000／34,000,000','456時間（19日）'),
+]
+
+def _genre_js():
+ return ("<script>(function(){function v(id){var el=document.getElementById(id);return el?el.value:'';}"
+  "function num(id){var n=parseFloat(v(id));return isNaN(n)?null:n;}"
+  "function fmt(n){return Math.round(n).toLocaleString('ja-JP');}"
+  "function on(ids,fn){ids.forEach(function(id){var el=document.getElementById(id);"
+  "if(el){el.addEventListener('input',fn);el.addEventListener('change',fn);}});fn();}"
+  # coin-master
+  "if(document.getElementById('gt-cm-out')){on(['gt-cm-price','gt-cm-owned','gt-cm-disc'],function(){"
+  "var out=document.getElementById('gt-cm-out'),p=num('gt-cm-price'),own=num('gt-cm-owned')||0,d=num('gt-cm-disc')||0;"
+  "if(!p){out.textContent='最下段アイテムの1スター目価格を入れると、村総コスト概算が出ます。';return;}"
+  "var total=p*30,after=total*(1-d/100),safe=after*1.1;"
+  "out.textContent='村総コスト概算：約'+fmt(total)+'コイン（最下段1スター目×30）／割引後：約'+fmt(after)"
+  "+'／安全貯蓄目安（+10%）：約'+fmt(safe)+'／所持との差：'+(own>=safe?'安全貯蓄目安に届いています。一気に建て切る前提で進められます。'"
+  ":'あと約'+fmt(safe-own)+'コイン（安全貯蓄目安まで）');});}"
+  # monopoly-go
+  "if(document.getElementById('gt-mg-out')){on(['gt-mg-owned','gt-mg-goal','gt-mg-daily','gt-mg-mult','gt-mg-dist'],function(){"
+  "var out=document.getElementById('gt-mg-out'),own=num('gt-mg-owned')||0,goal=num('gt-mg-goal'),daily=num('gt-mg-daily'),"
+  "mult=num('gt-mg-mult')||1,dist=num('gt-mg-dist');var msg='';"
+  "if(goal!==null){var short=Math.max(0,goal-own);msg+='不足サイコロ：'+fmt(short)+'個';"
+  "if(daily&&daily>0){msg+='／1日'+daily+'個ペースで約'+Math.ceil(short/daily)+'日';}}"
+  "msg+='／倍率x'+mult+'で1周（40マス・平均7マス/回）の期待消費：約'+(40/7*mult).toFixed(1)+'個';"
+  "if(dist!==null&&dist>=2&&dist<=12){var ways=6-Math.abs(7-dist);"
+  "msg+='／'+dist+'マス先の特定マスに止まる確率：'+ways+'/36＝'+(ways/36*100).toFixed(2)+'%';}"
+  "out.textContent=msg;});}"
+  # casino
+  "if(document.getElementById('gt-cs-out')){on(['gt-cs-bal','gt-cs-daily','gt-cs-bet','gt-cs-spins','gt-cs-ret'],function(){"
+  "var out=document.getElementById('gt-cs-out'),bal=num('gt-cs-bal'),daily=num('gt-cs-daily')||0,"
+  "bet=num('gt-cs-bet'),spins=num('gt-cs-spins'),ret=num('gt-cs-ret');"
+  "if(bal===null){out.textContent='所持コインを入れると、安全ベット目安と収支が出ます。';return;}"
+  "var msg='安全ベット目安（残高の0.5〜1%）：'+fmt(bal*0.005)+'〜'+fmt(bal*0.01)+'コイン/スピン';"
+  "if(bet&&spins&&ret!==null){var net=daily-bet*spins*(1-ret/100);"
+  "msg+='／1日の収支見込み：'+(net>=0?'+':'')+fmt(net)+'コイン';"
+  "msg+=net<0?'／このペースの枯渇まで約'+Math.floor(bal/Math.abs(net))+'日':'／収支はプラス見込みです（還元率はあなたの実測値前提）';}"
+  "out.textContent=msg;});}"
+  # castle generic / table range
+  "if(document.getElementById('gt-cc-out')){on(['gt-cc-cur','gt-cc-goal','gt-cc-res','gt-cc-hours','gt-cc-buff','gt-cc-speed'],function(){"
+  "var out=document.getElementById('gt-cc-out'),cur=num('gt-cc-cur'),goal=num('gt-cc-goal'),"
+  "res=num('gt-cc-res'),hours=num('gt-cc-hours'),buff=num('gt-cc-buff')||0,speed=num('gt-cc-speed')||0;"
+  "if(cur===null||goal===null||goal<=cur){out.textContent='現在レベルと目標レベルを入れると、残り段数と必要量の目安が出ます。';return;}"
+  "var lv=goal-cur,msg='残り'+lv+'段';"
+  "if(res){msg+='／資源目安：約'+fmt(res*lv)+'（1段あたり入力値×段数。段ごとに増えるため下限目安）';}"
+  "if(hours){var t=hours*lv/(1+buff/100);msg+='／建設時間目安：約'+t.toFixed(1)+'時間（バフ'+buff+'%適用）';"
+  "msg+='／加速'+speed+'時間分を引くと残り約'+Math.max(0,t-speed).toFixed(1)+'時間';}"
+  "out.textContent=msg;});}"
+  "})();</script>")
+
+def genre_tool_html(g):
+ slug = g['slug']; title = g.get('official_title') or slug
+ if slug == 'coin-master':
+  return ('<h3>7. 村完成コスト計算機（Coin Master固有）</h3>'
+   '<p class="tk-note">1村は建物5種×5スター＝25回（村1〜4は4種×5＝20回という報告が複数一致）。'
+   '村総コストは「最下段（最後・最高額）アイテムの1スター目価格×30」が海外攻略で複数一致する概算式です。'
+   '公式価格表は公開されていないため正確値ではありません。Village Maniaは全アイテム20%オフ型と最下段のみ65%オフ型があり、'
+   '65%型は村総額全体には掛けられません（下の割引欄は全品割引率を入れてください）。安全貯蓄+10%は攻略の提案マージンで公式値ではありません。'
+   '半端に建てた村は攻撃で壊れて修理費がかかるため、25回分を一気に建て切る資金計画が前提です。'
+   '村コスト例（公開リスト複数一致・概算）：村5約16.3M、村10約34.8M、村50約279M、村100約2.8B、村200約104.2Bコイン。</p>'
+   '<div class="tk-grid">'
+   '<label>最下段アイテムの1スター目価格<input type="number" id="gt-cm-price" min="0" placeholder="ゲーム内表示値"></label>'
+   '<label>所持コイン<input type="number" id="gt-cm-owned" min="0" value="0"></label>'
+   '<label>全品割引率（%）<input type="number" id="gt-cm-disc" min="0" max="100" value="0" placeholder="Mania全品型は20"></label>'
+   '</div><div class="tk-out" id="gt-cm-out"></div>'
+   '<h4>宝箱・Cards Boom早見</h4><div class="tscroll"><table><tr><th>宝箱</th><th>通常</th><th>Cards Boom中（+50%）</th></tr>'
+   '<tr><td>Wooden</td><td>2枚</td><td>3枚</td></tr><tr><td>Golden</td><td>4枚</td><td>6枚</td></tr>'
+   '<tr><td>Magical</td><td>8枚</td><td>12枚</td></tr></table></div>'
+   '<p class="tk-note">宝箱はCards Boom外で買うと同じコインでカード枚数が2/3になります。離席前チェック：シールド3枚、半端な村を残していない、手元コインが多すぎない（レイド標的）、スピン満タン近くない。</p>'
+   + _genre_js())
+ if slug == 'monopoly-go':
+  rows = ''.join(f'<tr><td>{s}</td><td>{6-abs(7-s)}/36</td><td>{(6-abs(7-s))/36*100:.2f}%</td></tr>' for s in range(2, 13))
+  return ('<h3>7. サイコロ不足・到達日数計算機＋2d6確率早見（MONOPOLY GO!固有）</h3>'
+   '<p class="tk-note">サイコロ2個の合計は平均7マス、合計7が16.67%で最頻、6・7・8合計44.44%、ゾロ目16.67%（数学的に確定）。'
+   '特定の1マスに止まる確率は距離で決まり、6マス先13.89%・7マス先16.67%・8マス先13.89%です（44.44%と取り違えないでください）。'
+   '公式ヘルプ確認：回復は最大40 Rolls/時・最大容量400（0→400は計算上10時間）、Board完成報酬は最大200 Rolls。'
+   '倍率は消費と対象報酬が同倍率で、出目・着地確率は変わりません（通常最高x100、High Roller中x1000、解放は残高条件で変動）。'
+   '無料入手はShop Gift（8時間ごと）、Daily Treats、Quick Wins（1日3件）、公式SNSリンク、アルバム、イベント、招待など。'
+   'ボード1周は40マス÷平均7＝約5.71回が期待値です。</p>'
+   '<div class="tk-grid">'
+   '<label>所持サイコロ<input type="number" id="gt-mg-owned" min="0" value="0"></label>'
+   '<label>目標サイコロ数<input type="number" id="gt-mg-goal" min="0" placeholder="例：1000"></label>'
+   '<label>1日の獲得見込み<input type="number" id="gt-mg-daily" min="0" placeholder="実測値"></label>'
+   '<label>倍率<input type="number" id="gt-mg-mult" min="1" value="1"></label>'
+   '<label>狙うマスまでの距離（2〜12）<input type="number" id="gt-mg-dist" min="2" max="12" placeholder="例：7"></label>'
+   '</div><div class="tk-out" id="gt-mg-out"></div>'
+   '<h4>2d6出目確率早見</h4><div class="tscroll"><table><tr><th>合計</th><th>通り</th><th>確率</th></tr>'
+   + rows + '</table></div>' + _genre_js())
+ if slug in _CASINO_SLUGS:
+  return ('<h3>7. 無料コイン収支・ベット段階シミュレータ（カジノ固有）</h3>'
+   '<p class="tk-note">このタイトルは公式のベット段階表・レベル解放表が確認できていないため、段階の固定数値は入れていません。'
+   '所持コイン、デイリー等の無料回収量、ベット額、1日のスピン数、あなたの実測還元率を入れて収支を計算する方式です。'
+   '還元率はゲーム仕様の公表値ではなく、あなたの実測を入れる欄です。安全ベット目安（残高の0.5〜1%/スピン）は資金管理の一般論で、'
+   'このゲームの公式推奨ではありません。ベット段階を上げるほど1回の消費と変動が大きくなり、無料回収だけで維持できるかは下の収支で判断してください。</p>'
+   '<div class="tk-grid">'
+   '<label>所持コイン<input type="number" id="gt-cs-bal" min="0" placeholder="現在残高"></label>'
+   '<label>1日の無料回収量<input type="number" id="gt-cs-daily" min="0" value="0"></label>'
+   '<label>ベット額/スピン<input type="number" id="gt-cs-bet" min="0" placeholder="現在の段階"></label>'
+   '<label>1日のスピン数<input type="number" id="gt-cs-spins" min="0" placeholder="例：100"></label>'
+   '<label>実測還元率（%）<input type="number" id="gt-cs-ret" min="0" max="200" placeholder="例：85"></label>'
+   '</div><div class="tk-out" id="gt-cs-out"></div>'
+   '<ul class="tk-check"><li><label><input type="checkbox">デイリー・時間ボーナス等の無料分を取り切った</label></li>'
+   '<li><label><input type="checkbox">ベット段階を上げる前に、枯渇日数が期限より長いか確認した</label></li>'
+   '<li><label><input type="checkbox">イベント外で高ベットを続けていない</label></li></ul>' + _genre_js())
+ if slug in _CASTLE_NAMES:
+  name = _CASTLE_NAMES[slug]
+  tbl = ''
+  if slug == 'viking-rise':
+   rows = ''.join(f'<tr><td>{lv}</td><td>{e(pre)}</td><td>{fw:,}</td><td>{fw:,}</td><td>{st:,}</td></tr>'
+                  for lv, pre, fw, st in _VIKING_ROWS)
+   tbl = ('<h4>首領本部レベル別・前提と資源表（Lv2〜25）</h4>'
+    '<p class="tk-note">海外Wikiと攻略サイトで資源量が一致した範囲です。Lv15の資源量は単一出典のため表から外しています'
+    '（前提はWalls Lv14、Divination Shack Lv14で一致）。Lv5のInfirmary前提は出典間でLv4/Lv5の食い違いがあります。'
+    '建設時間は第2出典が無く未確認のため入れていません。Lv25の先の星段階は別表として未収録です。</p>'
+    '<div class="tscroll"><table><tr><th>到達Lv</th><th>前提施設</th><th>Food</th><th>Wood</th><th>Stone</th></tr>'
+    + rows + '</table></div>')
+  elif slug == 'last-asylum-plague':
+   rows = ''.join(f'<tr><td>{lv}</td><td>{e(pre)}</td><td>{e(gt)}</td><td>{e(hb)}</td><td>{e(tm)}</td></tr>'
+                  for lv, pre, gt, hb, tm in _LAST_ROWS)
+   tbl = ('<h4>教会（Sanctuary）節目レベル・前提と資源表</h4>'
+    '<p class="tk-note">2つのファンサイトで一致した節目レベルのみです（上限Lv30、GrainとTimberは同額、HerbはLv9から）。'
+    'Lv18以降は割引適用済みとみられる約4〜6%低い値の報告もあるため、実表示はコスト軽減で下がります。'
+    '診療所スターの必要数は単一出典のため入れていません。全体Lv2〜30合計はGrain/Timber各約5.03B、Herb約1.60B、基礎時間約398日20時間という一致報告があります。</p>'
+    '<div class="tscroll"><table><tr><th>到達Lv</th><th>前提施設</th><th>Grain＝Timber</th><th>Herb</th><th>基礎時間</th></tr>'
+    + rows + '</table></div>')
+  elif slug == 'the-ants':
+   rows = ''.join(f'<tr><td>{lv}</td><td>{e(pre)}</td><td>{e(rs)}</td><td>{e(tm)}</td></tr>'
+                  for lv, pre, rs, tm in _ANTS_ROWS)
+   tbl = ('<h4>女王アリ節目レベル・前提と資源表</h4>'
+    '<p class="tk-note">海外Wiki系で一致した節目のみです（上限Lv25、女王レベルが全施設の上限）。出典同士が派生関係のため、'
+    '実機表示と違う場合は実機が正です。資源の順は肉／植物／菌／湿土／砂／甘露。甘露はマップ採取できず時間生産のため詰まりやすい資源です。</p>'
+    '<div class="tscroll"><table><tr><th>到達Lv</th><th>前提</th><th>資源6種</th><th>時間</th></tr>'
+    + rows + '</table></div>')
+  else:
+   tbl = (f'<p class="tk-note">{e(name)}のレベル別資源・前提表は、公式・海外Wiki・攻略・SNSを調べた範囲で'
+    '複数出典で一致する表が確認できていないため、固定数値は入れていません（他ゲームの城・火炉表の流用は誤情報になるため行いません）。'
+    'ゲーム内の強化画面で確認した「次のレベルに必要な資源・時間」を下の計算機へ入れて使ってください。'
+    '前提施設を先に上げてから中心施設へ戻る順序が基本です。</p>')
+  return (f'<h3>7. {e(name)}レベル必要資源・加速計算機（城系CC型）</h3>'
+   '<p class="tk-note">中心施設のレベルが他施設の上限を決める型です。前提は壁系施設が1つ下＋ローテーションする第2施設、という形が多く、'
+   '関係ない施設を上げると資源と建設枠を浪費します。計算式：資源目安＝1段あたり入力値×残り段数（段ごとに増えるため下限目安）、'
+   '建設時間目安＝1段あたり時間×残り段数÷（1＋建造速度バフ%）、加速分を引いた残り時間も出します。</p>'
+   + tbl +
+   '<div class="tk-grid">'
+   '<label>現在レベル<input type="number" id="gt-cc-cur" min="1" placeholder="例：10"></label>'
+   '<label>目標レベル<input type="number" id="gt-cc-goal" min="1" placeholder="例：20"></label>'
+   '<label>1段あたり資源（代表資源）<input type="number" id="gt-cc-res" min="0" placeholder="ゲーム内表示値"></label>'
+   '<label>1段あたり建設時間（時間）<input type="number" id="gt-cc-hours" min="0" step="any" placeholder="例：24"></label>'
+   '<label>建造速度バフ（%）<input type="number" id="gt-cc-buff" min="0" value="0"></label>'
+   '<label>所持加速（時間分）<input type="number" id="gt-cc-speed" min="0" value="0"></label>'
+   '</div><div class="tk-out" id="gt-cc-out"></div>'
+   '<ul class="tk-check"><li><label><input type="checkbox">前提施設だけを先に上げている（関係ない施設を上げていない）</label></li>'
+   '<li><label><input type="checkbox">倉庫容量が次の建設に足りる</label></li>'
+   '<li><label><input type="checkbox">同盟ヘルプを依頼した</label></li>'
+   '<li><label><input type="checkbox">加速は中心施設と前提の長い建築に温存している</label></li></ul>'
+   + _genre_js())
+ return ''
+
 
 def build_tools_page(g, ks, cs, icons=None, menu_items=None):
  """簡易タイトル専用の便利ツールページ（tools.html、パズサバ型）。"""
