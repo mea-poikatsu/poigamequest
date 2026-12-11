@@ -59,12 +59,12 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-hero-alt" role="img" aria-label="げん玉 招待特典 @@VALUE|gendama|benefit@@"><span class="hn">げん玉</span><span class="hb">招待特典 @@VALUE|gendama|benefit@@</span></div>
 <h1>げん玉</h1>
 <p class="spd-tag">入会ですぐ特典がもらえて、ミッションでも追加でもらえるポイントサイト</p>
-<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|gendama|benefit@@</div><div class="bs">入会1,000円分＋ミッションクリア5,000円分</div><ul><li>入会で1,000円分</li><li>ミッションクリアで5,000円分</li></ul></div>
+<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|gendama|benefit@@</div><div class="bs">入会100円分＋ミッションクリア500円分（6,000pt、10pt＝1円）</div><ul><li>入会で1,000pt（100円分）</li><li>ミッションクリアで5,000pt（500円分）</li></ul></div>
 <button type="button" class="spd-code spd-copy" data-copy="@@VALUE|gendama|code@@"><span class="cl">紹介コード</span><span class="cv">@@VALUE|gendama|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">メールアドレスで登録してください。SNSアカウントで登録すると紹介コードを入力できません</p>
 <a class="spd-cta" href="@@VALUE|gendama|url@@" target="_blank" rel="noopener sponsored" data-ref-service="げん玉" data-ref-placement="svc_detail">げん玉に無料登録する</a>
 <h2>げん玉の特徴</h2>
-<ul class="spd-feat"><li>入会ですぐ1,000円分がもらえます</li><li>ミッションをクリアすると、追加で5,000円分がもらえます</li><li>紹介コードはこのページでタップしてコピーできます</li></ul>
+<ul class="spd-feat"><li>入会ですぐ1,000pt（100円分）がもらえます</li><li>ミッションをクリアすると、追加で5,000pt（500円分）がもらえます。合計6,000pt＝600円分（10pt＝1円）です</li><li>紹介コードはこのページでタップしてコピーできます</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからげん玉の登録ページを開く</li><li>メールアドレスで無料会員登録する</li><li>ミッションを進めて、追加の特典を受け取る</li></ol>
 <a class="spd-cta" href="@@VALUE|gendama|url@@" target="_blank" rel="noopener sponsored" data-ref-service="げん玉" data-ref-placement="svc_detail">げん玉に無料登録する</a>
