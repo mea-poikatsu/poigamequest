@@ -607,7 +607,8 @@ def page_head(title, desc, robots, canonical_path=None, ld=None, og_image=None, 
  parts.append(ga4_snippet())
  parts.append(f'<script src="{BP}/assets/site.js" defer></script>')
  if ld:
-  parts.append(jsonld(ld))
+  for _ld in (ld if isinstance(ld, list) else [ld]):
+   parts.append(jsonld(_ld))
  parts.append('</head>')
  return '\n'.join(parts)
 
@@ -1084,6 +1085,98 @@ def breadcrumb_ld(items, current_path):
  for i, (label, path) in enumerate(items):
   elements.append({'@type': 'ListItem', 'position': i + 1, 'name': label, 'item': BASE + (path or current_path)})
  return {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': elements}
+
+
+def faq_items(g, cs):
+ """ゲームトップFAQ v2: 検証済みフィールドだけから生成。Q1の新規インストール表現は
+ 全案件new_user_only確認時のみ。Q4は案件固有条件を回答へ反映。金額は入れない。
+ 3問未満ならFAQ自体を作らない。"""
+ title = g['official_title']
+ active = [c for c in cs if c.get('campaign_status') in ACTIVE_STATUS]
+ if not active:
+  return []
+ services = list(dict.fromkeys(str(c['service_name']) for c in active if c.get('service_name')))
+ steps = sorted({len(c['reward_stages']) for c in active if c.get('reward_stages')})
+ checked = max((str(c['checked_at']) for c in active if c.get('checked_at')), default='')
+ deadlines = [str(c.get('deadline') or '') for c in active]
+ m = [re.search(r'(\d+)日以内', d) for d in deadlines]
+ uniform_days = m[0].group(1) if (deadlines and all(m) and len({x.group(1) for x in m}) == 1) else None
+ os_list = list(dict.fromkeys(str(c['eligible_os']).split('（')[0] for c in active if c.get('eligible_os')))
+ all_new = all(c.get('new_user_only') for c in active)
+ items = []
+ if services and steps:
+  step_txt = '・'.join(map(str, steps))
+  if all_new:
+   a1 = f'新規インストール後、掲載案件のステップ条件（全{step_txt}ステップ）を期限内に達成することが条件です。掲載サイトは{"・".join(services)}です。'
+  else:
+   a1 = f'掲載案件のステップ条件（全{step_txt}ステップ）を期限内に達成することが条件です。掲載サイトは{"・".join(services)}です。新規インストール限定かどうかは案件ごとに異なる場合があるため、各案件の条件を確認してください。'
+  items.append((f'{title}のポイ活条件は何ですか？', a1))
+ if uniform_days:
+  items.append((f'{title}の案件期限は何日ですか？',
+                f'掲載中の案件はいずれもインストール後{uniform_days}日以内が期限です（{checked}確認）。掲載期限の具体的な日付は各案件ページで確認してください。'))
+ if services and os_list and checked:
+  items.append((f'{title}はどのポイントサイトに掲載されていますか？',
+                f'{"・".join(services)}に掲載されています。対象OSは{"・".join(os_list)}で、掲載情報は{checked}に確認した内容です。'))
+ if all_new:
+  parts = [f'掲載サイト：{"・".join(services)}']
+  if os_list:
+   parts.append(f'対象OS：{"・".join(os_list)}')
+  if uniform_days:
+   parts.append(f'期限：インストール後{uniform_days}日以内')
+  if checked:
+   parts.append(f'{checked}確認')
+  items.append((f'{title}の案件は誰が対象ですか？',
+                f'掲載中の{len(active)}件はいずれも新規インストール限定です（{"、".join(parts)}）。すでにインストール済みの場合は対象外になるため、始める前に各案件の条件を確認してください。'))
+ return items if len(items) >= 3 else []
+
+def faq_ld(items):
+ if not items:
+  return None
+ return {'@context': 'https://schema.org', '@type': 'FAQPage',
+         'mainEntity': [{'@type': 'Question', 'name': q,
+                         'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+
+
+def faq_html(items):
+ if not items:
+  return ''
+ return ('<section class="panel" id="faq"><h2>よくある質問</h2>'
+         + ''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in items)
+         + '</section>')
+
+
+def inject_faq(text, g, cs):
+ """静的ゲームトップへ表示FAQとFAQPageを同一データ源から注入（冪等）。"""
+ items = faq_items(g, cs)
+ if not items or 'id="faq"' in text or '"FAQPage"' in text:
+  return text
+ if '</head>' in text:
+  text = text.replace('</head>', jsonld(faq_ld(items)) + '\n</head>', 1)
+ block = faq_html(items)
+ if '<div class="footer">' in text:
+  text = text.replace('<div class="footer">', block + '<div class="footer">', 1)
+ elif '</body>' in text:
+  text = text.replace('</body>', block + '</body>', 1)
+ return text
+
+
+def article_ld(headline, desc, canonical_path, image_url, date_published, date_modified):
+ """攻略下層Article。初出日・更新日の実データが無いページは付けない（fail-closed）。
+ checked_at（確認日）やsitemap lastmodは流用しない。"""
+ if not BASE or not headline or not desc or not canonical_path or not image_url:
+  return None
+ if not date_published or not date_modified:
+  return None
+ for d in (date_published, date_modified):
+  if not re.fullmatch(r'20\d{2}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?(\+09:00|Z)?)?', str(d)):
+   return None
+ return {'@context': 'https://schema.org', '@type': 'Article', 'headline': headline,
+         'description': desc, 'image': image_url, 'mainEntityOfPage': BASE + canonical_path,
+         'author': {'@type': 'Organization', 'name': 'POIGAMEQUEST'},
+         'publisher': {'@type': 'Organization', 'name': 'POIGAMEQUEST',
+                       'logo': {'@type': 'ImageObject', 'url': BASE + '/logo-symbol.png'}},
+         'datePublished': str(date_published), 'dateModified': str(date_modified),
+         'inLanguage': 'ja'}
 
 
 def rank_badge(rank):
@@ -2638,6 +2731,13 @@ def build_topic(g, k, siblings, sources_by_id, cs=None, icons=None):
  robots = 'index,follow' if indexable else 'noindex,follow'
  crumbs = [('トップ', '/'), ('ゲーム一覧', '/games/'), (title, f'/games/{slug}/'), (k['topic'], None)]
  ld = breadcrumb_ld(crumbs, f'/games/{slug}/{k["topic_slug"]}/')
+ _art = article_ld(f'{title}：{topic_title(k)}',
+                   f'{title}：{k["topic"]}の具体的な手順、失敗しやすい点、確認できた根拠を整理します。',
+                   f'/games/{slug}/{k["topic_slug"]}/',
+                   (game_og_image(g['game_id'], slug)[0] or ''),
+                   k.get('date_published'), k.get('date_modified'))
+ if _art:
+  ld = [x for x in (ld, _art) if x]
  current_path = f'/games/{slug}/{k["topic_slug"]}/'
  flow_parts = (flow_sticky_menu_html(g, siblings, cs or [], icons, current_path)
                + flow_sticky_cta_html(g, cs or []))
@@ -5027,6 +5127,8 @@ def apply_static_overlay(g, folder, icons=None, cs=None):
    out = stackbar_for_steptables(tabify_step_lists(out))
   if name == 'faq.html':
    out = faq_table_to_acc(accordionize_faq_blks(out))
+  if name == 'index.html':
+   out = inject_faq(out, g, cs or [])
   _ltv = _LISTTABLE_PAGES.get((slug, name))
   if _ltv:
    out = tabify_index_rows(out, _ltv)
