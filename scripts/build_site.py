@@ -3950,7 +3950,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
                 _tile_date, text, flags=re.S)
  # 15) タイル金額の連動化（2026-12-07）：画像焼き込みに頼らず、特典文を
  # services-canon の benefit からHTMLテキストでタイル下へ出す。dipsは
- # インフルエンサーコード MEAPOI を前段（タイル内テキスト）へ併記する。
+ # 公式インフルエンサーコード MEAPOI を前段（タイル内テキスト）へ併記する。
  def _tile_cap(m):
   slug = m.group(2)
   svc = _services_canon().get(slug) or {}
@@ -3961,7 +3961,7 @@ def refresh_top_overlay(text, games, campaigns_by_game, icons, history=None):
    return m.group(0)
   cap = f"{e(str(svc.get('name') or slug))}｜<b>{e(ben)}</b>"
   if slug == 'dips':
-   cap = f"dipsファーム｜インフルエンサーコード <b>MEAPOI</b>／{e(ben)}"
+   cap = f"dipsファーム｜公式インフルエンサーコード <b>MEAPOI</b>／{e(ben)}"
   return m.group(1) + f'<span class="tile-cap">{cap}</span></a>'
  text = re.sub(r'(<a class="(?:camp-tile|svc-car-imgcard)[^"]*" href="[^"]*/svc-([a-z0-9-]+)\.html"[^>]*><img[^>]*>)</a>',
                _tile_cap, text)
