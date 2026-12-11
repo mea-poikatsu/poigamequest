@@ -4611,7 +4611,8 @@ def benchmark_enrichment_html(g, ks, cs, menu_items, rail_games=None, top=False)
                + rows + '</table></div>'
                f'<p><a href="{BP}/games/{e(slug)}/conditions/">案件条件の詳細を確認する →</a></p></section>'))
  # STEP攻略（knowledge の手順見出しをそのまま）
- _ks = [k for k in (ks or []) if k.get('steps')]
+ _ks = [k for k in (ks or []) if k.get('steps') and (
+  not k.get('page_file') or (ROOT / 'games' / slug / k['page_file']).is_file())]
  if _ks:
   lis = []
   for k in _ks[:5]:
@@ -4681,7 +4682,7 @@ def _stage_reward_num(stage):
  m = re.search(r'([\d,]+(?:\.\d+)?)', part)
  return float(m.group(1).replace(',', '')) if m else None
 
-def _deadline_days(cs):
+def _tools_deadline_days(cs):
  for c in cs or []:
   m = re.search(r'(\d+)\s*日以内', str(c.get('deadline') or ''))
   if m:
@@ -4696,7 +4697,7 @@ def tools_kit_html(g, ks, cs):
  top = top_active_campaign(cs or [])
  stages = (top or {}).get('reward_stages') or []
  n_stages = len(stages)
- days = _deadline_days(active)
+ days = _tools_deadline_days(active)
  parts = [_TOOLS_CSS,
   '<section class="panel" id="tools" data-tools-kit="1"><h2>便利ツール（無料・ブラウザ内計算）</h2>'
   f'<p>{e(title)}の到達ペース計算、STEP早見、開始前チェック、撤退ライン判定、'
