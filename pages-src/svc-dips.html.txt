@@ -61,7 +61,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <p class="spd-codenote">メア特別コードの入力期限は、登録から24時間以内です</p>
 <a class="spd-cta" href="@@VALUE|dips|url@@" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
 <h2>dipsファームの特徴</h2>
-<ul class="spd-feat"><li>メア特別コードで、@@VALUE|dips|benefit@@</li><li>友達招待コードで、高級肥料5個</li><li>2つのコードは入力欄が別で、両方入力すると特典が両方もらえる</li></ul>
+<ul class="spd-feat"><li>メア特別コードMEAPOIで、水1,000g＋高級肥料10個（MEAPOI単独表記）</li><li>友達招待コードで、高級肥料5個＋コイン10枚（コインは2026-12-31まで）。両方入力の合計は水1,000g＋高級肥料15個＋コイン10枚</li><li>2つのコードは入力欄が別で、両方入力すると特典が両方もらえる</li></ul>
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからdipsファームを始める</li><li>登録から24時間以内に、メア特別コードを入力する</li><li>友達招待コードも、入力欄に入力する</li></ol>
 <a class="spd-cta" href="@@VALUE|dips|url@@" target="_blank" rel="noopener sponsored" data-ref-service="dipsファーム" data-ref-placement="svc_detail">dipsファームを始める</a>
