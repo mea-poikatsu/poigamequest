@@ -59,7 +59,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <div class="spd-hero-alt" role="img" aria-label="ECナビ 招待特典 @@VALUE|ecnavi|benefit@@"><span class="hn">ECナビ</span><span class="hb">招待特典 @@VALUE|ecnavi|benefit@@</span></div>
 <h1>ECナビ</h1>
 <p class="spd-tag">登録して本人認証まで進めると、特典がもらえるポイントサイト</p>
-<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|ecnavi|benefit@@</div><div class="bs">登録＋本人認証で1,500pt</div></div>
+<div class="spd-benefit"><div class="bl">招待特典</div><div class="bb">@@VALUE|ecnavi|benefit@@</div><div class="bs">本人認証で1,500pt（150円相当）＋12月Amazonギフトカード1,000円分</div></div>
 <button type="button" class="spd-code spd-copy" data-copy="@@VALUE|ecnavi|code@@"><span class="cl">招待コード</span><span class="cv">@@VALUE|ecnavi|code@@</span><span class="spd-copy-ui">タップでコピー</span></button>
 <p class="spd-codenote">このページのボタンから登録ページを開いて進めてください。コードはタップでコピーできます</p>
 <a class="spd-cta" href="@@VALUE|ecnavi|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ECナビ" data-ref-placement="svc_detail">ECナビに無料登録する</a>
@@ -68,7 +68,7 @@ button.spd-code{width:100%;font:inherit;cursor:pointer;-webkit-tap-highlight-col
 <h2>特典の受け取り方</h2>
 <ol class="spd-steps"><li>下のボタンからECナビの登録ページを開く</li><li>無料で会員登録する</li><li>本人認証まで進めて、特典を受け取る</li></ol>
 <a class="spd-cta" href="@@VALUE|ecnavi|url@@" target="_blank" rel="noopener sponsored" data-ref-service="ECナビ" data-ref-placement="svc_detail">ECナビに無料登録する</a>
-<ul class="spd-notes"><li>特典は、紹介経由で登録し、登録から90日以内に本人認証を完了すると対象になります。</li><li>ポイントのレートは10pts＝1円です。被紹介者への付与は本人認証の完了後すぐです。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
+<ul class="spd-notes"><li>特典は、紹介経由で登録し、登録から90日以内に本人認証を完了すると1,500pt（150円相当）。2026-12-31までの登録で登録月の翌月末までにポイント交換するとAmazonギフトカード1,000円分が付き、合計1,150円相当です。</li><li>ポイントのレートは10pts＝1円です。被紹介者への付与は本人認証の完了後すぐです。</li><li>特典・条件は変わることがあります。最新の内容は公式サイトで確認してください。</li></ul>
 <p class="spd-checked">特典・条件は2026年11月29日確認値（紹介台帳・services-canon.json）</p>
 <p class="spd-checked">公式との更新が遅れ異なる情報もございます。</p>
 </main>
