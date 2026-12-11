@@ -136,7 +136,10 @@ AUTOFIT_STRICT_CSS = (
  '.tabpanel.on{display:block}'
  'figure{max-width:100%;margin-inline:0}'
  'main img{border-radius:var(--u-radius-sm)}'
- '.fig img,.keyart img,.game-hero img{width:100%;height:auto;object-fit:contain;border-radius:var(--u-radius);box-shadow:var(--u-shadow)}'
+ '.fig img{width:100%;height:auto;object-fit:contain;border-radius:var(--u-radius);box-shadow:var(--u-shadow)}'
+ # ヒーロー高さ・タイトル小アイコン統一（2026-12-12 全50件目視：高さ205pxが最多26件、アイコン35〜58pxばらつき）
+ '.keyart img,.fig.hero-art img,.game-hero img{width:100%!important;aspect-ratio:1.9/1!important;height:min(52.63vw,420px)!important;object-fit:cover!important;object-position:center 35%;border-radius:var(--u-radius);box-shadow:var(--u-shadow)}'
+ '.ghead img,.ghead .fallback-icon,.ghead .noimg-mini{width:48px!important;min-width:48px!important;height:48px!important;aspect-ratio:1!important;object-fit:cover!important;border-radius:12px;flex:none}'
  '.cta-btn,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;'
  'padding:12px 20px;border-radius:var(--u-radius);font-weight:900;text-decoration:none}'
  '.ghead{border:1px solid var(--u-line);border-radius:18px;background:linear-gradient(135deg,var(--u-sky),var(--u-surface));box-shadow:var(--u-shadow)}'
@@ -627,7 +630,8 @@ MH_CSS = ('<style>'
 '.card img{height:auto!important}'
 '.game-art{aspect-ratio:auto!important;height:auto!important}'
 '.svc-logo img{width:100%!important;height:100%!important;object-fit:contain!important}'
-'.keyart img,.fig.hero-art img{aspect-ratio:auto!important;height:auto!important;object-fit:contain!important}'
+'.keyart img,.fig.hero-art img,.game-hero img{width:100%!important;aspect-ratio:1.9/1!important;height:min(52.63vw,420px)!important;object-fit:cover!important;object-position:center 35%}'
+'.ghead img,.ghead .fallback-icon,.ghead .noimg-mini{width:48px!important;min-width:48px!important;height:48px!important;object-fit:cover!important;border-radius:12px;flex:none}'
 '.fig{display:block!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important}'
 '.fig img{width:100%;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important}'
 ':root{--mh-h:93px;--pq-navy:#172B49;--pq-sky:#2EA3F2;--pq-blue:#3977B8;--pq-deep:#1B5FC1;--pq-gold:#F5B800;--pq-cta:#FF6900;--pq-tint:#EAF2FC}'
@@ -2455,10 +2459,17 @@ def static_menu_items(g):
   items.append((href, icon, label, 'hot' in attrs))
  if g['slug'] in TOOLS_KIT_SLUGS and not any(h.endswith('/tools.html') for h, *_ in items):
   items.append((f"{BP}/games/{g['slug']}/tools.html", '🧰', '便利ツール', False))
- # パズサバ基準（2026-12-12）：ポイ活案件タイルは先頭でなく3番目
+ # パズサバ基準（2026-12-12）：ポイ活案件タイルは3番目・赤系（hot）。
+ # メニュー自体に案件タイルが無いタイトル（sengoku-fubu／tenchi-eiyuden）は
+ # #campaign へのタイルを補って3番目へ置く。赤系は案件タイルだけに付ける。
  _camp = [it for it in items if it[2] == 'ポイ活案件' or it[0].endswith('#campaign')]
- if _camp and items.index(_camp[0]) != 2 and len(items) > 2:
+ if not _camp:
+  _camp = [(f"{BP}/games/{g['slug']}/#campaign", '📋', 'ポイ活案件', True)]
+  items.insert(min(2, len(items)), _camp[0])
+ elif items.index(_camp[0]) != 2 and len(items) > 2:
   items.remove(_camp[0]); items.insert(2, _camp[0])
+ items = [(h, i, l, (l == 'ポイ活案件' or h.endswith('#campaign')))
+          for h, i, l, _hot in items]
  return items or None
 
 
@@ -5358,7 +5369,8 @@ def convert_perfect_page(text, slug, name, icon_targets=None, img_dims=None, her
  inject += ('<style>.menu a,.tm-menu a{border:1.5px solid #c9def5!important;background:#F4FAFF!important;color:#172B49!important}'
             '.menu a.hot,.tm-menu a.hot{border-color:#e08a7d!important;background:#fdf0ec!important;color:#9c2418!important}'
             '.menu a.now,.tm-menu a.now{border-color:#3977b8!important;background:#EAF2FC!important;color:#1B5FC1!important}'
-            '.keyart img,.fig.hero-art img,.game-hero img{width:100%;height:auto;object-fit:contain}</style>\n')
+            '.keyart img,.fig.hero-art img,.game-hero img{width:100%!important;aspect-ratio:1.9/1!important;height:min(52.63vw,420px)!important;object-fit:cover!important;object-position:center 35%}'
+            '.ghead img,.ghead .fallback-icon,.ghead .noimg-mini{width:48px!important;min-width:48px!important;height:48px!important;object-fit:cover!important;border-radius:12px;flex:none}</style>\n')
  text = text.replace('</head>', inject + '</head>', 1)
  text = text.replace('</header>', '</header>\n<main>', 1)
  # 広告（忍者AdMax）：</main> 直前（<footer 直前）へ1枠。案件リンクの
