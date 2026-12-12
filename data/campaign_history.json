@@ -1238,5 +1238,38 @@
     "new_value": "合計¥317,618（画面表示／Freecash・円表示・6倍）",
     "source_id": "s493",
     "note": "2026-12-07朝確認でFreecashログイン済みEarnページ表示合計を再確認し変更を検知。画面表示の合計を正として記録。"
+  },
+  {
+    "history_id": "h115",
+    "campaign_id": "c027",
+    "changed_at": "2026-12-11",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計112,906円分（iOS掲載）",
+    "new_value": "掲載終了・合計112,906円分（iOS掲載）",
+    "source_id": "s044",
+    "note": "2026-12-11公式公開ページで掲載期間終了表示を確認。金額は2026-12-06確認時の履歴値。"
+  },
+  {
+    "history_id": "h116",
+    "campaign_id": "c031",
+    "changed_at": "2026-12-11",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計21,670円分（iOS掲載）",
+    "new_value": "掲載終了・合計21,670円分（iOS掲載・2026/12/07新規挑戦受付終了）",
+    "source_id": "s048",
+    "note": "2026-12-11公式公開ページで2026/12/07新規挑戦受付終了・広告終了表示を確認。金額は2026-12-05確認時の履歴値。"
+  },
+  {
+    "history_id": "h117",
+    "campaign_id": "c032",
+    "changed_at": "2026-12-11",
+    "change_type": "終了",
+    "field": "campaign_status",
+    "old_value": "掲載中・合計21,670円分（Android掲載）",
+    "new_value": "掲載終了・合計21,670円分（Android掲載・2026/12/07新規挑戦受付終了）",
+    "source_id": "s049",
+    "note": "2026-12-11公式公開ページで2026/12/07新規挑戦受付終了・広告終了表示を確認。金額は2026-12-05確認時の履歴値。"
   }
 ]
