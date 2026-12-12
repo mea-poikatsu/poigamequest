@@ -8798,5 +8798,16 @@
     "checked_at": "2026-12-12",
     "conditions": "候補Bのデイリーパズル、長押し経路表示、ヒント発光、メダル、広告削除の説明を確認した。",
     "limitations": "開発元名未確認。メダル条件と連続記録凍結の条件は未確認。"
+  },
+  {
+    "source_id": "s830",
+    "source_type": "公式",
+    "publisher": "Last Asylum: Plague 公式サイト",
+    "title": "Last Asylum: Plague Official Site",
+    "url": "https://www.last-asylum.com/",
+    "published_at": "",
+    "checked_at": "2026-12-12",
+    "conditions": "Official Site表記、Google Play（com.phs.global）とApp Store（6756989323）への導線を確認した。配信37GAMES GLOBAL・開発WISENESS GAME ONLINE INTERNATIONAL LTDと一致する。",
+    "limitations": "ギフトコード交換（gevents.globallap.com）とサポート（gsupport.globallap.com）は公式サイトとは別の公式経路として分離する。フッター著作権表記はテキスト取得では未確認（NOT TESTED）。"
   }
 ]
