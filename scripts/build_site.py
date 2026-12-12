@@ -366,12 +366,12 @@ def ga4_snippet():
 def favicon_links():
  # ファビコン実ファイルはリポジトリ直下（サイトルート）に配置し、ci_build.sh が dist へコピーする
  return '\n'.join([
-  f'<link rel="icon" href="{BP}/favicon.ico?v=20261210" sizes="any">',
-  f'<link rel="icon" type="image/png" sizes="16x16" href="{BP}/favicon-16.png?v=20261210">',
-  f'<link rel="icon" type="image/png" sizes="32x32" href="{BP}/favicon-32.png?v=20261210">',
-  f'<link rel="apple-touch-icon" sizes="180x180" href="{BP}/favicon-180.png?v=20261210">',
-  f'<link rel="icon" type="image/png" sizes="192x192" href="{BP}/favicon-192.png?v=20261210">',
-  f'<link rel="icon" type="image/png" sizes="512x512" href="{BP}/favicon-512.png?v=20261210">'])
+  f'<link rel="icon" href="{BP}/favicon.ico?v=20261211" sizes="any">',
+  f'<link rel="icon" type="image/png" sizes="16x16" href="{BP}/favicon-16.png?v=20261211">',
+  f'<link rel="icon" type="image/png" sizes="32x32" href="{BP}/favicon-32.png?v=20261211">',
+  f'<link rel="apple-touch-icon" sizes="180x180" href="{BP}/favicon-180.png?v=20261211">',
+  f'<link rel="icon" type="image/png" sizes="192x192" href="{BP}/favicon-192.png?v=20261211">',
+  f'<link rel="icon" type="image/png" sizes="512x512" href="{BP}/favicon-512.png?v=20261211">'])
 
 
 def logo_img(cls):
