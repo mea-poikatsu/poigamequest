@@ -2464,7 +2464,7 @@ def static_menu_items(g):
  # #campaign へのタイルを補って3番目へ置く。赤系は案件タイルだけに付ける。
  _camp = [it for it in items if it[2] == 'ポイ活案件' or it[0].endswith('#campaign')]
  if not _camp:
-  _camp = [(f"{BP}/games/{g['slug']}/#campaign", '📋', 'ポイ活案件', True)]
+  _camp = [(f"{BP}/games/{g['slug']}/#campaign", '🎁', 'ポイ活案件', True)]
   items.insert(min(2, len(items)), _camp[0])
  elif items.index(_camp[0]) != 2 and len(items) > 2:
   items.remove(_camp[0]); items.insert(2, _camp[0])
