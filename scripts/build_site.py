@@ -3415,14 +3415,14 @@ def _top_cmp_rows(games, campaigns_by_game, icons):
    best = '<span class="bd bd-pt" style="margin-left:6px">最高</span>' if j == 0 else ''
    parts.append(f'<div class="{cls}" data-svc="{e(s)}"><span class="cmp-svcname">{_svc_badge(s)}</span>'
                 f'<span class="cmp-amt">{v:,}円</span>{best}</div>')
-  dates = [str(c.get('checked_at')) for c in campaigns_by_game.get(g['game_id'], []) if c.get('checked_at')]
+  dates = [str(c.get('checked_at')) for c in campaigns_by_game.get(g['game_id'], []) if c.get('checked_at') and c.get('campaign_status') in ACTIVE_STATUS]
   checked = max(dates).replace('-', '/') if dates else ''
   diff = svcs[0][1] - svcs[-1][1]
   rows.append(f'<div class="cmp-row">\n'
               f'      <div class="cmp-top"><a class="cmp-game" href="{BASE or BP}/games/{g["slug"]}/">{img}<span>{e(g["official_title"])}</span></a>'
               f'<a class="guide-btn mini" href="{BASE or BP}/games/{g["slug"]}/">攻略を見る</a></div>\n'
               f'      <div class="cmp-svcs">' + ''.join(parts) + '</div>\n'
-              f'      <div class="cmp-meta">サイト間の差：{diff:,}円分／最終確認 {checked}</div>\n'
+              f'      <div class="cmp-meta">サイト間の差：{diff:,}円分（掲載中{len(svcs)}サービス比較）／最終確認 {checked}</div>\n'
               f'    </div>')
  return ''.join(rows)
 
