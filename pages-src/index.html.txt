@@ -539,9 +539,9 @@ section[id]{scroll-margin-top:58px}
       <p class="svc-checked">特典・条件は2026年11月23日に公式確認</p>
     </article><article class="svc-card">
       <div class="svc-head"><span class="svc-logo "><img src="__BP__/img/svc-freecash.png" alt="Freecashのロゴ" loading="lazy" onerror="this.parentNode.style.display='none'"></span>
-      <div class="svc-namebox"><h3><span class="svc-badge sb-freecash big">Freecash</span></h3><p class="svc-pos">円建て表示で、ログインだけでも報酬がある海外発のサイト</p></div></div>
+      <div class="svc-namebox"><h3><span class="svc-badge sb-freecash big">Freecash</span></h3><p class="svc-pos">円建て表示の海外発のサイト</p></div></div>
       <p class="svc-benefit">@@VALUE|freecash|benefit@@</p>
-      <ul class="svc-facts"><li>ゲームにログインするだけでもらえる報酬</li><li>高額案件が沢山</li><li>このサイトで掲載中のゲーム案件：6件</li></ul>
+      <ul class="svc-facts"><li>＋α 毎日のルーレット</li><li>高額案件が沢山</li><li>このサイトで掲載中のゲーム案件：6件</li></ul>
       <p class="svc-code">招待コード：<button type="button" class="svc-copy" data-copy="@@VALUE|freecash|code@@"><b>@@VALUE|freecash|code@@</b><span class="svc-copy-ui">タップでコピー</span></button><span>（登録時に入力してください）</span></p>
       <a class="cta cta-freecash" href="@@VALUE|freecash|url@@" target="_blank" rel="noopener sponsored" data-ref-service="Freecash" data-ref-placement="top_service">Freecashを始める（無料）</a>
       <p class="svc-checked">特典・条件は2026年11月24日に公式確認</p>
